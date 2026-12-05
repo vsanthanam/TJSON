@@ -33,7 +33,7 @@ private func opLine(_ group: String, _ name: String, _ ops: Int, _ c: Measuremen
     let sn = Double(s.best) / Double(ops)
     let ratio = Double(c.best) / Double(s.best)
     ratios[group, default: []].append(ratio)
-    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cn), 7)) ns/op \(lpad(fmt(sn), 7)) ns/op \(lpad(fmt(ratio * 100, 1), 6))%")
+    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cn), 7)) ns/op \(lpad(fmt(sn), 7)) ns/op  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
 }
 
 private func appendPathToken(_ out: inout [UInt8], _ token: UnsafeRawBufferPointer) {

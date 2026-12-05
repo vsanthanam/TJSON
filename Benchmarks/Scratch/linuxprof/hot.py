@@ -19,7 +19,7 @@ for l in open(asm, errors='replace'):
         src[a] = cursrc
         order.append(a)
 base = 0x100000000 if starts and min(starts) >= 0x100000000 else 0
-by, per, lines = collections.Counter(), collections.Counter(), collections.Counter()
+by, per, lines, own = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
 total = 0
 for l in open(prof):
     c, f, off = l.rstrip('\n').split('\t')
@@ -30,6 +30,7 @@ for l in open(prof):
     a = int(off, 16) + base
     i = bisect.bisect_right(starts, a) - 1
     by[names[i] if i >= 0 else '?'] += c
+    own[i] += c
     per[a] += c
     lines[src.get(a, '?')] += c
 print('samples', total)
@@ -46,3 +47,20 @@ for a, c in per.most_common(top):
         b = order[j]
         print('%7s  %x  %-52s %s' % (per.get(b, ''), b, insn[b][:52], src.get(b, '')))
     print()
+if len(sys.argv) > 4:
+    for i, c in own.most_common(int(sys.argv[4])):
+        lo = starts[i]
+        hi = starts[i + 1] if i + 1 < len(starts) else lo + (1 << 30)
+        body = [a for a in order[bisect.bisect_left(order, lo):bisect.bisect_left(order, hi)]]
+        keep = set()
+        for k, a in enumerate(body):
+            if per.get(a):
+                keep.update(range(max(0, k - 6), min(len(body), k + 3)))
+        print('-- every sampled instruction of %s (%d samples)' % (names[i][:70], c))
+        last = -1
+        for k in sorted(keep):
+            if k != last + 1:
+                print('    ...')
+            a = body[k]
+            print('%7s  %x  %-52s %s' % (per.get(a, ''), a, insn[a][:52], src.get(a, '')))
+            last = k

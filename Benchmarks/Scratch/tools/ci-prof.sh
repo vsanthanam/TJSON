@@ -1,8 +1,9 @@
 #!/bin/sh
 # Profiles tjson-bench rows on Linux and macOS. PROF_JOBS is a ";"-separated list of jobs, each
 # "[count] <dataset.json|all> <seconds> <group>". A job runs the group on that one dataset under
-# the sampler in ../linuxprof and prints the hottest functions, lines and instructions; yyjson
-# and TJSON run alternately in the same process, so their sample counts compare directly. With
+# the sampler in ../linuxprof and prints the hottest functions, lines and instructions, then
+# every sampled instruction of the two hottest functions; yyjson and TJSON run alternately in
+# the same process, so their sample counts compare directly. With
 # "count" (Linux only) the job runs under callgrind instead and prints, for the hottest yyjson
 # function and the hottest TJSON function, how often every instruction ran; both
 # implementations run the same number of iterations, so those counts compare directly too.
@@ -44,6 +45,6 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
         python3 Benchmarks/Scratch/linuxprof/instr.py "$tmp/cg.out" "$bin/tjson-bench" $syntax
     else
         env PROF_OUT="$tmp/prof.out" "$preload=$tmp/libprof.so" "$bin/tjson-bench" "$data" "$2" "$3"
-        python3 Benchmarks/Scratch/linuxprof/hot.py "$tmp/prof.out" "$tmp/bench.s" "$top"
+        python3 Benchmarks/Scratch/linuxprof/hot.py "$tmp/prof.out" "$tmp/bench.s" "$top" 2
     fi
 done

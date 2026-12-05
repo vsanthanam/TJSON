@@ -20,6 +20,10 @@ struct Measurement {
     var total: UInt64 = 0
     var runs: Int = 0
 
+    var mean: Double {
+        Double(total) / Double(max(runs, 1))
+    }
+
     mutating func add(_ ns: UInt64) {
         best = min(best, ns)
         total += ns
@@ -74,7 +78,7 @@ func line(_ group: String, _ name: String, _ bytes: Int, _ c: Measurement, _ s: 
     let sg = Double(bytes) / Double(s.best)
     let ratio = Double(c.best) / Double(s.best)
     ratios[group, default: []].append(ratio)
-    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cg), 7)) GB/s  \(lpad(fmt(sg), 7)) GB/s  \(lpad(fmt(ratio * 100, 1), 6))%")
+    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cg), 7)) GB/s  \(lpad(fmt(sg), 7)) GB/s  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
 }
 
 func minifyWithC(_ bytes: [UInt8]) -> [UInt8] {
@@ -218,7 +222,7 @@ for name in names {
     datasets.append((name, [UInt8](data)))
 }
 
-print("\(pad("benchmark", 17)) \(pad("dataset", 26)) \(lpad("yyjson", 12))  \(lpad("TJSON", 12))  \(lpad("ratio", 7))")
+print("\(pad("benchmark", 17)) \(pad("dataset", 26)) \(lpad("yyjson", 12))  \(lpad("TJSON", 12))  \(lpad("mean", 7))  \(lpad("best", 7))")
 
 func enabled(_ group: String) -> Bool {
     filter.isEmpty || group.hasPrefix(filter)
