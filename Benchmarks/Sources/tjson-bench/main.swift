@@ -146,11 +146,12 @@ func benchReadInPlace(_ name: String, _ bytes: [UInt8], budget: Double, group: S
     }
 }
 
-func benchWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String) {
+func benchWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String, swiftFirst: Bool = false) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let early = swiftFirst ? try! UnsafeJSONDocument.read(raw) : nil
         let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let sdoc = try! UnsafeJSONDocument.read(raw)
+        let sdoc = early ?? (try! UnsafeJSONDocument.read(raw))
         defer {
             yyjson_doc_free(cdoc)
             sdoc.free()
@@ -271,6 +272,11 @@ if enabled("write-fixed") {
 if enabled("write-escape") {
     for (name, bytes) in datasets {
         benchWrite(name, bytes, YYJSON_WRITE_ESCAPE_UNICODE | YYJSON_WRITE_ESCAPE_SLASHES, budget: budget, group: "write-escape")
+    }
+}
+if enabled("write-escape-swap") {
+    for (name, bytes) in datasets {
+        benchWrite(name, bytes, YYJSON_WRITE_ESCAPE_UNICODE | YYJSON_WRITE_ESCAPE_SLASHES, budget: budget, group: "write-escape-swap", swiftFirst: true)
     }
 }
 if enabled("mut-write-minify") {
