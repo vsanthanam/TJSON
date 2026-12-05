@@ -1,0 +1,5 @@
+.build/
+Sources/CYYJSON/yyjson.c
+Sources/CYYJSON/include/yyjson.h
+Data/
+Upstream/
