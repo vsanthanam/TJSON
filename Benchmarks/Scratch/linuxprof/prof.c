@@ -7,8 +7,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#include <unistd.h>
 #if defined(__APPLE__)
-#include <sys/ucontext.h>
+#include <mach/mach.h>
 #else
 #include <ucontext.h>
 #endif
@@ -16,23 +17,9 @@
 #define CAP (1 << 22)
 static uint64_t *samples;
 static volatile size_t count;
-static pthread_t target;
+static volatile int stopped;
 
-static void on_prof(int sig, siginfo_t *info, void *ctx) {
-    if (!pthread_equal(pthread_self(), target)) {
-        pthread_kill(target, SIGPROF);
-        return;
-    }
-    ucontext_t *uc = (ucontext_t *)ctx;
-#if defined(__APPLE__) && defined(__x86_64__)
-    uint64_t pc = (uint64_t)uc->uc_mcontext->__ss.__rip;
-#elif defined(__APPLE__)
-    uint64_t pc = (uint64_t)__darwin_arm_thread_state64_get_pc(uc->uc_mcontext->__ss);
-#elif defined(__x86_64__)
-    uint64_t pc = (uint64_t)uc->uc_mcontext.gregs[REG_RIP];
-#else
-    uint64_t pc = (uint64_t)uc->uc_mcontext.pc;
-#endif
+static void record(uint64_t pc) {
     size_t i = count;
     if (i < CAP) {
         samples[i] = pc;
@@ -40,14 +27,74 @@ static void on_prof(int sig, siginfo_t *info, void *ctx) {
     }
 }
 
+#if defined(__APPLE__)
+static mach_port_t target;
+
+static void *sampler(void *arg) {
+    while (!stopped) {
+        usleep(200);
+        if (thread_suspend(target) != KERN_SUCCESS) continue;
+#if defined(__x86_64__)
+        x86_thread_state64_t state;
+        mach_msg_type_number_t size = x86_THREAD_STATE64_COUNT;
+        if (thread_get_state(target, x86_THREAD_STATE64, (thread_state_t)&state, &size) == KERN_SUCCESS) {
+            record((uint64_t)state.__rip);
+        }
+#else
+        arm_thread_state64_t state;
+        mach_msg_type_number_t size = ARM_THREAD_STATE64_COUNT;
+        if (thread_get_state(target, ARM_THREAD_STATE64, (thread_state_t)&state, &size) == KERN_SUCCESS) {
+            record((uint64_t)arm_thread_state64_get_pc(state));
+        }
+#endif
+        thread_resume(target);
+    }
+    return NULL;
+}
+
+static void start(void) {
+    pthread_t thread;
+    target = mach_thread_self();
+    pthread_create(&thread, NULL, sampler, NULL);
+}
+
+static void stop(void) {
+    stopped = 1;
+    usleep(20000);
+}
+#else
+static void on_prof(int sig, siginfo_t *info, void *ctx) {
+    ucontext_t *uc = (ucontext_t *)ctx;
+#if defined(__x86_64__)
+    record((uint64_t)uc->uc_mcontext.gregs[REG_RIP]);
+#else
+    record((uint64_t)uc->uc_mcontext.pc);
+#endif
+}
+
+static void start(void) {
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_sigaction = on_prof;
+    sa.sa_flags = SA_SIGINFO | SA_RESTART;
+    sigaction(SIGPROF, &sa, NULL);
+    struct itimerval it = {{0, 200}, {0, 200}};
+    setitimer(ITIMER_PROF, &it, NULL);
+}
+
+static void stop(void) {
+    struct itimerval off = {{0, 0}, {0, 0}};
+    setitimer(ITIMER_PROF, &off, NULL);
+}
+#endif
+
 static int cmp(const void *a, const void *b) {
     uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
     return x < y ? -1 : x > y;
 }
 
 static void dump(void) {
-    struct itimerval off = {{0, 0}, {0, 0}};
-    setitimer(ITIMER_PROF, &off, NULL);
+    stop();
     const char *path = getenv("PROF_OUT");
     FILE *f = fopen(path ? path : "prof.out", "w");
     if (!f) return;
@@ -70,13 +117,6 @@ static void dump(void) {
 
 __attribute__((constructor)) static void init(void) {
     samples = malloc(sizeof(uint64_t) * CAP);
-    target = pthread_self();
-    struct sigaction sa;
-    memset(&sa, 0, sizeof(sa));
-    sa.sa_sigaction = on_prof;
-    sa.sa_flags = SA_SIGINFO | SA_RESTART;
-    sigaction(SIGPROF, &sa, NULL);
-    struct itimerval it = {{0, 200}, {0, 200}};
-    setitimer(ITIMER_PROF, &it, NULL);
+    start();
     atexit(dump);
 }
