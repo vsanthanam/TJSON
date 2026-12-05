@@ -1,0 +1,127 @@
+name: Bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: Space-separated runner labels
+        default: "ubuntu-24.04 ubuntu-24.04-arm macos-26 macos-15-intel windows-2025 windows-11-arm"
+      filters:
+        description: Space-separated benchmark group prefixes (empty runs every group)
+        default: ""
+      seconds:
+        description: Seconds per benchmark case
+        default: "1"
+      repeat:
+        description: Number of times to run each group
+        default: "1"
+  push:
+    branches: ["claude/**"]
+    paths: [".github/bench-request"]
+
+permissions:
+  contents: read
+
+env:
+  SWIFT_VERSION: swift-6.4.3-release
+  SWIFT_BUILD: 6.4.3-RELEASE
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      runners: ${{ steps.plan.outputs.runners }}
+      filters: ${{ steps.plan.outputs.filters }}
+      seconds: ${{ steps.plan.outputs.seconds }}
+      repeat: ${{ steps.plan.outputs.repeat }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          INPUT_RUNNERS: ${{ inputs.runners }}
+          INPUT_FILTERS: ${{ inputs.filters }}
+          INPUT_SECONDS: ${{ inputs.seconds }}
+          INPUT_REPEAT: ${{ inputs.repeat }}
+        run: |
+          runners="$INPUT_RUNNERS"
+          filters="$INPUT_FILTERS"
+          seconds="$INPUT_SECONDS"
+          repeat="$INPUT_REPEAT"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            runners="$(sed -n 's/^runners=//p' .github/bench-request)"
+            filters="$(sed -n 's/^filters=//p' .github/bench-request)"
+            seconds="$(sed -n 's/^seconds=//p' .github/bench-request)"
+            repeat="$(sed -n 's/^repeat=//p' .github/bench-request)"
+          fi
+          json="$(printf '%s\n' $runners | sed 's/.*/"&"/' | paste -sd, -)"
+          {
+            echo "runners=[$json]"
+            echo "filters=$filters"
+            echo "seconds=${seconds:-1}"
+            echo "repeat=${repeat:-1}"
+          } >> "$GITHUB_OUTPUT"
+
+  bench:
+    needs: plan
+    name: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    runs-on: ${{ matrix.runner }}
+    container: ${{ startsWith(matrix.runner, 'ubuntu') && 'swift:6.4.3-noble' || '' }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      BENCH_FILTERS: ${{ needs.plan.outputs.filters }}
+      BENCH_SECONDS: ${{ needs.plan.outputs.seconds }}
+      BENCH_REPEAT: ${{ needs.plan.outputs.repeat }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: compnerd/gha-setup-swift@main
+        if: runner.os == 'macOS'
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          swift-build: ${{ env.SWIFT_BUILD }}
+      - uses: compnerd/gha-setup-swift@main
+        if: runner.os == 'Windows'
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          swift-build: ${{ env.SWIFT_BUILD }}
+          build_arch: ${{ matrix.runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
+      - name: Environment
+        run: |
+          mkdir -p results
+          {
+            swift --version
+            uname -a
+            case "$RUNNER_OS" in
+              Linux) lscpu ;;
+              macOS) sysctl -n machdep.cpu.brand_string ;;
+              Windows) powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).Name" ;;
+            esac
+          } 2>&1 | tee results/environment.txt
+      - name: Build
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then apt-get update -qq && apt-get install -y -qq curl; fi
+          ./Benchmarks/bootstrap.sh
+          swift build -c release --package-path Benchmarks
+      - name: Benchmark
+        run: |
+          bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
+          for round in $(seq "$BENCH_REPEAT"); do
+            echo "== round $round"
+            if [ -z "$BENCH_FILTERS" ]; then
+              "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
+            else
+              for filter in $BENCH_FILTERS; do
+                "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+              done
+            fi
+          done 2>&1 | tee results/bench.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-${{ matrix.runner }}
+          path: results

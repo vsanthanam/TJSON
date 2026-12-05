@@ -169,7 +169,12 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
         let type = UInt8(truncatingIfNeeded: tag) & typeMask
         mVal.pointee.tag = tag
         mVal.pointee.uni = iVal.pointee.uni
-        if type == typeStr || type == typeRaw {
+        // Comparing `type` against each of raw, string, array and object makes the optimizer build
+        // a jump table, and that indirect jump is taken once per value. Where containers and
+        // scalars alternate it has several live targets, which is slow to predict on AMD Zen.
+        // Raw (1) and string (5) are the only types whose low two bits are 01, and testing those
+        // bits keeps this a chain of ordinary conditional branches.
+        if type & 0x03 == typeRaw {
             let strLen = Int(truncatingIfNeeded: tag >> tagBit)
             guard let str = unsafeMutStrncpy(mDoc, iVal.str, strLen) else {
                 mVal.pointee.uni = 0
