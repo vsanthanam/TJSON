@@ -1,0 +1,185 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Seconds per benchmark case
+        default: "1"
+      filter:
+        description: Benchmark group prefix (empty runs every group)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SWIFT_VERSION: swift-6.4.3-release
+  SWIFT_BUILD: 6.4.3-RELEASE
+  BENCH_SECONDS: ${{ inputs.seconds || '1' }}
+  BENCH_FILTER: ${{ inputs.filter || '' }}
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    container: swift:6.4.3-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment
+        run: |
+          mkdir -p results
+          {
+            swift --version
+            uname -a
+            lscpu
+          } 2>&1 | tee results/environment.txt
+      - name: Unit tests
+        run: swift test 2>&1 | tee results/unit-tests.txt
+      - name: Differential suites
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl
+          ./Benchmarks/verify.sh 2>&1 | tee results/verify.txt
+          test "$(grep -c "failures: 0$" results/verify.txt)" = 9
+      - name: Benchmark
+        run: |
+          bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
+          "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $BENCH_FILTER 2>&1 | tee results/bench.txt
+      - name: Summary
+        if: always()
+        run: .github/scripts/summary.sh "Linux ${{ matrix.arch }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-linux-${{ matrix.arch }}
+          path: results
+
+  macos:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-26
+          - arch: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select an Xcode with Swift 6.4
+        id: xcode
+        run: |
+          found=false
+          for app in $(ls -d /Applications/Xcode*.app | sort -r); do
+            version="$(DEVELOPER_DIR="$app/Contents/Developer" swift --version 2>&1 | head -1)"
+            echo "$app: $version"
+            if [ "$found" = false ] && echo "$version" | grep -Eq "Swift version (6\.[4-9]|[7-9]\.)"; then
+              sudo xcode-select -s "$app/Contents/Developer"
+              found=true
+            fi
+          done
+          echo "found=$found" >> "$GITHUB_OUTPUT"
+      - uses: compnerd/gha-setup-swift@main
+        if: steps.xcode.outputs.found != 'true'
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          swift-build: ${{ env.SWIFT_BUILD }}
+      - name: Environment
+        run: |
+          mkdir -p results
+          {
+            swift --version
+            xcodebuild -version
+            uname -a
+            sysctl -n machdep.cpu.brand_string
+          } 2>&1 | tee results/environment.txt
+      - name: Unit tests
+        run: swift test 2>&1 | tee results/unit-tests.txt
+      - name: Differential suites
+        run: |
+          ./Benchmarks/verify.sh 2>&1 | tee results/verify.txt
+          test "$(grep -c "failures: 0$" results/verify.txt)" = 9
+      - name: Benchmark
+        run: |
+          bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
+          "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $BENCH_FILTER 2>&1 | tee results/bench.txt
+      - name: Summary
+        if: always()
+        run: .github/scripts/summary.sh "macOS ${{ matrix.arch }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-macos-${{ matrix.arch }}
+          path: results
+
+  windows:
+    name: Windows ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: windows-2025
+            build_arch: amd64
+          - arch: arm64
+            runner: windows-11-arm
+            build_arch: arm64
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: compnerd/gha-setup-swift@main
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          swift-build: ${{ env.SWIFT_BUILD }}
+          build_arch: ${{ matrix.build_arch }}
+      - name: Environment
+        run: |
+          mkdir -p results
+          {
+            swift --version
+            uname -a
+            powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).Name"
+          } 2>&1 | tee results/environment.txt
+      - name: Unit tests
+        run: |
+          swift test 2>&1 | tee results/unit-tests.txt
+      - name: Differential suites
+        run: |
+          ./Benchmarks/verify.sh 2>&1 | tee results/verify.txt
+          test "$(grep -c "failures: 0$" results/verify.txt)" = 9
+      - name: Benchmark
+        run: |
+          bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
+          "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $BENCH_FILTER 2>&1 | tee results/bench.txt
+      - name: Summary
+        if: always()
+        run: .github/scripts/summary.sh "Windows ${{ matrix.arch }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-windows-${{ matrix.arch }}
+          path: results

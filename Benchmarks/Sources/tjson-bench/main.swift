@@ -6,6 +6,8 @@ import TJSON
 func now() -> UInt64 {
     #if canImport(Darwin)
     clock_gettime_nsec_np(CLOCK_UPTIME_RAW)
+    #elseif os(Windows)
+    DispatchTime.now().uptimeNanoseconds
     #else
     var time = timespec()
     clock_gettime(CLOCK_MONOTONIC, &time)
