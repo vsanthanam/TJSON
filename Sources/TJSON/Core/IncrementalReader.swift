@@ -629,7 +629,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                cur = skipSpaces(t, cur)
                 st = .arrValContinue
                 continue
             }
@@ -669,7 +669,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                cur = skipSpaces(t, cur)
                 st = .arrValEnd
                 continue
             }
@@ -722,10 +722,8 @@ func incrRead(
         case .objKeyOther:
             var c = cur.pointee
             if charIsSpace(t, c) {
-                repeat {
-                    cur += 1
-                    c = cur.pointee
-                } while charIsSpace(t, c)
+                cur = skipSpaces(t, cur)
+                c = cur.pointee
                 if _fastPath(c == 0x22) {
                     st = .objKeyString
                     continue
@@ -787,7 +785,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                cur = skipSpaces(t, cur)
                 st = .objKeyEnd
                 continue
             }
@@ -887,7 +885,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                cur = skipSpaces(t, cur)
                 st = .objValContinue
                 continue
             }
@@ -927,7 +925,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                cur = skipSpaces(t, cur)
                 st = .objValEnd
                 continue
             }

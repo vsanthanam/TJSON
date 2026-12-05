@@ -179,6 +179,20 @@ func charIsSpace(_ t: Tables, _ c: UInt8) -> Bool {
 }
 
 @inline(__always)
+func skipSpaces(_ t: Tables, _ cur: UnsafeMutablePointer<UInt8>) -> UnsafeMutablePointer<UInt8> {
+    // yyjson tests the character table for every byte of a run of whitespace. Here the table sits
+    // in whatever register the allocator chose; when that is r13 the test needs a displacement
+    // byte as well as its immediate, and AMD processors cannot fuse such a test with the jump
+    // after it. Indentation is spaces, so the inner loop compares against a space in a register
+    // and the table is only asked once the run of spaces ends.
+    var cur = cur
+    repeat {
+        repeat { cur += 1 } while cur.pointee == 0x20
+    } while charIsSpace(t, cur.pointee)
+    return cur
+}
+
+@inline(__always)
 func charIsSpaceExt(_ t: Tables, _ c: UInt8) -> Bool {
     t.char1[Int(c)] & charTypeSpaceExt != 0
 }
