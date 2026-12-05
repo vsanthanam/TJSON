@@ -8,7 +8,9 @@ top="${PROF_TOP:-25}"
 tmp="$(mktemp -d)"
 bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
 clang -O2 -shared -fPIC -o "$tmp/libprof.so" Benchmarks/Scratch/linuxprof/prof.c -ldl
-llvm-objdump -d -l --no-show-raw-insn -M intel "$bin/tjson-bench" > "$tmp/bench.s" 2>/dev/null
+syntax=""
+if [ "$(uname -m)" = x86_64 ]; then syntax="-M intel"; fi
+llvm-objdump -d -l --no-show-raw-insn $syntax "$bin/tjson-bench" > "$tmp/bench.s" 2>/dev/null
 echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     [ -n "$job" ] || continue
     for impl in c s; do
