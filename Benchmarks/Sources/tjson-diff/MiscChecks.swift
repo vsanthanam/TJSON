@@ -350,8 +350,8 @@ func checkReadFP(_ name: String, _ path: String, _ bytes: [UInt8], _ flags: UInt
             cfp = fopen(path, "rb")
             sfp = fopen(path, "rb")
             if offset > 0 {
-                if let cfp { fseek(cfp, offset, SEEK_SET) }
-                if let sfp { fseek(sfp, offset, SEEK_SET) }
+                if let cfp { fseek(cfp, numericCast(offset), SEEK_SET) }
+                if let sfp { fseek(sfp, numericCast(offset), SEEK_SET) }
             }
         case .stream(let maxChunk, let streamFail):
             what += " stream chunk \(maxChunk) fail \(streamFail)"

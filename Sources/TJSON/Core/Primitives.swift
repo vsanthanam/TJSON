@@ -398,6 +398,16 @@ func bit(_ flag: Bool) -> UInt64 {
 }
 
 @inline(__always)
+func select<T: FixedWidthInteger>(_ flag: Bool, _ a: T, _ b: T) -> T {
+    // `flag ? a : b` is control flow, and the optimizer sinks the operands into its arms, which
+    // leaves a branch where a C compiler emits a conditional move. On x86-64 that branch
+    // mispredicts on data such as trailing zeros and rounding bits. Using both operands in one
+    // expression keeps them unconditional, and LLVM folds the mask back into a select.
+    let mask = 0 &- T(truncatingIfNeeded: bit(flag))
+    return b ^ ((a ^ b) & mask)
+}
+
+@inline(__always)
 func ptrAddr(_ p: BytePtr) -> UInt {
     UInt(bitPattern: p)
 }

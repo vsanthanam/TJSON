@@ -192,12 +192,12 @@ private func writeU32Len7To9Trim(_ t: Tables, _ val: UInt32, _ buf: BytePtr) -> 
         copy2(buf + 6, d + Int(ee &* 2))
         let tz1 = Int(z[Int(dd)])
         let tz2 = Int(z[Int(ee)])
-        let tz = ee != 0 ? tz2 : (tz1 &+ 2)
+        let tz = select(ee != 0, tz2, tz1 &+ 2)
         return buf + (8 &- tz)
     } else {
         let tz1 = Int(z[Int(bb)])
         let tz2 = Int(z[Int(cc)])
-        let tz = cc != 0 ? tz2 : (tz1 &+ tz2)
+        let tz = select(cc != 0, tz2, tz1 &+ tz2)
         return buf + (4 &- tz)
     }
 }
@@ -238,12 +238,12 @@ private func writeU64Len16To17Trim(_ t: Tables, _ val: UInt64, _ buf: BytePtr) -
             copy2(buf + 14, d + Int(ii &* 2))
             let tz1 = Int(z[Int(hh)])
             let tz2 = Int(z[Int(ii)])
-            let tz = ii != 0 ? tz2 : (tz1 &+ 2)
+            let tz = select(ii != 0, tz2, tz1 &+ 2)
             return buf + (16 &- tz)
         } else {
             let tz1 = Int(z[Int(ff)])
             let tz2 = Int(z[Int(gg)])
-            let tz = gg != 0 ? tz2 : (tz1 &+ 2)
+            let tz = select(gg != 0, tz2, tz1 &+ 2)
             return buf + (12 &- tz)
         }
     } else {
@@ -254,12 +254,12 @@ private func writeU64Len16To17Trim(_ t: Tables, _ val: UInt64, _ buf: BytePtr) -
             copy2(buf + 6, d + Int(ee &* 2))
             let tz1 = Int(z[Int(dd)])
             let tz2 = Int(z[Int(ee)])
-            let tz = ee != 0 ? tz2 : (tz1 &+ 2)
+            let tz = select(ee != 0, tz2, tz1 &+ 2)
             return buf + (8 &- tz)
         } else {
             let tz1 = Int(z[Int(bb)])
             let tz2 = Int(z[Int(cc)])
-            let tz = cc != 0 ? tz2 : (tz1 &+ tz2)
+            let tz = select(cc != 0, tz2, tz1 &+ tz2)
             return buf + (4 &- tz)
         }
     }
@@ -311,14 +311,14 @@ private func u64RoundToOdd(_ u: UInt64, _ cp: UInt32) -> UInt32 {
     let r = u128Mul(UInt64(cp), u)
     let yHi = UInt32(truncatingIfNeeded: r.hi)
     let yLo = UInt32(truncatingIfNeeded: r.lo >> 32)
-    return yHi | (yLo > 1 ? 1 : 0)
+    return yHi | UInt32(truncatingIfNeeded: bit(yLo > 1))
 }
 
 @inline(__always)
 private func u128RoundToOdd(_ hi: UInt64, _ lo: UInt64, _ cp: UInt64) -> UInt64 {
     let x = u128Mul(cp, lo)
     let y = u128MulAdd(cp, hi, x.hi)
-    return y.hi | (y.lo > 1 ? 1 : 0)
+    return y.hi | bit(y.lo > 1)
 }
 
 @_transparent
@@ -350,14 +350,13 @@ private func f32BinToDec(_ t: Tables, _ sigRaw: UInt32, _ expRaw: UInt32, _ sigB
         let w0Inside = t1 >= t0
         if _slowPath(t0 &- t1 <= 1) { break fast }
 
-        let trim = u0Inside || w0Inside
-        let add10: UInt32 = w0Inside ? 10 : 0
-        let add1 = mod &+ (w1Inside ? 1 : 0)
-        return (dec &+ (trim ? add10 : add1), k)
+        let trim = bit(u0Inside) | bit(w0Inside)
+        let add10 = UInt32(truncatingIfNeeded: bit(w0Inside)) &* 10
+        let add1 = mod &+ UInt32(truncatingIfNeeded: bit(w1Inside))
+        return (dec &+ select(trim != 0, add10, add1), k)
     }
 
     let irregular = sigRaw == 0 && expRaw > 1
-    let isEven = sigBin & 1 == 0
     let cbl = 4 &* sigBin &- 2 &+ (irregular ? 1 : 0)
     let cb = 4 &* sigBin
     let cbr = 4 &* sigBin &+ 2
@@ -371,8 +370,8 @@ private func f32BinToDec(_ t: Tables, _ sigRaw: UInt32, _ expRaw: UInt32, _ sigB
     let vbl = u64RoundToOdd(p10Hi, cbl &<< sh)
     let vb = u64RoundToOdd(p10Hi, cb &<< sh)
     let vbr = u64RoundToOdd(p10Hi, cbr &<< sh)
-    let lower = vbl &+ (isEven ? 0 : 1)
-    let upper = vbr &- (isEven ? 0 : 1)
+    let lower = vbl &+ (sigBin & 1)
+    let upper = vbr &- (sigBin & 1)
 
     let s = vb / 4
     if s >= 10 {
@@ -380,14 +379,14 @@ private func f32BinToDec(_ t: Tables, _ sigRaw: UInt32, _ expRaw: UInt32, _ sigB
         let u0Inside = lower <= 40 &* sp
         let w0Inside = upper >= 40 &* sp &+ 40
         if u0Inside != w0Inside {
-            return (sp &* 10 &+ (w0Inside ? 10 : 0), k)
+            return (sp &* 10 &+ select(w0Inside, 10, 0), k)
         }
     }
     let u1Inside = lower <= 4 &* s
     let w1Inside = upper >= 4 &* s &+ 4
     let mid = 4 &* s &+ 2
-    let roundUp = (vb > mid) || (vb == mid && (s & 1) != 0)
-    return (s &+ ((u1Inside != w1Inside) ? (w1Inside ? 1 : 0) : (roundUp ? 1 : 0)), k)
+    let roundUp = bit(vb > mid) | (bit(vb == mid) & UInt64(s & 1))
+    return (s &+ UInt32(truncatingIfNeeded: select(u1Inside != w1Inside, bit(w1Inside), roundUp)), k)
 }
 
 @_transparent
@@ -420,14 +419,13 @@ private func f64BinToDec(_ t: Tables, _ sigRaw: UInt64, _ expRaw: UInt32, _ sigB
         let w0Inside = t1 >= t0
         if _slowPath(t0 &- t1 <= 1) { break fast }
 
-        let trim = u0Inside || w0Inside
-        let add10: UInt64 = w0Inside ? 10 : 0
-        let add1 = mod &+ (w1Inside ? 1 : 0)
-        return (dec &+ (trim ? add10 : add1), k)
+        let trim = bit(u0Inside) | bit(w0Inside)
+        let add10 = bit(w0Inside) &* 10
+        let add1 = mod &+ bit(w1Inside)
+        return (dec &+ select(trim != 0, add10, add1), k)
     }
 
     let irregular = sigRaw == 0 && expRaw > 1
-    let isEven = sigBin & 1 == 0
     let cbl = 4 &* sigBin &- 2 &+ (irregular ? 1 : 0)
     let cb = 4 &* sigBin
     let cbr = 4 &* sigBin &+ 2
@@ -441,8 +439,8 @@ private func f64BinToDec(_ t: Tables, _ sigRaw: UInt64, _ expRaw: UInt32, _ sigB
     let vbl = u128RoundToOdd(p10Hi, p10Lo, cbl &<< sh)
     let vb = u128RoundToOdd(p10Hi, p10Lo, cb &<< sh)
     let vbr = u128RoundToOdd(p10Hi, p10Lo, cbr &<< sh)
-    let lower = vbl &+ (isEven ? 0 : 1)
-    let upper = vbr &- (isEven ? 0 : 1)
+    let lower = vbl &+ (sigBin & 1)
+    let upper = vbr &- (sigBin & 1)
 
     let s = vb / 4
     if s >= 10 {
@@ -450,14 +448,14 @@ private func f64BinToDec(_ t: Tables, _ sigRaw: UInt64, _ expRaw: UInt32, _ sigB
         let u0Inside = lower <= 40 &* sp
         let w0Inside = upper >= 40 &* sp &+ 40
         if u0Inside != w0Inside {
-            return (sp &* 10 &+ (w0Inside ? 10 : 0), k)
+            return (sp &* 10 &+ select(w0Inside, 10, 0), k)
         }
     }
     let u1Inside = lower <= 4 &* s
     let w1Inside = upper >= 4 &* s &+ 4
     let mid = 4 &* s &+ 2
-    let roundUp = (vb > mid) || (vb == mid && (s & 1) != 0)
-    return (s &+ ((u1Inside != w1Inside) ? (w1Inside ? 1 : 0) : (roundUp ? 1 : 0)), k)
+    let roundUp = bit(vb > mid) | (bit(vb == mid) & s & 1)
+    return (s &+ select(u1Inside != w1Inside, bit(w1Inside), roundUp), k)
 }
 
 @inline(__always)
