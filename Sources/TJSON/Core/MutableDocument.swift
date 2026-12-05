@@ -173,7 +173,9 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
         // a jump table, and that indirect jump is taken once per value. Where containers and
         // scalars alternate it has several live targets, which is slow to predict on AMD Zen.
         // Raw (1) and string (5) are the only types whose low two bits are 01, and testing those
-        // bits keeps this a chain of ordinary conditional branches.
+        // bits keeps this a chain of ordinary conditional branches. Arrays (6) and objects (7) are
+        // likewise the only types with bits 1 and 2 both set, so a second test sends every scalar
+        // on to the next value; this loop is short enough that one instruction per value shows.
         if type & 0x03 == typeRaw {
             let strLen = Int(truncatingIfNeeded: tag >> tagBit)
             guard let str = unsafeMutStrncpy(mDoc, iVal.str, strLen) else {
@@ -181,41 +183,43 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
                 return nil
             }
             mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: str))
-        } else if type == typeArr {
-            var len = Int(truncatingIfNeeded: tag >> tagBit)
-            if len > 0 {
-                var iiVal = iVal + 1
-                var mmVal = mVal + 1
-                while len > 1 {
-                    len &-= 1
-                    let ofs = iiVal.isContainer ? UInt(truncatingIfNeeded: iiVal.pointee.uni) : UInt(MemoryLayout<RawValue>.stride)
-                    let mmNext = mmVal + Int(bitPattern: ofs / UInt(MemoryLayout<RawValue>.stride))
-                    mmVal.pointee.next = mmNext
-                    iiVal = UnsafeMutableRawPointer(iiVal).advanced(by: Int(bitPattern: ofs)).assumingMemoryBound(to: RawValue.self)
-                    mmVal = mmNext
+        } else if type & (typeArr & typeObj) == typeArr & typeObj {
+            if type == typeArr {
+                var len = Int(truncatingIfNeeded: tag >> tagBit)
+                if len > 0 {
+                    var iiVal = iVal + 1
+                    var mmVal = mVal + 1
+                    while len > 1 {
+                        len &-= 1
+                        let ofs = iiVal.isContainer ? UInt(truncatingIfNeeded: iiVal.pointee.uni) : UInt(MemoryLayout<RawValue>.stride)
+                        let mmNext = mmVal + Int(bitPattern: ofs / UInt(MemoryLayout<RawValue>.stride))
+                        mmVal.pointee.next = mmNext
+                        iiVal = UnsafeMutableRawPointer(iiVal).advanced(by: Int(bitPattern: ofs)).assumingMemoryBound(to: RawValue.self)
+                        mmVal = mmNext
+                    }
+                    mmVal.pointee.next = mVal + 1
+                    mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mmVal))
                 }
-                mmVal.pointee.next = mVal + 1
-                mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mmVal))
-            }
-        } else if type == typeObj {
-            var len = Int(truncatingIfNeeded: tag >> tagBit)
-            if len > 0 {
-                var iiKey = iVal + 1
-                var mmKey = mVal + 1
-                while len > 1 {
-                    len &-= 1
-                    let iiVal = iiKey + 1
-                    let ofs = (iiVal.isContainer ? UInt(truncatingIfNeeded: iiVal.pointee.uni) : UInt(MemoryLayout<RawValue>.stride))
-                        &+ UInt(MemoryLayout<RawValue>.stride)
-                    let mmNextKey = mmKey + Int(bitPattern: ofs / UInt(MemoryLayout<RawValue>.stride))
+            } else {
+                var len = Int(truncatingIfNeeded: tag >> tagBit)
+                if len > 0 {
+                    var iiKey = iVal + 1
+                    var mmKey = mVal + 1
+                    while len > 1 {
+                        len &-= 1
+                        let iiVal = iiKey + 1
+                        let ofs = (iiVal.isContainer ? UInt(truncatingIfNeeded: iiVal.pointee.uni) : UInt(MemoryLayout<RawValue>.stride))
+                            &+ UInt(MemoryLayout<RawValue>.stride)
+                        let mmNextKey = mmKey + Int(bitPattern: ofs / UInt(MemoryLayout<RawValue>.stride))
+                        mmKey.pointee.next = mmKey + 1
+                        (mmKey + 1).pointee.next = mmNextKey
+                        iiKey = UnsafeMutableRawPointer(iiKey).advanced(by: Int(bitPattern: ofs)).assumingMemoryBound(to: RawValue.self)
+                        mmKey = mmNextKey
+                    }
                     mmKey.pointee.next = mmKey + 1
-                    (mmKey + 1).pointee.next = mmNextKey
-                    iiKey = UnsafeMutableRawPointer(iiKey).advanced(by: Int(bitPattern: ofs)).assumingMemoryBound(to: RawValue.self)
-                    mmKey = mmNextKey
+                    (mmKey + 1).pointee.next = mVal + 1
+                    mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mmKey))
                 }
-                mmKey.pointee.next = mmKey + 1
-                (mmKey + 1).pointee.next = mVal + 1
-                mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mmKey))
             }
         }
         iVal += 1

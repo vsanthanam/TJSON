@@ -541,3 +541,23 @@ func soloRead(_ path: String, _ impl: String, _ iterations: Int) {
         }
     }
 }
+
+func soloImut(_ path: String, _ impl: String, _ iterations: Int) {
+    let bytes = [UInt8](FileManager.default.contents(atPath: path)!)
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)
+        let sdoc = try! UnsafeJSONDocument.read(raw)
+        let sptr = sdoc.spiPointer
+        let source = CommandLine.arguments.count > 5 ? CommandLine.arguments[5] : impl
+        let start = now()
+        if impl == "c" {
+            let from = source == "c" ? cdoc : sptr.assumingMemoryBound(to: yyjson_doc.self)
+            for _ in 0 ..< iterations { yyjson_mut_doc_free(yyjson_doc_mut_copy(from, nil)) }
+        } else {
+            let from = source == "c" ? UnsafeMutableRawPointer(cdoc) : sptr
+            for _ in 0 ..< iterations { spiMutDocFree(spiDocMutCopy(from, nil)) }
+        }
+        print("\(impl) on \(source)-made: \(String(format: "%.2f", Double(now() - start) / Double(iterations) / 1000)) us/iter")
+    }
+}
