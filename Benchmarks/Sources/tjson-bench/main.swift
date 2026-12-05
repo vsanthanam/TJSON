@@ -231,6 +231,14 @@ if args.count > 4, args[1] == "solocopy" {
     soloCopy(args[2], args[3], Int(args[4])!)
     exit(0)
 }
+if args.count > 4, args[1] == "soloread" {
+    soloRead(args[2], args[3], Int(args[4])!)
+    exit(0)
+}
+if args.count > 3, args[1] == "crossmut" {
+    crossMutCopy(args[2], Int(args[3])!)
+    exit(0)
+}
 if args.count > 3, args[1] == "cross" {
     crossCopy(args[2], Int(args[3])!)
     exit(0)

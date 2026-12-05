@@ -106,7 +106,6 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
         let sptr = sdoc.spiPointer
 
         var (c, s) = race(
-
             "imut-mut-copy",
             budget: budget,
             {
@@ -145,7 +144,6 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
         byteLine("mut-mut-copy", name, raw.count, c, s)
 
         (c, s) = race(
-
             "mut-imut-copy",
             budget: budget,
             {
@@ -187,7 +185,6 @@ private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
         let cstorage = UnsafeRawPointer(paths.storage).assumingMemoryBound(to: CChar.self)
 
         var (c, s) = race(
-
             "ptr-get",
             budget: budget,
             {
@@ -212,7 +209,6 @@ private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
         opLine("ptr-get", name, count * rounds, c, s)
 
         (c, s) = race(
-
             "mut-ptr-get",
             budget: budget,
             {
@@ -257,7 +253,6 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
         let smroot = spiMutDocGetRoot(sm)
 
         var (c, s) = race(
-
             "merge-patch",
             budget: budget,
             {
@@ -274,7 +269,6 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
         byteLine("merge-patch", name, raw.count, c, s)
 
         (c, s) = race(
-
             "mut-merge",
             budget: budget,
             {
@@ -334,7 +328,6 @@ private func benchBuild(budget: Double) {
     let ckeys = UnsafeRawPointer(keys).assumingMemoryBound(to: CChar.self)
 
     (c, s) = race(
-
         "build",
         budget: budget,
         {
@@ -363,7 +356,6 @@ private func benchBuild(budget: Double) {
     opLine("build", "array append 1M strncpy", keyCount * 5, c, s)
 
     (c, s) = race(
-
         "build",
         budget: budget,
         {
@@ -388,7 +380,6 @@ private func benchBuild(budget: Double) {
     opLine("build", "object add 200k strn/uint", keyCount, c, s)
 
     (c, s) = race(
-
         "build",
         budget: budget,
         {
@@ -451,7 +442,6 @@ private func benchBuild(budget: Double) {
         opLine("obj-get", "mut_obj_getn \(size) keys", size * rounds, c, s)
 
         (c, s) = race(
-
             "obj-iter",
             budget: budget,
             {

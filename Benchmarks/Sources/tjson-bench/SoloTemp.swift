@@ -463,3 +463,58 @@ func iterSlot(mode: String, size: Int, budget: Double) {
     let ops = Double(size * rounds * 8)
     print(String(format: "%@ %d  A %.3f B %.3f  %.1f", mode, size, Double(a.best) / ops, Double(b.best) / ops, Double(a.best) / Double(b.best) * 100))
 }
+
+func crossMutCopy(_ path: String, _ iterations: Int) {
+    let bytes = [UInt8](FileManager.default.contents(atPath: path)!)
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
+        let sdoc = try! UnsafeJSONDocument.read(raw)
+        let cm = yyjson_doc_mut_copy(cdoc, nil)!
+        let sm = spiDocMutCopy(sdoc.spiPointer, nil)!
+        let croot = UnsafeMutableRawPointer(yyjson_mut_doc_get_root(cm)!)
+        let sroot = spiMutDocGetRoot(sm)!
+        print("C-made root \(croot), Swift-made root \(sroot)")
+        func time(_ label: String, _ body: () -> Void) {
+            for _ in 0 ..< 20 { body() }
+            var best = UInt64.max
+            for _ in 0 ..< iterations {
+                let start = now()
+                body()
+                best = min(best, now() - start)
+            }
+            print("\(label): \(String(format: "%.1f", Double(best) / 1000)) us")
+        }
+        func withC(_ root: UnsafeMutableRawPointer) {
+            let d = yyjson_mut_doc_new(nil)
+            let v = yyjson_mut_val_mut_copy(d, root.assumingMemoryBound(to: yyjson_mut_val.self))
+            precondition(v != nil)
+            yyjson_mut_doc_free(d)
+        }
+        func withSwift(_ root: UnsafeMutableRawPointer) {
+            let d = spiMutDocNew(nil)
+            let v = spiMutValMutCopy(d, root)
+            precondition(v != nil)
+            spiMutDocFree(d)
+        }
+        let only = getenv("TJSON_ONLY").map { Int(String(cString: $0))! }
+        for _ in 0 ..< 3 {
+            if only == nil || only == 0 { time("C code, C-made doc    ") { withC(croot) } }
+            if only == nil || only == 1 { time("C code, Swift-made doc") { withC(sroot) } }
+            if only == nil || only == 2 { time("Swift code, C-made doc") { withSwift(croot) } }
+            if only == nil || only == 3 { time("Swift code, Swift doc ") { withSwift(sroot) } }
+        }
+    }
+}
+
+func soloRead(_ path: String, _ impl: String, _ iterations: Int) {
+    let bytes = [UInt8](FileManager.default.contents(atPath: path)!)
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        if impl == "c" {
+            for _ in 0 ..< iterations { yyjson_doc_free(yyjson_read_opts(cptr, raw.count, 0, nil, nil)) }
+        } else {
+            for _ in 0 ..< iterations { try! UnsafeJSONDocument.read(raw).free() }
+        }
+    }
+}
