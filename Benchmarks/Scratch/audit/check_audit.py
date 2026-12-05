@@ -23,7 +23,8 @@ for fn, ncol in (('audit.tsv', 6), ('constants.tsv', 5)):
             path, no = part.rsplit(':', 1)
             assert os.path.exists(ROOT + path), part
             text = line(path, int(no))
-            ok = ('public ' in text) if status == 'PUBLIC' else bool(re.search(r'\b(func|let|var|struct)\b', text))
+            # An enum case cannot carry `public`; it is public when its enum is.
+            ok = ('public ' in text or bool(re.match(r'\s*case\b', text))) if status == 'PUBLIC' else bool(re.search(r'\b(func|let|var|struct)\b', text))
             if not ok:
                 bad += 1
                 print('CHECK', fn, r[0], status, part, '=>', text.strip()[:90])
