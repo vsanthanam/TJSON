@@ -7,7 +7,7 @@ on:
         description: Space-separated runner labels
         default: "ubuntu-24.04 ubuntu-24.04-arm macos-26 macos-15-intel windows-2025 windows-11-arm"
       filters:
-        description: Space-separated benchmark group prefixes (empty runs every group)
+        description: Space-separated benchmark group prefixes (empty runs every group; with hand_build, "all" stands for every group)
         default: ""
       seconds:
         description: Seconds per benchmark case
@@ -152,8 +152,10 @@ jobs:
             "$objdump" -d --x86-asm-syntax=intel "$out/tjson-bench" > "$out/raw.s" 2> /dev/null
             python3 Benchmarks/Scratch/linuxprof/jcc.py "$out/raw.s" valMutCopy yyjson_val_mut_copy writeRootMinify write_root | grep 'conditional jumps'
             for round in $(seq "$BENCH_REPEAT"); do
-              for filter in $BENCH_FILTERS; do
-                env $BENCH_ENVIRONMENT "$out/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+              echo "== round $round"
+              for filter in ${BENCH_FILTERS:-all}; do
+                if [ "$filter" = all ]; then filter=""; fi
+                env $BENCH_ENVIRONMENT "$out/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $filter
               done
             done
           done 2>&1 | tee results/hand-build.txt
