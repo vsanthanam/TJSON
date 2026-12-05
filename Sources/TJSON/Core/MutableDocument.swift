@@ -252,21 +252,61 @@ private func unsafeMutValMutCopy(_ mDoc: MutDocPtr, _ mVals: MutValPtr) -> MutVa
 
 @inline(never)
 private func unsafeMutValMutCopyChildren(_ mDoc: MutDocPtr, _ mVals: MutValPtr, _ mVal: MutValPtr) -> Bool {
-    // yyjson calls its copy function once for every value. Here that function is inlined into this
-    // loop and only a container with children makes a call, so a scalar or a string costs no call,
-    // no return and no saved registers. Values and strings are still allocated in yyjson's order.
+    // yyjson calls its copy function once for every value and takes every value from the pool
+    // through the document, so each allocation loads the cursor that the one before it has just
+    // stored. Here only a container with children makes a call, and the cursor stays in a local
+    // for the length of the loop; it is written back around every call that reads it. `link` is
+    // where the next copy's address goes: the parent's child slot first, then each copy's `next`.
+    // Values and strings are still allocated in yyjson's order.
     let last = mVals.child.unsafelyUnwrapped
-    var next = last.next
-    guard var prev = unsafeMutValMutCopy(mDoc, last) else { return false }
-    mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: prev))
-    while next != last {
-        let copy = unsafeMutValMutCopy(mDoc, next)
-        prev.pointee.next = copy
-        guard let copy else { return false }
-        prev = copy
-        next = next.next
-    }
-    prev.pointee.next = mVal.child
+    var src = last
+    var link = UnsafeMutableRawPointer(mVal) + MemoryLayout<UInt64>.size
+    var cur = mDoc.pointee.valPool.cur
+    var end = mDoc.pointee.valPool.end
+    repeat {
+        if _slowPath(cur == end) {
+            mDoc.pointee.valPool.cur = cur
+            if _slowPath(!valPoolGrow(mDoc, 1)) {
+                link.storeBytes(of: 0, as: UInt.self)
+                return false
+            }
+            cur = mDoc.pointee.valPool.cur
+            end = mDoc.pointee.valPool.end
+        }
+        let copy = cur.unsafelyUnwrapped
+        cur = copy + 1
+        let tag = src.pointee.tag
+        copy.pointee.tag = tag
+        link.storeBytes(of: copy, as: MutValPtr.self)
+        link = UnsafeMutableRawPointer(copy) + 2 &* MemoryLayout<UInt64>.size
+
+        switch UInt8(truncatingIfNeeded: tag) & typeMask {
+        case typeObj, typeArr:
+            if tag >> tagBit > 0 {
+                mDoc.pointee.valPool.cur = cur
+                if !unsafeMutValMutCopyChildren(mDoc, src, copy) {
+                    link.storeBytes(of: 0, as: UInt.self)
+                    return false
+                }
+                cur = mDoc.pointee.valPool.cur
+                end = mDoc.pointee.valPool.end
+            }
+        case typeRaw, typeStr:
+            let strLen = Int(truncatingIfNeeded: tag >> tagBit)
+            let str = unsafeMutStrncpy(mDoc, src.str, strLen)
+            copy.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: str))
+            if _slowPath(str == nil) {
+                mDoc.pointee.valPool.cur = cur
+                link.storeBytes(of: 0, as: UInt.self)
+                return false
+            }
+        default:
+            copy.pointee.uni = src.pointee.uni
+        }
+        src = src.next
+    } while src != last
+    link.storeBytes(of: mVal.pointee.uni, as: UInt64.self)
+    mDoc.pointee.valPool.cur = cur
     return true
 }
 
