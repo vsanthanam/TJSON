@@ -1,20 +1,27 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base]
 # Builds tjson-bench without SwiftPM, through assembly, so that an assembler of our choosing lays
 # the code out. With pad-swift or pad-c, that side's functions start on 32-byte boundaries and
 # $MC (an llvm-mc that honours --x86-branches-within-32B-boundaries for the object format) keeps
 # every conditional jump off those boundaries. That is the mitigation for Intel's Skylake jump
 # erratum, which the Swift 6.4 toolchain applies to ELF but silently skips for Mach-O. Used to
 # test whether a gap on an Intel Mac is that erratum: pad one side and see whether the gap moves.
+# With swap-base, every byte test or compare of TJSON that has an immediate and addresses memory
+# as r13 plus an index register is rewritten to use the index register as the base. r13 as a base
+# needs a displacement byte, and AMD processors do not fuse a compare that has both a displacement
+# and an immediate with the jump after it; the rewritten instruction has none. Used to test
+# whether a gap on Zen is that missing fusion.
 set -eu
 out="$1"
 shift
 pad_swift=""
 pad_c=""
+swap_base=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
         pad-c) pad_c=1 ;;
+        swap-base) swap_base=1 ;;
     esac
 done
 cd "$(dirname "$0")/../../.."
@@ -37,6 +44,10 @@ swift_flags="-O -wmo -parse-as-library -module-name TJSON -swift-version 6 -D Di
 if [ -n "$pad_swift" ]; then swift_flags="$swift_flags -Xllvm -align-all-functions=5"; fi
 find Sources/TJSON -name '*.swift' > "$out/tjson.files"
 swiftc $swift_flags @"$out/tjson.files" -emit-module -emit-module-path "$out/TJSON.swiftmodule" -emit-assembly -o "$out/TJSON.s"
+if [ -n "$swap_base" ]; then
+    sed -E -i.orig 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%r13,%(r[a-ds][a-z]|r[89]|r1[0-24-5])\)$/\1(%\3,%r13)/' "$out/TJSON.s"
+    echo "swap-base: rewrote $(diff "$out/TJSON.s.orig" "$out/TJSON.s" | grep -c '^>') instructions"
+fi
 assemble "$out/TJSON" "$pad_swift"
 
 c_flags="-O3"
