@@ -174,8 +174,19 @@ func pat64(_ a: UInt8, _ b: UInt8, _ c: UInt8, _ d: UInt8, _ e: UInt8, _ f: UInt
 }
 
 @inline(__always)
+func charType1(_ t: Tables, _ c: UInt8) -> UInt8 {
+    // The address is the character plus the table, in that order and as integers, so that the
+    // character's register becomes the base of the address and the table's register the index.
+    // The table's register lives across calls and may be r13, which as a base forces a
+    // displacement byte into the instruction, and an AMD processor does not fuse a test that
+    // has both a displacement and an immediate with the jump that follows it. With a pointer
+    // subscript the table is the base; that cost 4 to 7% on the incremental reader on Zen 3.
+    UnsafePointer<UInt8>(bitPattern: UInt(c) &+ UInt(bitPattern: t.base)).unsafelyUnwrapped.pointee
+}
+
+@inline(__always)
 func charIsSpace(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & charTypeSpace != 0
+    charType1(t, c) & charTypeSpace != 0
 }
 
 @inline(__always)
@@ -194,27 +205,27 @@ func skipSpaces(_ t: Tables, _ cur: UnsafeMutablePointer<UInt8>) -> UnsafeMutabl
 
 @inline(__always)
 func charIsSpaceExt(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & charTypeSpaceExt != 0
+    charType1(t, c) & charTypeSpaceExt != 0
 }
 
 @inline(__always)
 func charIsNum(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & charTypeNum != 0
+    charType1(t, c) & charTypeNum != 0
 }
 
 @inline(__always)
 func charIsAsciiSkip(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & charTypeAscii != 0
+    charType1(t, c) & charTypeAscii != 0
 }
 
 @inline(__always)
 func charIsAsciiSkipSQ(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & charTypeAsciiSQ != 0
+    charType1(t, c) & charTypeAsciiSQ != 0
 }
 
 @inline(__always)
 func charIsTrivia(_ t: Tables, _ c: UInt8) -> Bool {
-    t.char1[Int(c)] & (charTypeSpaceExt | charTypeComment) != 0
+    charType1(t, c) & (charTypeSpaceExt | charTypeComment) != 0
 }
 
 @inline(__always)
