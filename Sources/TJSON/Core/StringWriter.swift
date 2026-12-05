@@ -188,29 +188,34 @@ func writeStr(
             case charEncCpy2:
                 let uni = UInt32(load16(src))
                 if _slowPath(!isUTF8Seq2(uni)) { st = .errCpy; continue fsm }
-                store16(cur, UInt16(truncatingIfNeeded: uni))
+                let out = cur
                 cur += 2
                 src += 2
+                store16(out, UInt16(truncatingIfNeeded: uni))
                 continue fsm
             case charEncCpy3:
+                let out = cur
                 if _fastPath(end - src >= 4) {
                     let uni = load32(src)
                     if _slowPath(!isUTF8Seq3(uni)) { st = .errCpy; continue fsm }
-                    copy4(cur, src)
+                    cur += 3
+                    src += 3
+                    store32(out, uni)
                 } else {
                     let uni = load24(src)
                     if _slowPath(!isUTF8Seq3(uni)) { st = .errCpy; continue fsm }
-                    store32(cur, uni)
+                    cur += 3
+                    src += 3
+                    store32(out, uni)
                 }
-                cur += 3
-                src += 3
                 continue fsm
             case charEncCpy4:
                 let uni = load32(src)
                 if _slowPath(!isUTF8Seq4(uni)) { st = .errCpy; continue fsm }
-                copy4(cur, src)
+                let out = cur
                 cur += 4
                 src += 4
+                store32(out, uni)
                 continue fsm
             case charEncEscA:
                 copy2(cur, single + Int(src.pointee) &* 2)
@@ -219,30 +224,34 @@ func writeStr(
                 st = .copyAscii
                 continue fsm
             case charEncEsc1:
-                store32(cur, pre)
-                copy2(cur + 4, hex + Int(src.pointee) &* 2)
+                let out = cur
+                let byte = Int(src.pointee)
                 cur += 6
                 src += 1
+                store32(out, pre)
+                copy2(out + 4, hex + byte &* 2)
                 continue fsm
             case charEncEsc2:
                 let v4 = UInt32(load16(src))
                 if _slowPath(!isUTF8Seq2(v4)) { st = .errEsc; continue fsm }
                 let u = (UInt16(src[0] & 0x1F) << 6) | UInt16(src[1] & 0x3F)
-                store16(cur, pre2)
-                copy2(cur + 2, hex + Int(u >> 8) &* 2)
-                copy2(cur + 4, hex + Int(u & 0xFF) &* 2)
+                let out = cur
                 cur += 6
                 src += 2
+                store16(out, pre2)
+                copy2(out + 2, hex + Int(u >> 8) &* 2)
+                copy2(out + 4, hex + Int(u & 0xFF) &* 2)
                 continue fsm
             case charEncEsc3:
                 let v = load24(src)
                 if _slowPath(!isUTF8Seq3(v)) { st = .errEsc; continue fsm }
                 let u = (UInt16(src[0] & 0x0F) << 12) | (UInt16(src[1] & 0x3F) << 6) | UInt16(src[2] & 0x3F)
-                store16(cur, pre2)
-                copy2(cur + 2, hex + Int(u >> 8) &* 2)
-                copy2(cur + 4, hex + Int(u & 0xFF) &* 2)
+                let out = cur
                 cur += 6
                 src += 3
+                store16(out, pre2)
+                copy2(out + 2, hex + Int(u >> 8) &* 2)
+                copy2(out + 4, hex + Int(u & 0xFF) &* 2)
                 continue fsm
             case charEncEsc4:
                 let v = load32(src)
@@ -251,14 +260,15 @@ func writeStr(
                 u &-= 0x10000
                 let hi = (u >> 10) &+ 0xD800
                 let lo = (u & 0x3FF) &+ 0xDC00
-                store16(cur, pre2)
-                copy2(cur + 2, hex + Int((hi >> 8) & 0xFF) &* 2)
-                copy2(cur + 4, hex + Int(hi & 0xFF) &* 2)
-                store16(cur + 6, pre2)
-                copy2(cur + 8, hex + Int((lo >> 8) & 0xFF) &* 2)
-                copy2(cur + 10, hex + Int(lo & 0xFF) &* 2)
+                let out = cur
                 cur += 12
                 src += 4
+                store16(out, pre2)
+                copy2(out + 2, hex + Int((hi >> 8) & 0xFF) &* 2)
+                copy2(out + 4, hex + Int(hi & 0xFF) &* 2)
+                store16(out + 6, pre2)
+                copy2(out + 8, hex + Int((lo >> 8) & 0xFF) &* 2)
+                copy2(out + 10, hex + Int(lo & 0xFF) &* 2)
                 continue fsm
             case charEncErr1:
                 st = .errOne
