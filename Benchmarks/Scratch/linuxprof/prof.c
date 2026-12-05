@@ -15,6 +15,7 @@
 #include <mach/mach.h>
 #else
 #include <link.h>
+#include <time.h>
 #include <ucontext.h>
 #endif
 
@@ -133,6 +134,8 @@ static void bounds(void) {
     }
 }
 
+static timer_t timer;
+
 static void on_prof(int sig, siginfo_t *info, void *ctx) {
     ucontext_t *uc = (ucontext_t *)ctx;
 #if defined(__x86_64__)
@@ -148,13 +151,17 @@ static void start(void) {
     sa.sa_sigaction = on_prof;
     sa.sa_flags = SA_SIGINFO | SA_RESTART;
     sigaction(SIGPROF, &sa, NULL);
-    struct itimerval it = {{0, 200}, {0, 200}};
-    setitimer(ITIMER_PROF, &it, NULL);
+    struct sigevent ev;
+    memset(&ev, 0, sizeof(ev));
+    ev.sigev_notify = SIGEV_SIGNAL;
+    ev.sigev_signo = SIGPROF;
+    struct itimerspec it = {{0, 100000}, {0, 100000}};
+    if (timer_create(CLOCK_MONOTONIC, &ev, &timer) == 0) timer_settime(timer, 0, &it, NULL);
 }
 
 static void stop(void) {
-    struct itimerval off = {{0, 0}, {0, 0}};
-    setitimer(ITIMER_PROF, &off, NULL);
+    struct itimerspec off = {{0, 0}, {0, 0}};
+    timer_settime(timer, 0, &off, NULL);
 }
 #endif
 

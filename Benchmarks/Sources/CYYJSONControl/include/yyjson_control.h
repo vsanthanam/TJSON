@@ -8,5 +8,9 @@ void *control_yyjson_read_opts(char *dat, size_t len, uint32_t flg, const void *
 char *control_yyjson_write_opts(const void *doc, uint32_t flg, const void *alc, size_t *len, void *err);
 void *control_yyjson_doc_mut_copy(void *doc, const void *alc);
 void control_yyjson_mut_doc_free(void *doc);
+void *control_yyjson_mut_doc_new(const void *alc);
+void *control_yyjson_mut_doc_mut_copy(void *doc, const void *alc);
+void *control_yyjson_merge_patch(void *doc, void *orig, void *patch);
+void *control_yyjson_mut_merge_patch(void *doc, void *orig, void *patch);
 
 #endif

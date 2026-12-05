@@ -132,16 +132,19 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
             yyjson_mut_doc_free(cm)
             spiMutDocFree(sm)
         }
+        let same = ProcessInfo.processInfo.environment["TJSON_BENCH_SOURCE"]
+        let csrc = same == "swift" ? sm!.assumingMemoryBound(to: yyjson_mut_doc.self) : cm
+        let ssrc = same == "c" ? UnsafeMutableRawPointer(cm) : sm
         (c, s) = race(
             "mut-mut-copy",
             budget: budget,
             {
-                let m = yyjson_mut_doc_mut_copy(cm, nil)
+                let m = yyjson_mut_doc_mut_copy(csrc, nil)
                 precondition(m != nil)
                 yyjson_mut_doc_free(m)
             },
             {
-                let m = spiMutDocMutCopy(sm, nil)
+                let m = spiMutDocMutCopy(ssrc, nil)
                 precondition(m != nil)
                 spiMutDocFree(m)
             }
