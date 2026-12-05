@@ -411,9 +411,13 @@ private func f64BinToDec(_ t: Tables, _ sigRaw: UInt64, _ expRaw: UInt32, _ sigB
         let halfUlp = p10Hi &>> UInt64(truncatingIfNeeded: 4 &- h)
 
         let w1Inside = sLo >= (1 << 63)
-        if _slowPath(sLo == (1 << 63)) { break fast }
         let u0Inside = halfUlp >= c
-        if _slowPath(halfUlp == c) { break fast }
+        // yyjson leaves on `sLo == 1 << 63` before it looks at `c`. With that exit on its own, the
+        // optimizer moves the high half of the product below it, the carry out of the low half
+        // has to be saved in a register across the branch, and the add-with-carry that C gets
+        // becomes three instructions on the path every later step waits for. One exit that
+        // needs `c` keeps both halves together.
+        if _slowPath(bit(sLo == (1 << 63)) | bit(halfUlp == c) != 0) { break fast }
         let t0: UInt64 = 10 << (64 - 4)
         let t1 = c &+ halfUlp
         let w0Inside = t1 >= t0
