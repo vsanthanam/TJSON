@@ -497,6 +497,29 @@ func crossMutCopy(_ path: String, _ iterations: Int) {
             precondition(v != nil)
             spiMutDocFree(d)
         }
+        func firstChild(_ root: UnsafeMutableRawPointer) -> UInt {
+            let last = root.assumingMemoryBound(to: yyjson_mut_val.self).pointee.uni.ptr!
+            return UInt(bitPattern: last.assumingMemoryBound(to: yyjson_mut_val.self).pointee.next)
+        }
+        func placement(_ label: String, _ root: UnsafeMutableRawPointer, swift: Bool) {
+            let dst: UInt
+            if swift {
+                let d = spiMutDocNew(nil)
+                dst = firstChild(spiMutValMutCopy(d, root)!)
+                spiMutDocFree(d)
+            } else {
+                let d = yyjson_mut_doc_new(nil)
+                dst = firstChild(UnsafeMutableRawPointer(yyjson_mut_val_mut_copy(d, root.assumingMemoryBound(to: yyjson_mut_val.self))!))
+                yyjson_mut_doc_free(d)
+            }
+            let src = firstChild(root)
+            print("\(label): first source element at ...\(String(src & 0xFFF, radix: 16)), first copy at ...\(String(dst & 0xFFF, radix: 16)), (source - copy) mod 4096 = \((src &- dst) & 0xFFF)")
+        }
+        for _ in 0 ..< 25 { withC(croot); withSwift(croot) }
+        placement("C code, C-made doc    ", croot, swift: false)
+        placement("C code, Swift-made doc", sroot, swift: false)
+        placement("Swift code, C-made doc", croot, swift: true)
+        placement("Swift code, Swift doc ", sroot, swift: true)
         let only = getenv("TJSON_ONLY").map { Int(String(cString: $0))! }
         for _ in 0 ..< 3 {
             if only == nil || only == 0 { time("C code, C-made doc    ") { withC(croot) } }

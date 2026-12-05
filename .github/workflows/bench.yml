@@ -15,6 +15,9 @@ on:
       repeat:
         description: Number of times to run each group
         default: "1"
+      commands:
+        description: Raw tjson-bench argument lists separated by ";" (replaces the group runs)
+        default: ""
   push:
     branches: ["claude/**"]
     paths: [".github/bench-request"]
@@ -34,6 +37,7 @@ jobs:
       filters: ${{ steps.plan.outputs.filters }}
       seconds: ${{ steps.plan.outputs.seconds }}
       repeat: ${{ steps.plan.outputs.repeat }}
+      commands: ${{ steps.plan.outputs.commands }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -42,16 +46,19 @@ jobs:
           INPUT_FILTERS: ${{ inputs.filters }}
           INPUT_SECONDS: ${{ inputs.seconds }}
           INPUT_REPEAT: ${{ inputs.repeat }}
+          INPUT_COMMANDS: ${{ inputs.commands }}
         run: |
           runners="$INPUT_RUNNERS"
           filters="$INPUT_FILTERS"
           seconds="$INPUT_SECONDS"
           repeat="$INPUT_REPEAT"
+          commands="$INPUT_COMMANDS"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             runners="$(sed -n 's/^runners=//p' .github/bench-request)"
             filters="$(sed -n 's/^filters=//p' .github/bench-request)"
             seconds="$(sed -n 's/^seconds=//p' .github/bench-request)"
             repeat="$(sed -n 's/^repeat=//p' .github/bench-request)"
+            commands="$(sed -n 's/^commands=//p' .github/bench-request)"
           fi
           json="$(printf '%s\n' $runners | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -59,6 +66,7 @@ jobs:
             echo "filters=$filters"
             echo "seconds=${seconds:-1}"
             echo "repeat=${repeat:-1}"
+            echo "commands=$commands"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -77,6 +85,7 @@ jobs:
       BENCH_FILTERS: ${{ needs.plan.outputs.filters }}
       BENCH_SECONDS: ${{ needs.plan.outputs.seconds }}
       BENCH_REPEAT: ${{ needs.plan.outputs.repeat }}
+      BENCH_COMMANDS: ${{ needs.plan.outputs.commands }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -112,7 +121,12 @@ jobs:
           bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
           for round in $(seq "$BENCH_REPEAT"); do
             echo "== round $round"
-            if [ -z "$BENCH_FILTERS" ]; then
+            if [ -n "$BENCH_COMMANDS" ]; then
+              echo "$BENCH_COMMANDS" | tr ';' '\n' | while read -r command; do
+                echo "== tjson-bench $command"
+                "$bin/tjson-bench" $command
+              done
+            elif [ -z "$BENCH_FILTERS" ]; then
               "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
             else
               for filter in $BENCH_FILTERS; do
