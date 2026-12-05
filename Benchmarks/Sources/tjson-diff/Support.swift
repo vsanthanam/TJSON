@@ -72,14 +72,23 @@ func report(_ name: String, _ flags: UInt32, _ what: String) {
 
 func collectFiles(_ root: String) -> [String] {
     var result: [String] = []
+    var pending = [root]
     let fm = FileManager.default
-    guard let e = fm.enumerator(atPath: root) else { return [] }
-    for case let rel as String in e {
-        let full = root + "/" + rel
-        var isDir: ObjCBool = false
-        if fm.fileExists(atPath: full, isDirectory: &isDir), !isDir.boolValue {
-            result.append(full)
+    while let dir = pending.popLast() {
+        for name in (try? fm.contentsOfDirectory(atPath: dir)) ?? [] {
+            let full = dir + "/" + name
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: full, isDirectory: &isDir) else { continue }
+            if isDir.boolValue {
+                pending.append(full)
+            } else {
+                result.append(full)
+            }
         }
+    }
+    if result.isEmpty {
+        print("no files under \(root)")
+        exit(2)
     }
     return result.sorted()
 }

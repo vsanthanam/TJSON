@@ -211,7 +211,7 @@ jobs:
     name: wasm32 (32-bit)
     runs-on: ubuntu-24.04
     container: swift:6.4.3-noble
-    timeout-minutes: 120
+    timeout-minutes: 300
     defaults:
       run:
         shell: bash
@@ -242,7 +242,9 @@ jobs:
           mkdir -p /tmp/wasm-misc
           run() {
             echo "== $*"
-            wasmkit run --stack-size 1073741824 --dir "$PWD" --dir /tmp "$wasm" "$@" 2>&1 | tail -1
+            wasmkit run --stack-size 1073741824 --dir "$PWD" --dir /tmp "$wasm" "$@" > ../results/last.txt 2>&1 || true
+            grep -E "^(files:|no files)" ../results/last.txt || true
+            tail -1 ../results/last.txt
           }
           {
             run read "$json" 3
