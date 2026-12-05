@@ -1,0 +1,12 @@
+#ifndef YYJSON_CONTROL_H
+#define YYJSON_CONTROL_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+void *control_yyjson_read_opts(char *dat, size_t len, uint32_t flg, const void *alc, void *err);
+char *control_yyjson_write_opts(const void *doc, uint32_t flg, const void *alc, size_t *len, void *err);
+void *control_yyjson_doc_mut_copy(void *doc, const void *alc);
+void control_yyjson_mut_doc_free(void *doc);
+
+#endif

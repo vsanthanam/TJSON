@@ -146,12 +146,11 @@ func benchReadInPlace(_ name: String, _ bytes: [UInt8], budget: Double, group: S
     }
 }
 
-func benchWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String, swiftFirst: Bool = false) {
+func benchWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let early = swiftFirst ? try! UnsafeJSONDocument.read(raw) : nil
         let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let sdoc = early ?? (try! UnsafeJSONDocument.read(raw))
+        let sdoc = try! UnsafeJSONDocument.read(raw)
         defer {
             yyjson_doc_free(cdoc)
             sdoc.free()
@@ -210,6 +209,9 @@ func benchMutableWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget
 let args = CommandLine.arguments
 guard args.count >= 2 else {
     print("usage: tjson-bench <data-dir> [seconds-per-case] [group-prefix]")
+    print("The control-* groups run only when the prefix selects them. They race yyjson against a")
+    print("second copy of yyjson compiled from the same source, which shows how far two builds of")
+    print("identical code drift apart on this machine.")
     exit(2)
 }
 let dir = args[1]
@@ -274,11 +276,6 @@ if enabled("write-escape") {
         benchWrite(name, bytes, YYJSON_WRITE_ESCAPE_UNICODE | YYJSON_WRITE_ESCAPE_SLASHES, budget: budget, group: "write-escape")
     }
 }
-if enabled("write-escape-swap") {
-    for (name, bytes) in datasets {
-        benchWrite(name, bytes, YYJSON_WRITE_ESCAPE_UNICODE | YYJSON_WRITE_ESCAPE_SLASHES, budget: budget, group: "write-escape-swap", swiftFirst: true)
-    }
-}
 if enabled("mut-write-minify") {
     for (name, bytes) in datasets {
         benchMutableWrite(name, bytes, 0, budget: budget, group: "mut-write-minify")
@@ -300,6 +297,7 @@ if enabled("incr-whole") {
     }
 }
 runMutableBenchmarks(dataDir: dir, budget: budget)
+runControlBenchmarks(datasets, budget: budget)
 
 print("")
 for group in ratios.keys.sorted() {

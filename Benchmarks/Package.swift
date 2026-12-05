@@ -17,6 +17,13 @@ let package = Package(
                 .unsafeFlags(["-O3"])
             ]
         ),
+        .target(
+            name: "CYYJSONControl",
+            cSettings: [
+                .headerSearchPath("../CYYJSON/include"),
+                .unsafeFlags(["-O3"])
+            ]
+        ),
         .executableTarget(
             name: "tjson-diff",
             dependencies: [
@@ -31,6 +38,7 @@ let package = Package(
             name: "tjson-bench",
             dependencies: [
                 "CYYJSON",
+                "CYYJSONControl",
                 .product(name: "TJSON", package: "TJSON")
             ],
             swiftSettings: [
