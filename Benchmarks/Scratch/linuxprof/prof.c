@@ -9,7 +9,8 @@
 #include <sys/time.h>
 #include <unistd.h>
 #if defined(__APPLE__)
-#include <mach-o/dyld.h>
+#include <crt_externs.h>
+#include <mach/mach_time.h>
 #include <mach-o/getsect.h>
 #include <mach/mach.h>
 #else
@@ -63,8 +64,13 @@ static void record(uint64_t pc, uint64_t sp, uint64_t fp, uint64_t lr) {
 static mach_port_t target;
 
 static void *sampler(void *arg) {
+    mach_timebase_info_data_t base;
+    mach_timebase_info(&base);
+    uint64_t step = (uint64_t)100000 * base.denom / base.numer;
+    uint64_t next = mach_absolute_time() + step;
     while (!stopped) {
-        usleep(200);
+        while (mach_absolute_time() < next) {}
+        next += step;
         if (thread_suspend(target) != KERN_SUCCESS) continue;
 #if defined(__x86_64__)
         x86_thread_state64_t state;
@@ -86,7 +92,7 @@ static void *sampler(void *arg) {
 
 static void bounds(void) {
     unsigned long size = 0;
-    const struct mach_header_64 *header = (const struct mach_header_64 *)_dyld_get_image_header(0);
+    const struct mach_header_64 *header = (const struct mach_header_64 *)_NSGetMachExecuteHeader();
     uint8_t *text = getsegmentdata(header, "__TEXT", &size);
     text_lo = (uint64_t)text;
     text_hi = text_lo + size;
