@@ -27,6 +27,9 @@ on:
       environment:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses)
         default: ""
+      hand_build:
+        description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or pad-swift and pad-c joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build)
+        default: ""
 
 permissions:
   contents: read
@@ -47,6 +50,7 @@ jobs:
       build_flags: ${{ steps.plan.outputs.build_flags }}
       synthetic: ${{ steps.plan.outputs.synthetic }}
       environment: ${{ steps.plan.outputs.environment }}
+      hand_build: ${{ steps.plan.outputs.hand_build }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -59,6 +63,7 @@ jobs:
           INPUT_BUILD_FLAGS: ${{ inputs.build_flags }}
           INPUT_SYNTHETIC: ${{ inputs.synthetic }}
           INPUT_ENVIRONMENT: ${{ inputs.environment }}
+          INPUT_HAND_BUILD: ${{ inputs.hand_build }}
         run: |
           json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -70,6 +75,7 @@ jobs:
             echo "build_flags=$INPUT_BUILD_FLAGS"
             echo "synthetic=$INPUT_SYNTHETIC"
             echo "environment=$INPUT_ENVIRONMENT"
+            echo "hand_build=$INPUT_HAND_BUILD"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -91,6 +97,7 @@ jobs:
       PROF_JOBS: ${{ needs.plan.outputs.profile }}
       BENCH_BUILD_FLAGS: ${{ needs.plan.outputs.build_flags }}
       BENCH_ENVIRONMENT: ${{ needs.plan.outputs.environment }}
+      HAND_BUILD: ${{ needs.plan.outputs.hand_build }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -120,19 +127,43 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then apt-get update -qq && apt-get install -y -qq curl; fi
           ./Benchmarks/bootstrap.sh
-          swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS
+          if [ -z "$HAND_BUILD" ]; then swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS; fi
       - name: Synthetic datasets
         if: needs.plan.outputs.synthetic != ''
         run: |
           if [ "$RUNNER_OS" = Linux ]; then apt-get install -y -qq python3; fi
           python3 Benchmarks/Scratch/tools/synth.py Benchmarks/Data || python Benchmarks/Scratch/tools/synth.py Benchmarks/Data
+      - name: Hand builds
+        if: needs.plan.outputs.hand_build != '' && runner.os != 'Windows'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            apt-get install -y -qq python3 llvm-18
+            export MC=llvm-mc-18
+            objdump=llvm-objdump
+          else
+            brew install llvm@18
+            export MC="$(brew --prefix llvm@18)/bin/llvm-mc"
+            objdump="$(brew --prefix llvm@18)/bin/llvm-objdump"
+          fi
+          for variant in $HAND_BUILD; do
+            echo "==== variant $variant"
+            out="$RUNNER_TEMP/hand-$variant"
+            sh Benchmarks/Scratch/tools/hand-build.sh "$out" $(echo "$variant" | tr '+' ' ')
+            "$objdump" -d --x86-asm-syntax=intel "$out/tjson-bench" > "$out/raw.s" 2> /dev/null
+            python3 Benchmarks/Scratch/linuxprof/jcc.py "$out/raw.s" valMutCopy yyjson_val_mut_copy writeRootMinify write_root | grep 'conditional jumps'
+            for round in $(seq "$BENCH_REPEAT"); do
+              for filter in $BENCH_FILTERS; do
+                env $BENCH_ENVIRONMENT "$out/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+              done
+            done
+          done 2>&1 | tee results/hand-build.txt
       - name: Profile
-        if: needs.plan.outputs.profile != '' && runner.os != 'Windows'
+        if: needs.plan.outputs.profile != '' && needs.plan.outputs.hand_build == '' && runner.os != 'Windows'
         run: |
           if [ "$RUNNER_OS" = Linux ]; then apt-get install -y -qq python3 valgrind; fi
           sh Benchmarks/Scratch/tools/ci-prof.sh 2>&1 | tee results/profile.txt
       - name: Benchmark
-        if: needs.plan.outputs.profile == ''
+        if: needs.plan.outputs.profile == '' && needs.plan.outputs.hand_build == ''
         run: |
           bin="$(swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS --show-bin-path)"
           for round in $(seq "$BENCH_REPEAT"); do
