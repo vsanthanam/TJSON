@@ -20,10 +20,16 @@ for l in open(asm, errors='replace'):
         order.append(a)
 base = 0x100000000 if starts and min(starts) >= 0x100000000 else 0
 by, per, lines, own = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter()
+via = collections.Counter()
 total = 0
 for l in open(prof):
     c, f, off = l.rstrip('\n').split('\t')
-    c = int(c); total += c
+    c = int(c)
+    if f.startswith('@'):
+        i = bisect.bisect_right(starts, int(off, 16) + base) - 1
+        via[names[i] if i >= 0 else '?'] += c
+        continue
+    total += c
     if 'tjson-bench' not in f:
         by[f.split('/')[-1]] += c
         continue
@@ -37,6 +43,10 @@ print('samples', total)
 print('-- functions')
 for n, c in by.most_common(6):
     print('%7d %5.1f%%  %s' % (c, 100.0 * c / total, n[:90]))
+if via:
+    print('-- samples outside tjson-bench, by the nearest tjson-bench return address on the stack')
+    for n, c in via.most_common(8):
+        print('%7d %5.1f%%  %s' % (c, 100.0 * c / total, n[:90]))
 print('-- source lines')
 for n, c in lines.most_common(top):
     print('%7d %5.1f%%  %s' % (c, 100.0 * c / total, n))

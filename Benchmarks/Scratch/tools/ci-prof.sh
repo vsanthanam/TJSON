@@ -2,7 +2,9 @@
 # Profiles tjson-bench rows on Linux and macOS. PROF_JOBS is a ";"-separated list of jobs, each
 # "[count] <dataset.json|all> <seconds> <group>". A job runs the group on that one dataset under
 # the sampler in ../linuxprof and prints the hottest functions, lines and instructions, then
-# every sampled instruction of the two hottest functions; yyjson and TJSON run alternately in
+# every sampled instruction of the two hottest functions. Samples that land outside tjson-bench
+# (malloc, the kernel, memcpy) are also counted against the tjson-bench function whose return
+# address is nearest on the stack. yyjson and TJSON run alternately in
 # the same process, so their sample counts compare directly. With
 # "count" (Linux only) the job runs under callgrind instead and prints, for the hottest yyjson
 # function and the hottest TJSON function, how often every instruction ran; both
