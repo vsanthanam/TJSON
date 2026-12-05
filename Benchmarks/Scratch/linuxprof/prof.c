@@ -14,7 +14,11 @@ static volatile size_t count;
 
 static void on_prof(int sig, siginfo_t *info, void *ctx) {
     ucontext_t *uc = (ucontext_t *)ctx;
+#if defined(__x86_64__)
+    uint64_t pc = (uint64_t)uc->uc_mcontext.gregs[REG_RIP];
+#else
     uint64_t pc = (uint64_t)uc->uc_mcontext.pc;
+#endif
     size_t i = count;
     if (i < CAP) {
         samples[i] = pc;

@@ -18,6 +18,9 @@ on:
       commands:
         description: Raw tjson-bench argument lists separated by ";" (replaces the group runs)
         default: ""
+      profile:
+        description: Probe argument lists for Benchmarks/Scratch/tools/ci-prof.sh, separated by ";" (Linux only)
+        default: ""
   push:
     branches: ["claude/**"]
     paths: [".github/bench-request"]
@@ -38,6 +41,7 @@ jobs:
       seconds: ${{ steps.plan.outputs.seconds }}
       repeat: ${{ steps.plan.outputs.repeat }}
       commands: ${{ steps.plan.outputs.commands }}
+      profile: ${{ steps.plan.outputs.profile }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -47,18 +51,21 @@ jobs:
           INPUT_SECONDS: ${{ inputs.seconds }}
           INPUT_REPEAT: ${{ inputs.repeat }}
           INPUT_COMMANDS: ${{ inputs.commands }}
+          INPUT_PROFILE: ${{ inputs.profile }}
         run: |
           runners="$INPUT_RUNNERS"
           filters="$INPUT_FILTERS"
           seconds="$INPUT_SECONDS"
           repeat="$INPUT_REPEAT"
           commands="$INPUT_COMMANDS"
+          profile="$INPUT_PROFILE"
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             runners="$(sed -n 's/^runners=//p' .github/bench-request)"
             filters="$(sed -n 's/^filters=//p' .github/bench-request)"
             seconds="$(sed -n 's/^seconds=//p' .github/bench-request)"
             repeat="$(sed -n 's/^repeat=//p' .github/bench-request)"
             commands="$(sed -n 's/^commands=//p' .github/bench-request)"
+            profile="$(sed -n 's/^profile=//p' .github/bench-request)"
           fi
           json="$(printf '%s\n' $runners | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -67,6 +74,7 @@ jobs:
             echo "seconds=${seconds:-1}"
             echo "repeat=${repeat:-1}"
             echo "commands=$commands"
+            echo "profile=$profile"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -86,6 +94,7 @@ jobs:
       BENCH_SECONDS: ${{ needs.plan.outputs.seconds }}
       BENCH_REPEAT: ${{ needs.plan.outputs.repeat }}
       BENCH_COMMANDS: ${{ needs.plan.outputs.commands }}
+      PROF_JOBS: ${{ needs.plan.outputs.profile }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -116,7 +125,13 @@ jobs:
           if [ "$RUNNER_OS" = Linux ]; then apt-get update -qq && apt-get install -y -qq curl; fi
           ./Benchmarks/bootstrap.sh
           swift build -c release --package-path Benchmarks
+      - name: Profile
+        if: needs.plan.outputs.profile != '' && runner.os == 'Linux'
+        run: |
+          apt-get install -y -qq python3
+          sh Benchmarks/Scratch/tools/ci-prof.sh 2>&1 | tee results/profile.txt
       - name: Benchmark
+        if: needs.plan.outputs.profile == ''
         run: |
           bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
           for round in $(seq "$BENCH_REPEAT"); do
