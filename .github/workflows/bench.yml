@@ -24,6 +24,9 @@ on:
       synthetic:
         description: Set to 1 to add the datasets of Benchmarks/Scratch/tools/synth.py
         default: ""
+      environment:
+        description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses)
+        default: ""
 
 permissions:
   contents: read
@@ -43,6 +46,7 @@ jobs:
       profile: ${{ steps.plan.outputs.profile }}
       build_flags: ${{ steps.plan.outputs.build_flags }}
       synthetic: ${{ steps.plan.outputs.synthetic }}
+      environment: ${{ steps.plan.outputs.environment }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -54,6 +58,7 @@ jobs:
           INPUT_PROFILE: ${{ inputs.profile }}
           INPUT_BUILD_FLAGS: ${{ inputs.build_flags }}
           INPUT_SYNTHETIC: ${{ inputs.synthetic }}
+          INPUT_ENVIRONMENT: ${{ inputs.environment }}
         run: |
           json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -64,6 +69,7 @@ jobs:
             echo "profile=$INPUT_PROFILE"
             echo "build_flags=$INPUT_BUILD_FLAGS"
             echo "synthetic=$INPUT_SYNTHETIC"
+            echo "environment=$INPUT_ENVIRONMENT"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -84,6 +90,7 @@ jobs:
       BENCH_REPEAT: ${{ needs.plan.outputs.repeat }}
       PROF_JOBS: ${{ needs.plan.outputs.profile }}
       BENCH_BUILD_FLAGS: ${{ needs.plan.outputs.build_flags }}
+      BENCH_ENVIRONMENT: ${{ needs.plan.outputs.environment }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -131,10 +138,10 @@ jobs:
           for round in $(seq "$BENCH_REPEAT"); do
             echo "== round $round"
             if [ -z "$BENCH_FILTERS" ]; then
-              "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
+              env $BENCH_ENVIRONMENT "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
             else
               for filter in $BENCH_FILTERS; do
-                "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+                env $BENCH_ENVIRONMENT "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
               done
             fi
           done 2>&1 | tee results/bench.txt

@@ -1,6 +1,6 @@
 import CYYJSON
 import Foundation
-import TJSON
+@_spi(Testing) import TJSON
 
 @inline(__always)
 func now() -> UInt64 {
@@ -171,6 +171,19 @@ func benchWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Doubl
             }
         )
         line(group, name, outLen, c, s)
+        if ProcessInfo.processInfo.environment["TJSON_BENCH_ADDR"] != nil {
+            var len = 0
+            let cout = yyjson_write_opts(cdoc, flags, nil, &len, nil)
+            free(cout)
+            let sout = try! sdoc.write(options: JSONWriteOptions(rawValue: flags))
+            free(sout.baseAddress)
+            func firstString(_ doc: UnsafeRawPointer) -> UInt {
+                doc.load(as: UnsafeRawPointer.self).load(fromByteOffset: 24, as: UInt.self)
+            }
+            func hex(_ v: UInt) -> String { String(v, radix: 16) }
+            print("    addr yyjson: values \(hex(UInt(bitPattern: yyjson_doc_get_root(cdoc)))) first string \(hex(firstString(UnsafeRawPointer(cdoc)))) output \(hex(UInt(bitPattern: cout)))")
+            print("    addr TJSON:  values \(hex(UInt(bitPattern: sdoc.spiPointer.load(as: UnsafeRawPointer.self)))) first string \(hex(firstString(UnsafeRawPointer(sdoc.spiPointer)))) output \(hex(UInt(bitPattern: sout.baseAddress)))")
+        }
     }
 }
 
