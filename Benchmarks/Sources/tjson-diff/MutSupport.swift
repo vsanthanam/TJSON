@@ -198,6 +198,9 @@ struct TreeWalk {
                     return "array last pointer mismatch (c \(ce == cl), swift \(se == sl))"
                 }
                 guard let cn = ce.pointee.next, let sn = se.pointee.next else { return "nil array next" }
+                if (cn == ce + 1) != (sn == se + 1) {
+                    return "array element \(i) layout differs (next is adjacent: c \(cn == ce + 1), swift \(sn == se + 1))"
+                }
                 ce = cn
                 se = sn
             }
@@ -219,6 +222,12 @@ struct TreeWalk {
                     return "object last key mismatch (c \(ck == clk), swift \(sk == slk))"
                 }
                 guard let cn = cv.pointee.next, let sn = sv.pointee.next else { return "nil object next" }
+                if (cv == ck + 1) != (sv == sk + 1) {
+                    return "object pair \(i) layout differs (value follows key: c \(cv == ck + 1), swift \(sv == sk + 1))"
+                }
+                if (cn == cv + 1) != (sn == sv + 1) {
+                    return "object pair \(i) layout differs (next key follows value: c \(cn == cv + 1), swift \(sn == sv + 1))"
+                }
                 ck = cn
                 sk = sn
             }

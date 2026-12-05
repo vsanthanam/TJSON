@@ -738,4 +738,36 @@ func runMiscChecks(_ args: [String]) {
     before = checks
     runLegacyPointerChecks(inputs)
     section("deprecated get_pointer aliases", before)
+
+    before = checks
+    runAddHelperChecks(4000)
+    section("add helpers and key operations", before)
+
+    before = checks
+    runBuilderChecks(3000)
+    section("builders, copying setters and unchecked accessors", before)
+
+    before = checks
+    runTypedPointerChecks(inputs)
+    section("typed and byte-buffer pointer getters", before)
+
+    before = checks
+    runPointerWrapperChecks(inputs)
+    section("pointer wrappers with context and errors", before)
+
+    before = checks
+    runWriteNumberChecks(200_000)
+    section("writeNumber", before)
+
+    before = checks
+    runTagConstantChecks()
+    section("tag constants", before)
+
+    before = checks
+    runAccessorChecks(inputs)
+    section("accessors, predicates and setters", before)
+
+    before = checks
+    runStreamWriteChecks(inputs, tmpDir)
+    section("file and stream writing", before)
 }

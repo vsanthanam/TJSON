@@ -85,6 +85,20 @@ extension UnsafeJSONValue {
 }
 
 @_spi(Testing)
+extension UnsafeMutableJSONDocument {
+    public var spiPointer: UnsafeMutableRawPointer {
+        UnsafeMutableRawPointer(ptr)
+    }
+}
+
+@_spi(Testing)
+extension UnsafeMutableJSONValue {
+    public var spiPointer: UnsafeMutableRawPointer {
+        UnsafeMutableRawPointer(ptr)
+    }
+}
+
+@_spi(Testing)
 public func spiFreeDocument(_ doc: UnsafeMutableRawPointer?) {
     guard let doc = spiImmutableDoc(doc) else { return }
     freeDocument(doc)

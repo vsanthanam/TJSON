@@ -47,6 +47,22 @@ func mutObjGetn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) 
     var len = mutObjSize(obj)
     if len != 0, let key {
         var cur = obj.unsafelyUnwrapped.child.unsafelyUnwrapped.next.next
+        // A key's value and the next key usually sit right after it in memory, so their addresses
+        // are guessed and only checked against the links, which takes the two dependent loads per
+        // key out of the walk. A few misses are expected where the document's value pool starts a
+        // new chunk; after more than that the walk follows the links as yyjson does.
+        var misses = 0
+        while len > 0 {
+            len &-= 1
+            if cur.equalsStrn(key, keyLen) { return cur.next }
+            if _fastPath(cur.next == cur + 1 && (cur + 1).next == cur + 2) {
+                cur += 2
+            } else {
+                cur = cur.next.next
+                misses &+= 1
+                if misses == 16 { break }
+            }
+        }
         while len > 0 {
             len &-= 1
             if cur.equalsStrn(key, keyLen) { return cur.next }
@@ -156,7 +172,7 @@ func mutObjIterGetn(_ iter: UnsafeMutablePointer<RawMutObjIter>?, _ key: UnsafeP
 
 @inlinable @inline(__always)
 func mutObj(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard let doc, let val = mutVal(doc, 1) else { return nil }
+    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
     val.pointee.tag = 7
     return val
 }
@@ -313,7 +329,7 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if let obj, obj.isObj, let key, key.isStr, let val {
+    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
         unsafeMutObjAdd(obj, key, val, obj.len)
         return true
     }
@@ -345,7 +361,7 @@ func mutObjPut(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool 
 
 @inlinable @inline(__always)
 func mutObjInsert(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?, _ idx: Int) -> Bool {
-    if let obj, obj.isObj, let key, key.isStr, let val {
+    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
         let len = obj.len
         if _fastPath(UInt(bitPattern: len) >= UInt(bitPattern: idx)) {
             if UInt(bitPattern: len) > UInt(bitPattern: idx) {
@@ -364,7 +380,7 @@ func mutObjInsert(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?, _ idx
 
 @inlinable @inline(__always)
 func mutObjRemove(_ obj: MutValPtr?, _ key: MutValPtr?) -> MutValPtr? {
-    if let obj, obj.isObj, let key, key.isStr {
+    if _fastPath(mutIsObj(obj) && mutIsStr(key)), let obj, let key {
         return unsafeMutObjRemove(obj, key.str, key.len)
     }
     return nil
@@ -372,7 +388,7 @@ func mutObjRemove(_ obj: MutValPtr?, _ key: MutValPtr?) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutObjRemoveKey(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValPtr? {
-    if let obj, obj.isObj, let key {
+    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
         return unsafeMutObjRemove(obj, key, cStringLength(key))
     }
     return nil
@@ -380,7 +396,7 @@ func mutObjRemoveKey(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValP
 
 @inlinable @inline(__always)
 func mutObjRemoveKeyn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) -> MutValPtr? {
-    if let obj, obj.isObj, let key {
+    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
         return unsafeMutObjRemove(obj, key, keyLen)
     }
     return nil
@@ -388,7 +404,7 @@ func mutObjRemoveKeyn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen:
 
 @inlinable @inline(__always)
 func mutObjClear(_ obj: MutValPtr?) -> Bool {
-    if let obj, obj.isObj {
+    if _fastPath(mutIsObj(obj)), let obj {
         obj.setLen(0)
         return true
     }
@@ -397,7 +413,7 @@ func mutObjClear(_ obj: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutObjReplace(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if let obj, obj.isObj, let key, key.isStr, let val {
+    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
         return unsafeMutObjReplace(obj, key, val)
     }
     return false
@@ -420,7 +436,7 @@ func mutObjRemoveStr(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValP
 
 @inlinable @inline(__always)
 func mutObjRemoveStrn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    if let obj, obj.isObj, let key {
+    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
         var valRemoved: MutValPtr? = nil
         var iter = RawMutObjIter()
         mutObjIterInit(obj, &iter)
@@ -478,6 +494,7 @@ func mutObjAddWith(
     _ key: UnsafePointer<UInt8>?,
     _ keyLen: Int,
     _ copyKey: Bool,
+    _ literalKey: Bool,
     _ fill: (MutDocPtr, MutValPtr) -> MutValPtr?
 ) -> Bool {
     if let doc, let obj, obj.isObj, var keyStr = key {
@@ -487,7 +504,7 @@ func mutObjAddWith(
                 guard let copied = unsafeMutStrncpy(doc, keyStr, keyLen) else { return false }
                 keyStr = UnsafePointer(copied)
             }
-            let noesc = isStrNoEsc(keyStr, keyLen)
+            let noesc = literalKey && isStrNoEsc(keyStr, keyLen)
             key.pointee.tag = (UInt64(truncatingIfNeeded: keyLen) << 8) | (noesc ? 13 : 5)
             key.str = keyStr
             guard let val = fill(doc, key + 1) else { return false }
@@ -505,10 +522,13 @@ func mutObjAddContainer(
     _ key: UnsafePointer<UInt8>?,
     _ keyLen: Int,
     _ copyKey: Bool,
-    _ val: MutValPtr?
+    _ literalKey: Bool,
+    _ makeObject: Bool
 ) -> MutValPtr? {
     guard let key else { return nil }
     let keyVal = copyKey ? mutStrncpy(doc, key, keyLen) : mutStrn(doc, key, keyLen)
+    if literalKey, let keyVal, isStrNoEsc(key, keyLen) { keyVal.setStrNoEsc(true) }
+    let val = makeObject ? mutObj(doc) : mutArr(doc)
     return mutObjAdd(obj, keyVal, val) ? val : nil
 }
 

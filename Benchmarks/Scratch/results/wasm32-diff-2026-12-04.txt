@@ -1,0 +1,12 @@
+Build complete! (21.15 secs)
+== incr /src/Benchmarks/Upstream/yyjson/test/data/json
+checks: 1217707, bytes: 641568220, failures: 0
+== mut /src/Benchmarks/Upstream/yyjson/test/data/json
+checks: 539167, bytes: 182649, failures: 0
+== ptr /src/Benchmarks/Upstream/yyjson/test/data/json
+checks: 323153, bytes: 64483, failures: 0
+== patch /src/Benchmarks/Upstream/yyjson/test/data/json
+upstream vectors done, checks: 5134, failures: 0
+numeric vectors done, checks: 9643, failures: 0
+checks: 1335443, bytes: 368146, failures: 0
+exit 0

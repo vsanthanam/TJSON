@@ -31,7 +31,7 @@ func race(budget: Double, _ a: () -> Void, _ b: () -> Void) -> (Measurement, Mea
     a()
     b()
     let deadline = now() + UInt64(budget * 1e9)
-    var flip = false
+    var flip = getenv("TJSON_FLIP") != nil
     repeat {
         if flip {
             let t0 = now()
@@ -201,6 +201,18 @@ func benchMutableWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget
 }
 
 let args = CommandLine.arguments
+if args.count > 4, args[1] == "solorace" {
+    soloRace(args[2], Int(args[3])!, args[4] == "const")
+    exit(0)
+}
+if args.count > 4, args[1] == "iterslot" {
+    iterSlot(mode: args[2], size: Int(args[3])!, budget: Double(args[4])!)
+    exit(0)
+}
+if args.count > 2, args[1] == "slotcheck" {
+    slotCheck(budget: Double(args[2])!)
+    exit(0)
+}
 if args.count > 2, args[1] == "benchbuild" {
     soloBenchBuild(budget: Double(args[2])!)
     exit(0)

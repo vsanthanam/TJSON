@@ -147,7 +147,7 @@ extension UnsafeMutablePointer where Pointee == RawValue {
         guard count != 0, let bytes, let str = UnsafePointer<UInt8>(bitPattern: UInt(truncatingIfNeeded: pointee.uni)) else {
             return count == 0
         }
-        return memcmp(str, bytes, count) == 0
+        return bytesEqual(UnsafeRawPointer(str), UnsafeRawPointer(bytes), count)
     }
 
     @inlinable @inline(__always)
@@ -206,7 +206,12 @@ extension UnsafeMutablePointer where Pointee == RawMutableValue {
 
     @inlinable @inline(__always)
     var next: MutValPtr {
-        get { pointee.next.unsafelyUnwrapped }
+        get {
+            // The link is read as a non-optional pointer so that the optimizer can treat it as
+            // non-null once it has been dereferenced, as a C compiler does. Read as an optional and
+            // unwrapped, it keeps a nil check in every caller that hands it back as an optional.
+            UnsafeRawPointer(self).load(fromByteOffset: 2 &* MemoryLayout<UInt64>.size, as: MutValPtr.self)
+        }
         nonmutating set { pointee.next = newValue }
     }
 

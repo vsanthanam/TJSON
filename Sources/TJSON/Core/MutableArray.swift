@@ -130,7 +130,7 @@ func mutArrIterRemove(_ iter: UnsafeMutablePointer<RawMutArrIter>?) -> MutValPtr
 
 @inlinable @inline(__always)
 func mutArr(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard let doc, let val = mutVal(doc, 1) else { return nil }
+    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
     val.pointee.tag = 6
     return val
 }
@@ -349,7 +349,7 @@ func mutArrWithStrncpy(
 
 @inlinable @inline(__always)
 func mutArrInsert(_ arr: MutValPtr?, _ val: MutValPtr?, _ idx: Int) -> Bool {
-    if let arr, arr.isArr, let val {
+    if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
         let len = arr.len
         if _fastPath(UInt(bitPattern: idx) <= UInt(bitPattern: len)) {
             arr.setLen(len &+ 1)
@@ -383,7 +383,7 @@ func mutArrInsert(_ arr: MutValPtr?, _ val: MutValPtr?, _ idx: Int) -> Bool {
 @inlinable @inline(__always)
 @discardableResult
 func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if let arr, arr.isArr, let val {
+    if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
         let len = arr.len
         arr.setLen(len &+ 1)
         if len == 0 {
@@ -402,7 +402,7 @@ func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if let arr, arr.isArr, let val {
+    if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
         let len = arr.len
         arr.setLen(len &+ 1)
         if len == 0 {
@@ -421,7 +421,7 @@ func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutArrReplace(_ arr: MutValPtr?, _ idx: Int, _ val: MutValPtr?) -> MutValPtr? {
-    if let arr, arr.isArr, let val {
+    if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
         let len = arr.len
         if _fastPath(UInt(bitPattern: idx) < UInt(bitPattern: len)) {
             if _fastPath(UInt(bitPattern: len) > 1) {
@@ -450,7 +450,7 @@ func mutArrReplace(_ arr: MutValPtr?, _ idx: Int, _ val: MutValPtr?) -> MutValPt
 
 @inlinable @inline(__always)
 func mutArrRemove(_ arr: MutValPtr?, _ idx: Int) -> MutValPtr? {
-    if let arr, arr.isArr {
+    if _fastPath(mutIsArr(arr)), let arr {
         let len = arr.len
         if _fastPath(UInt(bitPattern: idx) < UInt(bitPattern: len)) {
             arr.setLen(len &- 1)
@@ -476,7 +476,7 @@ func mutArrRemove(_ arr: MutValPtr?, _ idx: Int) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
-    if let arr, arr.isArr {
+    if _fastPath(mutIsArr(arr)), let arr {
         let len = arr.len
         if UInt(bitPattern: len) > 1 {
             let prev = arr.child.unsafelyUnwrapped
@@ -495,7 +495,7 @@ func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutArrRemoveLast(_ arr: MutValPtr?) -> MutValPtr? {
-    if let arr, arr.isArr {
+    if _fastPath(mutIsArr(arr)), let arr {
         var len = arr.len
         if _fastPath(UInt(bitPattern: len) > 1) {
             var prev = arr.child.unsafelyUnwrapped
@@ -521,7 +521,7 @@ func mutArrRemoveLast(_ arr: MutValPtr?) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutArrRemoveRange(_ arr: MutValPtr?, _ idx: Int, _ len: Int) -> Bool {
-    if let arr, arr.isArr {
+    if _fastPath(mutIsArr(arr)), let arr {
         let arrLen = UInt(bitPattern: arr.len)
         var rangeIdx = UInt(bitPattern: idx)
         var rangeLen = UInt(bitPattern: len)
@@ -549,7 +549,7 @@ func mutArrRemoveRange(_ arr: MutValPtr?, _ idx: Int, _ len: Int) -> Bool {
 
 @inlinable @inline(__always)
 func mutArrClear(_ arr: MutValPtr?) -> Bool {
-    if let arr, arr.isArr {
+    if _fastPath(mutIsArr(arr)), let arr {
         arr.setLen(0)
         return true
     }

@@ -1,0 +1,21 @@
+files: 648
+locate_pos: 71686 checks
+number files: 22
+number lines: 30894, outcomes: 3414448 read, 482384 rejected
+read_number: 3896928 checks
+file outcomes by code: 0: 11077, 1: 3152, 2: 8400, 3: 195, 4: 1461, 5: 3424, 6: 11285, 7: 265, 8: 38, 9: 2422, 10: 3727, 11: 916, 12: 16, 13: 6982
+read_file/read_fp: 53360 checks
+equals outcomes: 85947 true, 69794 false
+equals: 155741 checks
+read_max_memory_usage: 208386 checks
+version: 5 checks
+deprecated get_pointer aliases: 2462 checks
+add helpers and key operations: 388618 checks
+builders, copying setters and unchecked accessors: 22453 checks
+typed and byte-buffer pointer getters: 54347 checks
+pointer wrappers with context and errors: 13428 checks
+writeNumber: 600000 checks
+tag constants: 261 checks
+accessors, predicates and setters: 165477 checks
+file and stream writing: 3376 checks
+checks: 5636528, bytes: 0, failures: 0

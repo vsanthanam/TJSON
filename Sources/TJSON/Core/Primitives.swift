@@ -419,3 +419,52 @@ func sizeAlignDown(_ size: Int, _ align: Int) -> Int {
         return size &- Int(bitPattern: UInt(bitPattern: size) % UInt(bitPattern: align))
     }
 }
+
+@inlinable @inline(__always)
+func bytesEqual(_ lhs: UnsafeRawPointer, _ rhs: UnsafeRawPointer, _ count: Int) -> Bool {
+    // yyjson always calls memcmp here. Object keys are short, so comparing up to 16 bytes with two
+    // overlapping loads avoids the library call on the key lookup paths.
+    if count > 16 { return memcmp(lhs, rhs, count) == 0 }
+    if count >= 8 {
+        let tail = count &- 8
+        let head = lhs.loadUnaligned(as: UInt64.self) ^ rhs.loadUnaligned(as: UInt64.self)
+        return head | (lhs.loadUnaligned(fromByteOffset: tail, as: UInt64.self) ^ rhs.loadUnaligned(fromByteOffset: tail, as: UInt64.self)) == 0
+    }
+    if count >= 4 {
+        let tail = count &- 4
+        let head = lhs.loadUnaligned(as: UInt32.self) ^ rhs.loadUnaligned(as: UInt32.self)
+        return head | (lhs.loadUnaligned(fromByteOffset: tail, as: UInt32.self) ^ rhs.loadUnaligned(fromByteOffset: tail, as: UInt32.self)) == 0
+    }
+    if count >= 2 {
+        let tail = count &- 2
+        let head = lhs.loadUnaligned(as: UInt16.self) ^ rhs.loadUnaligned(as: UInt16.self)
+        return head | (lhs.loadUnaligned(fromByteOffset: tail, as: UInt16.self) ^ rhs.loadUnaligned(fromByteOffset: tail, as: UInt16.self)) == 0
+    }
+    return count == 0 || lhs.load(as: UInt8.self) == rhs.load(as: UInt8.self)
+}
+
+@inlinable @inline(__always)
+func copyBytes(_ dst: UnsafeMutableRawPointer, _ src: UnsafeRawPointer, _ count: Int) {
+    // yyjson always calls memcpy here. Copied strings are often short keys, so up to 16 bytes are
+    // moved with two overlapping loads and stores instead of a library call.
+    if count > 16 {
+        memcpy(dst, src, count)
+    } else if count >= 8 {
+        let tail = count &- 8
+        let head = src.loadUnaligned(as: UInt64.self)
+        dst.storeBytes(of: src.loadUnaligned(fromByteOffset: tail, as: UInt64.self), toByteOffset: tail, as: UInt64.self)
+        dst.storeBytes(of: head, as: UInt64.self)
+    } else if count >= 4 {
+        let tail = count &- 4
+        let head = src.loadUnaligned(as: UInt32.self)
+        dst.storeBytes(of: src.loadUnaligned(fromByteOffset: tail, as: UInt32.self), toByteOffset: tail, as: UInt32.self)
+        dst.storeBytes(of: head, as: UInt32.self)
+    } else if count >= 2 {
+        let tail = count &- 2
+        let head = src.loadUnaligned(as: UInt16.self)
+        dst.storeBytes(of: src.loadUnaligned(fromByteOffset: tail, as: UInt16.self), toByteOffset: tail, as: UInt16.self)
+        dst.storeBytes(of: head, as: UInt16.self)
+    } else if count == 1 {
+        dst.storeBytes(of: src.load(as: UInt8.self), as: UInt8.self)
+    }
+}

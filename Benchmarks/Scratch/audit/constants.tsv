@@ -1,0 +1,146 @@
+c_name	status	swift_symbol	swift_location	notes
+YYJSON_DISABLE_READER	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The reader is always built.
+YYJSON_DISABLE_WRITER	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The writer is always built.
+YYJSON_DISABLE_INCR_READER	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The incremental reader is always built.
+YYJSON_DISABLE_FILE	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. File and stream APIs are always built.
+YYJSON_DISABLE_UTILS	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. Pointer, patch and merge-patch are always built.
+YYJSON_DISABLE_FAST_FP_CONV	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. Only the built-in fast floating-point conversion exists.
+YYJSON_DISABLE_NON_STANDARD	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. Non-standard features are always available behind read and write options.
+YYJSON_DISABLE_UTF8_VALIDATION	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. UTF-8 validation cannot be compiled out.
+YYJSON_READER_DEPTH_LIMIT	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The port behaves like the C default of 0 (no limit): rcDepth (Sources/TJSON/Core/ReaderSupport.swift:49) is defined but never produced.
+YYJSON_WRITER_DEPTH_LIMIT	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The port behaves like the C default of 0 (no limit): wcDepth (Sources/TJSON/Core/Writer.swift:23) is defined but never produced.
+YYJSON_FREESTANDING	NOT_APPLICABLE	-	-	Compile-time C configuration macro; the Swift package has no build setting for it. The port always uses the platform C library for allocation and files.
+YYJSON_VERSION_MAJOR	MISSING	-	-	No version constant exists anywhere in Sources/TJSON. C value: 0.
+YYJSON_VERSION_MINOR	MISSING	-	-	No version constant exists anywhere in Sources/TJSON. C value: 13.
+YYJSON_VERSION_PATCH	MISSING	-	-	No version constant exists anywhere in Sources/TJSON. C value: 0.
+YYJSON_VERSION_HEX	MISSING	-	-	No version constant exists anywhere in Sources/TJSON. C value: 0x000D00.
+YYJSON_VERSION_STRING	MISSING	-	-	No version constant exists anywhere in Sources/TJSON. C value: "0.13.0".
+yyjson_type	PUBLIC	JSONType	Sources/TJSON/Values/JSONType.swift:3	Swift enum instead of a uint8_t typedef.
+YYJSON_TYPE_NONE	PUBLIC	JSONType.invalid	Sources/TJSON/Values/JSONType.swift:6	Named invalid rather than none.
+YYJSON_TYPE_RAW	PUBLIC	JSONType.raw	Sources/TJSON/Values/JSONType.swift:9	
+YYJSON_TYPE_NULL	PUBLIC	JSONType.null	Sources/TJSON/Values/JSONType.swift:12	
+YYJSON_TYPE_BOOL	PUBLIC	JSONType.bool	Sources/TJSON/Values/JSONType.swift:15	
+YYJSON_TYPE_NUM	PUBLIC	JSONType.number	Sources/TJSON/Values/JSONType.swift:18	
+YYJSON_TYPE_STR	PUBLIC	JSONType.string	Sources/TJSON/Values/JSONType.swift:21	
+YYJSON_TYPE_ARR	PUBLIC	JSONType.array	Sources/TJSON/Values/JSONType.swift:24	
+YYJSON_TYPE_OBJ	PUBLIC	JSONType.object	Sources/TJSON/Values/JSONType.swift:27	
+yyjson_subtype	PUBLIC	JSONSubtype	Sources/TJSON/Values/JSONType.swift:32	Swift struct with static members (several C subtypes share a raw value).
+YYJSON_SUBTYPE_NONE	PUBLIC	JSONSubtype.none	Sources/TJSON/Values/JSONType.swift:45	
+YYJSON_SUBTYPE_FALSE	PUBLIC	JSONSubtype.false	Sources/TJSON/Values/JSONType.swift:48	
+YYJSON_SUBTYPE_TRUE	PUBLIC	JSONSubtype.true	Sources/TJSON/Values/JSONType.swift:51	
+YYJSON_SUBTYPE_UINT	PUBLIC	JSONSubtype.unsignedInteger	Sources/TJSON/Values/JSONType.swift:54	
+YYJSON_SUBTYPE_SINT	PUBLIC	JSONSubtype.signedInteger	Sources/TJSON/Values/JSONType.swift:57	
+YYJSON_SUBTYPE_REAL	PUBLIC	JSONSubtype.real	Sources/TJSON/Values/JSONType.swift:60	
+YYJSON_SUBTYPE_NOESC	PUBLIC	JSONSubtype.noEscape	Sources/TJSON/Values/JSONType.swift:63	
+YYJSON_TYPE_MASK	INTERNAL_ONLY	typeMask	Sources/TJSON/Core/RawValue.swift:59	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_TYPE_BIT	INTERNAL_ONLY	typeBit	Sources/TJSON/Core/RawValue.swift:60	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_SUBTYPE_MASK	INTERNAL_ONLY	subtypeMask	Sources/TJSON/Core/RawValue.swift:61	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_SUBTYPE_BIT	INTERNAL_ONLY	subtypeBit	Sources/TJSON/Core/RawValue.swift:62	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_RESERVED_MASK	INTERNAL_ONLY	reservedMask	Sources/TJSON/Core/RawValue.swift:63	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_RESERVED_BIT	MISSING	-	-	No reservedBit constant exists, not even internally (reservedMask does).
+YYJSON_TAG_MASK	INTERNAL_ONLY	tagMask	Sources/TJSON/Core/RawValue.swift:64	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_TAG_BIT	INTERNAL_ONLY	tagBit	Sources/TJSON/Core/RawValue.swift:65	Internal let only. The public tag property returns the raw byte, but no public mask or shift constant exists to decode it (type and subtype are exposed as properties instead).
+YYJSON_PADDING_SIZE	PUBLIC	UnsafeJSONDocument.paddingSize	Sources/TJSON/Reading/UnsafeJSONDocument.swift:71	
+yyjson_alc	PUBLIC	JSONAllocator	Sources/TJSON/Core/Allocator.swift:20	Fields malloc, realloc, free and ctx are the public properties malloc (:51), realloc (:54), free (:57) and context (:60).
+yyjson_doc	PUBLIC	UnsafeJSONDocument; JSONDocument	Sources/TJSON/Reading/UnsafeJSONDocument.swift:8	Opaque handle. The C struct fields are reachable only as root, readSize and valueCount; alc and str_pool are internal (RawDocument, Sources/TJSON/Core/RawValue.swift:32).
+yyjson_val	PUBLIC	UnsafeJSONValue; JSONValue	Sources/TJSON/Values/UnsafeJSONValue.swift:8	Opaque handle. The tag and uni fields are internal (RawValue, Sources/TJSON/Core/RawValue.swift:16); only the low tag byte is public.
+yyjson_val_uni	INTERNAL_ONLY	RawValue.uni	Sources/TJSON/Core/RawValue.swift:16	The payload union is stored as a UInt64 inside the internal RawValue; there is no public union type. Its contents are reachable through the typed accessors.
+yyjson_mut_doc	PUBLIC	UnsafeMutableJSONDocument; MutableJSONDocument	Sources/TJSON/Mutable/UnsafeMutableJSONDocument.swift:11	Opaque handle. Only root is reachable; alc, str_pool and val_pool are internal (RawMutableDocument, Sources/TJSON/Core/RawMutableDocument.swift:32).
+yyjson_mut_val	PUBLIC	UnsafeMutableJSONValue; MutableJSONValue	Sources/TJSON/Mutable/UnsafeMutableJSONValue.swift:12	Opaque handle. The tag, uni and next fields are internal (RawMutableValue, Sources/TJSON/Core/RawValue.swift:22).
+yyjson_str_chunk	INTERNAL_ONLY	RawStrChunk	Sources/TJSON/Core/RawMutableDocument.swift:2	Mutable-document string pool internals; not public.
+yyjson_str_pool	INTERNAL_ONLY	RawStrPool	Sources/TJSON/Core/RawMutableDocument.swift:8	Mutable-document string pool internals; not public.
+yyjson_val_chunk	INTERNAL_ONLY	RawValChunk	Sources/TJSON/Core/RawMutableDocument.swift:17	Mutable-document value pool internals; not public.
+yyjson_val_pool	INTERNAL_ONLY	RawValPool	Sources/TJSON/Core/RawMutableDocument.swift:23	Mutable-document value pool internals; not public.
+yyjson_read_flag	PUBLIC	JSONReadOptions	Sources/TJSON/Reading/JSONReadOptions.swift:7	OptionSet with a public rawValue using the C bit values.
+YYJSON_READ_NOFLAG	PUBLIC	JSONReadOptions() / []	Sources/TJSON/Reading/JSONReadOptions.swift:7	The empty option set; no named constant.
+YYJSON_READ_INSITU	PUBLIC	UnsafeJSONDocument.read(inPlace:count:options:allocator:); UnsafeJSONIncrementalReader.make(inPlace:count:options:allocator:); maximumMemoryUsage(forInputLength:options:inPlace:)	Sources/TJSON/Reading/UnsafeJSONDocument.swift:52	GAP: no named option. The behaviour is selected by the inPlace API variants; the raw bit is masked off by read(_:) and forced on by read(inPlace:). Unsafe tier only.
+YYJSON_READ_STOP_WHEN_DONE	PUBLIC	JSONReadOptions.stopWhenDone	Sources/TJSON/Reading/JSONReadOptions.swift:23	
+YYJSON_READ_ALLOW_TRAILING_COMMAS	PUBLIC	JSONReadOptions.allowTrailingCommas	Sources/TJSON/Reading/JSONReadOptions.swift:26	
+YYJSON_READ_ALLOW_COMMENTS	PUBLIC	JSONReadOptions.allowComments	Sources/TJSON/Reading/JSONReadOptions.swift:29	
+YYJSON_READ_ALLOW_INF_AND_NAN	PUBLIC	JSONReadOptions.allowInfAndNaN	Sources/TJSON/Reading/JSONReadOptions.swift:32	
+YYJSON_READ_NUMBER_AS_RAW	PUBLIC	JSONReadOptions.numberAsRaw	Sources/TJSON/Reading/JSONReadOptions.swift:38	
+YYJSON_READ_ALLOW_INVALID_UNICODE	PUBLIC	JSONReadOptions.allowInvalidUnicode	Sources/TJSON/Reading/JSONReadOptions.swift:44	
+YYJSON_READ_BIGNUM_AS_RAW	PUBLIC	JSONReadOptions.bignumAsRaw	Sources/TJSON/Reading/JSONReadOptions.swift:51	
+YYJSON_READ_ALLOW_BOM	PUBLIC	JSONReadOptions.allowBOM	Sources/TJSON/Reading/JSONReadOptions.swift:54	
+YYJSON_READ_ALLOW_EXT_NUMBER	PUBLIC	JSONReadOptions.allowExtendedNumbers	Sources/TJSON/Reading/JSONReadOptions.swift:58	
+YYJSON_READ_ALLOW_EXT_ESCAPE	PUBLIC	JSONReadOptions.allowExtendedEscapes	Sources/TJSON/Reading/JSONReadOptions.swift:62	
+YYJSON_READ_ALLOW_EXT_WHITESPACE	PUBLIC	JSONReadOptions.allowExtendedWhitespace	Sources/TJSON/Reading/JSONReadOptions.swift:66	
+YYJSON_READ_ALLOW_SINGLE_QUOTED_STR	PUBLIC	JSONReadOptions.allowSingleQuotedStrings	Sources/TJSON/Reading/JSONReadOptions.swift:69	
+YYJSON_READ_ALLOW_UNQUOTED_KEY	PUBLIC	JSONReadOptions.allowUnquotedKeys	Sources/TJSON/Reading/JSONReadOptions.swift:75	
+YYJSON_READ_ALLOW_UNESCAPED_CTRL	PUBLIC	JSONReadOptions.allowUnescapedControlCharacters	Sources/TJSON/Reading/JSONReadOptions.swift:78	
+YYJSON_READ_JSON5	PUBLIC	JSONReadOptions.json5	Sources/TJSON/Reading/JSONReadOptions.swift:85	
+yyjson_read_code	PUBLIC	JSONReadError.Code	Sources/TJSON/Reading/JSONReadError.swift:5	
+YYJSON_READ_SUCCESS	NOT_APPLICABLE	-	-	Success is the absence of a thrown error; there is no public success code.
+YYJSON_READ_ERROR_INVALID_PARAMETER	PUBLIC	JSONReadError.Code.invalidParameter	Sources/TJSON/Reading/JSONReadError.swift:8	
+YYJSON_READ_ERROR_MEMORY_ALLOCATION	PUBLIC	JSONReadError.Code.memoryAllocation	Sources/TJSON/Reading/JSONReadError.swift:11	
+YYJSON_READ_ERROR_EMPTY_CONTENT	PUBLIC	JSONReadError.Code.emptyContent	Sources/TJSON/Reading/JSONReadError.swift:14	
+YYJSON_READ_ERROR_UNEXPECTED_CONTENT	PUBLIC	JSONReadError.Code.unexpectedContent	Sources/TJSON/Reading/JSONReadError.swift:17	
+YYJSON_READ_ERROR_UNEXPECTED_END	PUBLIC	JSONReadError.Code.unexpectedEnd	Sources/TJSON/Reading/JSONReadError.swift:20	
+YYJSON_READ_ERROR_UNEXPECTED_CHARACTER	PUBLIC	JSONReadError.Code.unexpectedCharacter	Sources/TJSON/Reading/JSONReadError.swift:23	
+YYJSON_READ_ERROR_JSON_STRUCTURE	PUBLIC	JSONReadError.Code.jsonStructure	Sources/TJSON/Reading/JSONReadError.swift:26	
+YYJSON_READ_ERROR_INVALID_COMMENT	PUBLIC	JSONReadError.Code.invalidComment	Sources/TJSON/Reading/JSONReadError.swift:29	
+YYJSON_READ_ERROR_INVALID_NUMBER	PUBLIC	JSONReadError.Code.invalidNumber	Sources/TJSON/Reading/JSONReadError.swift:32	
+YYJSON_READ_ERROR_INVALID_STRING	PUBLIC	JSONReadError.Code.invalidString	Sources/TJSON/Reading/JSONReadError.swift:35	
+YYJSON_READ_ERROR_LITERAL	PUBLIC	JSONReadError.Code.literal	Sources/TJSON/Reading/JSONReadError.swift:38	
+YYJSON_READ_ERROR_FILE_OPEN	PUBLIC	JSONReadError.Code.fileOpen	Sources/TJSON/Reading/JSONReadError.swift:41	
+YYJSON_READ_ERROR_FILE_READ	PUBLIC	JSONReadError.Code.fileRead	Sources/TJSON/Reading/JSONReadError.swift:44	
+YYJSON_READ_ERROR_MORE	PUBLIC	JSONReadError.Code.more	Sources/TJSON/Reading/JSONReadError.swift:47	GAP: the case exists but is never thrown by public API; both incremental readers report it as a nil return.
+YYJSON_READ_ERROR_DEPTH	PUBLIC	JSONReadError.Code.depth	Sources/TJSON/Reading/JSONReadError.swift:50	GAP: the case exists but is never produced; the port has no reader depth limit (same as the C default build).
+yyjson_read_err	PUBLIC	JSONReadError	Sources/TJSON/Reading/JSONReadError.swift:2	code (:54), msg as message (:57), pos as position (:60).
+yyjson_incr_state	PUBLIC	UnsafeJSONIncrementalReader; JSONIncrementalReader	Sources/TJSON/Reading/UnsafeJSONIncrementalReader.swift:9	Opaque handle, as in C.
+yyjson_write_flag	PUBLIC	JSONWriteOptions	Sources/TJSON/Writing/JSONWriteOptions.swift:7	OptionSet with a public rawValue using the C bit values.
+YYJSON_WRITE_NOFLAG	PUBLIC	JSONWriteOptions() / []	Sources/TJSON/Writing/JSONWriteOptions.swift:7	The empty option set; no named constant.
+YYJSON_WRITE_PRETTY	PUBLIC	JSONWriteOptions.pretty	Sources/TJSON/Writing/JSONWriteOptions.swift:20	
+YYJSON_WRITE_ESCAPE_UNICODE	PUBLIC	JSONWriteOptions.escapeUnicode	Sources/TJSON/Writing/JSONWriteOptions.swift:23	
+YYJSON_WRITE_ESCAPE_SLASHES	PUBLIC	JSONWriteOptions.escapeSlashes	Sources/TJSON/Writing/JSONWriteOptions.swift:26	
+YYJSON_WRITE_ALLOW_INF_AND_NAN	PUBLIC	JSONWriteOptions.allowInfAndNaN	Sources/TJSON/Writing/JSONWriteOptions.swift:31	
+YYJSON_WRITE_INF_AND_NAN_AS_NULL	PUBLIC	JSONWriteOptions.infAndNaNAsNull	Sources/TJSON/Writing/JSONWriteOptions.swift:36	
+YYJSON_WRITE_ALLOW_INVALID_UNICODE	PUBLIC	JSONWriteOptions.allowInvalidUnicode	Sources/TJSON/Writing/JSONWriteOptions.swift:42	
+YYJSON_WRITE_PRETTY_TWO_SPACES	PUBLIC	JSONWriteOptions.prettyTwoSpaces	Sources/TJSON/Writing/JSONWriteOptions.swift:47	
+YYJSON_WRITE_NEWLINE_AT_END	PUBLIC	JSONWriteOptions.newlineAtEnd	Sources/TJSON/Writing/JSONWriteOptions.swift:50	
+YYJSON_WRITE_LOWERCASE_HEX	PUBLIC	JSONWriteOptions.lowercaseHex	Sources/TJSON/Writing/JSONWriteOptions.swift:53	
+YYJSON_WRITE_PRETTY_TABS	PUBLIC	JSONWriteOptions.prettyTabs	Sources/TJSON/Writing/JSONWriteOptions.swift:58	
+YYJSON_WRITE_TRAILING_COMMAS	PUBLIC	JSONWriteOptions.trailingCommas	Sources/TJSON/Writing/JSONWriteOptions.swift:63	
+YYJSON_WRITE_FP_FLAG_BITS	INTERNAL_ONLY	writeFPFlagBits	Sources/TJSON/Core/NumberWriter.swift:13	Internal let only; the bit layout is observable through JSONWriteOptions.rawValue but no constant is public.
+YYJSON_WRITE_FP_PREC_BITS	INTERNAL_ONLY	writeFPPrecBits	Sources/TJSON/Core/NumberWriter.swift:14	Internal let only; the bit layout is observable through JSONWriteOptions.rawValue but no constant is public.
+YYJSON_WRITE_FP_TO_FIXED	PUBLIC	JSONWriteOptions.fixedPrecision(_:)	Sources/TJSON/Writing/JSONWriteOptions.swift:79	Function-like macro mapped to a static function.
+YYJSON_WRITE_FP_TO_FLOAT	PUBLIC	JSONWriteOptions.singlePrecision	Sources/TJSON/Writing/JSONWriteOptions.swift:69	
+yyjson_write_code	PUBLIC	JSONWriteError.Code	Sources/TJSON/Writing/JSONWriteError.swift:5	
+YYJSON_WRITE_SUCCESS	NOT_APPLICABLE	-	-	Success is the absence of a thrown error; there is no public success code.
+YYJSON_WRITE_ERROR_INVALID_PARAMETER	PUBLIC	JSONWriteError.Code.invalidParameter	Sources/TJSON/Writing/JSONWriteError.swift:8	
+YYJSON_WRITE_ERROR_MEMORY_ALLOCATION	PUBLIC	JSONWriteError.Code.memoryAllocation	Sources/TJSON/Writing/JSONWriteError.swift:11	
+YYJSON_WRITE_ERROR_INVALID_VALUE_TYPE	PUBLIC	JSONWriteError.Code.invalidValueType	Sources/TJSON/Writing/JSONWriteError.swift:14	
+YYJSON_WRITE_ERROR_NAN_OR_INF	PUBLIC	JSONWriteError.Code.nanOrInf	Sources/TJSON/Writing/JSONWriteError.swift:17	
+YYJSON_WRITE_ERROR_FILE_OPEN	PUBLIC	JSONWriteError.Code.fileOpen	Sources/TJSON/Writing/JSONWriteError.swift:20	
+YYJSON_WRITE_ERROR_FILE_WRITE	PUBLIC	JSONWriteError.Code.fileWrite	Sources/TJSON/Writing/JSONWriteError.swift:23	
+YYJSON_WRITE_ERROR_INVALID_STRING	PUBLIC	JSONWriteError.Code.invalidString	Sources/TJSON/Writing/JSONWriteError.swift:26	
+YYJSON_WRITE_ERROR_DEPTH	PUBLIC	JSONWriteError.Code.depth	Sources/TJSON/Writing/JSONWriteError.swift:29	GAP: the case exists but is never produced; the port has no writer depth limit (same as the C default build).
+yyjson_write_err	PUBLIC	JSONWriteError	Sources/TJSON/Writing/JSONWriteError.swift:2	code and msg (as message).
+yyjson_arr_iter	PUBLIC	UnsafeJSONArray.Iterator; JSONArray.Iterator	Sources/TJSON/Values/UnsafeJSONArray.swift:17	The C struct fields (idx, max, cur and the container) are not public; use next() and hasNext.
+yyjson_arr_foreach	PUBLIC	for element in array (UnsafeJSONArray: Sequence)	Sources/TJSON/Values/UnsafeJSONArray.swift:5	Macro mapped to Sequence conformance; the index the macro provides comes from enumerated().
+yyjson_obj_iter	PUBLIC	UnsafeJSONObject.Iterator; JSONObject.Iterator	Sources/TJSON/Values/UnsafeJSONObject.swift:20	The C struct fields (idx, max, cur and the container) are not public; use next() and hasNext.
+yyjson_obj_foreach	PUBLIC	for (key, value) in object (UnsafeJSONObject: Sequence)	Sources/TJSON/Values/UnsafeJSONObject.swift:5	Macro mapped to Sequence conformance.
+yyjson_mut_arr_iter	PUBLIC	UnsafeMutableJSONArray.Iterator; MutableJSONArray.Iterator	Sources/TJSON/Mutable/UnsafeMutableJSONArray.swift:20	The C struct fields (idx, max, cur and the container) are not public; use next() and hasNext. Removal during iteration (removeCurrent()) exists on the unsafe-tier iterator only.
+yyjson_mut_arr_foreach	PUBLIC	for element in array (UnsafeMutableJSONArray: Sequence)	Sources/TJSON/Mutable/UnsafeMutableJSONArray.swift:6	Macro mapped to Sequence conformance.
+yyjson_mut_obj_iter	PUBLIC	UnsafeMutableJSONObject.Iterator; MutableJSONObject.Iterator	Sources/TJSON/Mutable/UnsafeMutableJSONObject.swift:23	The C struct fields (idx, max, cur and the container) are not public; use next() and hasNext. Removal during iteration (removeCurrent()) exists on the unsafe-tier iterator only.
+yyjson_mut_obj_foreach	PUBLIC	for (key, value) in object (UnsafeMutableJSONObject: Sequence)	Sources/TJSON/Mutable/UnsafeMutableJSONObject.swift:6	Macro mapped to Sequence conformance.
+yyjson_ptr_code	PUBLIC	JSONPointerError.Code	Sources/TJSON/Pointers/JSONPointerError.swift:5	
+YYJSON_PTR_ERR_NONE	NOT_APPLICABLE	-	-	Success is the absence of a thrown error; there is no public success code.
+YYJSON_PTR_ERR_PARAMETER	PUBLIC	JSONPointerError.Code.invalidParameter	Sources/TJSON/Pointers/JSONPointerError.swift:8	
+YYJSON_PTR_ERR_SYNTAX	PUBLIC	JSONPointerError.Code.syntax	Sources/TJSON/Pointers/JSONPointerError.swift:11	
+YYJSON_PTR_ERR_RESOLVE	PUBLIC	JSONPointerError.Code.resolve	Sources/TJSON/Pointers/JSONPointerError.swift:14	
+YYJSON_PTR_ERR_NULL_ROOT	PUBLIC	JSONPointerError.Code.nullRoot	Sources/TJSON/Pointers/JSONPointerError.swift:17	
+YYJSON_PTR_ERR_SET_ROOT	PUBLIC	JSONPointerError.Code.setRoot	Sources/TJSON/Pointers/JSONPointerError.swift:20	
+YYJSON_PTR_ERR_MEMORY_ALLOCATION	PUBLIC	JSONPointerError.Code.memoryAllocation	Sources/TJSON/Pointers/JSONPointerError.swift:23	
+yyjson_ptr_err	PUBLIC	JSONPointerError	Sources/TJSON/Pointers/JSONPointerError.swift:2	code, msg (as message) and pos (as position).
+yyjson_ptr_ctx	PUBLIC	UnsafeJSONPointerContext	Sources/TJSON/Pointers/UnsafeJSONPointerContext.swift:7	GAP: ctn is container (:21) and old is removed (:27), but pre is not exposed. Unsafe tier only, and it can only be filled by value(atPointer:context:), not by add, set, replace or remove.
+yyjson_patch_code	PUBLIC	JSONPatchError.Code	Sources/TJSON/Patching/JSONPatchError.swift:5	
+YYJSON_PATCH_SUCCESS	NOT_APPLICABLE	-	-	Success is the absence of a thrown error; there is no public success code.
+YYJSON_PATCH_ERROR_INVALID_PARAMETER	PUBLIC	JSONPatchError.Code.invalidParameter	Sources/TJSON/Patching/JSONPatchError.swift:8	
+YYJSON_PATCH_ERROR_MEMORY_ALLOCATION	PUBLIC	JSONPatchError.Code.memoryAllocation	Sources/TJSON/Patching/JSONPatchError.swift:11	
+YYJSON_PATCH_ERROR_INVALID_OPERATION	PUBLIC	JSONPatchError.Code.invalidOperation	Sources/TJSON/Patching/JSONPatchError.swift:14	
+YYJSON_PATCH_ERROR_MISSING_KEY	PUBLIC	JSONPatchError.Code.missingKey	Sources/TJSON/Patching/JSONPatchError.swift:17	
+YYJSON_PATCH_ERROR_INVALID_MEMBER	PUBLIC	JSONPatchError.Code.invalidMember	Sources/TJSON/Patching/JSONPatchError.swift:20	
+YYJSON_PATCH_ERROR_EQUAL	PUBLIC	JSONPatchError.Code.equal	Sources/TJSON/Patching/JSONPatchError.swift:23	
+YYJSON_PATCH_ERROR_POINTER	PUBLIC	JSONPatchError.Code.pointer	Sources/TJSON/Patching/JSONPatchError.swift:26	
+yyjson_patch_err	PUBLIC	JSONPatchError	Sources/TJSON/Patching/JSONPatchError.swift:2	code, idx as operationIndex (:33), msg as message (:36), ptr as pointerError (:39).
