@@ -18,6 +18,7 @@ for l in open(asm, errors='replace'):
         insn[a] = re.sub(r'\s*<.*', '', m.group(2)).strip()
         src[a] = cursrc
         order.append(a)
+base = 0x100000000 if starts and min(starts) >= 0x100000000 else 0
 by, per, lines = collections.Counter(), collections.Counter(), collections.Counter()
 total = 0
 for l in open(prof):
@@ -26,7 +27,7 @@ for l in open(prof):
     if 'tjson-bench' not in f:
         by[f.split('/')[-1]] += c
         continue
-    a = int(off, 16)
+    a = int(off, 16) + base
     i = bisect.bisect_right(starts, a) - 1
     by[names[i] if i >= 0 else '?'] += c
     per[a] += c

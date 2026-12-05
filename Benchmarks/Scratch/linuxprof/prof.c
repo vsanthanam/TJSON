@@ -6,7 +6,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#if defined(__APPLE__)
+#include <sys/ucontext.h>
+#else
 #include <ucontext.h>
+#endif
 
 #define CAP (1 << 22)
 static uint64_t *samples;
@@ -14,7 +18,11 @@ static volatile size_t count;
 
 static void on_prof(int sig, siginfo_t *info, void *ctx) {
     ucontext_t *uc = (ucontext_t *)ctx;
-#if defined(__x86_64__)
+#if defined(__APPLE__) && defined(__x86_64__)
+    uint64_t pc = (uint64_t)uc->uc_mcontext->__ss.__rip;
+#elif defined(__APPLE__)
+    uint64_t pc = (uint64_t)__darwin_arm_thread_state64_get_pc(uc->uc_mcontext->__ss);
+#elif defined(__x86_64__)
     uint64_t pc = (uint64_t)uc->uc_mcontext.gregs[REG_RIP];
 #else
     uint64_t pc = (uint64_t)uc->uc_mcontext.pc;
