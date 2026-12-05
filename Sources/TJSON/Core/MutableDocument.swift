@@ -228,6 +228,7 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
     return mVals
 }
 
+@inline(__always)
 private func unsafeMutValMutCopy(_ mDoc: MutDocPtr, _ mVals: MutValPtr) -> MutValPtr? {
     guard let mVal = mutVal(mDoc, 1) else { return nil }
     let tag = mVals.pointee.tag
@@ -236,18 +237,7 @@ private func unsafeMutValMutCopy(_ mDoc: MutDocPtr, _ mVals: MutValPtr) -> MutVa
     switch UInt8(truncatingIfNeeded: tag) & typeMask {
     case typeObj, typeArr:
         if tag >> tagBit > 0 {
-            let last = mVals.child.unsafelyUnwrapped
-            var next = last.next
-            guard var prev = unsafeMutValMutCopy(mDoc, last) else { return nil }
-            mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: prev))
-            while next != last {
-                let copy = unsafeMutValMutCopy(mDoc, next)
-                prev.pointee.next = copy
-                guard let copy else { return nil }
-                prev = copy
-                next = next.next
-            }
-            prev.pointee.next = mVal.child
+            if !unsafeMutValMutCopyChildren(mDoc, mVals, mVal) { return nil }
         }
     case typeRaw, typeStr:
         let strLen = Int(truncatingIfNeeded: tag >> tagBit)
@@ -258,6 +248,26 @@ private func unsafeMutValMutCopy(_ mDoc: MutDocPtr, _ mVals: MutValPtr) -> MutVa
         mVal.pointee.uni = mVals.pointee.uni
     }
     return mVal
+}
+
+@inline(never)
+private func unsafeMutValMutCopyChildren(_ mDoc: MutDocPtr, _ mVals: MutValPtr, _ mVal: MutValPtr) -> Bool {
+    // yyjson calls its copy function once for every value. Here that function is inlined into this
+    // loop and only a container with children makes a call, so a scalar or a string costs no call,
+    // no return and no saved registers. Values and strings are still allocated in yyjson's order.
+    let last = mVals.child.unsafelyUnwrapped
+    var next = last.next
+    guard var prev = unsafeMutValMutCopy(mDoc, last) else { return false }
+    mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: prev))
+    while next != last {
+        let copy = unsafeMutValMutCopy(mDoc, next)
+        prev.pointee.next = copy
+        guard let copy else { return false }
+        prev = copy
+        next = next.next
+    }
+    prev.pointee.next = mVal.child
+    return true
 }
 
 func mutValMutCopy(_ doc: MutDocPtr?, _ val: MutValPtr?) -> MutValPtr? {
@@ -296,40 +306,19 @@ private func mutStat(_ val: MutValPtr, _ valSum: inout UInt, _ strSum: inout UIn
     return true
 }
 
+@inline(__always)
 private func imutCopy(
     _ val: ValPtr,
     _ buf: UnsafeMutablePointer<UInt8>?,
     _ mval: MutValPtr
 ) -> (val: ValPtr, buf: UnsafeMutablePointer<UInt8>?) {
-    // yyjson threads the output cursors through memory (`yyjson_val **`, `char **`), which makes
-    // every recursive call wait on a store-to-load forward. Passing and returning them by value
-    // keeps them in registers; the value count is recovered from how far the cursor advanced.
     let type = mval.typeBits
     if type == typeArr || type == typeObj {
-        var child = mval.child
-        var len = UInt(truncatingIfNeeded: mval.pointee.tag >> tagBit)
-        if type == typeObj {
-            if len != 0 { child = child.unsafelyUnwrapped.next.pointee.next }
-            len = len &<< 1
-        } else {
-            if len != 0 { child = child.unsafelyUnwrapped.pointee.next }
-        }
-        var next = val + 1
-        var buf = buf
-        var i: UInt = 0
-        while i < len {
-            let c = child.unsafelyUnwrapped
-            (next, buf) = imutCopy(next, buf, c)
-            child = c.pointee.next
-            i &+= 1
-        }
-        val.pointee.tag = mval.pointee.tag
-        val.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: next) &- UInt(bitPattern: val))
-        return (next, buf)
+        return imutCopyContainer(val, buf, mval)
     } else if type == typeStr || type == typeRaw {
         let dst = buf.unsafelyUnwrapped
         let len = Int(truncatingIfNeeded: mval.pointee.tag >> tagBit)
-        memcpy(dst, mval.str.unsafelyUnwrapped, len)
+        if len != 0 { copyBytes(dst, mval.str.unsafelyUnwrapped, len) }
         dst[len] = 0
         val.pointee.tag = mval.pointee.tag
         val.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: dst))
@@ -339,6 +328,39 @@ private func imutCopy(
         val.pointee.uni = mval.pointee.uni
         return (val + 1, buf)
     }
+}
+
+@inline(never)
+private func imutCopyContainer(
+    _ val: ValPtr,
+    _ buf: UnsafeMutablePointer<UInt8>?,
+    _ mval: MutValPtr
+) -> (val: ValPtr, buf: UnsafeMutablePointer<UInt8>?) {
+    // yyjson threads the output cursors through memory (`yyjson_val **`, `char **`), which makes
+    // every recursive call wait on a store-to-load forward. Passing and returning them by value
+    // keeps them in registers; the value count is recovered from how far the cursor advanced.
+    // yyjson also calls its copy function once for every value; here only a container makes a
+    // call, and scalars and strings are copied inside this loop.
+    var child = mval.child
+    var len = UInt(truncatingIfNeeded: mval.pointee.tag >> tagBit)
+    if mval.typeBits == typeObj {
+        if len != 0 { child = child.unsafelyUnwrapped.next.pointee.next }
+        len = len &<< 1
+    } else {
+        if len != 0 { child = child.unsafelyUnwrapped.pointee.next }
+    }
+    var next = val + 1
+    var buf = buf
+    var i: UInt = 0
+    while i < len {
+        let c = child.unsafelyUnwrapped
+        (next, buf) = imutCopy(next, buf, c)
+        child = c.pointee.next
+        i &+= 1
+    }
+    val.pointee.tag = mval.pointee.tag
+    val.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: next) &- UInt(bitPattern: val))
+    return (next, buf)
 }
 
 func mutDocImutCopy(_ mdoc: MutDocPtr?, _ alc: JSONAllocator?) -> DocPtr? {
