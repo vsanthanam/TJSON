@@ -21,6 +21,9 @@ on:
       build_flags:
         description: Extra arguments for swift build
         default: ""
+      synthetic:
+        description: Set to 1 to add the datasets of Benchmarks/Scratch/tools/synth.py
+        default: ""
 
 permissions:
   contents: read
@@ -39,6 +42,7 @@ jobs:
       repeat: ${{ steps.plan.outputs.repeat }}
       profile: ${{ steps.plan.outputs.profile }}
       build_flags: ${{ steps.plan.outputs.build_flags }}
+      synthetic: ${{ steps.plan.outputs.synthetic }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -49,6 +53,7 @@ jobs:
           INPUT_REPEAT: ${{ inputs.repeat }}
           INPUT_PROFILE: ${{ inputs.profile }}
           INPUT_BUILD_FLAGS: ${{ inputs.build_flags }}
+          INPUT_SYNTHETIC: ${{ inputs.synthetic }}
         run: |
           json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -58,6 +63,7 @@ jobs:
             echo "repeat=${INPUT_REPEAT:-1}"
             echo "profile=$INPUT_PROFILE"
             echo "build_flags=$INPUT_BUILD_FLAGS"
+            echo "synthetic=$INPUT_SYNTHETIC"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -108,6 +114,11 @@ jobs:
           if [ "$RUNNER_OS" = Linux ]; then apt-get update -qq && apt-get install -y -qq curl; fi
           ./Benchmarks/bootstrap.sh
           swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS
+      - name: Synthetic datasets
+        if: needs.plan.outputs.synthetic != ''
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then apt-get install -y -qq python3; fi
+          python3 Benchmarks/Scratch/tools/synth.py Benchmarks/Data || python Benchmarks/Scratch/tools/synth.py Benchmarks/Data
       - name: Profile
         if: needs.plan.outputs.profile != '' && runner.os != 'Windows'
         run: |
