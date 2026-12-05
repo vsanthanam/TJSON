@@ -292,6 +292,7 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
 }
 
 private func benchBuild(budget: Double) {
+    guard selected("build") || selected("obj-get") || selected("obj-iter") else { return }
     let arrayCount = 1_000_000
     var (c, s) = race(
         "build",
@@ -666,8 +667,4 @@ func runMutableBenchmarks(dataDir: String, budget: Double) {
     for (name, bytes) in datasets {
         benchMerge(name, bytes, budget: budget)
     }
-}
-
-func soloBenchBuild(budget: Double) {
-    benchBuild(budget: budget)
 }

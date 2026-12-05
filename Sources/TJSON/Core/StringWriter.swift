@@ -112,6 +112,10 @@ func writeStr(
     fsm: while true {
         switch st {
         case .copyAscii:
+            // yyjson advances `src` and `cur` by a different constant at each early exit. Written
+            // that way here, every `src + k` stays live on the hot path and AArch64 turns the
+            // sixteen byte loads into write-back loads. The exits record the offset instead and
+            // the pointers advance once after the scan.
             while end - src >= 16 {
                 var stop = 0
                 scan: do {
@@ -188,6 +192,10 @@ func writeStr(
             case charEncCpy2:
                 let uni = UInt32(load16(src))
                 if _slowPath(!isUTF8Seq2(uni)) { st = .errCpy; continue fsm }
+                // In this case and the ones below the pointers advance before the output is
+                // stored. When each case ends with its own `cur += n; src += m`, the optimizer
+                // merges those additions into the block they all jump to and feeds them the
+                // constants through registers, which costs every multi-byte character.
                 let out = cur
                 cur += 2
                 src += 2

@@ -15,18 +15,12 @@ on:
       repeat:
         description: Number of times to run each group
         default: "1"
-      commands:
-        description: Raw tjson-bench argument lists separated by ";" (replaces the group runs)
-        default: ""
       profile:
-        description: Probe argument lists for Benchmarks/Scratch/tools/ci-prof.sh, separated by ";" (Linux only)
+        description: Jobs for Benchmarks/Scratch/tools/ci-prof.sh separated by ";" (Linux only, replaces the benchmark run)
         default: ""
       build_flags:
         description: Extra arguments for swift build
         default: ""
-  push:
-    branches: ["claude/**"]
-    paths: [".github/bench-request"]
 
 permissions:
   contents: read
@@ -43,7 +37,6 @@ jobs:
       filters: ${{ steps.plan.outputs.filters }}
       seconds: ${{ steps.plan.outputs.seconds }}
       repeat: ${{ steps.plan.outputs.repeat }}
-      commands: ${{ steps.plan.outputs.commands }}
       profile: ${{ steps.plan.outputs.profile }}
       build_flags: ${{ steps.plan.outputs.build_flags }}
     steps:
@@ -54,35 +47,17 @@ jobs:
           INPUT_FILTERS: ${{ inputs.filters }}
           INPUT_SECONDS: ${{ inputs.seconds }}
           INPUT_REPEAT: ${{ inputs.repeat }}
-          INPUT_COMMANDS: ${{ inputs.commands }}
           INPUT_PROFILE: ${{ inputs.profile }}
           INPUT_BUILD_FLAGS: ${{ inputs.build_flags }}
         run: |
-          runners="$INPUT_RUNNERS"
-          filters="$INPUT_FILTERS"
-          seconds="$INPUT_SECONDS"
-          repeat="$INPUT_REPEAT"
-          commands="$INPUT_COMMANDS"
-          profile="$INPUT_PROFILE"
-          build_flags="$INPUT_BUILD_FLAGS"
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            runners="$(sed -n 's/^runners=//p' .github/bench-request)"
-            filters="$(sed -n 's/^filters=//p' .github/bench-request)"
-            seconds="$(sed -n 's/^seconds=//p' .github/bench-request)"
-            repeat="$(sed -n 's/^repeat=//p' .github/bench-request)"
-            commands="$(sed -n 's/^commands=//p' .github/bench-request)"
-            profile="$(sed -n 's/^profile=//p' .github/bench-request)"
-            build_flags="$(sed -n 's/^build_flags=//p' .github/bench-request)"
-          fi
-          json="$(printf '%s\n' $runners | sed 's/.*/"&"/' | paste -sd, -)"
+          json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
             echo "runners=[$json]"
-            echo "filters=$filters"
-            echo "seconds=${seconds:-1}"
-            echo "repeat=${repeat:-1}"
-            echo "commands=$commands"
-            echo "profile=$profile"
-            echo "build_flags=$build_flags"
+            echo "filters=$INPUT_FILTERS"
+            echo "seconds=${INPUT_SECONDS:-1}"
+            echo "repeat=${INPUT_REPEAT:-1}"
+            echo "profile=$INPUT_PROFILE"
+            echo "build_flags=$INPUT_BUILD_FLAGS"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -101,7 +76,6 @@ jobs:
       BENCH_FILTERS: ${{ needs.plan.outputs.filters }}
       BENCH_SECONDS: ${{ needs.plan.outputs.seconds }}
       BENCH_REPEAT: ${{ needs.plan.outputs.repeat }}
-      BENCH_COMMANDS: ${{ needs.plan.outputs.commands }}
       PROF_JOBS: ${{ needs.plan.outputs.profile }}
       BENCH_BUILD_FLAGS: ${{ needs.plan.outputs.build_flags }}
     steps:
@@ -145,12 +119,7 @@ jobs:
           bin="$(swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS --show-bin-path)"
           for round in $(seq "$BENCH_REPEAT"); do
             echo "== round $round"
-            if [ -n "$BENCH_COMMANDS" ]; then
-              echo "$BENCH_COMMANDS" | tr ';' '\n' | while read -r command; do
-                echo "== tjson-bench $command"
-                "$bin/tjson-bench" $command
-              done
-            elif [ -z "$BENCH_FILTERS" ]; then
+            if [ -z "$BENCH_FILTERS" ]; then
               "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
             else
               for filter in $BENCH_FILTERS; do
