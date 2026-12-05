@@ -1,0 +1,53 @@
+#!/bin/sh
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c]
+# Builds tjson-bench without SwiftPM, through assembly, so that an assembler of our choosing lays
+# the code out. With pad-swift or pad-c, that side's functions start on 32-byte boundaries and
+# $MC (an llvm-mc that honours --x86-branches-within-32B-boundaries for the object format) keeps
+# every conditional jump off those boundaries. That is the mitigation for Intel's Skylake jump
+# erratum, which the Swift 6.4 toolchain applies to ELF but silently skips for Mach-O. Used to
+# test whether a gap on an Intel Mac is that erratum: pad one side and see whether the gap moves.
+set -eu
+out="$1"
+shift
+pad_swift=""
+pad_c=""
+for arg in "$@"; do
+    case "$arg" in
+        pad-swift) pad_swift=1 ;;
+        pad-c) pad_c=1 ;;
+    esac
+done
+cd "$(dirname "$0")/../../.."
+mkdir -p "$out/maps/CYYJSON" "$out/maps/CYYJSONControl"
+mc="${MC:-llvm-mc}"
+cc="$(dirname "$(command -v swiftc)")/clang"
+if [ ! -x "$cc" ]; then cc=clang; fi
+triple="$(swiftc -print-target-info | sed -n 's/.*"triple": "\(.*\)",/\1/p' | head -1)"
+src="Benchmarks/Sources"
+
+assemble() {
+    if [ -n "$2" ]; then
+        "$mc" -filetype=obj -triple "$triple" --x86-branches-within-32B-boundaries "$1.s" -o "$1.o"
+    else
+        "$mc" -filetype=obj -triple "$triple" "$1.s" -o "$1.o"
+    fi
+}
+
+swift_flags="-O -wmo -parse-as-library -module-name TJSON -swift-version 6 -D DifferentialTesting"
+if [ -n "$pad_swift" ]; then swift_flags="$swift_flags -Xllvm -align-all-functions=5"; fi
+find Sources/TJSON -name '*.swift' > "$out/tjson.files"
+swiftc $swift_flags @"$out/tjson.files" -emit-module -emit-module-path "$out/TJSON.swiftmodule" -emit-assembly -o "$out/TJSON.s"
+assemble "$out/TJSON" "$pad_swift"
+
+c_flags="-O3"
+if [ -n "$pad_c" ]; then c_flags="$c_flags -falign-functions=32"; fi
+"$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSON/yyjson.c" -o "$out/yyjson.s"
+"$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSONControl/yyjson_control.c" -o "$out/yyjson_control.s"
+assemble "$out/yyjson" "$pad_c"
+assemble "$out/yyjson_control" "$pad_c"
+
+printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSON/include" > "$out/maps/CYYJSON/module.modulemap"
+printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
+swiftc -O -wmo -swift-version 5 -module-name tjson_bench -I "$out" -I "$out/maps/CYYJSON" -I "$out/maps/CYYJSONControl" \
+    "$src"/tjson-bench/*.swift "$out/TJSON.o" "$out/yyjson.o" "$out/yyjson_control.o" -o "$out/tjson-bench"
+echo "$out/tjson-bench"

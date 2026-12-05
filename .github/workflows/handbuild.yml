@@ -1,0 +1,75 @@
+name: Hand build
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label (macOS or Linux, x86_64)
+        default: "macos-15-intel"
+      variants:
+        description: Space-separated builds, each "plain" or pad-swift and pad-c joined by "+"
+        default: "plain pad-swift pad-c pad-swift+pad-c"
+      filters:
+        description: Space-separated benchmark group prefixes
+        default: "write-escape imut-mut-copy"
+      seconds:
+        description: Seconds per benchmark case
+        default: "1"
+      scan:
+        description: Function names for Benchmarks/Scratch/linuxprof/jcc.py
+        default: "valMutCopy yyjson_val_mut_copy writeRootMinify write_root"
+
+permissions:
+  contents: read
+
+env:
+  SWIFT_VERSION: swift-6.4.3-release
+  SWIFT_BUILD: 6.4.3-RELEASE
+
+jobs:
+  hand-build:
+    name: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner }}
+    container: ${{ startsWith(inputs.runner, 'ubuntu') && 'swift:6.4.3-noble' || '' }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      VARIANTS: ${{ inputs.variants }}
+      BENCH_FILTERS: ${{ inputs.filters }}
+      BENCH_SECONDS: ${{ inputs.seconds }}
+      SCAN: ${{ inputs.scan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: compnerd/gha-setup-swift@main
+        if: runner.os == 'macOS'
+        with:
+          swift-version: ${{ env.SWIFT_VERSION }}
+          swift-build: ${{ env.SWIFT_BUILD }}
+      - name: Tools
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            apt-get update -qq && apt-get install -y -qq curl python3 llvm-18
+            echo "MC=llvm-mc-18" >> "$GITHUB_ENV"
+            echo "OBJDUMP=llvm-objdump" >> "$GITHUB_ENV"
+            lscpu | grep 'Model name'
+          else
+            brew install llvm@18
+            echo "MC=$(brew --prefix llvm@18)/bin/llvm-mc" >> "$GITHUB_ENV"
+            echo "OBJDUMP=$(brew --prefix llvm@18)/bin/llvm-objdump" >> "$GITHUB_ENV"
+            sysctl -n machdep.cpu.brand_string
+          fi
+          ./Benchmarks/bootstrap.sh
+          python3 Benchmarks/Scratch/tools/synth.py Benchmarks/Data
+      - name: Build and run
+        run: |
+          for variant in $VARIANTS; do
+            echo "==== variant $variant"
+            out="$RUNNER_TEMP/hand-$variant"
+            sh Benchmarks/Scratch/tools/hand-build.sh "$out" $(echo "$variant" | tr '+' ' ')
+            "$OBJDUMP" -d --x86-asm-syntax=intel "$out/tjson-bench" > "$out/raw.s" 2> /dev/null
+            python3 Benchmarks/Scratch/linuxprof/jcc.py "$out/raw.s" $SCAN | grep 'conditional jumps'
+            for filter in $BENCH_FILTERS; do
+              "$out/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+            done
+          done
