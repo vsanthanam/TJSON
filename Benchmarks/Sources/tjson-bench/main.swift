@@ -325,9 +325,7 @@ if enabled("incr-whole") {
         benchIncremental(name, bytes, chunk: Int.max, budget: budget, group: "incr-whole")
     }
 }
-if enabled("mutable") {
-    runMutableBenchmarks(dataDir: dir, budget: budget)
-}
+runMutableBenchmarks(dataDir: dir, budget: budget)
 
 print("")
 for group in ratios.keys.sorted() {

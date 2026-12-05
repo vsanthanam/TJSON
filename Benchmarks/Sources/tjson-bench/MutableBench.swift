@@ -8,7 +8,22 @@ private struct PathSet {
     var lengths: [Int] = []
 }
 
+private func selected(_ group: String) -> Bool {
+    enabled(group) || "mutable".hasPrefix(filter)
+}
+
+private func race(_ group: String, budget: Double, _ a: () -> Void, _ b: () -> Void) -> (Measurement, Measurement) {
+    guard selected(group) else { return (Measurement(), Measurement()) }
+    return race(budget: budget, a, b)
+}
+
+private func byteLine(_ group: String, _ name: String, _ bytes: Int, _ c: Measurement, _ s: Measurement) {
+    guard selected(group) else { return }
+    line(group, name, bytes, c, s)
+}
+
 private func opLine(_ group: String, _ name: String, _ ops: Int, _ c: Measurement, _ s: Measurement) {
+    guard selected(group) else { return }
     let cn = Double(c.best) / Double(ops)
     let sn = Double(s.best) / Double(ops)
     let ratio = Double(c.best) / Double(s.best)
@@ -91,6 +106,8 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
         let sptr = sdoc.spiPointer
 
         var (c, s) = race(
+
+            "imut-mut-copy",
             budget: budget,
             {
                 let m = yyjson_doc_mut_copy(cdoc, nil)
@@ -103,7 +120,7 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
                 spiMutDocFree(m)
             }
         )
-        line("imut-mut-copy", name, raw.count, c, s)
+        byteLine("imut-mut-copy", name, raw.count, c, s)
 
         let cm = yyjson_doc_mut_copy(cdoc, nil)
         let sm = spiDocMutCopy(sptr, nil)
@@ -112,6 +129,7 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
             spiMutDocFree(sm)
         }
         (c, s) = race(
+            "mut-mut-copy",
             budget: budget,
             {
                 let m = yyjson_mut_doc_mut_copy(cm, nil)
@@ -124,9 +142,11 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
                 spiMutDocFree(m)
             }
         )
-        line("mut-mut-copy", name, raw.count, c, s)
+        byteLine("mut-mut-copy", name, raw.count, c, s)
 
         (c, s) = race(
+
+            "mut-imut-copy",
             budget: budget,
             {
                 let d = yyjson_mut_doc_imut_copy(cm, nil)
@@ -139,7 +159,7 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
                 spiFreeDocument(d)
             }
         )
-        line("mut-imut-copy", name, raw.count, c, s)
+        byteLine("mut-imut-copy", name, raw.count, c, s)
     }
 }
 
@@ -167,6 +187,8 @@ private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
         let cstorage = UnsafeRawPointer(paths.storage).assumingMemoryBound(to: CChar.self)
 
         var (c, s) = race(
+
+            "ptr-get",
             budget: budget,
             {
                 var found = 0
@@ -190,6 +212,8 @@ private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
         opLine("ptr-get", name, count * rounds, c, s)
 
         (c, s) = race(
+
+            "mut-ptr-get",
             budget: budget,
             {
                 var found = 0
@@ -233,6 +257,8 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
         let smroot = spiMutDocGetRoot(sm)
 
         var (c, s) = race(
+
+            "merge-patch",
             budget: budget,
             {
                 let doc = yyjson_mut_doc_new(nil)
@@ -245,9 +271,11 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
                 spiMutDocFree(doc)
             }
         )
-        line("merge-patch", name, raw.count, c, s)
+        byteLine("merge-patch", name, raw.count, c, s)
 
         (c, s) = race(
+
+            "mut-merge",
             budget: budget,
             {
                 let doc = yyjson_mut_doc_new(nil)
@@ -260,13 +288,14 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
                 spiMutDocFree(doc)
             }
         )
-        line("mut-merge", name, raw.count, c, s)
+        byteLine("mut-merge", name, raw.count, c, s)
     }
 }
 
 private func benchBuild(budget: Double) {
     let arrayCount = 1_000_000
     var (c, s) = race(
+        "build",
         budget: budget,
         {
             let doc = yyjson_mut_doc_new(nil)
@@ -305,6 +334,8 @@ private func benchBuild(budget: Double) {
     let ckeys = UnsafeRawPointer(keys).assumingMemoryBound(to: CChar.self)
 
     (c, s) = race(
+
+        "build",
         budget: budget,
         {
             let doc = yyjson_mut_doc_new(nil)
@@ -332,6 +363,8 @@ private func benchBuild(budget: Double) {
     opLine("build", "array append 1M strncpy", keyCount * 5, c, s)
 
     (c, s) = race(
+
+        "build",
         budget: budget,
         {
             let doc = yyjson_mut_doc_new(nil)
@@ -355,6 +388,8 @@ private func benchBuild(budget: Double) {
     opLine("build", "object add 200k strn/uint", keyCount, c, s)
 
     (c, s) = race(
+
+        "build",
         budget: budget,
         {
             let doc = yyjson_mut_doc_new(nil)
@@ -392,6 +427,7 @@ private func benchBuild(budget: Double) {
         }
         let rounds = max(1, 65536 / (size * size / 8 + size))
         (c, s) = race(
+            "obj-get",
             budget: budget,
             {
                 var found = 0
@@ -415,6 +451,8 @@ private func benchBuild(budget: Double) {
         opLine("obj-get", "mut_obj_getn \(size) keys", size * rounds, c, s)
 
         (c, s) = race(
+
+            "obj-iter",
             budget: budget,
             {
                 var sum: UInt64 = 0
@@ -494,6 +532,7 @@ private func benchPatch(budget: Double) {
             let ssrcRoot = ssrc.root.spiPointer
             let spatRoot = spat.root.spiPointer
             var (c, s) = race(
+                "patch",
                 budget: budget,
                 {
                     let doc = yyjson_mut_doc_new(nil)
@@ -513,6 +552,7 @@ private func benchPatch(budget: Double) {
             let smsrcRoot = spiMutDocGetRoot(smsrc)
             let smpatRoot = spiMutDocGetRoot(smpat)
             (c, s) = race(
+                "patch",
                 budget: budget,
                 {
                     let doc = yyjson_mut_doc_new(nil)
@@ -571,6 +611,7 @@ private func benchDeepPointer(budget: Double) {
             let len = pb.count - 1
             let rounds = 2000
             var (c, s) = race(
+                "ptr-get",
                 budget: budget,
                 {
                     var found = 0
@@ -589,6 +630,7 @@ private func benchDeepPointer(budget: Double) {
             )
             opLine("ptr-get", "nested depth \(depth)", rounds, c, s)
             (c, s) = race(
+                "mut-ptr-get",
                 budget: budget,
                 {
                     var found = 0

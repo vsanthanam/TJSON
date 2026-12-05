@@ -199,15 +199,31 @@ private func ptrTokenEq(
     }
 }
 
+@inline(__always)
+private func ptrArrStep(_ val: ValPtr) -> ValPtr {
+    let ofs = Int(truncatingIfNeeded: val.pointee.uni)
+    let step = val.isContainer ? ofs : MemoryLayout<RawValue>.stride
+    return UnsafeMutableRawPointer(val).advanced(by: step).assumingMemoryBound(to: RawValue.self)
+}
+
 @inline(never) @_optimize(size)
-private func ptrArrWalk(_ first: ValPtr, _ idx: UInt) -> ValPtr {
+private func ptrArrWalkShort(_ first: ValPtr, _ idx: UInt) -> ValPtr {
     var val = first
     var idx = idx
     while idx > 0 {
         idx &-= 1
-        let ofs = Int(truncatingIfNeeded: val.pointee.uni)
-        let step = val.isContainer ? ofs : MemoryLayout<RawValue>.stride
-        val = UnsafeMutableRawPointer(val).advanced(by: step).assumingMemoryBound(to: RawValue.self)
+        val = ptrArrStep(val)
+    }
+    return val
+}
+
+@inline(never)
+private func ptrArrWalkLong(_ first: ValPtr, _ idx: UInt) -> ValPtr {
+    var val = first
+    var idx = idx
+    while idx > 0 {
+        idx &-= 1
+        val = ptrArrStep(val)
     }
     return val
 }
@@ -224,8 +240,13 @@ private func ptrArrGet(_ arr: ValPtr, _ token: UnsafePointer<UInt8>, _ len: Int,
         return val + Int(bitPattern: idx)
     } else if idx == 0 {
         return val
+    } else if idx < 8 {
+        return ptrArrWalkShort(val, idx)
     } else {
-        return ptrArrWalk(val, idx)
+        // The walk is a chain of dependent loads. Unrolled, each load takes its address straight
+        // from the previous one, which saves a cycle per element on long arrays; size-optimized,
+        // the loop stays a few instructions with no remainder handling, which wins on short ones.
+        return ptrArrWalkLong(val, idx)
     }
 }
 
