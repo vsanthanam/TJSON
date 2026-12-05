@@ -128,7 +128,7 @@ jobs:
       - name: Profile
         if: needs.plan.outputs.profile != '' && runner.os == 'Linux'
         run: |
-          apt-get install -y -qq python3
+          apt-get install -y -qq python3 valgrind
           sh Benchmarks/Scratch/tools/ci-prof.sh 2>&1 | tee results/profile.txt
       - name: Benchmark
         if: needs.plan.outputs.profile == ''
