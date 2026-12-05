@@ -237,8 +237,8 @@ jobs:
           cd Benchmarks
           swift build -c release --swift-sdk "$WASM_SDK" --scratch-path .build-wasm --product tjson-diff -Xlinker -z -Xlinker stack-size=134217728
           wasm="$(find .build-wasm -name tjson-diff.wasm | grep -v Intermediates | head -1)"
-          json=Upstream/yyjson/test/data/json
-          num=Upstream/yyjson/test/data/num
+          json="$PWD/Upstream/yyjson/test/data/json"
+          num="$PWD/Upstream/yyjson/test/data/num"
           mkdir -p /tmp/wasm-misc
           run() {
             echo "== $*"
