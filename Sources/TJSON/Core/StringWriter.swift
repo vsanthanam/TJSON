@@ -113,34 +113,50 @@ func writeStr(
         switch st {
         case .copyAscii:
             while end - src >= 16 {
-                if _slowPath(enc[Int(src[0])] != 0) { st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; cur += 1; src += 1; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); cur += 2; src += 2; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; cur += 3; src += 3; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[4])] != 0) { copy4(cur, src); cur += 4; src += 4; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[5])] != 0) { copy4(cur, src); cur[4] = src[4]; cur += 5; src += 5; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[6])] != 0) { copy4(cur, src); copy2(cur + 4, src + 4); cur += 6; src += 6; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[7])] != 0) { copy4(cur, src); copy4(cur + 3, src + 3); cur += 7; src += 7; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[8])] != 0) { copy8(cur, src); cur += 8; src += 8; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[9])] != 0) { copy8(cur, src); cur[8] = src[8]; cur += 9; src += 9; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[10])] != 0) { copy8(cur, src); copy2(cur + 8, src + 8); cur += 10; src += 10; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[11])] != 0) { copy8(cur, src); copy4(cur + 7, src + 7); cur += 11; src += 11; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[12])] != 0) { copy8(cur, src); copy4(cur + 8, src + 8); cur += 12; src += 12; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[13])] != 0) { copy8(cur, src); copy8(cur + 5, src + 5); cur += 13; src += 13; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[14])] != 0) { copy8(cur, src); copy8(cur + 6, src + 6); cur += 14; src += 14; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[15])] != 0) { copy8(cur, src); copy8(cur + 7, src + 7); cur += 15; src += 15; st = .copyUTF8; continue fsm }
-                copy16(cur, src)
-                cur += 16
-                src += 16
+                var stop = 0
+                scan: do {
+                    if _slowPath(enc[Int(src[0])] != 0) { break scan }
+                    if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; stop = 1; break scan }
+                    if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); stop = 2; break scan }
+                    if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; stop = 3; break scan }
+                    if _slowPath(enc[Int(src[4])] != 0) { copy4(cur, src); stop = 4; break scan }
+                    if _slowPath(enc[Int(src[5])] != 0) { copy4(cur, src); cur[4] = src[4]; stop = 5; break scan }
+                    if _slowPath(enc[Int(src[6])] != 0) { copy4(cur, src); copy2(cur + 4, src + 4); stop = 6; break scan }
+                    if _slowPath(enc[Int(src[7])] != 0) { copy4(cur, src); copy4(cur + 3, src + 3); stop = 7; break scan }
+                    if _slowPath(enc[Int(src[8])] != 0) { copy8(cur, src); stop = 8; break scan }
+                    if _slowPath(enc[Int(src[9])] != 0) { copy8(cur, src); cur[8] = src[8]; stop = 9; break scan }
+                    if _slowPath(enc[Int(src[10])] != 0) { copy8(cur, src); copy2(cur + 8, src + 8); stop = 10; break scan }
+                    if _slowPath(enc[Int(src[11])] != 0) { copy8(cur, src); copy4(cur + 7, src + 7); stop = 11; break scan }
+                    if _slowPath(enc[Int(src[12])] != 0) { copy8(cur, src); copy4(cur + 8, src + 8); stop = 12; break scan }
+                    if _slowPath(enc[Int(src[13])] != 0) { copy8(cur, src); copy8(cur + 5, src + 5); stop = 13; break scan }
+                    if _slowPath(enc[Int(src[14])] != 0) { copy8(cur, src); copy8(cur + 6, src + 6); stop = 14; break scan }
+                    if _slowPath(enc[Int(src[15])] != 0) { copy8(cur, src); copy8(cur + 7, src + 7); stop = 15; break scan }
+                    copy16(cur, src)
+                    cur += 16
+                    src += 16
+                    continue
+                }
+                cur += stop
+                src += stop
+                st = .copyUTF8
+                continue fsm
             }
             while end - src >= 4 {
-                if _slowPath(enc[Int(src[0])] != 0) { st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; cur += 1; src += 1; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); cur += 2; src += 2; st = .copyUTF8; continue fsm }
-                if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; cur += 3; src += 3; st = .copyUTF8; continue fsm }
-                copy4(cur, src)
-                cur += 4
-                src += 4
+                var stop = 0
+                scan: do {
+                    if _slowPath(enc[Int(src[0])] != 0) { break scan }
+                    if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; stop = 1; break scan }
+                    if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); stop = 2; break scan }
+                    if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; stop = 3; break scan }
+                    copy4(cur, src)
+                    cur += 4
+                    src += 4
+                    continue
+                }
+                cur += stop
+                src += stop
+                st = .copyUTF8
+                continue fsm
             }
             while end - src > 0 {
                 if _slowPath(enc[Int(src[0])] != 0) { st = .copyUTF8; continue fsm }
