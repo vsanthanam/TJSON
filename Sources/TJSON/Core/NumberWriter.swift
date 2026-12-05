@@ -791,9 +791,9 @@ func writeNum(_ t: Tables, _ cur: BytePtr, _ val: ValPtr, _ flg: UInt32) -> Byte
     if tag & UInt64(subtypeReal) == 0 {
         let pos = val.pointee.uni
         let neg = ~pos &+ 1
-        let sign = ((tag & UInt64(subtypeSInt)) > 0) && (Int64(bitPattern: pos) < 0)
+        let sign = (tag >> UInt64(subtypeSInt.trailingZeroBitCount)) & (pos >> 63)
         cur.pointee = 0x2D
-        return writeU64(t.digit, sign ? neg : pos, cur + (sign ? 1 : 0))
+        return writeU64(t.digit, sign != 0 ? neg : pos, cur + Int(truncatingIfNeeded: sign))
     } else {
         let raw = val.pointee.uni
         let valFmt = UInt32(truncatingIfNeeded: tag >> 32)
