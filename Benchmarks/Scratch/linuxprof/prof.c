@@ -1,5 +1,6 @@
 #define _GNU_SOURCE 1
 #include <dlfcn.h>
+#include <pthread.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -15,8 +16,13 @@
 #define CAP (1 << 22)
 static uint64_t *samples;
 static volatile size_t count;
+static pthread_t target;
 
 static void on_prof(int sig, siginfo_t *info, void *ctx) {
+    if (!pthread_equal(pthread_self(), target)) {
+        pthread_kill(target, SIGPROF);
+        return;
+    }
     ucontext_t *uc = (ucontext_t *)ctx;
 #if defined(__APPLE__) && defined(__x86_64__)
     uint64_t pc = (uint64_t)uc->uc_mcontext->__ss.__rip;
@@ -64,6 +70,7 @@ static void dump(void) {
 
 __attribute__((constructor)) static void init(void) {
     samples = malloc(sizeof(uint64_t) * CAP);
+    target = pthread_self();
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
     sa.sa_sigaction = on_prof;
