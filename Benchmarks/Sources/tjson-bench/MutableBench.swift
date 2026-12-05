@@ -17,6 +17,11 @@ private func race(_ group: String, budget: Double, _ a: () -> Void, _ b: () -> V
     return race(budget: budget, a, b)
 }
 
+@inline(never) @_optimize(none)
+private func runtimeValue(_ value: Int) -> Int {
+    value
+}
+
 private func byteLine(_ group: String, _ name: String, _ bytes: Int, _ c: Measurement, _ s: Measurement) {
     guard selected(group) else { return }
     line(group, name, bytes, c, s)
@@ -316,7 +321,7 @@ private func benchBuild(budget: Double) {
     )
     opLine("build", "array append 1M uint", arrayCount, c, s)
 
-    let keyLength = 9
+    let keyLength = runtimeValue(9)
     let keyCount = 200_000
     let keys = UnsafeMutablePointer<UInt8>.allocate(capacity: keyCount * (keyLength + 1))
     defer { keys.deallocate() }
