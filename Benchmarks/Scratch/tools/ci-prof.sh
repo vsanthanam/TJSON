@@ -14,8 +14,8 @@
 # the names, the conditional jumps that cross or end on a 32-byte boundary, which Intel's
 # microcode for the Skylake jump erratum keeps out of the uop cache.
 # A job "fuse <name> ..." runs nothing either, and is the one job that also works on Windows: for
-# the functions whose symbol contains one of the names it counts, from the object files of TJSON
-# and yyjson, the compares of memory with an immediate that sit before a conditional jump, and how
+# the functions whose symbol contains one of the names it counts, from the object files of TJSON,
+# yyjson and the benchmark, the compares of memory with an immediate that sit before a conditional jump, and how
 # many of them carry a displacement, which stops an AMD processor from fusing the two.
 # A job "dump <name> ..." prints the disassembly of those functions from the same object files.
 set -eu
@@ -51,7 +51,7 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     fi
     if [ "${job#fuse }" != "$job" ] || [ "${job#dump }" != "$job" ]; then
         if [ ! -f "$tmp/objects.s" ]; then
-            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON)(-t)?\.build/' | grep -iv debug | while read -r object; do
+            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-t)?\.build/' | grep -iv debug | while read -r object; do
                 $objdump -d --no-show-raw-insn $syntax "$object" 2> /dev/null
             done > "$tmp/objects.s"
         fi
