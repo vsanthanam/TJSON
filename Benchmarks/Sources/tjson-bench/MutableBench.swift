@@ -2,7 +2,7 @@ import CYYJSON
 import Foundation
 @_spi(Testing) import TJSON
 
-private struct PathSet {
+struct PathSet {
     var storage: UnsafeMutablePointer<UInt8>
     var offsets: [Int] = []
     var lengths: [Int] = []
@@ -47,7 +47,7 @@ private func appendPathToken(_ out: inout [UInt8], _ token: UnsafeRawBufferPoint
     }
 }
 
-private func makePaths(_ root: UnsafeMutablePointer<yyjson_val>, count: Int) -> PathSet {
+func makePaths(_ root: UnsafeMutablePointer<yyjson_val>, count: Int) -> PathSet {
     var all: [UInt8] = []
     var offsets: [Int] = []
     var lengths: [Int] = []

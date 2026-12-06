@@ -188,6 +188,81 @@ private func controlMutable(_ name: String, _ bytes: [UInt8], budget: Double) {
     }
 }
 
+private func controlPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
+    guard selected("control-ptr-get") || selected("control-mut-ptr-get") else { return }
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let first = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let firstMut = yyjson_doc_mut_copy(first, setupAllocatorC)!
+        let secondMut = control_yyjson_doc_mut_copy(second, setupAllocatorC)!
+        defer {
+            yyjson_doc_free(first)
+            yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
+            yyjson_mut_doc_free(firstMut)
+            control_yyjson_mut_doc_free(secondMut)
+        }
+        let firstRoot = yyjson_doc_get_root(first)!
+        let secondRoot = UnsafeMutableRawPointer(yyjson_doc_get_root(second.assumingMemoryBound(to: yyjson_doc.self)))
+        let firstMutRoot = yyjson_mut_doc_get_root(firstMut)
+        let secondMutRoot = UnsafeMutableRawPointer(yyjson_mut_doc_get_root(secondMut.assumingMemoryBound(to: yyjson_mut_doc.self)))
+        let paths = makePaths(firstRoot, count: 256)
+        defer { paths.storage.deallocate() }
+        let count = paths.offsets.count
+        let rounds = 8
+        let storage = UnsafeRawPointer(paths.storage).assumingMemoryBound(to: CChar.self)
+
+        if selected("control-ptr-get") {
+            let (c, s) = race(
+                budget: budget,
+                {
+                    var found = 0
+                    for _ in 0 ..< rounds {
+                        for i in 0 ..< count {
+                            if yyjson_ptr_getn(firstRoot, storage + paths.offsets[i], paths.lengths[i]) != nil { found &+= 1 }
+                        }
+                    }
+                    precondition(found == count * rounds)
+                },
+                {
+                    var found = 0
+                    for _ in 0 ..< rounds {
+                        for i in 0 ..< count {
+                            if control_yyjson_ptr_getn(secondRoot, storage + paths.offsets[i], paths.lengths[i]) != nil { found &+= 1 }
+                        }
+                    }
+                    precondition(found == count * rounds)
+                }
+            )
+            operationLine("control-ptr-get", name, count * rounds, c, s)
+        }
+        if selected("control-mut-ptr-get") {
+            let (c, s) = race(
+                budget: budget,
+                {
+                    var found = 0
+                    for _ in 0 ..< rounds {
+                        for i in 0 ..< count {
+                            if yyjson_mut_ptr_getn(firstMutRoot, storage + paths.offsets[i], paths.lengths[i]) != nil { found &+= 1 }
+                        }
+                    }
+                    precondition(found == count * rounds)
+                },
+                {
+                    var found = 0
+                    for _ in 0 ..< rounds {
+                        for i in 0 ..< count {
+                            if control_yyjson_mut_ptr_getn(secondMutRoot, storage + paths.offsets[i], paths.lengths[i]) != nil { found &+= 1 }
+                        }
+                    }
+                    precondition(found == count * rounds)
+                }
+            )
+            operationLine("control-mut-ptr-get", name, count * rounds, c, s)
+        }
+    }
+}
+
 private func controlBuild(budget: Double) {
     guard selected("control-build") || selected("control-obj-iter") else { return }
     let keyLength = runtimeValue(9)
@@ -403,6 +478,9 @@ func runControlBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     }
     for (name, bytes) in datasets {
         controlMutable(name, bytes, budget: budget)
+    }
+    for (name, bytes) in datasets {
+        controlPointers(name, bytes, budget: budget)
     }
     controlBuild(budget: budget)
 }
