@@ -17,6 +17,7 @@
 # the functions whose symbol contains one of the names it counts, from the object files of TJSON
 # and yyjson, the compares of memory with an immediate that sit before a conditional jump, and how
 # many of them carry a displacement, which stops an AMD processor from fusing the two.
+# A job "dump <name> ..." prints the disassembly of those functions from the same object files.
 set -eu
 cd "$(dirname "$0")/../../.."
 top="${PROF_TOP:-25}"
@@ -48,13 +49,19 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
         $python Benchmarks/Scratch/linuxprof/jcc.py "$tmp/raw.s" ${job#jcc }
         continue
     fi
-    if [ "${job#fuse }" != "$job" ]; then
+    if [ "${job#fuse }" != "$job" ] || [ "${job#dump }" != "$job" ]; then
         if [ ! -f "$tmp/objects.s" ]; then
             find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON)(-t)?\.build/' | grep -iv debug | while read -r object; do
                 $objdump -d --no-show-raw-insn $syntax "$object" 2> /dev/null
             done > "$tmp/objects.s"
         fi
-        $python Benchmarks/Scratch/linuxprof/fuse.py "$tmp/objects.s" ${job#fuse }
+        if [ "${job#fuse }" != "$job" ]; then
+            $python Benchmarks/Scratch/linuxprof/fuse.py "$tmp/objects.s" ${job#fuse }
+        else
+            for name in ${job#dump }; do
+                awk -v name="$name" '/^[0-9a-f]+ <.*>:$/ { show = index($0, name) > 0 } show' "$tmp/objects.s"
+            done
+        fi
         continue
     fi
     count=""
