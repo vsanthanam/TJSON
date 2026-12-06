@@ -3,7 +3,7 @@ import CYYJSONControl
 import Foundation
 
 private func selected(_ group: String) -> Bool {
-    !filter.isEmpty && group.hasPrefix(filter)
+    !filter.isEmpty && enabled(group)
 }
 
 private func controlRead(_ name: String, _ bytes: [UInt8], budget: Double, group: String) {

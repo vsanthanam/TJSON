@@ -249,7 +249,8 @@ for name in names {
 print("\(pad("benchmark", 17)) \(pad("dataset", 26)) \(lpad("yyjson", 12))  \(lpad("TJSON", 12))  \(lpad("mean", 7))  \(lpad("best", 7))")
 
 func enabled(_ group: String) -> Bool {
-    filter.isEmpty || group.hasPrefix(filter)
+    if filter.hasSuffix("=") { return group == filter.dropLast() }
+    return filter.isEmpty || group.hasPrefix(filter)
 }
 
 if enabled("read") {

@@ -2,7 +2,10 @@
 # most instructions in a callgrind profile taken with --dump-instr=yes, each with its execution
 # count.
 # usage: instr.py <callgrind.out> <binary> [objdump syntax flags...]
+# With INSTR_FUNCTIONS set to space-separated parts of symbol names, prints the functions whose
+# name contains one of them instead.
 import collections
+import os
 import re
 import subprocess
 import sys
@@ -58,6 +61,9 @@ for marker in ('CYYJSON', 'Sources/TJSON/'):
     group = [f for f in counts if marker in origin.get(f, '')]
     if group:
         ranked.append(max(group, key=lambda f: sum(counts[f].values())))
+wanted = os.environ.get('INSTR_FUNCTIONS', '').split()
+if wanted:
+    ranked = sorted((f for f in counts if any(w in f for w in wanted)), key=lambda f: -sum(counts[f].values()))
 for top in ranked:
     table = counts[top]
     print('function', top[:100])
