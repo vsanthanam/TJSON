@@ -7,7 +7,7 @@ on:
         description: Space-separated runner labels
         default: "ubuntu-24.04 ubuntu-24.04-arm macos-26 macos-15-intel windows-2025 windows-11-arm"
       filters:
-        description: Space-separated benchmark group prefixes (empty runs every group; with hand_build, "all" stands for every group)
+        description: Space-separated benchmark group prefixes (empty runs every group but the controls; "all" stands for every group but the controls, so "all control" runs both)
         default: ""
       seconds:
         description: Seconds per benchmark case
@@ -192,7 +192,8 @@ jobs:
                   env $BENCH_ENVIRONMENT $place "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
                 else
                   for filter in $BENCH_FILTERS; do
-                    env $BENCH_ENVIRONMENT $place "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+                    if [ "$filter" = all ]; then filter=""; fi
+                    env $BENCH_ENVIRONMENT $place "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $filter
                   done
                 fi
               done
