@@ -203,7 +203,11 @@ func readRootSingle(
     return doc
 }
 
+#if TJSON_READ_INLINE
 @inline(__always)
+#else
+@_transparent
+#endif
 private func readRoot(
     pretty: Bool,
     _ t: Tables,
