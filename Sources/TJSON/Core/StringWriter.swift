@@ -146,13 +146,15 @@ func writeStr(
                 continue fsm
             }
             while end - src >= 4 {
+                let raw = load32(src)
+                let word = UInt32(littleEndian: raw)
                 var stop = 0
                 scan: do {
-                    if _slowPath(enc[Int(src[0])] != 0) { break scan }
-                    if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; stop = 1; break scan }
-                    if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); stop = 2; break scan }
-                    if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; stop = 3; break scan }
-                    copy4(cur, src)
+                    if _slowPath(enc[Int(word & 0xFF)] != 0) { break scan }
+                    if _slowPath(enc[Int((word >> 8) & 0xFF)] != 0) { cur.pointee = src.pointee; stop = 1; break scan }
+                    if _slowPath(enc[Int((word >> 16) & 0xFF)] != 0) { copy2(cur, src); stop = 2; break scan }
+                    if _slowPath(enc[Int(word >> 24)] != 0) { copy2(cur, src); cur[2] = src[2]; stop = 3; break scan }
+                    store32(cur, raw)
                     cur += 4
                     src += 4
                     continue
@@ -162,7 +164,7 @@ func writeStr(
                 st = .copyUTF8
                 continue fsm
             }
-            while end - src > 0 {
+            while src < end {
                 if _slowPath(enc[Int(src[0])] != 0) { st = .copyUTF8; continue fsm }
                 cur.pointee = src.pointee
                 cur += 1
