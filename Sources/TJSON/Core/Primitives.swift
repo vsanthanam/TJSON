@@ -173,49 +173,65 @@ func pat64(_ a: UInt8, _ b: UInt8, _ c: UInt8, _ d: UInt8, _ e: UInt8, _ f: UInt
     return UInt64(littleEndian: lo | (hi << 32))
 }
 
-@inline(__always)
-func charType1(_ t: Tables, _ c: UInt8) -> UInt8 {
-    // The address is the character plus the table, in that order and as integers, so that the
-    // character's register becomes the base of the address and the table's register the index.
-    // The table's register lives across calls and may be r13, which as a base forces a
-    // displacement byte into the instruction, and an AMD processor does not fuse a test that
-    // has both a displacement and an immediate with the jump that follows it. With a pointer
-    // subscript the table is the base; that cost 4 to 7% on the incremental reader on Zen 3.
-    #if TABLE_FIRST
-    t.char1[Int(c)]
-    #else
-    UnsafePointer<UInt8>(bitPattern: UInt(c) &+ UInt(bitPattern: t.base)).unsafelyUnwrapped.pointee
-    #endif
+protocol CharacterTables {
+    var tables: Tables { get }
+    func type1(_ c: UInt8) -> UInt8
+}
+
+extension Tables: CharacterTables {
+    @inline(__always)
+    var tables: Tables { self }
+
+    @inline(__always)
+    func type1(_ c: UInt8) -> UInt8 {
+        char1[Int(c)]
+    }
+}
+
+struct CharacterBaseTables: CharacterTables {
+    let tables: Tables
+
+    @inline(__always)
+    func type1(_ c: UInt8) -> UInt8 {
+        // The address is the character plus the table, in that order and as integers, so that the
+        // character's register becomes the base of the address and the table's register the
+        // index. In the incremental reader the table's register is r13 on x86-64 Linux and macOS,
+        // which as a base forces a displacement byte into the instruction, and an AMD processor
+        // does not fuse a test that has both a displacement and an immediate with the jump that
+        // follows it. That cost 4 to 7% on Zen 3. The other readers keep the pointer subscript:
+        // their table is in another register, and there this form measured slower on AMD.
+        UnsafePointer<UInt8>(bitPattern: UInt(c) &+ UInt(bitPattern: tables.base)).unsafelyUnwrapped.pointee
+    }
 }
 
 @inline(__always)
-func charIsSpace(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & charTypeSpace != 0
+func charIsSpace(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & charTypeSpace != 0
 }
 
 @inline(__always)
-func charIsSpaceExt(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & charTypeSpaceExt != 0
+func charIsSpaceExt(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & charTypeSpaceExt != 0
 }
 
 @inline(__always)
-func charIsNum(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & charTypeNum != 0
+func charIsNum(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & charTypeNum != 0
 }
 
 @inline(__always)
-func charIsAsciiSkip(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & charTypeAscii != 0
+func charIsAsciiSkip(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & charTypeAscii != 0
 }
 
 @inline(__always)
-func charIsAsciiSkipSQ(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & charTypeAsciiSQ != 0
+func charIsAsciiSkipSQ(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & charTypeAsciiSQ != 0
 }
 
 @inline(__always)
-func charIsTrivia(_ t: Tables, _ c: UInt8) -> Bool {
-    charType1(t, c) & (charTypeSpaceExt | charTypeComment) != 0
+func charIsTrivia(_ t: some CharacterTables, _ c: UInt8) -> Bool {
+    t.type1(c) & (charTypeSpaceExt | charTypeComment) != 0
 }
 
 @inline(__always)

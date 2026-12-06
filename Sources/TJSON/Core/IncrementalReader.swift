@@ -386,7 +386,7 @@ func incrRead(
         return nil
     }
 
-    let t = tables
+    let t = CharacterBaseTables(tables: tables)
     let end = hdr + len
     let con = state.strCon
     var cur = state.pointee.cur
@@ -458,7 +458,7 @@ func incrRead(
             ctn.pointee.uni = 0
             st = .arrValBegin
         } else {
-            let r = incrReadRootValue(t, state, cur, end, val, rawPtr)
+            let r = incrReadRootValue(t.tables, state, cur, end, val, rawPtr)
             cur = r.cur
             rawPtr = r.pre
             if _fastPath(r.code == rcSuccess) {
@@ -537,7 +537,7 @@ func incrRead(
                     continue
                 }
                 ctnLen &+= 1
-                if _fastPath(readNum(t, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
+                if _fastPath(readNum(t.tables, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
                     st = .arrValMaybeEnd
                     continue
                 }
@@ -552,7 +552,7 @@ func incrRead(
                 }
                 ctnLen &+= 1
                 if _slowPath(incrStrPending(con)) {
-                    let r = incrResumeStr(t, state, cur, end, val)
+                    let r = incrResumeStr(t.tables, state, cur, end, val)
                     cur = r.cur
                     msg = r.msg
                     if _fastPath(r.ok) {
@@ -755,7 +755,7 @@ func incrRead(
             }
             ctnLen &+= 1
             if _slowPath(incrStrPending(con)) {
-                let r = incrResumeStr(t, state, cur, end, val)
+                let r = incrResumeStr(t.tables, state, cur, end, val)
                 cur = r.cur
                 msg = r.msg
                 if _fastPath(r.ok) {
@@ -810,7 +810,7 @@ func incrRead(
                 val += 1
                 ctnLen &+= 1
                 if _slowPath(incrStrPending(con)) {
-                    let r = incrResumeStr(t, state, cur, end, val)
+                    let r = incrResumeStr(t.tables, state, cur, end, val)
                     cur = r.cur
                     msg = r.msg
                     if _fastPath(r.ok) {
@@ -832,7 +832,7 @@ func incrRead(
             if charIsNum(t, c) {
                 val += 1
                 ctnLen &+= 1
-                if _fastPath(readNum(t, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
+                if _fastPath(readNum(t.tables, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
                     st = .objValMaybeEnd
                     continue
                 }

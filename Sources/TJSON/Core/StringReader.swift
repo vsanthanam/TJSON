@@ -81,7 +81,7 @@ func readUniEsc(_ t: Tables, _ srcPtr: inout BytePtr, _ dstPtr: inout BytePtr, _
 
 @_transparent
 func readStrOpt(
-    _ t: Tables,
+    _ t: some CharacterTables,
     _ quo: UInt8,
     _ ptr: inout BytePtr,
     _ eof: BytePtr,
@@ -217,7 +217,7 @@ func readStrOpt(
                 case 0x74: dst.pointee = 0x09; dst += 1; src += 1
                 case 0x75:
                     src -= 1
-                    if !readUniEsc(t, &src, &dst, &err) {
+                    if !readUniEsc(t.tables, &src, &dst, &err) {
                         errPos = src
                     }
                 default:
@@ -229,7 +229,7 @@ func readStrOpt(
                         case 0x3F: dst.pointee = 0x3F; dst += 1; src += 1
                         case 0x65: dst.pointee = 0x1B; dst += 1; src += 1
                         case 0x30:
-                            if !charIsDigit(t, src[1]) {
+                            if !charIsDigit(t.tables, src[1]) {
                                 dst.pointee = 0
                                 dst += 1
                                 src += 1
@@ -242,7 +242,7 @@ func readStrOpt(
                             errPos = src - 1
                         case 0x78:
                             var c: UInt8 = 0
-                            if hexLoad2(t, src + 1, &c) {
+                            if hexLoad2(t.tables, src + 1, &c) {
                                 src += 3
                                 if c <= 0x7F {
                                     dst.pointee = c
@@ -297,7 +297,7 @@ func readStrOpt(
                 }
                 return true
             } else {
-                if flg & rfAllowInvalidUnicode == 0 && (flg & rfAllowUnescapedCtrl == 0 || charIsEOL(t, src.pointee)) {
+                if flg & rfAllowInvalidUnicode == 0 && (flg & rfAllowUnescapedCtrl == 0 || charIsEOL(t.tables, src.pointee)) {
                     msg = .unexpectedControl
                     ptr = src
                     if let con {
