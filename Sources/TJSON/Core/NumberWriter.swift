@@ -532,11 +532,7 @@ private func maxPtr(_ a: BytePtr, _ b: BytePtr) -> BytePtr {
 @inline(never)
 func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -> BytePtr? {
     var buf = buf
-    #if FD0
     let d = t.digit
-    #else
-    var d: UnsafePointer<UInt8> { t.digit }
-    #endif
     let raw = Float(Double(bitPattern: rawF64)).bitPattern
 
     let sign = (raw >> UInt32(f32Bits - 1)) != 0
@@ -620,11 +616,6 @@ func writeF64Raw(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32) -> B
 @_transparent
 func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32) -> BytePtr? {
     var buf = buf
-    #if FD0
-    let d = t.digit
-    #else
-    var d: UnsafePointer<UInt8> { t.digit }
-    #endif
     let sign = (raw >> UInt64(f64Bits - 1)) != 0
     let sigRaw = raw & f64SigMask
     let expRaw = UInt32(truncatingIfNeeded: (raw & f64ExpMask) >> UInt64(f64SigBits))
@@ -647,7 +638,7 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
 
         if (0 &- f64SigBits <= expBin && expBin <= 0) && (sigBin.trailingZeroBitCount >= 0 &- expBin) {
             let sigDec = sigBin &>> UInt64(truncatingIfNeeded: 0 &- expBin)
-            buf = writeU64Len1To16(d, sigDec, buf)
+            buf = writeU64Len1To16(t.digit, sigDec, buf)
             store16(buf, pat16(0x2E, 0x30))
             return buf + 2
         }
@@ -678,7 +669,7 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
             expDec &+= sigLen &- 1
             buf[0] = buf[1]
             buf[1] = 0x2E
-            return writeF64Exp(d, expDec, end)
+            return writeF64Exp(t.digit, expDec, end)
         }
     } else {
         let sigBin = sigRaw
@@ -686,7 +677,7 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
         let dec = f64BinToDec(t, sigRaw, expRaw, sigBin, expBin)
         let sigDec = dec.sig
         var expDec = dec.exp
-        var end = writeU64Len1To17(d, sigDec, buf + 1)
+        var end = writeU64Len1To17(t.digit, sigDec, buf + 1)
         buf[0] = buf[1]
         buf[1] = 0x2E
         expDec &+= (end - buf) &- 2
@@ -694,18 +685,15 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
         end -= (end - 1).pointee == 0x30 ? 1 : 0
         while (end - 1).pointee == 0x30 { end -= 1 }
         end -= (end - 1).pointee == 0x2E ? 1 : 0
-        return writeF64Exp(d, expDec, end)
+        return writeF64Exp(t.digit, expDec, end)
     }
 }
 
 @inline(never)
 func writeF64RawFixed(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32, _ prec: UInt32) -> BytePtr? {
     var buf = buf
-    #if FD0
     let d = t.digit
-    #else
-    var d: UnsafePointer<UInt8> { t.digit }
-    #endif
+
     let sign = (raw >> UInt64(f64Bits - 1)) != 0
     let sigRaw = raw & f64SigMask
     let expRaw = UInt32(truncatingIfNeeded: (raw & f64ExpMask) >> UInt64(f64SigBits))
