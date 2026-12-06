@@ -156,6 +156,23 @@ struct WritingTests {
     }
 
     @Test
+    func floatFormatsInLongArrays() throws {
+        let values = (0 ..< 2000).map { Double($0) / 7 }
+        let text = "[" + values.map { "\($0)" }.joined(separator: ",") + "]"
+        let document = try JSONDocument(reading: text)
+        let mutable = MutableJSONDocument(copying: document)
+        for options: JSONWriteOptions in [.singlePrecision, .fixedPrecision(3)] {
+            let each = try values.map { try write("\($0)", options) }
+            let expected = "[" + each.joined(separator: ",") + "]"
+            #expect(try document.jsonString(options: options) == expected)
+            #expect(try mutable.jsonString(options: options) == expected)
+            let pretty = "[\n" + each.map { "    " + $0 }.joined(separator: ",\n") + "\n]"
+            #expect(try document.jsonString(options: [options, .pretty]) == pretty)
+            #expect(try mutable.jsonString(options: [options, .pretty]) == pretty)
+        }
+    }
+
+    @Test
     func infAndNaNInArraysOfNumbers() throws {
         let text = "[1,2,3,4,NaN,6,7,8,9]"
         for pretty in [false, true] {
