@@ -98,8 +98,8 @@ private func makePaths(_ root: UnsafeMutablePointer<yyjson_val>, count: Int) -> 
 private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let sdoc = try! UnsafeJSONDocument.read(raw)
+        let cdoc = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let sdoc = try! UnsafeJSONDocument.read(raw, allocator: setupAllocator)
         defer {
             yyjson_doc_free(cdoc)
             sdoc.free()
@@ -122,8 +122,8 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
         )
         byteLine("imut-mut-copy", name, raw.count, c, s)
 
-        let cm = yyjson_doc_mut_copy(cdoc, nil)
-        let sm = spiDocMutCopy(sptr, nil)
+        let cm = yyjson_doc_mut_copy(cdoc, setupAllocatorC)
+        let sm = spiDocMutCopy(sptr, setupAllocator)
         defer {
             yyjson_mut_doc_free(cm)
             spiMutDocFree(sm)
@@ -168,10 +168,10 @@ private func benchCopies(_ name: String, _ bytes: [UInt8], budget: Double) {
 private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let sdoc = try! UnsafeJSONDocument.read(raw)
-        let cm = yyjson_doc_mut_copy(cdoc, nil)
-        let sm = spiDocMutCopy(sdoc.spiPointer, nil)
+        let cdoc = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let sdoc = try! UnsafeJSONDocument.read(raw, allocator: setupAllocator)
+        let cm = yyjson_doc_mut_copy(cdoc, setupAllocatorC)
+        let sm = spiDocMutCopy(sdoc.spiPointer, setupAllocator)
         defer {
             yyjson_doc_free(cdoc)
             sdoc.free()
@@ -241,10 +241,10 @@ private func benchPointers(_ name: String, _ bytes: [UInt8], budget: Double) {
 private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let sdoc = try! UnsafeJSONDocument.read(raw)
-        let cm = yyjson_doc_mut_copy(cdoc, nil)
-        let sm = spiDocMutCopy(sdoc.spiPointer, nil)
+        let cdoc = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let sdoc = try! UnsafeJSONDocument.read(raw, allocator: setupAllocator)
+        let cm = yyjson_doc_mut_copy(cdoc, setupAllocatorC)
+        let sm = spiDocMutCopy(sdoc.spiPointer, setupAllocator)
         defer {
             yyjson_doc_free(cdoc)
             sdoc.free()
@@ -255,6 +255,8 @@ private func benchMerge(_ name: String, _ bytes: [UInt8], budget: Double) {
         let sroot = sdoc.root.spiPointer
         let cmroot = yyjson_mut_doc_get_root(cm)
         let smroot = spiMutDocGetRoot(sm)
+        printPlacement("yyjson", croot)
+        printPlacement("TJSON ", sroot)
 
         var (c, s) = race(
             "merge-patch",
@@ -501,17 +503,17 @@ private func benchPatch(budget: Double) {
     srcBytes.withUnsafeBytes { srcRaw in
         patchBytes.withUnsafeBytes { patchRaw in
             let csrc = yyjson_read_opts(
-                UnsafeMutablePointer(mutating: srcRaw.baseAddress!.assumingMemoryBound(to: CChar.self)), srcRaw.count, 0, nil, nil
+                UnsafeMutablePointer(mutating: srcRaw.baseAddress!.assumingMemoryBound(to: CChar.self)), srcRaw.count, 0, setupAllocatorC, nil
             )!
             let cpat = yyjson_read_opts(
-                UnsafeMutablePointer(mutating: patchRaw.baseAddress!.assumingMemoryBound(to: CChar.self)), patchRaw.count, 0, nil, nil
+                UnsafeMutablePointer(mutating: patchRaw.baseAddress!.assumingMemoryBound(to: CChar.self)), patchRaw.count, 0, setupAllocatorC, nil
             )!
-            let ssrc = try! UnsafeJSONDocument.read(srcRaw)
-            let spat = try! UnsafeJSONDocument.read(patchRaw)
-            let cmsrc = yyjson_doc_mut_copy(csrc, nil)
-            let cmpat = yyjson_doc_mut_copy(cpat, nil)
-            let smsrc = spiDocMutCopy(ssrc.spiPointer, nil)
-            let smpat = spiDocMutCopy(spat.spiPointer, nil)
+            let ssrc = try! UnsafeJSONDocument.read(srcRaw, allocator: setupAllocator)
+            let spat = try! UnsafeJSONDocument.read(patchRaw, allocator: setupAllocator)
+            let cmsrc = yyjson_doc_mut_copy(csrc, setupAllocatorC)
+            let cmpat = yyjson_doc_mut_copy(cpat, setupAllocatorC)
+            let smsrc = spiDocMutCopy(ssrc.spiPointer, setupAllocator)
+            let smpat = spiDocMutCopy(spat.spiPointer, setupAllocator)
             defer {
                 yyjson_doc_free(csrc)
                 yyjson_doc_free(cpat)
@@ -587,10 +589,10 @@ private func benchDeepPointer(budget: Double) {
     bytes.withUnsafeBytes { raw in
         pathBytes.withUnsafeBufferPointer { pb in
             let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-            let cdoc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-            let sdoc = try! UnsafeJSONDocument.read(raw)
-            let cm = yyjson_doc_mut_copy(cdoc, nil)
-            let sm = spiDocMutCopy(sdoc.spiPointer, nil)
+            let cdoc = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+            let sdoc = try! UnsafeJSONDocument.read(raw, allocator: setupAllocator)
+            let cm = yyjson_doc_mut_copy(cdoc, setupAllocatorC)
+            let sm = spiDocMutCopy(sdoc.spiPointer, setupAllocator)
             defer {
                 yyjson_doc_free(cdoc)
                 sdoc.free()

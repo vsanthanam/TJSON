@@ -29,8 +29,8 @@ private func controlRead(_ name: String, _ bytes: [UInt8], budget: Double, group
 private func controlWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let first = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let second = control_yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
+        let first = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
         defer {
             yyjson_doc_free(first)
             yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
@@ -59,10 +59,10 @@ private func controlWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, bud
 private func controlMutableWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let first = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let second = control_yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let firstMut = yyjson_doc_mut_copy(first, nil)!
-        let secondMut = control_yyjson_doc_mut_copy(second, nil)!
+        let first = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let firstMut = yyjson_doc_mut_copy(first, setupAllocatorC)!
+        let secondMut = control_yyjson_doc_mut_copy(second, setupAllocatorC)!
         defer {
             yyjson_doc_free(first)
             yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
@@ -93,8 +93,8 @@ private func controlMutableWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt
 private func controlCopy(_ name: String, _ bytes: [UInt8], budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let first = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let second = control_yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
+        let first = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
         defer {
             yyjson_doc_free(first)
             yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
@@ -120,10 +120,10 @@ private func controlMutable(_ name: String, _ bytes: [UInt8], budget: Double) {
     guard selected("control-mut-mut-copy") || selected("control-merge-patch") || selected("control-mut-merge") else { return }
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
-        let first = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let second = control_yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
-        let firstMut = yyjson_doc_mut_copy(first, nil)!
-        let secondMut = control_yyjson_doc_mut_copy(second, nil)!
+        let first = yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, setupAllocatorC, nil)!
+        let firstMut = yyjson_doc_mut_copy(first, setupAllocatorC)!
+        let secondMut = control_yyjson_doc_mut_copy(second, setupAllocatorC)!
         defer {
             yyjson_doc_free(first)
             yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
@@ -132,6 +132,8 @@ private func controlMutable(_ name: String, _ bytes: [UInt8], budget: Double) {
         }
         let firstRoot = yyjson_doc_get_root(first)
         let secondRoot = UnsafeMutableRawPointer(yyjson_doc_get_root(second.assumingMemoryBound(to: yyjson_doc.self)))
+        printPlacement("yyjson ", firstRoot)
+        printPlacement("control", secondRoot)
         let firstMutRoot = yyjson_mut_doc_get_root(firstMut)
         let secondMutRoot = UnsafeMutableRawPointer(yyjson_mut_doc_get_root(secondMut.assumingMemoryBound(to: yyjson_mut_doc.self)))
 

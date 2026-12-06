@@ -27,6 +27,9 @@ on:
       environment:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses, TJSON_BENCH_SOURCE=c or swift makes both sides of mut-mut-copy read that side's document)
         default: ""
+      placements:
+        description: Space-separated values of TJSON_BENCH_PLACE, each benchmarked in turn with the default build ("default" leaves it unset; 4096+16 puts every document the timed code walks 16 bytes after a page boundary on both sides)
+        default: ""
       variants:
         description: Sets of extra swift build arguments separated by ";", each built in its own directory and benchmarked on the same machine after the default build
         default: ""
@@ -55,6 +58,7 @@ jobs:
       environment: ${{ steps.plan.outputs.environment }}
       hand_build: ${{ steps.plan.outputs.hand_build }}
       variants: ${{ steps.plan.outputs.variants }}
+      placements: ${{ steps.plan.outputs.placements }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -69,6 +73,7 @@ jobs:
           INPUT_ENVIRONMENT: ${{ inputs.environment }}
           INPUT_HAND_BUILD: ${{ inputs.hand_build }}
           INPUT_VARIANTS: ${{ inputs.variants }}
+          INPUT_PLACEMENTS: ${{ inputs.placements }}
         run: |
           json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -82,6 +87,7 @@ jobs:
             echo "environment=$INPUT_ENVIRONMENT"
             echo "hand_build=$INPUT_HAND_BUILD"
             echo "variants=$INPUT_VARIANTS"
+            echo "placements=$INPUT_PLACEMENTS"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -105,6 +111,7 @@ jobs:
       BENCH_ENVIRONMENT: ${{ needs.plan.outputs.environment }}
       HAND_BUILD: ${{ needs.plan.outputs.hand_build }}
       BENCH_VARIANTS: ${{ needs.plan.outputs.variants }}
+      BENCH_PLACEMENTS: ${{ needs.plan.outputs.placements }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -175,15 +182,20 @@ jobs:
         if: needs.plan.outputs.profile == '' && needs.plan.outputs.hand_build == ''
         run: |
           rounds() {
-            for round in $(seq "$BENCH_REPEAT"); do
-              echo "== round $round"
-              if [ -z "$BENCH_FILTERS" ]; then
-                env $BENCH_ENVIRONMENT "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
-              else
-                for filter in $BENCH_FILTERS; do
-                  env $BENCH_ENVIRONMENT "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
-                done
-              fi
+            for placement in ${BENCH_PLACEMENTS:-default}; do
+              if [ -n "$BENCH_PLACEMENTS" ]; then echo "==== placement $placement"; fi
+              place=""
+              if [ "$placement" != default ]; then place="TJSON_BENCH_PLACE=$placement"; fi
+              for round in $(seq "$BENCH_REPEAT"); do
+                echo "== round $round"
+                if [ -z "$BENCH_FILTERS" ]; then
+                  env $BENCH_ENVIRONMENT $place "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
+                else
+                  for filter in $BENCH_FILTERS; do
+                    env $BENCH_ENVIRONMENT $place "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+                  done
+                fi
+              done
             done
           }
           {
