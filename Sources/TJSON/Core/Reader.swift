@@ -287,6 +287,15 @@ private func readRoot(
                 }
                 ctnLen &+= 1
                 if _fastPath(readNum(t, &cur, &pre, flg, val, &msg)) {
+                    #if !TJSON_READ_INLINE
+                    if !pretty {
+                        if cur.pointee == 0x2C {
+                            cur += 1
+                            st = .arrValBegin
+                            continue
+                        }
+                    }
+                    #endif
                     st = .arrValEnd
                     continue
                 }
@@ -488,7 +497,12 @@ private func readRoot(
                 }
                 return readFail(hdr, cur, eof, rcInvalidString, msg, flg, valHdr, alc, err)
             }
-            if _fastPath(c == 0x7D) {
+            #if TJSON_READ_INLINE
+            let closes = _fastPath(c == 0x7D)
+            #else
+            let closes = c == 0x7D
+            #endif
+            if closes {
                 cur += 1
                 if _fastPath(ctnLen == 0) {
                     st = .objEnd
@@ -604,6 +618,15 @@ private func readRoot(
                     if pretty {
                         if load16(cur) == pat16(0x2C, 0x0A) {
                             cur += 2
+                            st = .objKeyBegin
+                            continue
+                        }
+                    }
+                    #endif
+                    #if !TJSON_READ_INLINE
+                    if !pretty {
+                        if cur.pointee == 0x2C {
+                            cur += 1
                             st = .objKeyBegin
                             continue
                         }
