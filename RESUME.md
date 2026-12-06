@@ -254,7 +254,11 @@ and `obj-iter` groups are not library code: they are yyjson's `static inline` fu
 TJSON's `@inlinable` ones, compiled into the benchmark's closures, and they come out as the same
 instructions (for `mut_obj_iter` the same seven instructions with the same registers; for
 `array append` and `prepend+remove_first` the same instructions with the blocks in a different
-order). These two control groups run the C closure in both slots.
+order). Counted with callgrind on x86-64 Linux at 106ed83 over the same passes
+(`valgrind --tool=callgrind tjson-bench <dir> 0.02 build=`): `array append 1M uint` 210,001,748
+instructions in the C closure and 210,001,062 in the Swift one, `prepend+remove_first 200k`
+58,801,678 and 58,801,008, `object add 200k strn/uint` 72,602,289 and 72,001,512. These two
+control groups run the C closure in both slots.
 
 They exist because the question "is this row slower, or is that placement?" kept coming up and
 could not be answered by argument. They answer it by measurement: on every platform, two builds of

@@ -54,7 +54,8 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     fi
     if [ "${job#object }" != "$job" ]; then
         find Benchmarks/.build -name "${job#object }.o" | grep -iv debug | while read -r object; do
-            $objdump -d -r --no-show-raw-insn $syntax "$object" 2> /dev/null | tr -d '\r'
+            echo "$object: $(wc -c < "$object") bytes"
+            $objdump -d -r --no-show-raw-insn $syntax "$object" 2>&1 | tr -d '\r'
         done
         continue
     fi
