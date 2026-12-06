@@ -224,27 +224,21 @@ private func writeRootSingle(
     return hdr
 }
 
-#if MW2
-#if MW2T8
-private let numberRunThreshold = 8
-#else
-private let numberRunThreshold = 4
-#endif
-
+#if MW4
 @inline(__always)
-private func writeNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ runLen: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    // A run of numbers in an array is written here, in a loop of its own with the code that
+private func writeNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    // The numbers an array starts with are written here, in a loop of its own with the code that
     // writes a floating-point number inside it, where yyjson calls that code once for each
-    // number from its main loop. `runLen` is the number of values left in the array, or 1 to
-    // write one number only; the caller has made room for the first, and the run ends early
-    // where the buffer has no room for another. Returns the last value written and how many
-    // values are left counting it.
+    // number from its main loop. `first` is the first of `len` values, a number that the caller
+    // has made room for. The loop ends after the last of them, before a value that is not a
+    // number, or where the buffer has no room for another number, and returns the last value
+    // written and how many of the `len` are left counting it.
     let tabs = flg & wfPrettyTabs != 0
     let spaces = tabs ? 1 : (flg & wfPrettyTwoSpaces != 0 ? 2 : 4)
     let extLen = fpBufLen &+ (pretty ? indent &* 4 : 0)
     var cur = start
     var val = first
-    var left = runLen
+    var left = len
     while true {
         if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
         guard let next = writeNum(inline: true, t, cur, val, flg) else { return (nil, val, left) }
@@ -267,23 +261,30 @@ private func writeNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ start: Byt
 }
 
 @inline(never)
-private func writeNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ runLen: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: false, t, cur, ctx, val, runLen, flg, 0)
+private func writeNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: false, mutable: false, t, cur, ctx, val, len, flg, 0)
 }
 
 @inline(never)
-private func writeNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ runLen: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: false, t, cur, ctx, val, runLen, flg, indent)
+private func writeNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: true, mutable: false, t, cur, ctx, val, len, flg, indent)
 }
 
 @inline(never)
-private func mutWriteNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ runLen: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: true, t, cur, ctx, val, runLen, flg, 0)
+private func mutWriteNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: false, mutable: true, t, cur, ctx, val, len, flg, 0)
 }
 
 @inline(never)
-private func mutWriteNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ runLen: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: true, t, cur, ctx, val, runLen, flg, indent)
+private func mutWriteNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: true, mutable: true, t, cur, ctx, val, len, flg, indent)
+}
+
+@inline(__always)
+private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    pretty
+        ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeNumbersPretty(t, cur, ctx, val, len, flg, indent))
+        : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, len, flg) : writeNumbersMinify(t, cur, ctx, val, len, flg))
 }
 #endif
 
@@ -356,6 +357,31 @@ private func writeRootContainer(
     } else {
         val += 1
     }
+    #if MW4
+    #if MW4T4
+    let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 4 : Int.max
+    #else
+    let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 2 : Int.max
+    #endif
+    if !ctnObj && ctnLen >= numberRunThreshold && val.typeBits == typeNum {
+        let runExt = fpBufLen &+ (pretty ? level &* 4 : 0)
+        if _slowPath(UInt(bitPattern: runExt) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
+            let grown = writeGrow(alc, hdr, cur, end, ctx, runExt, ctxSize)
+            guard let newHdr = grown.hdr else { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
+            hdr = newHdr
+            cur = grown.cur
+            end = grown.end
+            ctx = grown.ctx
+        }
+        let run = writeLeadingNumbers(pretty: pretty, mutable: mutable, t, cur, ctx, val, ctnLen &- 1, flg, level)
+        guard let next = run.cur else {
+            return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+        }
+        cur = next
+        val = mutable ? mutNext(run.val) : run.val + 1
+        ctnLen = run.left
+    }
+    #endif
 
     values: while true {
         valType = val.typeBits
@@ -410,36 +436,17 @@ private func writeRootContainer(
                     end = grown.end
                     ctx = grown.ctx
                 }
-                #if MW2
-                let inRun = _slowPath(!ctnObj && ctnLen >= numberRunThreshold)
-                #else
-                let inRun = false
-                #endif
-                if inRun {
-                    #if MW2
-                    let run = pretty
-                        ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, ctnLen, flg, indent) : writeNumbersPretty(t, cur, ctx, val, ctnLen, flg, indent))
-                        : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, ctnLen, flg) : writeNumbersMinify(t, cur, ctx, val, ctnLen, flg))
-                    guard let next = run.cur else {
-                        return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
-                    }
-                    cur = next
-                    val = run.val
-                    ctnLen = run.left
-                    #endif
+                if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                guard let next = writeNum(t, cur, val, flg) else {
+                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                }
+                cur = next
+                if pretty {
+                    store16(cur, pat16(0x2C, 0x0A))
+                    cur += 2
                 } else {
-                    if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                    guard let next = writeNum(t, cur, val, flg) else {
-                        return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
-                    }
-                    cur = next
-                    if pretty {
-                        store16(cur, pat16(0x2C, 0x0A))
-                        cur += 2
-                    } else {
-                        cur.pointee = 0x2C
-                        cur += 1
-                    }
+                    cur.pointee = 0x2C
+                    cur += 1
                 }
                 break scalar
             }
@@ -490,6 +497,27 @@ private func writeRootContainer(
                     } else {
                         val += 1
                     }
+                    #if MW4
+                    if _slowPath(!ctnObj && ctnLen >= numberRunThreshold) && val.typeBits == typeNum {
+                        let runExt = fpBufLen &+ (pretty ? level &* 4 : 0)
+                        if _slowPath(UInt(bitPattern: runExt) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
+                            let grown = writeGrow(alc, hdr, cur, end, ctx, runExt, ctxSize)
+                            guard let newHdr = grown.hdr else { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
+                            hdr = newHdr
+                            cur = grown.cur
+                            end = grown.end
+                            ctx = grown.ctx
+                        }
+                        let run = writeLeadingNumbers(pretty: pretty, mutable: mutable, t, cur, ctx, val, ctnLen, flg, level)
+                        guard let next = run.cur else {
+                            return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                        }
+                        cur = next
+                        val = run.val
+                        ctnLen = run.left
+                        break scalar
+                    }
+                    #endif
                     continue values
                 }
             }
