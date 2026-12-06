@@ -16,7 +16,7 @@ on:
         description: Number of times to run each group
         default: "1"
       profile:
-        description: Jobs for Benchmarks/Scratch/tools/ci-prof.sh separated by ";" (Linux and macOS, replaces the benchmark run)
+        description: Jobs for Benchmarks/Scratch/tools/ci-prof.sh separated by ";" (Linux and macOS, on Windows only "fuse" jobs; replaces the benchmark run)
         default: ""
       build_flags:
         description: Extra arguments for swift build
@@ -160,7 +160,7 @@ jobs:
             done
           done 2>&1 | tee results/hand-build.txt
       - name: Profile
-        if: needs.plan.outputs.profile != '' && needs.plan.outputs.hand_build == '' && runner.os != 'Windows'
+        if: needs.plan.outputs.profile != '' && needs.plan.outputs.hand_build == ''
         run: |
           if [ "$RUNNER_OS" = Linux ]; then apt-get install -y -qq python3 valgrind; fi
           sh Benchmarks/Scratch/tools/ci-prof.sh 2>&1 | tee results/profile.txt

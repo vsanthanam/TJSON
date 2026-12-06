@@ -13,31 +13,48 @@
 # A job "jcc <name> ..." runs nothing: it lists, for the functions whose symbol contains one of
 # the names, the conditional jumps that cross or end on a 32-byte boundary, which Intel's
 # microcode for the Skylake jump erratum keeps out of the uop cache.
+# A job "fuse <name> ..." runs nothing either, and is the one job that also works on Windows: for
+# the functions whose symbol contains one of the names it counts, from the object files of TJSON
+# and yyjson, the compares of memory with an immediate that sit before a conditional jump, and how
+# many of them carry a displacement, which stops an AMD processor from fusing the two.
 set -eu
 cd "$(dirname "$0")/../../.."
 top="${PROF_TOP:-25}"
 tmp="$(mktemp -d)"
 bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
 syntax=""
-if [ "$(uname -m)" = x86_64 ]; then syntax="--x86-asm-syntax=intel"; fi
-if [ "$(uname -s)" = Darwin ]; then
-    preload=DYLD_INSERT_LIBRARIES
-    clang -O2 -dynamiclib -o "$tmp/libprof.so" Benchmarks/Scratch/linuxprof/prof.c
-    dsymutil "$bin/tjson-bench" 2> /dev/null || true
-    objdump="xcrun llvm-objdump"
+case "$(uname -m)" in x86_64|amd64|AMD64) syntax="--x86-asm-syntax=intel" ;; esac
+python=python3
+case "$(uname -s)" in
+    Darwin) preload=DYLD_INSERT_LIBRARIES; objdump="xcrun llvm-objdump" ;;
+    Linux) preload=LD_PRELOAD; objdump=llvm-objdump ;;
+    *) preload=""; objdump=llvm-objdump; command -v python3 > /dev/null 2>&1 || python=python ;;
+esac
+sampler() {
+    [ ! -f "$tmp/bench.s" ] || return 0
+    if [ "$(uname -s)" = Darwin ]; then
+        clang -O2 -dynamiclib -o "$tmp/libprof.so" Benchmarks/Scratch/linuxprof/prof.c
+        dsymutil "$bin/tjson-bench" 2> /dev/null || true
+    else
+        clang -O2 -shared -fPIC -o "$tmp/libprof.so" Benchmarks/Scratch/linuxprof/prof.c -ldl
+    fi
     $objdump -d -l --no-show-raw-insn $syntax "$bin/tjson-bench" > "$tmp/bench.s" 2> /dev/null
-else
-    preload=LD_PRELOAD
-    clang -O2 -shared -fPIC -o "$tmp/libprof.so" Benchmarks/Scratch/linuxprof/prof.c -ldl
-    objdump=llvm-objdump
-    $objdump -d -l --no-show-raw-insn $syntax "$bin/tjson-bench" > "$tmp/bench.s" 2> /dev/null
-fi
+}
 echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     [ -n "$job" ] || continue
     echo "==== $job"
     if [ "${job#jcc }" != "$job" ]; then
         if [ ! -f "$tmp/raw.s" ]; then $objdump -d $syntax "$bin/tjson-bench" > "$tmp/raw.s" 2> /dev/null; fi
-        python3 Benchmarks/Scratch/linuxprof/jcc.py "$tmp/raw.s" ${job#jcc }
+        $python Benchmarks/Scratch/linuxprof/jcc.py "$tmp/raw.s" ${job#jcc }
+        continue
+    fi
+    if [ "${job#fuse }" != "$job" ]; then
+        if [ ! -f "$tmp/objects.s" ]; then
+            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON)(-t)?\.build/' | grep -iv debug | while read -r object; do
+                $objdump -d --no-show-raw-insn $syntax "$object" 2> /dev/null
+            done > "$tmp/objects.s"
+        fi
+        $python Benchmarks/Scratch/linuxprof/fuse.py "$tmp/objects.s" ${job#fuse }
         continue
     fi
     count=""
@@ -55,9 +72,10 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     fi
     if [ -n "$count" ]; then
         valgrind --tool=callgrind --dump-instr=yes --callgrind-out-file="$tmp/cg.out" "$bin/tjson-bench" "$data" "$2" "$3" 2> /dev/null
-        python3 Benchmarks/Scratch/linuxprof/instr.py "$tmp/cg.out" "$bin/tjson-bench" $syntax
+        $python Benchmarks/Scratch/linuxprof/instr.py "$tmp/cg.out" "$bin/tjson-bench" $syntax
     else
+        sampler
         env PROF_OUT="$tmp/prof.out" "$preload=$tmp/libprof.so" "$bin/tjson-bench" "$data" "$2" "$3"
-        python3 Benchmarks/Scratch/linuxprof/hot.py "$tmp/prof.out" "$tmp/bench.s" "$top" 2
+        $python Benchmarks/Scratch/linuxprof/hot.py "$tmp/prof.out" "$tmp/bench.s" "$top" 2
     fi
 done
