@@ -108,11 +108,25 @@ struct PointerPatchTests {
         let count = 200
         let text = "{" + (0 ..< count).map { #""k\#($0)":\#(value($0))"# }.joined(separator: ",") + "}"
         let document = MutableJSONDocument(copying: try JSONDocument(reading: text))
+        let root = try #require(document.root)
         for i in 0 ..< count {
             #expect(try document.resolve(pointer: "/k\(i)").jsonString() == value(i))
+            #expect(try root["k\(i)"]?.jsonString() == value(i))
         }
         #expect(document.value(atPointer: "/k\(count)") == nil)
         #expect(document.value(atPointer: "/k") == nil)
+        #expect(root["k\(count)"] == nil)
+        #expect(root["k"] == nil)
+
+        let original = try JSONDocument(reading: text)
+        let patch = #"{"k7":null,"k190":{"id":"patched"},"added":[1,2]}"#
+        let merged = try #require(document.applyingMergePatch(.value(try JSONDocument(reading: patch).root)).immutableCopy())
+        let expected = try #require(original.applyingMergePatch(try JSONDocument(reading: patch).root).immutableCopy())
+        #expect(merged.root == expected.root)
+        #expect(merged.root["k7"] == nil)
+        #expect(merged.root["added"]?.count == 2)
+        let same = try #require(document.applyingMergePatch(.value(original.root)).immutableCopy())
+        #expect(same.root == original.root)
 
         #expect(try document.remove(atPointer: "/k1").jsonString() == value(1))
         #expect(try document.remove(atPointer: "/k120").jsonString() == value(120))
@@ -121,6 +135,7 @@ struct PointerPatchTests {
         try document.set(false, atPointer: "/k0")
         for i in 0 ..< count {
             let found = document.value(atPointer: "/k\(i)")
+            #expect(root["k\(i)"] == found)
             switch i {
             case 0: #expect(try found?.jsonString() == "false")
             case 1, 120: #expect(found == nil)

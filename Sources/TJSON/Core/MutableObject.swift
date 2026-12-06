@@ -50,7 +50,7 @@ func mutObjGetn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) 
         // A key's value and the next key usually sit right after it in memory, so their addresses
         // are guessed and only checked against the links, which takes the two dependent loads per
         // key out of the walk. A few misses are expected where the document's value pool starts a
-        // new chunk; after more than that the walk follows the links as yyjson does.
+        // new chunk; after more than that the walk goes on in `mutObjGetnFollowing`.
         var misses = 0
         while len > 0 {
             len &-= 1
@@ -63,22 +63,18 @@ func mutObjGetn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) 
                 if misses == 16 { break }
             }
         }
-        #if MG1
         if len > 0 { return mutObjGetnFollowing(cur, len, key, keyLen) }
-        #else
-        while len > 0 {
-            len &-= 1
-            if cur.equalsStrn(key, keyLen) { return cur.next }
-            cur = cur.next.next
-        }
-        #endif
     }
     return nil
 }
 
-#if MG1
 @usableFromInline @inline(never)
 func mutObjGetnFollowing(_ first: MutValPtr, _ count: Int, _ key: UnsafePointer<UInt8>, _ keyLen: Int) -> MutValPtr? {
+    // The rest of a walk whose keys are not two values apart, as in an object of objects. A long
+    // one is first tried with the distance between its next two keys as the guess for all the
+    // others, which is right for an object of equally shaped values and lets the loads overlap.
+    // After that only a key's value is guessed to sit right after it, which leaves one dependent
+    // load per key, and after a wrong guess there the walk follows the links as yyjson does.
     var cur = first
     var len = count
     if len >= 64 {
@@ -114,7 +110,6 @@ func mutObjGetnFollowing(_ first: MutValPtr, _ count: Int, _ key: UnsafePointer<
     }
     return nil
 }
-#endif
 
 @inlinable @inline(__always)
 @discardableResult
