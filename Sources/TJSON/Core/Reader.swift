@@ -288,11 +288,13 @@ private func readRoot(
                 ctnLen &+= 1
                 if _fastPath(readNum(t, &cur, &pre, flg, val, &msg)) {
                     // The separator test of the next state, repeated where the value was read
-                    // (here and after a string value in an object). With it the step from one
-                    // value to the next is one taken jump, as in yyjson's machine code; through
-                    // the next state the compiler laid out two or three, and the reader fell
-                    // behind C on processors where a taken jump costs a cycle.
-                    #if TJSON_NO_P1
+                    // (here in the minified reader, and after a string value in an object in
+                    // both). With it the step from one value to the next is one taken jump, as
+                    // in yyjson's machine code; through the next state the compiler laid out two
+                    // or three, and the reader fell behind C on processors where a taken jump
+                    // costs a cycle. The same test after a number in the indented reader
+                    // gained on arrays written one number to a line and lost more on arrays
+                    // written on one line, where it added two taken jumps to every number.
                     if !pretty {
                         if cur.pointee == 0x2C {
                             cur += 1
@@ -300,21 +302,6 @@ private func readRoot(
                             continue
                         }
                     }
-                    #else
-                    if pretty {
-                        if load16(cur) == pat16(0x2C, 0x0A) {
-                            cur += 2
-                            st = .arrValBegin
-                            continue
-                        }
-                    } else {
-                        if cur.pointee == 0x2C {
-                            cur += 1
-                            st = .arrValBegin
-                            continue
-                        }
-                    }
-                    #endif
                     st = .arrValEnd
                     continue
                 }
