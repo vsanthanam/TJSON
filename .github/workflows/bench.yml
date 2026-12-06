@@ -27,6 +27,9 @@ on:
       environment:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses, TJSON_BENCH_SOURCE=c or swift makes both sides of mut-mut-copy read that side's document)
         default: ""
+      variants:
+        description: Sets of extra swift build arguments separated by ";", each built in its own directory and benchmarked on the same machine after the default build
+        default: ""
       hand_build:
         description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or pad-swift, pad-c, swap-base and table-base joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build)
         default: ""
@@ -51,6 +54,7 @@ jobs:
       synthetic: ${{ steps.plan.outputs.synthetic }}
       environment: ${{ steps.plan.outputs.environment }}
       hand_build: ${{ steps.plan.outputs.hand_build }}
+      variants: ${{ steps.plan.outputs.variants }}
     steps:
       - uses: actions/checkout@v4
       - id: plan
@@ -64,6 +68,7 @@ jobs:
           INPUT_SYNTHETIC: ${{ inputs.synthetic }}
           INPUT_ENVIRONMENT: ${{ inputs.environment }}
           INPUT_HAND_BUILD: ${{ inputs.hand_build }}
+          INPUT_VARIANTS: ${{ inputs.variants }}
         run: |
           json="$(printf '%s\n' $INPUT_RUNNERS | sed 's/.*/"&"/' | paste -sd, -)"
           {
@@ -76,6 +81,7 @@ jobs:
             echo "synthetic=$INPUT_SYNTHETIC"
             echo "environment=$INPUT_ENVIRONMENT"
             echo "hand_build=$INPUT_HAND_BUILD"
+            echo "variants=$INPUT_VARIANTS"
           } >> "$GITHUB_OUTPUT"
 
   bench:
@@ -98,6 +104,7 @@ jobs:
       BENCH_BUILD_FLAGS: ${{ needs.plan.outputs.build_flags }}
       BENCH_ENVIRONMENT: ${{ needs.plan.outputs.environment }}
       HAND_BUILD: ${{ needs.plan.outputs.hand_build }}
+      BENCH_VARIANTS: ${{ needs.plan.outputs.variants }}
     steps:
       - uses: actions/checkout@v4
       - uses: compnerd/gha-setup-swift@main
@@ -167,17 +174,30 @@ jobs:
       - name: Benchmark
         if: needs.plan.outputs.profile == '' && needs.plan.outputs.hand_build == ''
         run: |
-          bin="$(swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS --show-bin-path)"
-          for round in $(seq "$BENCH_REPEAT"); do
-            echo "== round $round"
-            if [ -z "$BENCH_FILTERS" ]; then
-              env $BENCH_ENVIRONMENT "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
-            else
-              for filter in $BENCH_FILTERS; do
-                env $BENCH_ENVIRONMENT "$bin/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
-              done
-            fi
-          done 2>&1 | tee results/bench.txt
+          rounds() {
+            for round in $(seq "$BENCH_REPEAT"); do
+              echo "== round $round"
+              if [ -z "$BENCH_FILTERS" ]; then
+                env $BENCH_ENVIRONMENT "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS"
+              else
+                for filter in $BENCH_FILTERS; do
+                  env $BENCH_ENVIRONMENT "$1/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" "$filter"
+                done
+              fi
+            done
+          }
+          {
+            if [ -n "$BENCH_VARIANTS" ]; then echo "==== variant default"; fi
+            rounds "$(swift build -c release --package-path Benchmarks $BENCH_BUILD_FLAGS --show-bin-path)"
+            number=0
+            echo "$BENCH_VARIANTS" | tr ';' '\n' | while read -r flags; do
+              [ -n "$flags" ] || continue
+              number=$((number + 1))
+              echo "==== variant $flags"
+              swift build -c release --package-path Benchmarks --scratch-path "$RUNNER_TEMP/variant-$number" $flags > /dev/null
+              rounds "$(swift build -c release --package-path Benchmarks --scratch-path "$RUNNER_TEMP/variant-$number" $flags --show-bin-path)"
+            done
+          } 2>&1 | tee results/bench.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
