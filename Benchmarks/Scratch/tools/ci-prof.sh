@@ -51,7 +51,7 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     fi
     if [ "${job#fuse }" != "$job" ] || [ "${job#dump }" != "$job" ]; then
         if [ ! -f "$tmp/objects.s" ]; then
-            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-t)?\.build/' | grep -iv debug | while read -r object; do
+            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug | while read -r object; do
                 $objdump -d --no-show-raw-insn $syntax "$object" 2> /dev/null
             done > "$tmp/objects.s"
         fi
