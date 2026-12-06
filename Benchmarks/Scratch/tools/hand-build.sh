@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN] [baseN] [defineNAME]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [shiftN] [baseN] [defineNAME]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -25,6 +25,10 @@
 # that many bytes after a 64-byte boundary, and the code after each of them resumes on a 64-byte
 # boundary, so every other function keeps its place relative to the cache lines whatever the
 # number is. Used to test whether a row depends on where one function sits: compare the four.
+# With benchphase0 to benchphase48 the same is done to the functions of the benchmark whose mangled
+# name starts with one of the prefixes in BENCH_PHASE_FUNCTIONS, and the benchmark goes through
+# assembly like TJSON. The closures of the build and obj-iter groups hold the loops those rows
+# time, so this is the test for one of those rows.
 # With shift16, shift32 or shift48, that many bytes of padding precede the code of TJSON, so that
 # together with the plain build every function of TJSON is seen at each of the four offsets a
 # function can have within a 64-byte cache line, with the same instructions and the same distances
@@ -46,6 +50,7 @@ pad_c=""
 swap_base=""
 table_base=""
 phase=""
+bench_phase=""
 shift_by=""
 base_by=""
 defines=""
@@ -55,6 +60,7 @@ for arg in "$@"; do
         pad-c) pad_c=1 ;;
         swap-base) swap_base=1 ;;
         table-base) table_base=1 ;;
+        benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
         base*) base_by="${arg#base}" ;;
@@ -108,9 +114,9 @@ if [ -n "$table_base" ]; then
     rm -f "$out"/asm/*.bak
     echo "table-base: rewrote $(rewritten) instructions"
 fi
-if [ -n "$phase" ]; then
-    for file in "$out"/asm/*.s; do
-        awk -v skip="$phase" -v names="${PHASE_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON11writeF64Raw}" '
+move_functions() {
+    for file in "$1"/*.s; do
+        awk -v skip="$2" -v names="$3" '
             BEGIN { count = split(names, prefix, " ") }
             /^[^ \t.#][^ \t]*:/ {
                 for (k = 1; k <= count; k++) if (index($0, prefix[k]) == 1) {
@@ -125,6 +131,9 @@ if [ -n "$phase" ]; then
         ' "$file" > "$file.phased"
         mv "$file.phased" "$file"
     done
+}
+if [ -n "$phase" ]; then
+    move_functions "$out/asm" "$phase" "${PHASE_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON11writeF64Raw}"
 fi
 if [ -n "$shift_by" ]; then
     first="$out/asm/$(basename "$(head -1 "$out/tjson.files")" .swift).s"
@@ -153,9 +162,18 @@ assemble "$out/yyjson_control" "$pad_c"
 printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSON/include" > "$out/maps/CYYJSON/module.modulemap"
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
 find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
-file_map "$out/bench.files" object "$out/bench" o > "$out/bench.map"
-swiftc $common -swift-version 5 -module-name tjson_bench -I "$out" -I "$out/maps/CYYJSON" -I "$out/maps/CYYJSONControl" \
-    @"$out/bench.files" -c -output-file-map "$out/bench.map"
+bench_flags="$common -swift-version 5 -module-name tjson_bench -I $out -I $out/maps/CYYJSON -I $out/maps/CYYJSONControl"
+if [ -n "$bench_phase" ]; then
+    file_map "$out/bench.files" assembly "$out/bench" s > "$out/bench.map"
+    swiftc $bench_flags @"$out/bench.files" -emit-assembly -output-file-map "$out/bench.map"
+    move_functions "$out/bench" "$bench_phase" "$BENCH_PHASE_FUNCTIONS"
+    while read -r file; do
+        assemble "$out/bench/$(basename "$file" .swift)" ""
+    done < "$out/bench.files"
+else
+    file_map "$out/bench.files" object "$out/bench" o > "$out/bench.map"
+    swiftc $bench_flags @"$out/bench.files" -c -output-file-map "$out/bench.map"
+fi
 objects=""
 while read -r file; do
     objects="$objects $out/bench/$(basename "$file" .swift).o"
