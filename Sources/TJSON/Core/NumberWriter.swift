@@ -613,6 +613,46 @@ func writeF64Raw(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32) -> B
     writeF64RawInline(t, buf, raw, flg)
 }
 
+#if CV1
+@inline(never)
+func writeF64RawCarrying(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32, _ val: ValPtr) -> (cur: BytePtr?, val: ValPtr) {
+    (writeF64RawInline(t, buf, raw, flg), val)
+}
+
+@_transparent
+func writeNumCarrying(_ t: Tables, _ cur: BytePtr, _ val: inout ValPtr, _ flg: UInt32) -> BytePtr? {
+    let tag = val.pointee.tag
+    if tag & UInt64(subtypeReal) == 0 {
+        let pos = val.pointee.uni
+        let neg = ~pos &+ 1
+        let sign = (tag >> UInt64(subtypeSInt.trailingZeroBitCount)) & (pos >> 63)
+        cur.pointee = 0x2D
+        return writeU64(t.digit, sign != 0 ? neg : pos, cur + Int(truncatingIfNeeded: sign))
+    } else {
+        let raw = val.pointee.uni
+        let valFmt = UInt32(truncatingIfNeeded: tag >> 32)
+        let allFmt = flg
+        let fmt = valFmt | allFmt
+        if _fastPath((fmt >> (32 - writeFPFlagBits)) == 0) {
+            let written = writeF64RawCarrying(t, cur, raw, flg, val)
+            val = written.val
+            return written.cur
+        } else if (fmt >> (32 - writeFPPrecBits)) != 0 {
+            let valPrec = valFmt >> (32 - writeFPPrecBits)
+            let allPrec = allFmt >> (32 - writeFPPrecBits)
+            let prec = valPrec != 0 ? valPrec : allPrec
+            return writeF64RawFixed(t, cur, raw, flg, prec)
+        } else {
+            if fmt & wfFPToFloat != 0 {
+                return writeF32Raw(t, cur, raw, flg)
+            } else {
+                return writeF64Raw(t, cur, raw, flg)
+            }
+        }
+    }
+}
+#endif
+
 @_transparent
 func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32) -> BytePtr? {
     var buf = buf

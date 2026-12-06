@@ -333,8 +333,12 @@ private func ptrMutObjGet(
     pre = nil
     if _slowPath(num == 0) { return nil }
     var preKey = obj.child.unsafelyUnwrapped
-    #if PS1
     if num >= 64 {
+        // Long objects are often regular, with every key the same distance after the previous one.
+        // This takes the distance between the first two keys as a guess for all the others and
+        // only checks each guess against the links, so that no load waits for the previous key's
+        // and the walk is no longer bound by how fast one cache line after another arrives. The
+        // first wrong guess falls back to the loops below.
         let first = preKey.next.next
         if ptrTokenEq(first.len, first.str, token, len, esc) {
             pre = preKey
@@ -359,7 +363,6 @@ private func ptrMutObjGet(
             preKey = key
         }
     }
-    #endif
     // Same idea as `ptrMutWalk`: a key's value usually sits right after it, so the value's address
     // is guessed and checked instead of followed, which halves the dependent loads per key.
     while num > 0 {

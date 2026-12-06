@@ -93,6 +93,47 @@ struct PointerPatchTests {
         #expect(tags == 0)
     }
 
+    static func longObjectValue(_ shape: Int, _ i: Int) -> String {
+        switch shape {
+        case 0: "\(i)"
+        case 1: #"{"id":\#(i),"tags":["a","b"]}"#
+        case 2: i % 7 == 3 ? "[" + Array(repeating: "0", count: i % 5).joined(separator: ",") + "]" : "\(i)"
+        default: i < 9 ? "\(i)" : #"{"id":\#(i)}"#
+        }
+    }
+
+    @Test(arguments: 0 ..< 4)
+    func longObjects(shape: Int) throws {
+        let value = { Self.longObjectValue(shape, $0) }
+        let count = 200
+        let text = "{" + (0 ..< count).map { #""k\#($0)":\#(value($0))"# }.joined(separator: ",") + "}"
+        let document = MutableJSONDocument(copying: try JSONDocument(reading: text))
+        for i in 0 ..< count {
+            #expect(try document.resolve(pointer: "/k\(i)").jsonString() == value(i))
+        }
+        #expect(document.value(atPointer: "/k\(count)") == nil)
+        #expect(document.value(atPointer: "/k") == nil)
+
+        #expect(try document.remove(atPointer: "/k1").jsonString() == value(1))
+        #expect(try document.remove(atPointer: "/k120").jsonString() == value(120))
+        #expect(try document.replace(atPointer: "/k150", with: "new").jsonString() == value(150))
+        try document.add(true, atPointer: "/extra")
+        try document.set(false, atPointer: "/k0")
+        for i in 0 ..< count {
+            let found = document.value(atPointer: "/k\(i)")
+            switch i {
+            case 0: #expect(try found?.jsonString() == "false")
+            case 1, 120: #expect(found == nil)
+            case 150: #expect(found?.string == "new")
+            default: #expect(try found?.jsonString() == value(i))
+            }
+        }
+        #expect(document.value(atPointer: "/extra")?.bool == true)
+        #expect(try document.remove(atPointer: "/k\(count - 1)").jsonString() == value(count - 1))
+        #expect(document.value(atPointer: "/k\(count - 1)") == nil)
+        #expect(document.value(atPointer: "/extra")?.bool == true)
+    }
+
     @Test
     func mutation() throws {
         let document = MutableJSONDocument(["a": [1, 2, 3], "b": ["c": true]])
