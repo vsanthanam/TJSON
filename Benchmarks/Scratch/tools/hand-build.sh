@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -25,6 +25,12 @@
 # that many bytes after a 64-byte boundary, and the code after each of them resumes on a 64-byte
 # boundary, so every other function keeps its place relative to the cache lines whatever the
 # number is. Used to test whether a row depends on where one function sits: compare the four.
+# With shift16, shift32 or shift48, that many bytes of padding precede the code of TJSON, so that
+# together with the plain build every function of TJSON is seen at each of the four offsets a
+# function can have within a 64-byte cache line, with the same instructions and the same distances
+# between them. yyjson and the benchmark stay where the plain build has them. Used to separate the
+# rows that are slow in every placement from the rows that are slow in the one placement the
+# linker happened to choose.
 set -eu
 out="$1"
 shift
@@ -33,6 +39,7 @@ pad_c=""
 swap_base=""
 table_base=""
 phase=""
+shift_by=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
@@ -40,6 +47,7 @@ for arg in "$@"; do
         swap-base) swap_base=1 ;;
         table-base) table_base=1 ;;
         phase*) phase="${arg#phase}" ;;
+        shift*) shift_by="${arg#shift}" ;;
     esac
 done
 cd "$(dirname "$0")/../../.."
@@ -106,6 +114,11 @@ if [ -n "$phase" ]; then
         ' "$file" > "$file.phased"
         mv "$file.phased" "$file"
     done
+fi
+if [ -n "$shift_by" ]; then
+    first="$out/asm/$(basename "$(head -1 "$out/tjson.files")" .swift).s"
+    { printf '\t.text\n\t.skip\t%s, 0x90\n' "$shift_by"; cat "$first"; } > "$first.shifted"
+    mv "$first.shifted" "$first"
 fi
 objects=""
 while read -r file; do
