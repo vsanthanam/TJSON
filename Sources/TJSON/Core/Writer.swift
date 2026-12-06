@@ -485,25 +485,22 @@ private func writeRootContainer(
                     ctx = grown.ctx
                 }
                 if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                #if arch(x86_64) && os(Linux)
-                // On x86-64 Linux the mutable minifying writer hands the value pointer to the
-                // float writer and takes it back from it. Around a plain call the compiler
-                // keeps that pointer on the stack, every number waits for it to be loaded
-                // again, and an array of two numbers, too short for `writeNumbers`, read 97%
-                // of yyjson on Zen 5. It changes how this loop is laid out, which cost
-                // documents of strings 15% on an Intel Mac, so it is not done there; in all
-                // four writers it measured worse on AArch64 and on Windows.
-                #if EV1
+                #if arch(x86_64) && (os(Linux) || canImport(Darwin))
+                // On x86-64 Linux and macOS the escaping minifying writer hands the value
+                // pointer to the float writer and takes it back from it, and on Linux the
+                // mutable minifying writer does too. Around a plain call the compiler keeps
+                // that pointer on the stack, every number waits for it to be loaded again, and
+                // an array of two numbers, too short for `writeNumbers`, read 97 to 99% of
+                // yyjson on Zen 5 and on an Intel Mac. It changes how this loop is laid out,
+                // which cost the mutable writer 15% on documents of strings on an Intel Mac,
+                // so that one does it on Linux only; in all four writers it measured worse on
+                // AArch64 and on Windows.
+                #if os(Linux)
                 let carries = !pretty && (mutable || escapes)
                 #else
-                let carries = !pretty && mutable
+                let carries = !pretty && !mutable && escapes
                 #endif
                 let written = carries ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
-                guard let next = written else {
-                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
-                }
-                #elseif EV1 && arch(x86_64) && canImport(Darwin)
-                let written = !pretty && !mutable && escapes ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
                 guard let next = written else {
                     return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
                 }
