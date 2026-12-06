@@ -233,6 +233,10 @@ guard args.count >= 2 else {
     print("The control-* groups run only when the prefix selects them. They race yyjson against a")
     print("second copy of yyjson compiled from the same source, which shows how far two builds of")
     print("identical code drift apart on this machine.")
+    print("Documents that the timed code walks are allocated on a page boundary on both sides, so that")
+    print("neither side's document sits better in the cache than the other's. TJSON_BENCH_PLACE=4096+16")
+    print("moves both by 16 bytes, TJSON_BENCH_PLACE=malloc leaves the placement to malloc, and")
+    print("TJSON_BENCH_ADDR=1 prints where the documents of the merge groups are.")
     exit(2)
 }
 let dir = args[1]

@@ -361,7 +361,7 @@ private func writeRootContainer(
                         cur += 1
                     }
                     #if MW1
-                    if ctnLen == 1 { break }
+                    if ctnObj || ctnLen == 1 { break }
                     let following = mutable ? mutNext(val) : val + 1
                     if following.typeBits != typeNum { break }
                     val = following

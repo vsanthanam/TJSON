@@ -3,10 +3,11 @@ import Foundation
 import TJSON
 
 private let placement: (align: Int, shift: Int)? = {
-    guard let text = ProcessInfo.processInfo.environment["TJSON_BENCH_PLACE"] else { return nil }
+    let text = ProcessInfo.processInfo.environment["TJSON_BENCH_PLACE"] ?? "4096"
+    if text == "malloc" { return nil }
     let parts = text.split(separator: "+")
     guard let first = parts.first, let align = Int(first), align >= 16, align & (align - 1) == 0 else {
-        fatalError("TJSON_BENCH_PLACE must be <power of two>[+<shift>], such as 4096+16")
+        fatalError("TJSON_BENCH_PLACE must be malloc or <power of two>[+<shift>], such as 4096+16")
     }
     return (align, parts.count > 1 ? Int(parts[1]) ?? 0 : 0)
 }()

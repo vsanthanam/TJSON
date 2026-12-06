@@ -28,7 +28,7 @@ on:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses, TJSON_BENCH_SOURCE=c or swift makes both sides of mut-mut-copy read that side's document)
         default: ""
       placements:
-        description: Space-separated values of TJSON_BENCH_PLACE, each benchmarked in turn with the default build ("default" leaves it unset; 4096+16 puts every document the timed code walks 16 bytes after a page boundary on both sides)
+        description: Space-separated values of TJSON_BENCH_PLACE, each benchmarked in turn with the default build ("default" leaves it unset, which is 4096; 4096+16 puts every document the timed code walks 16 bytes after a page boundary on both sides; malloc leaves the placement to malloc)
         default: ""
       variants:
         description: Sets of extra swift build arguments separated by ";", each built in its own directory and benchmarked on the same machine after the default build

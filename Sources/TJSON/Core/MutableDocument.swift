@@ -156,6 +156,41 @@ func mutDocMutCopy(_ doc: MutDocPtr?, _ alc: JSONAllocator?) -> MutDocPtr? {
     return mDoc
 }
 
+#if MC1
+private let flatCopyThreshold = 2
+
+@inline(never)
+private func valMutCopyFlat(_ mDoc: MutDocPtr, _ iArr: ValPtr, _ mArr: MutValPtr, _ count: Int) -> Bool {
+    // yyjson links the elements of an array in one pass and copies them in a second, when its
+    // loop reaches them. An array without nested values (most arrays of numbers) needs nothing
+    // from the first pass that the second does not have at hand, so its elements are copied and
+    // linked together here.
+    var len = count
+    var iElem = iArr + 1
+    var mElem = mArr + 1
+    let mFirst = mElem
+    repeat {
+        let tag = iElem.pointee.tag
+        mElem.pointee.tag = tag
+        mElem.pointee.uni = iElem.pointee.uni
+        mElem.pointee.next = mElem + 1
+        if UInt8(truncatingIfNeeded: tag) & 0x03 == typeRaw {
+            guard let str = unsafeMutStrncpy(mDoc, iElem.str, Int(truncatingIfNeeded: tag >> tagBit)) else {
+                mElem.pointee.uni = 0
+                return false
+            }
+            mElem.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: str))
+        }
+        iElem += 1
+        mElem += 1
+        len &-= 1
+    } while len > 0
+    (mElem - 1).pointee.next = mFirst
+    mArr.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mElem - 1))
+    return true
+}
+#endif
+
 func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
     guard let mDoc, let iVals else { return nil }
     let iEnd = iVals.nextSibling
@@ -186,7 +221,18 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
         } else if type & (typeArr & typeObj) == typeArr & typeObj {
             if type == typeArr {
                 var len = Int(truncatingIfNeeded: tag >> tagBit)
-                if len > 0 {
+                #if MC1
+                let flat = _slowPath(len > flatCopyThreshold) && iVal.isFlatArray
+                #else
+                let flat = false
+                #endif
+                if _slowPath(flat) {
+                    #if MC1
+                    guard valMutCopyFlat(mDoc, iVal, mVal, len) else { return nil }
+                    iVal += len
+                    mVal += len
+                    #endif
+                } else if len > 0 {
                     var iiVal = iVal + 1
                     var mmVal = mVal + 1
                     while len > 1 {
