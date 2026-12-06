@@ -187,11 +187,15 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47590993247 on commit 6dfd601 (2026-12-06), all nine jobs passed. The seven
-jobs that run the unit tests each report `Test run with 81 tests in 7 suites passed`, and those
-seven and the sanitizer job each print nine `failures: 0` lines with the check counts of the
-table above (wasm32 and the sanitizer run with smaller counts). The sanitizer job printed no
-report. The commits after 6dfd601 touch only `bench.yml` and files under `Benchmarks/Scratch`.
+Latest result: run 47615262780 on commit fe02803 (2026-12-06, dispatched on the development
+branch), all nine jobs passed. The seven jobs that run the unit tests each report `Test run with
+81 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
+lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
+counts). The sanitizer job printed no report. The commits after fe02803 put one hint into the
+reader under a compile flag and took it out again, and otherwise touch only this file and
+`Benchmarks/Scratch`; the sources of the head commit are those of fe02803. The wasm32 job took
+an hour this time and 33 minutes the time before, with the same counts: it runs in an
+interpreter and its speed is the runner's.
 
 Things that were learned getting CI green:
 
@@ -652,15 +656,16 @@ Nothing is known to be broken. In order of value:
 
 1. **The two rows outside the control spread** (end of "Latest numbers" in section 5).
    `mut-write-minify` of `numbers.json` and `mesh.json` on Zen 5 under Linux has no explanation
-   and needs a Zen 5 machine with performance counters; the runners offer one in about one job
-   out of five. `write-pretty numbers.json` on AMD is four register moves per number in
+   and needs a Zen 5 machine with performance counters; the runners offered an EPYC 9V45 to two
+   jobs of eight or twelve in each of the last four runs and to none of fifty before that. `write-pretty numbers.json` on AMD is four register moves per number in
    `writeRootContainer`; removing them means computing the indentation separately for numbers,
    and any edit there has to be measured on the string and container rows of `write-pretty`
    too.
 2. **Indented arrays of numbers in the reader** take 113–118% of C's jumps (section 10, the
    table). The rows are at parity or above except `read-pretty numbers.json` on Zen 3 and Zen 4
-   under Linux at some placements. Three ways of writing the separator test were measured and
-   none was better on every processor.
+   under Linux at some placements. Two ways of writing the separator test were measured on the
+   runners and four more were scored by their jumps; none was better on every processor or on
+   every document.
 3. **Controls for the remaining groups.** The control groups cover reading, writing, the
    mutable writers, the two copies into a mutable document, the two merge patches, `build` and
    `obj-iter`. The pointer, patch and `obj-get` groups have none.
