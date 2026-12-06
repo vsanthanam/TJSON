@@ -693,6 +693,18 @@ answer for single rows, and every row under 100% was taken up again. What came o
   204–213% there and 182–458% on every machine; `mut-merge gsoc-2018.json` (98–99% on the Xeon
   6975P-C) reads 162–346%, `mut-merge update-center.json` (96–98% on Zen 3 and Zen 4)
   135–154%.
+- `Core/Pointer.swift`, `ptrMutObjGet`: `@_transparent`. It was marked `@inline(__always)` and
+  the compiler left it a function of its own all the same, which both lookups called with six
+  registers saved and restored for every token of a pointer (section 10, "`@inline(__always)`
+  is a request"). `mut-ptr-get canada.json` read 94–95% in the default build on all nine Xeon
+  6975P-C machines of two runs and 96.5–97.7% at the best of five placements on six of them,
+  and 94.7–94.8% on a Xeon 8573C and a Xeon 8370C; 94.6 million instructions against yyjson's
+  93.4 million and 9.49 million taken jumps against 8.44 million. `nm` on the benchmark shows no
+  such symbol now.
+- `Core/Pointer.swift`, `ptrMutWalk`: a walk of eight or more steps through a mutable array
+  whose elements are not single values takes the distance from the first element to the second
+  as a guess for the rest, as the object lookup does. The guess of `val + 1` that was there
+  fails at once for an array of arrays or of objects.
 
 Tried on the runners and not adopted: a small function for arrays of two or three numbers
 (`canada.json` 101% to 98.5% on Zen 4 and the Xeon 8573C although it took 43% fewer jumps);
@@ -846,7 +858,10 @@ them takes and the other does not. `writerboard.sh <data-dir> <work-dir> <tjson-
 `jumpboard.sh` does for the reader, for several builds side by side. `trace.py` (run inside
 gdb; `TRACE_AT` is an offset in the binary, `TRACE_SKIP` how many visits to let pass) writes
 the instructions executed from that point on, and `tomca.py <trace> <offset> [periods]` turns
-whole iterations of that trace into assembly for `llvm-mca`. `fnnorm.py <objdump output>
+whole iterations of that trace into assembly for `llvm-mca`. `pathcmp.py <trace> <start>
+<end>` takes the offsets where a function starts and ends and prints, for each stretch between
+two visits of it, the instructions executed and how many of them load from or store to the
+stack. `fnnorm.py <objdump output>
 <name part>` prints one function with its addresses replaced by offsets, to diff two builds
 of it. `jumpboard.sh <tjson-bench> <data-dir> <work-dir>` runs the
 `read` group under callgrind for the twelve documents as they are, minified and indented, and prints
@@ -946,6 +961,34 @@ those of the head commit:
   slower than without it on Zen 4 and the Xeon 8573C. The reader lesson below (count jumps)
   holds for code whose time is in its branches; a float conversion's time is in its multiply
   chain, and what matters around it is which values wait on a load.
+- **Count what lies between two calls of the float writer.** `canada.json` is arrays of two
+  numbers, which the main loops write (section 6). `linuxprof/trace.py` records the
+  instructions executed from one call of the float writer to the next and `linuxprof/pathcmp.py`
+  sums them up; from the first number of a pair to the second, and from the second to the
+  first of the next pair, TJSON against yyjson on x86-64 System V:
+
+  | Writer | first to second, instructions | stack loads and stores | second to next first |
+  | --- | --- | --- | --- |
+  | `write-minify` | 38 / 37 | 3+1 / 2+1 | 110 / 115 |
+  | `write-escape` | 42 / 37 | 5+2 / 2+1 | 110 / 115 |
+  | `write-pretty` | 106 / 98 | 4+2 / 7+1 | 318 / 350 |
+  | `mut-write-minify` | 43 / 37 | 4+2 / 3+0 | 121 / 138 |
+  | `mut-write-pretty` | 105 / 102 | 4+2 / 13+2 | 321 / 381 |
+
+  Over a whole pair TJSON executes as many instructions as yyjson or fewer in all five. The
+  rows of `canada.json` that are under 100% on some processor in every build are the three
+  whose first column is longer than C's by five instructions or more (`write-escape` on Zen 5
+  under Linux and on the Intel Mac, `write-pretty` on Zen 3 under Linux, `mut-write-minify` on
+  Zen 5 under Linux); the two where it is level read 100% and more everywhere. The difference
+  is register allocation: in `mut-write-minify` the value pointer and the buffer limit are
+  stored before the call and loaded after it, and three values are copied into callee-saved
+  registers and back, where yyjson's loop keeps all of them where they are.
+- **`@inline(__always)` is a request.** `ptrMutObjGet` carried the attribute and was a called
+  function all the same, with its own prologue, for every token of every mutable pointer
+  lookup; nothing in the build says so. `@_transparent` inlines it. To check the rest:
+  `nm tjson-bench | grep ' [tT] \$s5TJSON'` against the list of functions that carry the
+  attribute. Of 486 such functions the others with a symbol are merged thunks (`…Tm`),
+  `mutObjPut`, which is inlinable and public, and `ptrNewKey` on the path that adds a key.
 - **Jump tables**: a `switch` or an `if` chain over four or more constants becomes an indirect
   jump. In a loop that runs a few instructions per element that costs more than a chain of
   conditional branches on Zen 3 and Coffee Lake. Test bits instead.

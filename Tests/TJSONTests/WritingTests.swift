@@ -173,6 +173,28 @@ struct WritingTests {
     }
 
     @Test
+    func shortArraysOfNumbersInMutableDocuments() throws {
+        let text = "[[0.1,-2.5],[3,-4],[1e30,5e-30],[0.25],{\"a\":[1.5,2.5,3.5]},[6.02214076e23,-0.0]]"
+        let document = try JSONDocument(reading: text)
+        let mutable = MutableJSONDocument(copying: document)
+        for options: JSONWriteOptions in [[], .escapeUnicode, .escapeSlashes, .singlePrecision, .fixedPrecision(3), .pretty, [.pretty, .fixedPrecision(3)]] {
+            #expect(try mutable.jsonString(options: options) == document.jsonString(options: options))
+        }
+        #expect(try mutable.jsonString() == text)
+        let extremes = "[[1e300,5e-324],[-1.7976931348623157e308,2.2250738585072014e-308]]"
+        #expect(try MutableJSONDocument(copying: JSONDocument(reading: extremes)).jsonString() == extremes)
+        let nonFinite = "[[1.5,NaN],[Infinity,2.5]]"
+        let copy = try MutableJSONDocument(copying: JSONDocument(reading: nonFinite, options: .allowInfAndNaN))
+        #expect {
+            try copy.jsonString()
+        } throws: { error in
+            (error as? JSONWriteError)?.code == .nanOrInf
+        }
+        #expect(try copy.jsonString(options: .allowInfAndNaN) == nonFinite)
+        #expect(try copy.jsonString(options: .infAndNaNAsNull) == "[[1.5,null],[null,2.5]]")
+    }
+
+    @Test
     func infAndNaNInArraysOfNumbers() throws {
         let text = "[1,2,3,4,NaN,6,7,8,9]"
         for pretty in [false, true] {

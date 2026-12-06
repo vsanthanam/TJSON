@@ -485,12 +485,13 @@ private func writeRootContainer(
                     ctx = grown.ctx
                 }
                 if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                #if CV1 && arch(x86_64) && !os(Windows)
-                let written = writeNumCarrying(t, cur, &val, flg)
-                guard let next = written else {
-                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
-                }
-                #elseif MV1 && arch(x86_64) && !os(Windows)
+                #if arch(x86_64) && !os(Windows)
+                // Under the System V convention the mutable minifying writer hands the value
+                // pointer to the float writer and takes it back from it. Around a plain call
+                // the compiler keeps that pointer on the stack, every number waits for it to be
+                // loaded again, and an array of two numbers, too short for `writeNumbers`, read
+                // 97% of yyjson on Zen 5. The same exchange in the other three writers measured
+                // no better or worse, and on AArch64 and Windows it measured worse in all four.
                 let written = mutable && !pretty ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
                 guard let next = written else {
                     return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)

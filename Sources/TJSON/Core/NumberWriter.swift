@@ -613,7 +613,7 @@ func writeF64Raw(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32) -> B
     writeF64RawInline(t, buf, raw, flg)
 }
 
-#if (MV1 || CV1) && arch(x86_64) && !os(Windows)
+#if arch(x86_64) && !os(Windows)
 @inline(never)
 func writeF64RawCarrying(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32, _ val: ValPtr) -> (cur: BytePtr?, val: ValPtr) {
     (writeF64RawInline(t, buf, raw, flg), val)
