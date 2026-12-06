@@ -290,6 +290,7 @@ private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur
 private func writeRootContainer(
     pretty: Bool,
     mutable: Bool,
+    escapes: Bool,
     _ t: Tables,
     _ root: ValPtr,
     _ estimatedValNum: Int,
@@ -304,7 +305,7 @@ private func writeRootContainer(
     let encTable = encTableWithFlag(t, flg)
     let hexTable = hexTableWithFlag(t, flg)
     let single = t.escSingleChar
-    let cpy = encTable == t.encCpy
+    let cpy = !escapes
     let esc = flg & wfEscapeUnicode != 0
     let inv = flg & wfAllowInvalidUnicode != 0
     let tabs = flg & wfPrettyTabs != 0
@@ -653,25 +654,67 @@ private func writeRootContainer(
     return hdr
 }
 
+#if WE2
 @inline(never)
 private func writeRootMinify(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: false, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: false, escapes: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func writeRootPretty(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: false, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: false, escapes: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootMinify(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: true, escapes: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootPretty(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: true, escapes: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
+
+@inline(never)
+private func writeRootMinifyEscaping(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: false, escapes: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootPrettyEscaping(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: false, escapes: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootMinifyEscaping(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: true, escapes: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootPrettyEscaping(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: true, escapes: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+#else
+@inline(never)
+private func writeRootMinify(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: false, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootPretty(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: false, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootMinify(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: true, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootPretty(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: true, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+#endif
 
 func writeValue(
     _ root: ValPtr?,
@@ -689,7 +732,17 @@ func writeValue(
     let t = tables
     if !root.isContainer || root.len == 0 {
         return writeRootSingle(t, root, flg, alc, buf, datLen, err)
-    } else if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+    }
+    #if WE2
+    if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
+        if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+            return writeRootPrettyEscaping(t, root, flg, alc, buf, datLen, err)
+        } else {
+            return writeRootMinifyEscaping(t, root, flg, alc, buf, datLen, err)
+        }
+    }
+    #endif
+    if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
         return writeRootPretty(t, root, flg, alc, buf, datLen, err)
     } else {
         return writeRootMinify(t, root, flg, alc, buf, datLen, err)
@@ -714,7 +767,17 @@ func mutWriteValue(
     let val = root.asVal
     if !val.isContainer || val.len == 0 {
         return writeRootSingle(t, val, flg, alc, buf, datLen, err)
-    } else if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+    }
+    #if WE2
+    if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
+        if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+            return mutWriteRootPrettyEscaping(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+        } else {
+            return mutWriteRootMinifyEscaping(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+        }
+    }
+    #endif
+    if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
         return mutWriteRootPretty(t, val, estimatedValNum, flg, alc, buf, datLen, err)
     } else {
         return mutWriteRootMinify(t, val, estimatedValNum, flg, alc, buf, datLen, err)
