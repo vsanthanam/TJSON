@@ -1,0 +1,172 @@
+tjson-bench, SwiftPM release build of the sources of 106ed83, x86-64 Linux: the two closures of the obj-iter rows
+
+== yyjson
+   331b0:	push   rbp
+   331b1:	mov    rbp,rsp
+   331b4:	sub    rsp,0x10
+   331b8:	mov    rax,QWORD PTR fs:0x28
+   331c1:	mov    QWORD PTR [rbp-0x8],rax
+   331c5:	movabs rax,0xf000000000000000
+   331cf:	lea    rcx,[rdi+rax*1]
+   331d3:	shr    rcx,0x3d
+   331d7:	cmp    ecx,0x7
+   331da:	jb     332d5 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x125>
+   331e0:	lea    r8,[rdi*8+0x0]
+   331e8:	test   r8,r8
+   331eb:	js     332d7 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x127>
+   331f1:	je     3327d <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0xcd>
+   331f7:	xor    ecx,ecx
+   331f9:	xor    r9d,r9d
+   331fc:	jmp    33208 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x58>
+   331fe:	xchg   ax,ax
+   33200:	inc    r9
+   33203:	cmp    r9,r8
+   33206:	je     3327f <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0xcf>
+   33208:	test   rsi,rsi
+   3320b:	je     33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   3320d:	mov    r10,QWORD PTR [rsi]
+   33210:	mov    r11d,r10d
+   33213:	not    r11d
+   33216:	test   r11b,0x7
+   3321a:	jne    33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   3321c:	cmp    r10,0x100
+   33223:	jae    33240 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x90>
+   33225:	xor    r11d,r11d
+   33228:	cmp    r10,0x100
+   3322f:	jb     33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   33231:	jmp    3324d <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x9d>
+   33233:	data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+   33240:	mov    r11,QWORD PTR [rsi+0x8]
+   33244:	cmp    r10,0x100
+   3324b:	jb     33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   3324d:	shr    r10,0x8
+   33251:	mov    r11,QWORD PTR [r11+0x10]
+   33255:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+   33260:	mov    r11,QWORD PTR [r11+0x10]
+   33264:	test   r11,r11
+   33267:	je     33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   33269:	mov    r11,QWORD PTR [r11+0x10]
+   3326d:	test   r11,r11
+   33270:	je     332e5 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x135>
+   33272:	add    rcx,QWORD PTR [r11+0x8]
+   33276:	dec    r10
+   33279:	jne    33260 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0xb0>
+   3327b:	jmp    33200 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x50>
+   3327d:	xor    ecx,ecx
+   3327f:	mov    rsi,rdx
+   33282:	dec    rsi
+   33285:	jo     332d9 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x129>
+   33287:	imul   rdx,rsi
+   3328b:	jo     332db <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x12b>
+   3328d:	mov    rsi,rdx
+   33290:	shr    rsi,0x3f
+   33294:	add    rsi,rdx
+   33297:	sar    rsi,1
+   3329a:	imul   rsi,rdi
+   3329e:	jo     332dd <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x12d>
+   332a0:	movabs rdx,0xe000000000000000
+   332aa:	add    rax,rsi
+   332ad:	cmp    rax,rdx
+   332b0:	jb     332df <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x12f>
+   332b2:	shl    rsi,0x3
+   332b6:	test   rsi,rsi
+   332b9:	js     332e1 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x131>
+   332bb:	cmp    rcx,rsi
+   332be:	jne    332e3 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x133>
+   332c0:	mov    rax,QWORD PTR fs:0x28
+   332c9:	cmp    rax,QWORD PTR [rbp-0x8]
+   332cd:	jne    332e7 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU9_+0x137>
+   332cf:	add    rsp,0x10
+   332d3:	pop    rbp
+   332d4:	ret
+   332d5:	ud2
+   332d7:	ud2
+   332d9:	ud2
+   332db:	ud2
+   332dd:	ud2
+   332df:	ud2
+   332e1:	ud2
+   332e3:	ud2
+   332e5:	ud2
+   332e7:	call   b3f0 <__stack_chk_fail@plt>
+
+== TJSON
+   332f0:	push   rbp
+   332f1:	mov    rbp,rsp
+   332f4:	movabs rax,0xf000000000000000
+   332fe:	lea    rcx,[rdi+rax*1]
+   33302:	shr    rcx,0x3d
+   33306:	cmp    ecx,0x7
+   33309:	jb     333e2 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xf2>
+   3330f:	lea    r8,[rdi*8+0x0]
+   33317:	test   r8,r8
+   3331a:	js     333e4 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xf4>
+   33320:	je     3339d <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xad>
+   33326:	xor    ecx,ecx
+   33328:	xor    r9d,r9d
+   3332b:	jmp    33338 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x48>
+   3332d:	nop    DWORD PTR [rax]
+   33330:	inc    r9
+   33333:	cmp    r9,r8
+   33336:	je     3339f <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xaf>
+   33338:	test   rsi,rsi
+   3333b:	je     33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   3333d:	mov    r10,QWORD PTR [rsi]
+   33340:	mov    r11d,r10d
+   33343:	not    r11d
+   33346:	test   r11b,0x7
+   3334a:	jne    33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   3334c:	cmp    r10,0x100
+   33353:	jae    33363 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x73>
+   33355:	xor    r11d,r11d
+   33358:	cmp    r10,0x100
+   3335f:	jb     33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   33361:	jmp    33370 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x80>
+   33363:	mov    r11,QWORD PTR [rsi+0x8]
+   33367:	cmp    r10,0x100
+   3336e:	jb     33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   33370:	shr    r10,0x8
+   33374:	mov    r11,QWORD PTR [r11+0x10]
+   33378:	nop    DWORD PTR [rax+rax*1+0x0]
+   33380:	mov    r11,QWORD PTR [r11+0x10]
+   33384:	test   r11,r11
+   33387:	je     33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   33389:	mov    r11,QWORD PTR [r11+0x10]
+   3338d:	test   r11,r11
+   33390:	je     333f2 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x102>
+   33392:	add    rcx,QWORD PTR [r11+0x8]
+   33396:	dec    r10
+   33399:	jne    33380 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x90>
+   3339b:	jmp    33330 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x40>
+   3339d:	xor    ecx,ecx
+   3339f:	mov    rsi,rdx
+   333a2:	dec    rsi
+   333a5:	jo     333e6 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xf6>
+   333a7:	imul   rdx,rsi
+   333ab:	jo     333e8 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xf8>
+   333ad:	mov    rsi,rdx
+   333b0:	shr    rsi,0x3f
+   333b4:	add    rsi,rdx
+   333b7:	sar    rsi,1
+   333ba:	imul   rsi,rdi
+   333be:	jo     333ea <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xfa>
+   333c0:	movabs rdx,0xe000000000000000
+   333ca:	add    rax,rsi
+   333cd:	cmp    rax,rdx
+   333d0:	jb     333ec <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xfc>
+   333d2:	shl    rsi,0x3
+   333d6:	test   rsi,rsi
+   333d9:	js     333ee <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0xfe>
+   333db:	cmp    rcx,rsi
+   333de:	jne    333f0 <$s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU10_+0x100>
+   333e0:	pop    rbp
+   333e1:	ret
+   333e2:	ud2
+   333e4:	ud2
+   333e6:	ud2
+   333e8:	ud2
+   333ea:	ud2
+   333ec:	ud2
+   333ee:	ud2
+   333f0:	ud2
+   333f2:	ud2
