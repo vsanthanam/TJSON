@@ -493,7 +493,17 @@ private func writeRootContainer(
                 // of yyjson on Zen 5. It changes how this loop is laid out, which cost
                 // documents of strings 15% on an Intel Mac, so it is not done there; in all
                 // four writers it measured worse on AArch64 and on Windows.
-                let written = mutable && !pretty ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
+                #if EV1
+                let carries = !pretty && (mutable || escapes)
+                #else
+                let carries = !pretty && mutable
+                #endif
+                let written = carries ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
+                guard let next = written else {
+                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                }
+                #elseif EV1 && arch(x86_64) && canImport(Darwin)
+                let written = !pretty && !mutable && escapes ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
                 guard let next = written else {
                     return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
                 }
