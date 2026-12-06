@@ -240,7 +240,7 @@ private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, 
     var val = first
     var left = len
     while true {
-        if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+        if pretty { cur = writeIndentWide(cur, indent, spaces, tabs) }
         guard let next = writeNum(inline: !formatted, t, cur, val, flg) else { return (nil, val, left) }
         cur = next
         if pretty {
@@ -484,7 +484,7 @@ private func writeRootContainer(
                     end = grown.end
                     ctx = grown.ctx
                 }
-                if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                if pretty { cur = writeIndentWide(cur, indent, spaces, tabs) }
                 #if arch(x86_64) && (os(Linux) || canImport(Darwin))
                 // On x86-64 Linux and macOS the escaping minifying writer hands the value
                 // pointer to the float writer and takes it back from it, and on Linux the
