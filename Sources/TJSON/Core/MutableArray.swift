@@ -402,12 +402,7 @@ func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if PV1
-    let usable = val != nil && mutIsArr(arr)
-    #else
-    let usable = mutIsArr(arr) && val != nil
-    #endif
-    if _fastPath(usable), let arr, let val {
+    if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
         let len = arr.len
         arr.setLen(len &+ 1)
         if len == 0 {

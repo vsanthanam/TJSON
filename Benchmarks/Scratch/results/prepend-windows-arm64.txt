@@ -1,0 +1,258 @@
+tjson-bench at 106ed83, windows-11-arm (Cobalt 100), Placement.o: the two closures of build prepend+remove_first 200k
+
+== yyjson
+
+0000000000000000 <.text>:
+       0:      	stp	x19, x20, [sp, #-0x30]!
+       4:      	stp	x21, x22, [sp, #0x10]
+       8:      	stp	x23, x30, [sp, #0x20]
+       c:      	mov	x19, x0
+      10:      	mov	x0, xzr
+      14:      	bl	0x14 <.text+0x14>
+		0000000000000014:  IMAGE_REL_ARM64_BRANCH26	yyjson_mut_doc_new
+      18:      	cbz	x0, 0x194 <.text+0x194>
+      1c:      	mov	x20, x0
+      20:      	ldp	x21, x8, [x20, #0x50]!
+      24:      	cmp	x8, x21
+      28:      	b.eq	0x1a0 <.text+0x1a0>
+      2c:      	add	x8, x21, #0x18
+      30:      	str	x8, [x20]
+      34:      	cbz	x21, 0x40 <.text+0x40>
+      38:      	mov	w8, #0x6                // =6
+      3c:      	str	x8, [x21]
+      40:      	tbnz	x19, #0x3f, 0x19c <.text+0x19c>
+      44:      	cbz	x19, 0x10c <.text+0x10c>
+      48:      	mov	x20, xzr
+      4c:      	mov	w22, #0x14              // =20
+      50:      	b	0x70 <.text+0x70>
+      54:      	ldr	x9, [x21, #0x8]
+      58:      	ldr	x10, [x9, #0x10]
+      5c:      	str	x8, [x9, #0x10]
+      60:      	str	x10, [x8, #0x10]
+      64:      	add	x20, x20, #0x1
+      68:      	cmp	x19, x20
+      6c:      	b.eq	0x10c <.text+0x10c>
+      70:      	cbz	x0, 0xd0 <.text+0xd0>
+      74:      	ldp	x8, x9, [x0, #0x50]
+      78:      	cmp	x9, x8
+      7c:      	b.eq	0xd8 <.text+0xd8>
+      80:      	add	x9, x8, #0x18
+      84:      	stur	x9, [x0, #0x50]
+      88:      	cbz	x8, 0x98 <.text+0x98>
+      8c:      	ucvtf	d0, x20
+      90:      	str	x22, [x8]
+      94:      	str	d0, [x8, #0x8]
+      98:      	cbz	x21, 0x64 <.text+0x64>
+      9c:      	cbz	x8, 0x64 <.text+0x64>
+      a0:      	ldr	x9, [x21]
+      a4:      	and	x10, x9, #0x7
+      a8:      	cmp	x10, #0x6
+      ac:      	b.ne	0x64 <.text+0x64>
+      b0:      	and	x10, x9, #0xfffffffffffffffe
+      b4:      	cmp	x9, #0xff
+      b8:      	add	x10, x10, #0x100
+      bc:      	str	x10, [x21]
+      c0:      	b.hi	0x54 <.text+0x54>
+      c4:      	str	x8, [x8, #0x10]
+      c8:      	str	x8, [x21, #0x8]
+      cc:      	b	0x64 <.text+0x64>
+      d0:      	mov	x8, xzr
+      d4:      	b	0x98 <.text+0x98>
+      d8:      	mov	x8, x0
+      dc:      	add	x0, x0, #0x50
+      e0:      	mov	w2, #0x1                // =1
+      e4:      	add	x1, x8, #0x8
+      e8:      	mov	x23, x8
+      ec:      	bl	0xec <.text+0xec>
+		00000000000000ec:  IMAGE_REL_ARM64_BRANCH26	unsafe_yyjson_val_pool_grow
+      f0:      	tbz	w0, #0x0, 0x100 <.text+0x100>
+      f4:      	ldur	x8, [x23, #0x50]
+      f8:      	mov	x0, x23
+      fc:      	b	0x80 <.text+0x80>
+     100:      	mov	x8, xzr
+     104:      	mov	x0, x23
+     108:      	b	0x98 <.text+0x98>
+     10c:      	cbz	x21, 0x1c4 <.text+0x1c4>
+     110:      	ldr	x9, [x21]
+     114:      	and	x8, x9, #0x7
+     118:      	cmp	x8, #0x6
+     11c:      	b.ne	0x1c4 <.text+0x1c4>
+     120:      	mov	x8, xzr
+     124:      	b	0x15c <.text+0x15c>
+     128:      	ldr	x10, [x21, #0x8]
+     12c:      	and	x9, x9, #0xffffffffffffff00
+     130:      	ldr	x11, [x10, #0x10]
+     134:      	ldr	x11, [x11, #0x10]
+     138:      	str	x11, [x10, #0x10]
+     13c:      	ldrb	w10, [x21]
+     140:      	orr	x9, x9, x10
+     144:      	sub	x9, x9, #0x100
+     148:      	str	x9, [x21]
+     14c:      	and	x10, x9, #0x7
+     150:      	add	x8, x8, #0x1
+     154:      	cmp	x10, #0x6
+     158:      	b.ne	0x17c <.text+0x17c>
+     15c:      	cmp	x9, #0x200
+     160:      	b.hs	0x128 <.text+0x128>
+     164:      	cmp	x9, #0x100
+     168:      	b.lo	0x17c <.text+0x17c>
+     16c:      	ldr	x10, [x21, #0x8]
+     170:      	and	x9, x9, #0xfe
+     174:      	str	x9, [x21]
+     178:      	cbnz	x10, 0x14c <.text+0x14c>
+     17c:      	cmp	x8, x19
+     180:      	b.ne	0x1d0 <.text+0x1d0>
+     184:      	ldp	x23, x30, [sp, #0x20]
+     188:      	ldp	x21, x22, [sp, #0x10]
+     18c:      	ldp	x19, x20, [sp], #0x30
+     190:      	b	0x190 <.text+0x190>
+		0000000000000190:  IMAGE_REL_ARM64_BRANCH26	yyjson_mut_doc_free
+     194:      	mov	x21, xzr
+     198:      	b	0x40 <.text+0x40>
+     19c:      	brk	#0x1
+     1a0:      	mov	x22, x0
+     1a4:      	add	x1, x0, #0x8
+     1a8:      	mov	x0, x20
+     1ac:      	mov	w2, #0x1                // =1
+     1b0:      	bl	0x1b0 <.text+0x1b0>
+		00000000000001b0:  IMAGE_REL_ARM64_BRANCH26	unsafe_yyjson_val_pool_grow
+     1b4:      	tbz	w0, #0x0, 0x1d4 <.text+0x1d4>
+     1b8:      	ldr	x21, [x20]
+     1bc:      	mov	x0, x22
+     1c0:      	b	0x2c <.text+0x2c>
+     1c4:      	mov	x8, xzr
+     1c8:      	cmp	x8, x19
+     1cc:      	b.eq	0x184 <.text+0x184>
+     1d0:      	brk	#0x1
+
+== TJSON
+
+0000000000000000 <.text>:
+       0:      	stp	x19, x20, [sp, #-0x30]!
+       4:      	stp	x21, x22, [sp, #0x10]
+       8:      	stp	x23, x30, [sp, #0x20]
+       c:      	mov	x19, x0
+      10:      	mov	x0, xzr
+      14:      	mov	x1, xzr
+      18:      	mov	x2, xzr
+      1c:      	mov	x3, xzr
+      20:      	bl	0x20 <.text+0x20>
+		0000000000000020:  IMAGE_REL_ARM64_BRANCH26	$s5TJSON12spiMutDocNewySvSgAA13JSONAllocatorVSgF
+      24:      	cbz	x0, 0x50 <.text+0x50>
+      28:      	ldp	x20, x8, [x0, #0x50]
+      2c:      	cmp	x8, x20
+      30:      	b.eq	0x1bc <.text+0x1bc>
+      34:      	add	x8, x20, #0x18
+      38:      	str	x8, [x0, #0x50]
+      3c:      	cbz	x20, 0x54 <.text+0x54>
+      40:      	mov	w8, #0x6                // =6
+      44:      	str	x8, [x20]
+      48:      	tbz	x19, #0x3f, 0x58 <.text+0x58>
+      4c:      	b	0x1e4 <.text+0x1e4>
+      50:      	mov	x20, xzr
+      54:      	tbnz	x19, #0x3f, 0x1e4 <.text+0x1e4>
+      58:      	cbz	x19, 0x11c <.text+0x11c>
+      5c:      	mov	x21, xzr
+      60:      	mov	w22, #0x14              // =20
+      64:      	b	0x84 <.text+0x84>
+      68:      	ldr	x9, [x20, #0x8]
+      6c:      	ldr	x10, [x9, #0x10]
+      70:      	str	x8, [x9, #0x10]
+      74:      	str	x10, [x8, #0x10]
+      78:      	add	x21, x21, #0x1
+      7c:      	cmp	x19, x21
+      80:      	b.eq	0x11c <.text+0x11c>
+      84:      	cbz	x0, 0xb4 <.text+0xb4>
+      88:      	ldp	x8, x9, [x0, #0x50]
+      8c:      	cmp	x9, x8
+      90:      	b.eq	0xf0 <.text+0xf0>
+      94:      	add	x9, x8, #0x18
+      98:      	str	x9, [x0, #0x50]
+      9c:      	cbz	x8, 0xb8 <.text+0xb8>
+      a0:      	ucvtf	d0, x21
+      a4:      	str	x22, [x8]
+      a8:      	str	d0, [x8, #0x8]
+      ac:      	cbnz	x20, 0xbc <.text+0xbc>
+      b0:      	b	0x78 <.text+0x78>
+      b4:      	mov	x8, xzr
+      b8:      	cbz	x20, 0x78 <.text+0x78>
+      bc:      	cbz	x8, 0x78 <.text+0x78>
+      c0:      	ldr	x9, [x20]
+      c4:      	and	x10, x9, #0x7
+      c8:      	cmp	x10, #0x6
+      cc:      	b.ne	0x78 <.text+0x78>
+      d0:      	and	x10, x9, #0xfffffffffffffffe
+      d4:      	cmp	x9, #0xff
+      d8:      	add	x10, x10, #0x100
+      dc:      	str	x10, [x20]
+      e0:      	b.hi	0x68 <.text+0x68>
+      e4:      	str	x8, [x8, #0x10]
+      e8:      	str	x8, [x20, #0x8]
+      ec:      	b	0x78 <.text+0x78>
+      f0:      	mov	w1, #0x1                // =1
+      f4:      	mov	x23, x0
+      f8:      	bl	0xf8 <.text+0xf8>
+		00000000000000f8:  IMAGE_REL_ARM64_BRANCH26	$s5TJSON11valPoolGrowySbSpyAA18RawMutableDocumentVG_SitF
+      fc:      	tbz	w0, #0x0, 0x10c <.text+0x10c>
+     100:      	ldr	x8, [x23, #0x50]
+     104:      	mov	x0, x23
+     108:      	b	0x94 <.text+0x94>
+     10c:      	mov	x8, xzr
+     110:      	mov	x0, x23
+     114:      	cbnz	x20, 0xbc <.text+0xbc>
+     118:      	b	0x78 <.text+0x78>
+     11c:      	cbz	x20, 0x190 <.text+0x190>
+     120:      	ldr	x9, [x20]
+     124:      	and	x8, x9, #0x7
+     128:      	cmp	x8, #0x6
+     12c:      	b.ne	0x1ac <.text+0x1ac>
+     130:      	mov	x8, xzr
+     134:      	b	0x164 <.text+0x164>
+     138:      	ldr	x10, [x20, #0x8]
+     13c:      	and	x9, x9, #0xfffffffffffffffe
+     140:      	sub	x9, x9, #0x100
+     144:      	ldr	x11, [x10, #0x10]
+     148:      	ldr	x11, [x11, #0x10]
+     14c:      	str	x11, [x10, #0x10]
+     150:      	and	x10, x9, #0x7
+     154:      	add	x8, x8, #0x1
+     158:      	str	x9, [x20]
+     15c:      	cmp	x10, #0x6
+     160:      	b.ne	0x194 <.text+0x194>
+     164:      	cmp	x9, #0x200
+     168:      	b.hs	0x138 <.text+0x138>
+     16c:      	cmp	x9, #0x100
+     170:      	b.lo	0x194 <.text+0x194>
+     174:      	ldr	x10, [x20, #0x8]
+     178:      	and	x9, x9, #0xfe
+     17c:      	cbnz	x10, 0x150 <.text+0x150>
+     180:      	str	x9, [x20]
+     184:      	cmp	x8, x19
+     188:      	b.eq	0x19c <.text+0x19c>
+     18c:      	b	0x1b8 <.text+0x1b8>
+     190:      	mov	x8, xzr
+     194:      	cmp	x8, x19
+     198:      	b.ne	0x1b8 <.text+0x1b8>
+     19c:      	ldp	x23, x30, [sp, #0x20]
+     1a0:      	ldp	x21, x22, [sp, #0x10]
+     1a4:      	ldp	x19, x20, [sp], #0x30
+     1a8:      	b	0x1a8 <.text+0x1a8>
+		00000000000001a8:  IMAGE_REL_ARM64_BRANCH26	$s5TJSON13spiMutDocFreeyySvSgF
+     1ac:      	mov	x8, xzr
+     1b0:      	cmp	x8, x19
+     1b4:      	b.eq	0x19c <.text+0x19c>
+     1b8:      	brk	#0x1
+     1bc:      	mov	w1, #0x1                // =1
+     1c0:      	mov	x21, x0
+     1c4:      	bl	0x1c4 <.text+0x1c4>
+		00000000000001c4:  IMAGE_REL_ARM64_BRANCH26	$s5TJSON11valPoolGrowySbSpyAA18RawMutableDocumentVG_SitF
+     1c8:      	tbz	w0, #0x0, 0x1d8 <.text+0x1d8>
+     1cc:      	ldr	x20, [x21, #0x50]
+     1d0:      	mov	x0, x21
+     1d4:      	b	0x34 <.text+0x34>
+     1d8:      	mov	x20, xzr
+     1dc:      	mov	x0, x21
+     1e0:      	tbz	x19, #0x3f, 0x58 <.text+0x58>
+     1e4:      	brk	#0x1
+
+Disassembly of section .text:

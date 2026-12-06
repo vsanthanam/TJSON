@@ -386,32 +386,33 @@ private func benchBuild(budget: Double) {
     )
     opLine("build", "object add 200k strn/uint", keyCount, c, s)
 
-    (c, s) = race(
-        "build",
-        budget: budget,
-        {
-            let doc = yyjson_mut_doc_new(nil)
-            let arr = yyjson_mut_arr(doc)
-            for i in 0 ..< keyCount {
-                yyjson_mut_arr_prepend(arr, yyjson_mut_real(doc, Double(i)))
-            }
-            var removed = 0
-            while yyjson_mut_arr_remove_first(arr) != nil { removed &+= 1 }
-            precondition(removed == keyCount)
-            yyjson_mut_doc_free(doc)
-        },
-        {
-            let doc = spiMutDocNew(nil)
-            let arr = spiMutArr(doc)
-            for i in 0 ..< keyCount {
-                _ = spiMutArrPrepend(arr, spiMutReal(doc, Double(i)))
-            }
-            var removed = 0
-            while spiMutArrRemoveFirst(arr) != nil { removed &+= 1 }
-            precondition(removed == keyCount)
-            spiMutDocFree(doc)
+    let prependC = {
+        let doc = yyjson_mut_doc_new(nil)
+        let arr = yyjson_mut_arr(doc)
+        for i in 0 ..< keyCount {
+            yyjson_mut_arr_prepend(arr, yyjson_mut_real(doc, Double(i)))
         }
-    )
+        var removed = 0
+        while yyjson_mut_arr_remove_first(arr) != nil { removed &+= 1 }
+        precondition(removed == keyCount)
+        yyjson_mut_doc_free(doc)
+    }
+    let prependSwift = {
+        let doc = spiMutDocNew(nil)
+        let arr = spiMutArr(doc)
+        for i in 0 ..< keyCount {
+            _ = spiMutArrPrepend(arr, spiMutReal(doc, Double(i)))
+        }
+        var removed = 0
+        while spiMutArrRemoveFirst(arr) != nil { removed &+= 1 }
+        precondition(removed == keyCount)
+        spiMutDocFree(doc)
+    }
+    #if SWAPPREP
+    (s, c) = race("build", budget: budget, prependSwift, prependC)
+    #else
+    (c, s) = race("build", budget: budget, prependC, prependSwift)
+    #endif
     opLine("build", "prepend+remove_first 200k", keyCount * 2, c, s)
 
     for size in [8, 64, 1024] {
