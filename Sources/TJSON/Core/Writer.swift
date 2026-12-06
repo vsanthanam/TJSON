@@ -339,25 +339,36 @@ private func writeRootContainer(
             }
             if valType == typeNum {
                 let extLen = fpBufLen &+ indentLen
-                if _slowPath(UInt(bitPattern: extLen) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
-                    let grown = writeGrow(alc, hdr, cur, end, ctx, extLen, ctxSize)
-                    guard let newHdr = grown.hdr else { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
-                    hdr = newHdr
-                    cur = grown.cur
-                    end = grown.end
-                    ctx = grown.ctx
-                }
-                if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                guard let next = writeNum(t, cur, val, flg) else {
-                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
-                }
-                cur = next
-                if pretty {
-                    store16(cur, pat16(0x2C, 0x0A))
-                    cur += 2
-                } else {
-                    cur.pointee = 0x2C
-                    cur += 1
+                while true {
+                    if _slowPath(UInt(bitPattern: extLen) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
+                        let grown = writeGrow(alc, hdr, cur, end, ctx, extLen, ctxSize)
+                        guard let newHdr = grown.hdr else { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
+                        hdr = newHdr
+                        cur = grown.cur
+                        end = grown.end
+                        ctx = grown.ctx
+                    }
+                    if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                    guard let next = writeNum(t, cur, val, flg) else {
+                        return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                    }
+                    cur = next
+                    if pretty {
+                        store16(cur, pat16(0x2C, 0x0A))
+                        cur += 2
+                    } else {
+                        cur.pointee = 0x2C
+                        cur += 1
+                    }
+                    #if MW1
+                    if ctnLen == 1 { break }
+                    let following = mutable ? mutNext(val) : val + 1
+                    if following.typeBits != typeNum { break }
+                    val = following
+                    ctnLen &-= 1
+                    #else
+                    break
+                    #endif
                 }
                 break scalar
             }
