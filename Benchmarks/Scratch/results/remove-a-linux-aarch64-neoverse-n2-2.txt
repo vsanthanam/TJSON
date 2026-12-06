@@ -1,0 +1,107 @@
+cpu: Neoverse-N2
+==== variant default
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.57 ns/op    2.58 ns/op   100.0%    99.6%
+build             array append 1M strncpy       9.50 ns/op    9.38 ns/op   101.1%   101.2%
+build             object add 200k strn/uint     4.03 ns/op    4.00 ns/op   101.5%   100.8%
+build             prepend+remove_first 200k     2.67 ns/op    2.66 ns/op   100.5%   100.4%
+build             geometric mean TJSON/yyjson speed: 100.5%  (min 99.6%, max 101.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.36 ns/op    2.36 ns/op    99.9%   100.0%
+control-build     array append 1M strncpy       9.78 ns/op    9.82 ns/op   100.0%    99.6%
+control-build     object add 200k strn/uint     3.96 ns/op    3.93 ns/op   100.7%   100.7%
+control-build     prepend+remove_first 200k     2.85 ns/op    2.85 ns/op   100.2%   100.2%
+control-build     geometric mean TJSON/yyjson speed: 100.1%  (min 99.6%, max 100.7%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.58 ns/op    2.56 ns/op    99.9%   100.7%
+build             array append 1M strncpy       9.89 ns/op    9.76 ns/op   101.2%   101.4%
+build             object add 200k strn/uint     4.00 ns/op    3.98 ns/op   100.9%   100.6%
+build             prepend+remove_first 200k     2.72 ns/op    2.71 ns/op   100.8%   100.3%
+build             geometric mean TJSON/yyjson speed: 100.7%  (min 100.3%, max 101.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.44 ns/op    2.45 ns/op   100.0%    99.7%
+control-build     array append 1M strncpy       9.65 ns/op    9.67 ns/op   100.0%    99.8%
+control-build     object add 200k strn/uint     3.85 ns/op    3.77 ns/op   100.9%   102.0%
+control-build     prepend+remove_first 200k     2.66 ns/op    2.66 ns/op   100.3%   100.0%
+control-build     geometric mean TJSON/yyjson speed: 100.3%  (min 99.7%, max 102.0%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.56 ns/op    2.57 ns/op   100.4%    99.8%
+build             array append 1M strncpy       9.54 ns/op    9.45 ns/op   101.1%   101.0%
+build             object add 200k strn/uint     4.03 ns/op    4.00 ns/op   100.8%   100.7%
+build             prepend+remove_first 200k     2.67 ns/op    2.67 ns/op   100.5%    99.9%
+build             geometric mean TJSON/yyjson speed: 100.4%  (min 99.8%, max 101.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.39 ns/op    2.38 ns/op    99.7%   100.5%
+control-build     array append 1M strncpy       9.50 ns/op    9.50 ns/op    99.9%   100.0%
+control-build     object add 200k strn/uint     3.90 ns/op    3.89 ns/op   100.0%   100.3%
+control-build     prepend+remove_first 200k     2.79 ns/op    2.79 ns/op   100.1%   100.1%
+control-build     geometric mean TJSON/yyjson speed: 100.2%  (min 100.0%, max 100.5%)
+== round 4
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.57 ns/op    2.58 ns/op   100.4%    99.6%
+build             array append 1M strncpy       9.55 ns/op    9.46 ns/op   100.9%   101.0%
+build             object add 200k strn/uint     4.02 ns/op    4.00 ns/op   101.2%   100.5%
+build             prepend+remove_first 200k     2.70 ns/op    2.69 ns/op   100.8%   100.5%
+build             geometric mean TJSON/yyjson speed: 100.4%  (min 99.6%, max 101.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.57 ns/op    2.56 ns/op   100.3%   100.2%
+control-build     array append 1M strncpy       9.73 ns/op    9.71 ns/op    99.9%   100.2%
+control-build     object add 200k strn/uint     4.05 ns/op    4.04 ns/op    99.5%   100.3%
+control-build     prepend+remove_first 200k     2.69 ns/op    2.68 ns/op    99.7%   100.3%
+control-build     geometric mean TJSON/yyjson speed: 100.3%  (min 100.2%, max 100.3%)
+==== variant -Xswiftc -DRV1
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.47 ns/op    2.46 ns/op   100.5%   100.4%
+build             array append 1M strncpy       9.73 ns/op    9.61 ns/op   101.0%   101.3%
+build             object add 200k strn/uint     3.97 ns/op    3.93 ns/op   102.0%   100.9%
+build             prepend+remove_first 200k     2.67 ns/op    2.61 ns/op   103.0%   102.4%
+build             geometric mean TJSON/yyjson speed: 101.2%  (min 100.4%, max 102.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.40 ns/op    2.44 ns/op    99.7%    98.0%
+control-build     array append 1M strncpy       9.86 ns/op    9.86 ns/op    99.8%   100.0%
+control-build     object add 200k strn/uint     3.87 ns/op    3.86 ns/op   100.7%   100.2%
+control-build     prepend+remove_first 200k     2.67 ns/op    2.68 ns/op    99.8%    99.7%
+control-build     geometric mean TJSON/yyjson speed: 99.5%  (min 98.0%, max 100.2%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.35 ns/op    2.39 ns/op   100.3%    98.4%
+build             array append 1M strncpy      10.07 ns/op   10.08 ns/op    99.9%    99.8%
+build             object add 200k strn/uint     3.89 ns/op    3.83 ns/op   105.1%   101.7%
+build             prepend+remove_first 200k     2.69 ns/op    2.63 ns/op   103.1%   102.2%
+build             geometric mean TJSON/yyjson speed: 100.5%  (min 98.4%, max 102.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.42 ns/op    2.43 ns/op    99.6%    99.6%
+control-build     array append 1M strncpy      10.02 ns/op   10.04 ns/op    99.9%    99.8%
+control-build     object add 200k strn/uint     3.85 ns/op    3.84 ns/op    99.0%   100.3%
+control-build     prepend+remove_first 200k     2.68 ns/op    2.68 ns/op    99.6%   100.3%
+control-build     geometric mean TJSON/yyjson speed: 100.0%  (min 99.6%, max 100.3%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.39 ns/op    2.38 ns/op   100.0%   100.2%
+build             array append 1M strncpy      10.17 ns/op   10.17 ns/op   100.0%   100.0%
+build             object add 200k strn/uint     3.91 ns/op    3.83 ns/op   100.2%   102.0%
+build             prepend+remove_first 200k     2.71 ns/op    2.66 ns/op   103.4%   101.7%
+build             geometric mean TJSON/yyjson speed: 101.0%  (min 100.0%, max 102.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.58 ns/op    2.55 ns/op   100.0%   101.0%
+control-build     array append 1M strncpy      10.42 ns/op   10.49 ns/op    99.9%    99.3%
+control-build     object add 200k strn/uint     4.05 ns/op    4.04 ns/op    99.7%   100.3%
+control-build     prepend+remove_first 200k     2.71 ns/op    2.70 ns/op    99.7%   100.4%
+control-build     geometric mean TJSON/yyjson speed: 100.3%  (min 99.3%, max 101.0%)
+== round 4
+benchmark         dataset                          yyjson         TJSON     mean     best
+build             array append 1M uint          2.39 ns/op    2.39 ns/op    99.9%   100.3%
+build             array append 1M strncpy      10.22 ns/op   10.19 ns/op   100.1%   100.4%
+build             object add 200k strn/uint     3.98 ns/op    3.90 ns/op   101.3%   102.1%
+build             prepend+remove_first 200k     2.68 ns/op    2.63 ns/op   103.3%   101.7%
+build             geometric mean TJSON/yyjson speed: 101.1%  (min 100.3%, max 102.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-build     array append 1M uint          2.47 ns/op    2.46 ns/op   100.0%   100.3%
+control-build     array append 1M strncpy      10.11 ns/op   10.14 ns/op   100.0%    99.7%
+control-build     object add 200k strn/uint     3.92 ns/op    3.95 ns/op    99.7%    99.2%
+control-build     prepend+remove_first 200k     2.68 ns/op    2.67 ns/op    99.7%   100.3%
+control-build     geometric mean TJSON/yyjson speed: 99.9%  (min 99.2%, max 100.3%)

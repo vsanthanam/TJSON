@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | In the last full run (eighteen machines, twelve kinds of CPU) every group is at 98% of C or above and all but the benchmark's own `obj-iter` and `build` loops at 99.8% or above; six machines have no row under 98%, the others one to four. Section 5 gives the control measurement that bounds what a single row can show and goes through those rows one by one. One is outside its control with no cause found (`mut-write-minify` of two number documents at 94–96% on Zen 5 under Linux) and one has a known small cause (`write-pretty numbers.json` at 97–99% on AMD). |
+| Performance | At the head commit (section 5, "Latest numbers") on thirty-nine machines of fourteen kinds, four builds of the same sources on each: every group of the default build is at 99.4% of C or above except `write-fixed` on one Windows Xeon 8370C (98.4%, from one row that reads 112–116% in two other builds on the same machine). A row is held against parity when it is under 100% in every round of every build on some machine. On the arm64 machines (Linux, Windows, macOS) and on Windows x86-64 there is no such row. On x86-64 Linux and the Intel Mac there are six, each with its evidence in section 5: two loops of the benchmark with the same instructions on both sides, one where the Swift side executes fewer instructions and another build reaches 100%, `write-escape canada.json` on Zen 5 and Coffee Lake at 96–99% with a cause shown by removing it (not adopted: the same change costs Zen 3 three to four points), `read-in-place random.json` on Zen 5 at 96–99% in the hand builds, and `read-pretty numbers.json` at 99.4–99.9% on one EPYC 9V74 of three. No Zen 5 machine came up in the last full run; that processor is covered by the hand builds and the A/B runs only. |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -187,8 +187,9 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47668615699 on commit 106ed83 (2026-12-06, dispatched on the development
-branch), all nine jobs passed. The seven jobs that run the unit tests each report `Test run with
+Latest result: run 47684119693 on commit d2618a5 (2026-12-06, dispatched on the development
+branch), all nine jobs passed; so did run 47668615699 on 106ed83, the commit before the arm64
+change of section 6. The seven jobs that run the unit tests each report `Test run with
 89 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
 counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`.
@@ -391,15 +392,138 @@ tools stand in:
   conditional jump, and how many of them carry a displacement or have r13 or rbp as their base
   (section 10, fusion on AMD). A job `dump <name> ...` prints the disassembly of the matching
   functions from the same object files and from the benchmark's own, which is where the loops
-  of the `build` and `obj-iter` groups are. Both work on Windows, where nothing else here
-  does; they are how the code the Windows compiler generated was read.
+  of the `build` and `obj-iter` groups are. A job `object <file>` prints the whole
+  disassembly of the object file of that name with its relocations; on Windows the
+  benchmark's private functions have no symbols and whole-module compilation puts their
+  code in `Placement.o`, so its loops are found by the calls they make. All three work on
+  Windows, where nothing else here does; they are how the code the Windows compiler
+  generated was read.
 
 ### Latest numbers
 
 All numbers are the `best` column. The files named are in `Benchmarks/Scratch/results/`
 (section 9).
 
-@@FINAL@@
+**The rule a row is held to.** A row counts as under 100% on a machine only if it is under in
+every round of the default build there. Such a row then needs one of three things: 100% or
+more in another build of the same sources on the same machine, which shows that these
+instructions run at C's speed there and that what the default build lost it lost to where
+they sit; the same instructions on both sides; or a cause. `tools/evidence.py` applies the
+first test to a set of job logs and lists what is left.
+
+**Every group on every runner**, at d2618a5 (`bench-*.txt`): the SwiftPM build and three more
+builds of the same sources (`-align-all-functions=5`, `=6` and `-align-all-nofallthru-blocks=5`
+through the `variants` input; the last does not compile on Windows arm64), each with two
+rounds of one second per case, 238 rows and their controls. The x86-64 and macOS jobs ran at
+106ed83; d2618a5 changes the code of arm64 Linux and Windows only (section 6), the x86-64 Linux
+benchmark of the two commits is byte for byte the same, and the arm64 Linux and Windows jobs
+were run again at d2618a5.
+
+| System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
+| --- | --- | --- | --- | --- |
+| Linux x86_64 | EPYC 7763, Zen 3 (4) | `build` 99.4–99.6% | 12 to 14 | 0, 0, 1, 1 |
+| Linux x86_64 | EPYC 9V74, Zen 4 (3) | `obj-iter` 99.9–100.3% | 5 to 7 | 0, 0, 1 |
+| Linux x86_64 | Xeon 8573C (2) | `obj-iter` 99.7% | 5, 5 | 1, 1 |
+| Linux x86_64 | Xeon 6975P-C (12) | `obj-iter` 99.8–100.1% | 2 to 5 | 0 on eleven, 1 on one |
+| Linux x86_64 | Xeon 8370C (1) | `obj-iter` 100.1% | 0 | 0 |
+| Linux arm64 | Neoverse-N2 (3) | `obj-iter` 100.2%, `build` 101.2%, 101.5% | 1, 0, 0 | 0 |
+| Linux arm64 | Neoverse-V3 (1) | `obj-iter` 100.0% | 1 | 0 |
+| macOS arm64 | Apple M1 (1) | `obj-iter` 103.5% | 2 | 0 |
+| macOS x86_64 | i7-8700B (2) | `obj-iter` 100.5%, 100.6% | 2, 3 | 0, 1 |
+| Windows x86_64 | EPYC 7763, Zen 3 (3) | `obj-iter` 100.1–100.4% | 2, 2, 0 | 0 |
+| Windows x86_64 | EPYC 9V74, Zen 4 (1) | `obj-iter` 100.1% | 3 | 0 |
+| Windows x86_64 | Xeon 8370C (1) | `write-fixed` 98.4% | 3 | 0 |
+| Windows arm64 | Cobalt 100, Neoverse-N2 (3) | `obj-iter` 100.2%, 100.4%, `build` 101.0% | 1, 0, 1 | 0 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (2) | `obj-iter` 100.0%, 100.0% | 0, 0 | 0 |
+
+The one group under 99% is `write-fixed` on the Windows Xeon 8370C: `write-fixed canada.json`
+read 89.4–89.6% in the default build, 87.3–87.6% with `-align-all-functions=5` and 112.1–116.1%
+in the other two builds, on the same machine in the same job.
+
+On the nine arm64 machines under Linux and Windows no row is under 100% in every build, and
+four rows, each on one machine, are under it in both rounds of the default build: `obj-iter
+mut_obj_iter 64 keys` at 99.9% on one Neoverse-N2 (100.0% in another build), `ptr-get
+numbers.json` at 98.9% on the Neoverse-V3 (111.8% in another build), `write-minify
+gsoc-2018.json` at 90.7% and 94.0% on one Cobalt 100 (104.9% in another build there, and
+106.5–118.9% in the default build of the other two) and `build object add 200k strn/uint`
+at 98.4% and 98.8% on another Cobalt 100 (100.6% in another build).
+
+No job of these runs landed on an EPYC 9V45 (Zen 5): the runners gave it to none of
+twenty-two x86-64 Linux jobs. It is covered by one machine of the hand builds below, by the
+A/B runs of section 6 (`writers-c-*`, `remove-a-*`) and by the full run at 75e616d on two
+machines (`bench-75e616d-linux-x86_64-epyc-9v45.txt`), whose code differs from the head in the
+pointer lookups and in the number case of the mutable minifying writer.
+
+**Hand builds** at 106ed83 (`shift4-*.txt`): `plain`, `shift16`, `shift32`, `shift48` and
+`pad-swift+pad-c`, the same 238 rows and controls, two rounds each, on eight x86-64 Linux
+machines and an Intel Mac.
+
+| CPU (machines) | rows under 100% in the plain build | of those under 100% in all five |
+| --- | --- | --- |
+| EPYC 7763 (2) | 11, 11 | 1, 1 |
+| EPYC 9V45, Zen 5 (1) | 6 | 2 |
+| EPYC 9V74 (3) | 6, 6, 3 | 0 |
+| Xeon 6975P-C (2) | 3, 3 | 0 |
+| i7-8700B, macOS (1) | 7 | 2 |
+
+**The rows under 100% in every build on some machine**, all of them, from both tables.
+
+Rows of the library:
+
+- **`write-escape canada.json`** on Zen 5 under Linux (97.3–99.2% in the five hand builds;
+  99.1–99.4% in four SwiftPM builds on two machines at 75e616d) and on the Intel Mac
+  (96.3–99.9% in fourteen of sixteen rounds of four SwiftPM builds on two machines, 101.6% and
+  105.5% in the other two, both on one machine; 97.6–99.3% in the five hand builds). The cause is known and was shown by changing
+  it: this writer keeps the value pointer on the stack across the call of the float writer
+  and `canada.json` is arrays of two numbers (section 10, "Which value waits on a load").
+  With the pointer handed through the float writer the row read 100.5% on the EPYC 9V45 and
+  100.8% on two Intel Macs, and 97.3–97.6% on three EPYC 7763 that read 101.1% without it
+  (`writers-c-*`), so it is not done. On every other machine of these runs the row is at
+  100% or above in the default build or in another.
+- **`read-in-place random.json`** on the Zen 5 machine of the hand builds: 95.8–99.1% in all
+  five. The reader has not changed since 75e616d, where on two machines of that processor the
+  row read 94.5–96.8% in the SwiftPM build and 98.2–104.7% in the three builds beside it
+  (100% or more in at least one round of each on both machines), so it is where the reader
+  sits. `read random.json`, the same loop on a copy of the document, read 101.1% in one round
+  of the plain build here and 94.4–99.3% in the other nine. More than this needs a Zen 5
+  machine, and none of the full-run jobs here got one.
+- **`read-pretty numbers.json`** on one of three EPYC 9V74 under Linux: 99.4% and at most 99.9%
+  in another build; the other two machines read 99.2% and 100.6% in the default build and
+  100.7% and 102.9% in another. The reader takes 113% of yyjson's jumps on indented arrays of numbers (section 7,
+  item 2).
+
+Rows of the benchmark's own loops (section 5, the control groups: yyjson's inline functions
+and TJSON's inlinable ones, compiled into the benchmark):
+
+- **`obj-iter mut_obj_iter 8 keys`** on the Xeon 8573C: 98.6–99.4% in four builds on two
+  machines, its control at 99.8–100.2%. The two closures are the same instructions with the
+  same registers; the C one has a stack protector around them
+  (`obj-iter-linux-x86_64.txt` has both listings). With 64 and 1024 keys the row reads
+  99.2–100.9% there, 100% or more in some build on both machines.
+- **`build object add 200k strn/uint`** on Zen 3 under Linux: 91.6–92.4% in the default build
+  on all four machines and 99.5–102.0% in the best other build (100.2% and 102.0% on two,
+  99.5% on two); in the hand builds 91.6–91.9% plain and 99.3%, 100.8% shifted. The Swift
+  closure executes 72,001,512 instructions where the C one executes 72,602,289. On the EPYC 9V74,
+  the Xeon 6975P-C and the Xeon 8370C the default build reads 99.5–104.2%; on the two Xeon 8573C the
+  row moves between 70% and 141% from one round to the next, in every build.
+- **`build prepend+remove_first 200k`**: 99.9% in every build on one of twelve Xeon 6975P-C
+  (100.0–100.1% on the others); 99.3–99.4% in the hand builds on one of two EPYC 7763
+  (99.0–99.2% in the SwiftPM build of four, 100.0–100.4% in another); 96.9–97.9% in the hand
+  builds on the Intel Mac, where the SwiftPM build read 96.3–96.6% and another build of it
+  103.8–105.0%. On x86-64 the two loops of removals are the same instructions and the
+  closures execute 58,801,008 and 58,801,678 instructions. On the
+  Cobalt 100 under Windows, where the row read 98.2–99.8% in every build of 106ed83 on six
+  machines, the cause was found and removed (section 6, `mutArrRemoveFirst`): at d2618a5 it
+  reads 99.2–101.3% over eighteen rounds of three builds on three machines, with 100% or
+  more in the default build of each.
+
+**Rows under 100% in the default build that another build of the same sources lifts**, for the
+record of what the default build's placement costs: on x86-64 Linux `incr-64k` and `incr-whole`
+of `citm_catalog.json` read 95.6–99.4% in the default build on every EPYC 7763, EPYC 9V74,
+Xeon 8573C and Xeon 6975P-C and 108–117% in another build on the same machine (95.7–99.2% in the
+plain hand build and 109–116% in another of the five); `write-pretty numbers.json` on
+the EPYC 7763 95.2–95.7% and 103.6–104.2%; `write-pretty canada.json` there 97.9–99.2% and
+100.0–100.2%. `evidence.py -v` prints all of them with the control of each.
 
 ### Earlier runs
 
@@ -737,6 +861,29 @@ answer for single rows, and every row under 100% was taken up again. What came o
   os(Linux)`. c5d7339 had it for every System V target; the Linux code of the two is the same
   instruction for instruction.
 
+- `Core/MutableArray.swift`, `mutArrRemoveFirst`: on arm64 outside Apple platforms the low byte
+  of the array's tag is read back from memory after the store to the list. `build
+  prepend+remove_first 200k` read 98.2–99.8% on the Cobalt 100 (Neoverse-N2) under Windows in
+  every build of 75e616d and of 106ed83, on six machines. What was found, in order. The two
+  closures on that machine (`prepend-windows-arm64.txt`; the benchmark's private functions
+  have no symbols in a Windows object file, so the `object` job of `ci-prof.sh` prints the
+  file whole and the loops are found by their relocations) execute 28 and 28 instructions a
+  prepend and 13 against yyjson's 15 a removal. With the two closures in each other's slot
+  the Swift one was still the slower (`remove-c-*`). With the removals left out the row read
+  100%, 1.15 against 1.15 ns (`remove-b-*`), so the difference was in the loop that is two
+  instructions shorter. The two that yyjson's loop has more are a load of the tag's low byte
+  and an `orr`: clang does not assume strict aliasing for Windows targets, so it reads the
+  tag back after the store to the list. On x86-64 Linux the C loop has no such load and the
+  two loops are the same instructions. With that load in the Swift loop (`remove-a-*`, four
+  rounds a build): Cobalt 100 under Windows 98.0–99.3% to 99.6–100.6% on two machines,
+  Neoverse-N2 under Linux 100.8% to 102.2% on two, Cobalt 200 under Windows 100.6% to 100.8%,
+  Apple M1 100.2% to 99.4%; on x86-64 the row lost 35 points on Zen 3 and 39 on Zen 5 under
+  Linux, 24 on Zen 4 under Windows, 13 on the Xeon 6975P-C, 9 on the Xeon 8370C, 2 on the
+  Intel Mac and nothing on a Xeon 8573C under Windows. So it is compiled for arm64 Linux and
+  Windows and nowhere else, and the x86-64 Linux benchmark is byte for byte the one of 106ed83.
+  Why the load helps on a Neoverse-N2 is not known. Without it the length is carried in a
+  register and only the list pointers go through memory.
+
 Tried on the runners and not adopted:
 
 - A small function for arrays of two or three numbers (`canada.json` 101% to 98.5% on Zen 4
@@ -758,6 +905,13 @@ Tried on the runners and not adopted:
   to 97.1–98.1%. It moves the row that is under 100% from one processor to another.
 - The same exchange with the float writer loading the number itself (`MV2`): the same layout
   and the same counts as the adopted form, and a few instructions more on `canada.json`.
+- Testing the value for nil before the array in `mutArrPrepend` (`PV1`), meant to take a
+  taken jump out of a prepend on arm64; on x86-64 it takes an instruction out (callgrind, the
+  closure: 54.0 against 56.4 million). No change on the Cobalt 100 it was aimed at (98.4–99.7%
+  and 97.7–98.8% on one machine, 98.0–99.0% and 98.4–99.1% on the other), within a point on
+  five other machines and 2 points up on a Zen 5 and on two EPYC 7763 under Windows.
+- `-align-loops=32` and `=64` on the Cobalt 100: `build prepend+remove_first 200k`
+  98.4–99.2%, 98.2–98.7% and 98.0–99.0%.
 
 Harness, benchmark and CI:
 
@@ -922,15 +1076,26 @@ declaration. The 13 INTERNAL_ONLY rows are `unsafe_yyjson_*` private helpers tha
 purpose.
 
 `Benchmarks/Scratch/results/`: extracts of the job logs behind section 5, one file per runner and
-CPU, each starting with a `cpu:` line followed by the benchmark's own output (`== round N` starts a
-round, `==== variant NAME` a build). A name without a commit is from fe02803, whose sources are
-those of the head commit:
+CPU (a second or third machine of a kind has `-2`, `-3` at the end), each starting with a `cpu:`
+line followed by the benchmark's own output (`== round N` starts a round, `==== variant NAME` or
+`==== placement NAME` a build). A name without a commit is from the head code commit:
 
-- `bench-*.txt`: three rounds of every group; `bench-6dfd601-*` and `bench-c40e2aa-*` are the
-  same at two earlier commits.
-- `control-*.txt`: three rounds of the control groups, with `control-6dfd601-*` and
-  `control-c40e2aa-*` likewise; `control-writers-*` has the writer groups next to their
-  controls on a Zen 5 and a Zen 4 machine.
+- `bench-*.txt`: every group and the controls in the SwiftPM build and the alignment builds
+  beside it, two rounds each (section 5, "Latest numbers"); `bench-75e616d-*` the same on a Zen 5
+  machine two code commits earlier; `bench-fe02803-*`, `bench-c40e2aa-*` and `bench-6dfd601-*`
+  three rounds of every group at earlier commits.
+- `shift4-*.txt`: the five hand builds at the head code commit.
+- `writers-b-*.txt`: the default build next to the first form of the number loops for short
+  arrays; `writers-c-*.txt`: the default build next to the pointer exchange in the mutable
+  minifying writer (`-DMV1`) and in all four writers (`-DCV1`), section 6.
+- `remove-a-*.txt`: the `build` group with and without the tag reload of
+  `mutArrRemoveFirst`; `remove-b-*`: with the removals left out of the row; `remove-c-*`: with
+  the two sides of the row swapped. `prepend-windows-arm64.txt` and
+  `obj-iter-linux-x86_64.txt`: the disassembly of the two closures of those rows.
+- `control-fe02803-*.txt`, `control-6dfd601-*` and `control-c40e2aa-*`: three rounds of the
+  control groups; `control-fe02803-writers-*` has the writer groups next to their controls on
+  a Zen 5 and a Zen 4 machine. The `bench-*` files of the head commit have the controls in
+  them.
 - `ci-*.txt`: the test and differential output of the nine CI jobs.
 - `align-*.txt`: the default build next to `-align-all-functions=5` and `=6` (6dfd601);
   `align-c40e2aa-windows-*` the same under Windows with `-align-all-nofallthru-blocks=4` added.
@@ -1031,7 +1196,9 @@ those of the head commit:
   writers. Handing the pointer to the float writer and taking it back in a register settled
   it for `mut-write-minify`: on the EPYC 9V45 97.2–97.9% became 99.5–100.6%, with the same
   number of stack loads and stores as before, because what the loop keeps on the stack
-  instead is the count of values left, which nothing waits for. The same exchange in
+  instead is the count of values left, which nothing waits for. It is compiled for x86-64
+  Linux only (section 6): on the Intel Macs it cost the mutable writers more than it gave.
+  The same exchange in
   `write-escape` took that row to 100.5% on the EPYC 9V45 and to 97.3–97.6% on three EPYC 7763
   that had read 101.1%, and in `write-pretty` did nothing for the EPYC 7763, so those two
   stay as they are and their rows are listed in section 5. `mut-write-pretty` keeps the
