@@ -292,6 +292,15 @@ private func readRoot(
                     // value to the next is one taken jump, as in yyjson's machine code; through
                     // the next state the compiler laid out two or three, and the reader fell
                     // behind C on processors where a taken jump costs a cycle.
+                    #if TJSON_NO_P1
+                    if !pretty {
+                        if cur.pointee == 0x2C {
+                            cur += 1
+                            st = .arrValBegin
+                            continue
+                        }
+                    }
+                    #else
                     if pretty {
                         if load16(cur) == pat16(0x2C, 0x0A) {
                             cur += 2
@@ -305,6 +314,7 @@ private func readRoot(
                             continue
                         }
                     }
+                    #endif
                     st = .arrValEnd
                     continue
                 }

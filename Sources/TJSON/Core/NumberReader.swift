@@ -179,7 +179,11 @@ func readNum(
                     return false
                 }
             }
+            #if TJSON_NO_N1
+            while cur.pointee == 0x30 { cur += 1 }
+            #else
             while _slowPath(cur.pointee == 0x30) { cur += 1 }
+            #endif
             if _fastPath(charIsDigit(t, cur.pointee)) {
                 sig = (UInt64(cur.pointee) &- 0x30)
                 cur -= 1
