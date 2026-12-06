@@ -485,9 +485,21 @@ private func writeRootContainer(
                     ctx = grown.ctx
                 }
                 if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                #if CV1 && arch(x86_64) && !os(Windows)
+                let written = writeNumCarrying(t, cur, &val, flg)
+                guard let next = written else {
+                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                }
+                #elseif MV1 && arch(x86_64) && !os(Windows)
+                let written = mutable && !pretty ? writeNumCarrying(t, cur, &val, flg) : writeNum(t, cur, val, flg)
+                guard let next = written else {
+                    return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
+                }
+                #else
                 guard let next = writeNum(t, cur, val, flg) else {
                     return writeFail(hdr, alc, datLen, err, wcNanOrInf, .nanInf)
                 }
+                #endif
                 cur = next
                 if pretty {
                     store16(cur, pat16(0x2C, 0x0A))
