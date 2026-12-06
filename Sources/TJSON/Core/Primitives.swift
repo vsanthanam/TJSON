@@ -181,7 +181,11 @@ func charType1(_ t: Tables, _ c: UInt8) -> UInt8 {
     // displacement byte into the instruction, and an AMD processor does not fuse a test that
     // has both a displacement and an immediate with the jump that follows it. With a pointer
     // subscript the table is the base; that cost 4 to 7% on the incremental reader on Zen 3.
+    #if TABLE_FIRST
+    t.char1[Int(c)]
+    #else
     UnsafePointer<UInt8>(bitPattern: UInt(c) &+ UInt(bitPattern: t.base)).unsafelyUnwrapped.pointee
+    #endif
 }
 
 @inline(__always)
