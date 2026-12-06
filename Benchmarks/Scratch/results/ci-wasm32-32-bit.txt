@@ -1,28 +1,19 @@
-✔ Test run with 81 tests in 7 suites passed after 3.636 seconds.
+✔ Test run with 89 tests in 7 suites passed after 25.580 seconds.
 == read /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 3
-files: 648
 checks: 155853, bytes: 62948308, failures: 0
 == write /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 15
-files: 648
 checks: 370832, bytes: 145220195, failures: 0
 == mutwrite /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-files: 648
 checks: 689820, bytes: 644929716, failures: 0
 == numbers /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/num 2000
-files: 22
 checks: 6292023, bytes: 359896130, failures: 0
 == incr /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-files: 648
 checks: 1217707, bytes: 641568220, failures: 0
 == misc /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/num /tmp/wasm-misc
-files: 648
 checks: 5633512, bytes: 0, failures: 0
 == mut /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-files: 648
 checks: 539167, bytes: 182649, failures: 0
 == ptr /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-files: 648
 checks: 323153, bytes: 64483, failures: 0
 == patch /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-files: 648
 checks: 1335443, bytes: 368146, failures: 0

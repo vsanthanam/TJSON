@@ -64,7 +64,7 @@ Sources/TJSON/
   Managed/                    managed classes (JSONDocument, JSONValue, ...)
   Pointers/ Patching/         JSON Pointer, JSON Patch, JSON Merge Patch
   YYJSONVersion.swift
-Tests/TJSONTests/             Swift Testing, 7 suites, 81 tests
+Tests/TJSONTests/             Swift Testing, 7 suites, 89 tests
 .github/workflows/ci.yml      correctness and a benchmark on every platform (section 4)
 .github/workflows/bench.yml   benchmarks and profiles on chosen runners (section 5)
 Benchmarks/                   nested package "TJSONBenchmarks" (Swift 5 language mode)
@@ -156,7 +156,7 @@ was added to `TreeWalk`.
 ### Unit tests
 
 ```sh
-swift test          # 81 tests in 7 suites
+swift test          # 89 tests in 7 suites
 ```
 
 Swift Testing notes: a closure whose only `try` sits inside `#expect(...)` needs an explicit
@@ -187,15 +187,13 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47615262780 on commit fe02803 (2026-12-06, dispatched on the development
+Latest result: run 47668615699 on commit 106ed83 (2026-12-06, dispatched on the development
 branch), all nine jobs passed. The seven jobs that run the unit tests each report `Test run with
-81 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
+89 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
-counts). The sanitizer job printed no report. The commits after fe02803 put one hint into the
-reader under a compile flag and took it out again, and otherwise touch only this file and
-`Benchmarks/Scratch`; the sources of the head commit are those of fe02803. The wasm32 job took
-an hour this time and 33 minutes the time before, with the same counts: it runs in an
-interpreter and its speed is the runner's.
+counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`.
+The wasm32 job takes 33 minutes to an hour with the same counts: it runs in an interpreter and
+its speed is the runner's.
 
 Things that were learned getting CI green:
 
@@ -263,7 +261,7 @@ could not be answered by argument. They answer it by measurement: on every platf
 identical code differ by several percent on individual rows, the same rows in the same direction
 on every round.
 
-Control runs at commit fe02803 (`control-*.txt`; three rounds, 148 document rows each; "every
+Control runs at commit fe02803 (`control-fe02803-*.txt`; three rounds, 148 document rows each; "every
 row" is the lowest and highest `best` ratio of any row in any round, the family columns are the
 range of the per-row medians, with the mutable writers under "write"):
 
@@ -397,8 +395,7 @@ tools stand in:
 All numbers are the `best` column. The files named are in `Benchmarks/Scratch/results/`
 (section 9).
 
-**Every group on every runner.** `bench-*.txt`: commit fe02803, which has the sources of the head
-commit; three rounds of one second per case, 238 rows, eighteen machines. A row counts as under
+**Every group on every runner.** `bench-fe02803-*.txt`: commit fe02803; three rounds of one second per case, 238 rows, eighteen machines. A row counts as under
 98% only if it is under in all three rounds.
 
 | Runner | CPU (machines) | lowest group | groups under 100% | rows under 98% |
@@ -425,7 +422,7 @@ Earlier full runs are kept: `bench-6dfd601-*.txt` (before the reader work of sec
 machines, 0 to 18 rows under 98%) and `bench-c40e2aa-*.txt` (with the two reader edits that
 section 10 says were taken back). A Neoverse-V3, a Cobalt 200, a Windows EPYC 9V45 and a
 Windows EPYC 9V74 did not come up in the last run; the first two appear in `reader-*.txt`, the
-last two in `control-*.txt`, `align-c40e2aa-*.txt` and `reader-e-*.txt`.
+last two in `control-fe02803-*.txt`, `align-c40e2aa-*.txt` and `reader-e-*.txt`.
 
 **Moving the code without changing it.** A row under 98% means something only if it stays there
 when the same instructions sit at other addresses. Four experiments ask that on the runners
@@ -496,7 +493,7 @@ section.
   (93.3–94.5%) and of `mesh.json` (95.3–96.4%) on the EPYC 9V45 under Linux, in twelve
   placements across two commits and again on four machines at fe02803. Its control, C against
   C, is 99.3–100.1% and 100.4–101.1% on two of those machines
-  (`control-writers-linux-x86_64-epyc-9v45.txt`), so this one is outside the control spread.
+  (`control-fe02803-writers-linux-x86_64-epyc-9v45.txt`), so this one is outside the control spread.
   What is known: the loop is 38 instructions a number against C's 37 with the same jumps, and
   calls the same float writer as `write-minify`, which reads 98.1–98.6% on those machines; the
   difference to C's loop is that it stores the buffer limit to the stack before the call and
@@ -713,14 +710,14 @@ answer for single rows, and every row under 100% was taken up again. What came o
   two numbers, too short for the number loops, and `mut-write-minify canada.json` read
   97.1–97.9% on the EPYC 9V45 under Linux in eighteen of nineteen rounds on three machines
   (four builds of 75e616d on two of them, the default build of the A/B on the third). The cause is in section 10 ("Which value waits
-  on a load"). A/B on fourteen machines (`writers-c-*.txt`, three rounds): on the EPYC 9V45
+  on a load"). A/B on eleven Linux machines and two Intel Macs (`writers-c-*.txt`, three rounds): on the EPYC 9V45
   99.5–100.6% with the change; on three EPYC 9V74 101.4% to 103.5%; on three EPYC 7763, two
   Xeon 8573C and two Xeon 6975P-C within a point (101.0%, 104.7%, 103.4%). The loop is laid
   out differently with it and takes 77–90% of yyjson's jumps on the string documents where it
   took 45–62% (`gsoc-2018.json` 93% where it took 77%); on the Linux machines those rows moved between 9 points down and 10 up and
-  none is under 108%. On the Intel Mac (Xeon E5-1650 v2, one machine, three rounds) the same
+  none is under 108%. On the Intel Mac (i7-8700B, two machines that agreed to a point, three rounds) the same
   change took `canada.json` from 102.1% to 103.0% and the string documents 13 to 33 points
-  down, the same in every round (`apache_builds.json` 186% to 153%, `twitter.json` 136% to
+  down, the same in every round (`apache_builds.json` 187% to 153%, `twitter.json` 136% to
   122%, TJSON itself 15–18% slower), so it is compiled for Linux only: `#if arch(x86_64) &&
   os(Linux)`. c5d7339 had it for every System V target; the Linux code of the two is the same
   instruction for instruction.
@@ -772,13 +769,15 @@ Harness, benchmark and CI:
 
 Nothing is known to be broken. In order of value:
 
-1. **The two rows outside the control spread** (end of "Latest numbers" in section 5).
-   `mut-write-minify` of `numbers.json` and `mesh.json` on Zen 5 under Linux has no explanation
-   and needs a Zen 5 machine with performance counters; the runners offered an EPYC 9V45 to two
-   jobs of eight or twelve in each of the last four runs and to none of fifty before that. `write-pretty numbers.json` on AMD is four register moves per number in
-   `writeRootContainer`; removing them means computing the indentation separately for numbers,
-   and any edit there has to be measured on the string and container rows of `write-pretty`
-   too.
+1. **Arrays of two numbers in `write-escape` and `write-pretty`** (`canada.json`; section 10,
+   "Which value waits on a load"). Between the two numbers these loops execute 42 and 106
+   instructions where yyjson executes 37 and 98, and keep the value pointer on the stack
+   across the call of the float writer. The rows are listed in section 5. Handing the pointer
+   through the float writer, which settled the same row of `mut-write-minify` on Linux, moved
+   the deficit from one processor to another when it was tried here, and sending arrays of
+   two or three numbers to the number loops cost more instructions than it saved. What has
+   not been tried is a float writer that is inlined into the main loop for the default
+   format only, which is what the number loops do.
 2. **Indented arrays of numbers in the reader** take 113–118% of C's jumps (section 10, the
    table). The rows are at parity or above except `read-pretty numbers.json` on Zen 3 and Zen 4
    under Linux at some placements. Two ways of writing the separator test were measured on the

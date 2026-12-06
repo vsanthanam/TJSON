@@ -59,7 +59,7 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
             $python Benchmarks/Scratch/linuxprof/fuse.py "$tmp/objects.s" ${job#fuse }
         else
             for name in ${job#dump }; do
-                awk -v name="$name" '/^[0-9a-f]+ <.*>:$/ { show = index($0, name) > 0 } show' "$tmp/objects.s"
+                awk -v name="$name" '{ sub(/\r$/, "") } /^[0-9a-f]+ <.*>:$/ { show = index($0, name) > 0 } show' "$tmp/objects.s"
             done
         fi
         continue
