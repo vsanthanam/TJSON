@@ -63,14 +63,58 @@ func mutObjGetn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) 
                 if misses == 16 { break }
             }
         }
+        #if MG1
+        if len > 0 { return mutObjGetnFollowing(cur, len, key, keyLen) }
+        #else
         while len > 0 {
             len &-= 1
             if cur.equalsStrn(key, keyLen) { return cur.next }
             cur = cur.next.next
         }
+        #endif
     }
     return nil
 }
+
+#if MG1
+@usableFromInline @inline(never)
+func mutObjGetnFollowing(_ first: MutValPtr, _ count: Int, _ key: UnsafePointer<UInt8>, _ keyLen: Int) -> MutValPtr? {
+    var cur = first
+    var len = count
+    if len >= 64 {
+        if cur.equalsStrn(key, keyLen) { return cur.next }
+        let second = cur.next.next
+        let step = Int(bitPattern: second) &- Int(bitPattern: cur)
+        len &-= 1
+        cur = second
+        while len > 0 {
+            len &-= 1
+            if cur.equalsStrn(key, keyLen) { return cur.next }
+            let guess = UnsafeMutableRawPointer(cur).advanced(by: step).assumingMemoryBound(to: RawMutableValue.self)
+            if _slowPath(cur.next.next != guess) {
+                cur = cur.next.next
+                break
+            }
+            cur = guess
+        }
+    }
+    while len > 0 {
+        len &-= 1
+        if cur.equalsStrn(key, keyLen) { return cur.next }
+        if _slowPath(cur.next != cur + 1) {
+            cur = cur.next.next
+            break
+        }
+        cur = (cur + 1).next
+    }
+    while len > 0 {
+        len &-= 1
+        if cur.equalsStrn(key, keyLen) { return cur.next }
+        cur = cur.next.next
+    }
+    return nil
+}
+#endif
 
 @inlinable @inline(__always)
 @discardableResult
