@@ -333,6 +333,33 @@ private func ptrMutObjGet(
     pre = nil
     if _slowPath(num == 0) { return nil }
     var preKey = obj.child.unsafelyUnwrapped
+    #if PS1
+    if num >= 64 {
+        let first = preKey.next.next
+        if ptrTokenEq(first.len, first.str, token, len, esc) {
+            pre = preKey
+            return first.pointee.next
+        }
+        let second = first.next.next
+        if ptrTokenEq(second.len, second.str, token, len, esc) {
+            pre = first
+            return second.pointee.next
+        }
+        num &-= 2
+        preKey = second
+        let step = Int(bitPattern: second) &- Int(bitPattern: first)
+        while num > 0 {
+            let key = UnsafeMutableRawPointer(preKey).advanced(by: step).assumingMemoryBound(to: RawMutableValue.self)
+            if _slowPath(preKey.next.next != key) { break }
+            if ptrTokenEq(key.len, key.str, token, len, esc) {
+                pre = preKey
+                return key.pointee.next
+            }
+            num &-= 1
+            preKey = key
+        }
+    }
+    #endif
     // Same idea as `ptrMutWalk`: a key's value usually sits right after it, so the value's address
     // is guessed and checked instead of followed, which halves the dependent loads per key.
     while num > 0 {
