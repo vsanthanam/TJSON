@@ -1,0 +1,1033 @@
+cpu: Apple M1 (Virtual)
+==== variant default
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.21 GB/s     2.45 GB/s   111.2%   110.8%
+read              canada.json                   1.35 GB/s     1.59 GB/s   116.0%   117.7%
+read              citm_catalog.json             3.37 GB/s     3.65 GB/s   112.2%   108.1%
+read              github_events.json            3.24 GB/s     3.56 GB/s   110.1%   109.8%
+read              gsoc-2018.json                3.13 GB/s     3.38 GB/s   102.3%   108.1%
+read              instruments.json              2.58 GB/s     3.03 GB/s   123.6%   117.5%
+read              marine_ik.json                0.92 GB/s     1.02 GB/s    99.6%   110.1%
+read              mesh.json                     1.17 GB/s     1.29 GB/s   113.9%   110.4%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   117.9%   119.3%
+read              random.json                   1.52 GB/s     1.53 GB/s   102.4%   100.4%
+read              twitter.json                  3.27 GB/s     3.55 GB/s   106.9%   108.8%
+read              update-center.json            2.00 GB/s     2.22 GB/s   106.3%   111.1%
+read              geometric mean TJSON/yyjson speed: 110.9%  (min 100.4%, max 119.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.54 GB/s     2.80 GB/s   112.6%   110.4%
+read-pretty       canada.json                   3.10 GB/s     3.33 GB/s   102.6%   107.7%
+read-pretty       citm_catalog.json             3.40 GB/s     3.70 GB/s   113.3%   108.7%
+read-pretty       github_events.json            3.47 GB/s     3.86 GB/s   110.4%   111.3%
+read-pretty       gsoc-2018.json                3.19 GB/s     3.34 GB/s   102.4%   104.7%
+read-pretty       instruments.json              3.09 GB/s     3.72 GB/s   123.6%   120.5%
+read-pretty       marine_ik.json                3.30 GB/s     3.68 GB/s   116.2%   111.5%
+read-pretty       mesh.json                     2.20 GB/s     2.34 GB/s   107.9%   106.7%
+read-pretty       numbers.json                  1.75 GB/s     1.88 GB/s   113.3%   107.3%
+read-pretty       random.json                   2.66 GB/s     2.99 GB/s   118.7%   112.4%
+read-pretty       twitter.json                  3.60 GB/s     4.03 GB/s   108.5%   111.8%
+read-pretty       update-center.json            2.68 GB/s     2.98 GB/s   114.6%   110.9%
+read-pretty       geometric mean TJSON/yyjson speed: 110.3%  (min 104.7%, max 120.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.19 GB/s   115.9%   112.5%
+read-minified     canada.json                   1.34 GB/s     1.61 GB/s   124.9%   119.8%
+read-minified     citm_catalog.json             1.64 GB/s     2.09 GB/s   123.6%   127.2%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   105.8%   108.8%
+read-minified     gsoc-2018.json                3.00 GB/s     3.16 GB/s   109.2%   105.5%
+read-minified     instruments.json              1.84 GB/s     2.18 GB/s   118.6%   118.2%
+read-minified     marine_ik.json                0.94 GB/s     1.13 GB/s   115.2%   120.2%
+read-minified     mesh.json                     1.22 GB/s     1.42 GB/s   125.7%   116.8%
+read-minified     numbers.json                  1.36 GB/s     1.62 GB/s   118.2%   119.4%
+read-minified     random.json                   1.66 GB/s     1.82 GB/s   113.5%   110.0%
+read-minified     twitter.json                  2.71 GB/s     2.99 GB/s   110.5%   110.5%
+read-minified     update-center.json            2.02 GB/s     2.24 GB/s   109.8%   111.1%
+read-minified     geometric mean TJSON/yyjson speed: 114.8%  (min 105.5%, max 127.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.21 GB/s     2.45 GB/s   110.2%   110.9%
+read-in-place     canada.json                   1.29 GB/s     1.53 GB/s    94.5%   118.0%
+read-in-place     citm_catalog.json             3.30 GB/s     3.61 GB/s   112.2%   109.4%
+read-in-place     github_events.json            3.26 GB/s     3.59 GB/s   109.7%   110.1%
+read-in-place     gsoc-2018.json                3.06 GB/s     3.22 GB/s   106.7%   105.5%
+read-in-place     instruments.json              2.59 GB/s     3.03 GB/s   133.3%   117.1%
+read-in-place     marine_ik.json                1.04 GB/s     1.12 GB/s   107.6%   108.2%
+read-in-place     mesh.json                     1.17 GB/s     1.28 GB/s   121.6%   109.4%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   119.4%   119.5%
+read-in-place     random.json                   1.52 GB/s     1.52 GB/s   101.5%   100.1%
+read-in-place     twitter.json                  3.25 GB/s     3.53 GB/s   107.5%   108.5%
+read-in-place     update-center.json            2.00 GB/s     2.23 GB/s   108.6%   111.6%
+read-in-place     geometric mean TJSON/yyjson speed: 110.6%  (min 100.1%, max 119.5%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.28 GB/s     2.52 GB/s   112.0%   110.6%
+read              canada.json                   1.37 GB/s     1.59 GB/s   113.6%   116.6%
+read              citm_catalog.json             3.44 GB/s     3.74 GB/s   109.0%   108.7%
+read              github_events.json            3.25 GB/s     3.57 GB/s   107.5%   109.8%
+read              gsoc-2018.json                3.22 GB/s     3.33 GB/s   103.0%   103.6%
+read              instruments.json              2.64 GB/s     3.11 GB/s   117.3%   117.9%
+read              marine_ik.json                1.07 GB/s     1.15 GB/s   106.1%   107.7%
+read              mesh.json                     1.18 GB/s     1.30 GB/s   115.0%   110.5%
+read              numbers.json                  1.41 GB/s     1.68 GB/s   118.6%   119.3%
+read              random.json                   1.52 GB/s     1.53 GB/s   103.2%   100.4%
+read              twitter.json                  3.26 GB/s     3.54 GB/s   108.4%   108.5%
+read              update-center.json            2.00 GB/s     2.26 GB/s   107.7%   113.1%
+read              geometric mean TJSON/yyjson speed: 110.4%  (min 100.4%, max 119.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.54 GB/s     2.79 GB/s   112.8%   109.9%
+read-pretty       canada.json                   2.96 GB/s     3.15 GB/s   114.4%   106.6%
+read-pretty       citm_catalog.json             3.37 GB/s     3.65 GB/s   107.3%   108.5%
+read-pretty       github_events.json            3.59 GB/s     3.97 GB/s   109.8%   110.7%
+read-pretty       gsoc-2018.json                3.16 GB/s     3.33 GB/s   106.2%   105.5%
+read-pretty       instruments.json              3.09 GB/s     3.72 GB/s   121.8%   120.5%
+read-pretty       marine_ik.json                3.48 GB/s     3.84 GB/s   108.9%   110.4%
+read-pretty       mesh.json                     2.23 GB/s     2.38 GB/s   106.4%   106.9%
+read-pretty       numbers.json                  1.75 GB/s     1.88 GB/s   105.2%   107.4%
+read-pretty       random.json                   2.77 GB/s     3.02 GB/s   110.5%   109.2%
+read-pretty       twitter.json                  3.67 GB/s     4.06 GB/s   110.4%   110.6%
+read-pretty       update-center.json            2.69 GB/s     2.98 GB/s   108.8%   110.8%
+read-pretty       geometric mean TJSON/yyjson speed: 109.7%  (min 105.5%, max 120.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.18 GB/s   109.9%   112.5%
+read-minified     canada.json                   1.35 GB/s     1.60 GB/s   116.7%   119.2%
+read-minified     citm_catalog.json             1.66 GB/s     2.10 GB/s   126.0%   126.5%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   112.0%   109.0%
+read-minified     gsoc-2018.json                3.04 GB/s     3.18 GB/s   104.7%   104.3%
+read-minified     instruments.json              1.91 GB/s     2.26 GB/s   117.8%   118.3%
+read-minified     marine_ik.json                0.95 GB/s     1.14 GB/s   116.5%   119.4%
+read-minified     mesh.json                     1.24 GB/s     1.44 GB/s   121.2%   115.6%
+read-minified     numbers.json                  1.41 GB/s     1.64 GB/s   118.0%   116.3%
+read-minified     random.json                   1.65 GB/s     1.82 GB/s   109.5%   110.2%
+read-minified     twitter.json                  2.71 GB/s     3.03 GB/s   108.1%   111.9%
+read-minified     update-center.json            2.03 GB/s     2.24 GB/s   103.5%   110.2%
+read-minified     geometric mean TJSON/yyjson speed: 114.3%  (min 104.3%, max 126.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.21 GB/s     2.46 GB/s   162.8%   111.4%
+read-in-place     canada.json                   1.36 GB/s     1.59 GB/s   109.4%   117.6%
+read-in-place     citm_catalog.json             3.40 GB/s     3.69 GB/s   111.8%   108.5%
+read-in-place     github_events.json            3.26 GB/s     3.59 GB/s   110.2%   110.1%
+read-in-place     gsoc-2018.json                3.07 GB/s     3.26 GB/s   107.2%   106.2%
+read-in-place     instruments.json              2.59 GB/s     3.05 GB/s   117.9%   117.7%
+read-in-place     marine_ik.json                1.09 GB/s     1.11 GB/s   107.0%   102.3%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   113.1%   110.2%
+read-in-place     numbers.json                  1.36 GB/s     1.62 GB/s   118.1%   119.3%
+read-in-place     random.json                   1.51 GB/s     1.47 GB/s   103.4%    97.8%
+read-in-place     twitter.json                  3.28 GB/s     3.53 GB/s   108.2%   107.7%
+read-in-place     update-center.json            2.01 GB/s     2.24 GB/s   113.1%   111.5%
+read-in-place     geometric mean TJSON/yyjson speed: 109.9%  (min 97.8%, max 119.3%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.21 GB/s     2.45 GB/s   112.7%   110.7%
+read              canada.json                   1.36 GB/s     1.58 GB/s   111.8%   116.5%
+read              citm_catalog.json             3.34 GB/s     3.63 GB/s   111.9%   108.7%
+read              github_events.json            3.24 GB/s     3.56 GB/s   109.7%   109.8%
+read              gsoc-2018.json                3.09 GB/s     3.24 GB/s   105.6%   104.7%
+read              instruments.json              2.58 GB/s     3.04 GB/s   120.1%   117.5%
+read              marine_ik.json                1.02 GB/s     1.13 GB/s   104.3%   110.7%
+read              mesh.json                     1.17 GB/s     1.29 GB/s   109.8%   110.7%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   116.5%   119.4%
+read              random.json                   1.52 GB/s     1.52 GB/s   107.9%   100.0%
+read              twitter.json                  3.21 GB/s     3.51 GB/s   109.9%   109.5%
+read              update-center.json            1.99 GB/s     2.25 GB/s   107.4%   113.1%
+read              geometric mean TJSON/yyjson speed: 110.8%  (min 100.0%, max 119.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.53 GB/s     2.80 GB/s   111.1%   110.8%
+read-pretty       canada.json                   3.07 GB/s     3.27 GB/s   109.9%   106.3%
+read-pretty       citm_catalog.json             3.35 GB/s     3.65 GB/s   116.7%   108.8%
+read-pretty       github_events.json            3.46 GB/s     3.86 GB/s   110.6%   111.5%
+read-pretty       gsoc-2018.json                3.13 GB/s     3.26 GB/s   105.5%   104.2%
+read-pretty       instruments.json              3.09 GB/s     3.71 GB/s   122.5%   120.2%
+read-pretty       marine_ik.json                3.31 GB/s     3.65 GB/s   108.3%   110.3%
+read-pretty       mesh.json                     2.20 GB/s     2.35 GB/s   109.0%   107.1%
+read-pretty       numbers.json                  1.76 GB/s     1.88 GB/s   103.9%   107.2%
+read-pretty       random.json                   2.69 GB/s     3.01 GB/s   115.7%   111.7%
+read-pretty       twitter.json                  3.57 GB/s     4.02 GB/s   108.3%   112.6%
+read-pretty       update-center.json            2.69 GB/s     3.00 GB/s   110.1%   111.2%
+read-pretty       geometric mean TJSON/yyjson speed: 110.1%  (min 104.2%, max 120.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.19 GB/s   111.8%   112.6%
+read-minified     canada.json                   1.34 GB/s     1.60 GB/s   121.0%   119.0%
+read-minified     citm_catalog.json             1.67 GB/s     2.10 GB/s   125.8%   125.9%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   109.3%   109.3%
+read-minified     gsoc-2018.json                3.05 GB/s     3.18 GB/s   113.2%   104.2%
+read-minified     instruments.json              1.85 GB/s     2.19 GB/s   117.3%   118.5%
+read-minified     marine_ik.json                0.94 GB/s     1.13 GB/s   125.9%   119.7%
+read-minified     mesh.json                     1.23 GB/s     1.44 GB/s   117.9%   117.0%
+read-minified     numbers.json                  1.36 GB/s     1.62 GB/s   115.0%   119.4%
+read-minified     random.json                   1.66 GB/s     1.82 GB/s   108.8%   109.5%
+read-minified     twitter.json                  2.72 GB/s     3.01 GB/s    35.0%   110.6%
+read-minified     update-center.json            2.02 GB/s     2.23 GB/s   111.7%   110.5%
+read-minified     geometric mean TJSON/yyjson speed: 114.5%  (min 104.2%, max 125.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.22 GB/s     2.46 GB/s   113.7%   111.0%
+read-in-place     canada.json                   1.36 GB/s     1.59 GB/s   114.9%   117.5%
+read-in-place     citm_catalog.json             3.41 GB/s     3.71 GB/s   108.5%   108.7%
+read-in-place     github_events.json            3.26 GB/s     3.59 GB/s   109.9%   109.9%
+read-in-place     gsoc-2018.json                3.14 GB/s     3.32 GB/s   106.5%   105.9%
+read-in-place     instruments.json              2.59 GB/s     3.04 GB/s   117.4%   117.6%
+read-in-place     marine_ik.json                1.15 GB/s     1.22 GB/s   103.0%   105.6%
+read-in-place     mesh.json                     1.17 GB/s     1.29 GB/s   108.7%   110.4%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   118.7%   119.6%
+read-in-place     random.json                   1.52 GB/s     1.53 GB/s   102.6%   100.2%
+read-in-place     twitter.json                  3.26 GB/s     3.52 GB/s   107.2%   108.1%
+read-in-place     update-center.json            2.01 GB/s     2.24 GB/s   119.6%   111.6%
+read-in-place     geometric mean TJSON/yyjson speed: 110.4%  (min 100.2%, max 119.6%)
+==== variant -Xswiftc -DRV5
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.21 GB/s     2.43 GB/s   112.4%   109.9%
+read              canada.json                   1.34 GB/s     1.58 GB/s   117.1%   118.1%
+read              citm_catalog.json             3.29 GB/s     3.63 GB/s   118.1%   110.3%
+read              github_events.json            3.24 GB/s     3.54 GB/s   110.3%   109.3%
+read              gsoc-2018.json                3.06 GB/s     3.22 GB/s   104.2%   105.1%
+read              instruments.json              2.57 GB/s     2.84 GB/s   112.4%   110.3%
+read              marine_ik.json                0.88 GB/s     0.93 GB/s   104.3%   105.6%
+read              mesh.json                     1.14 GB/s     1.25 GB/s   113.4%   109.8%
+read              numbers.json                  1.36 GB/s     1.62 GB/s   116.5%   119.4%
+read              random.json                   1.51 GB/s     1.52 GB/s   101.0%   100.3%
+read              twitter.json                  3.22 GB/s     3.51 GB/s   111.0%   109.1%
+read              update-center.json            1.99 GB/s     2.21 GB/s   109.6%   111.5%
+read              geometric mean TJSON/yyjson speed: 109.8%  (min 100.3%, max 119.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.53 GB/s     2.76 GB/s   111.4%   109.2%
+read-pretty       canada.json                   3.01 GB/s     3.08 GB/s   116.5%   102.3%
+read-pretty       citm_catalog.json             3.30 GB/s     3.50 GB/s   117.9%   106.3%
+read-pretty       github_events.json            3.45 GB/s     3.80 GB/s   103.7%   110.2%
+read-pretty       gsoc-2018.json                3.14 GB/s     3.19 GB/s   105.4%   101.6%
+read-pretty       instruments.json              3.08 GB/s     3.69 GB/s   122.9%   119.9%
+read-pretty       marine_ik.json                3.17 GB/s     3.79 GB/s   121.3%   119.6%
+read-pretty       mesh.json                     2.17 GB/s     2.42 GB/s   107.8%   111.7%
+read-pretty       numbers.json                  1.75 GB/s     1.96 GB/s   112.5%   112.2%
+read-pretty       random.json                   2.66 GB/s     2.90 GB/s   114.9%   109.0%
+read-pretty       twitter.json                  3.52 GB/s     3.92 GB/s   108.7%   111.5%
+read-pretty       update-center.json            2.63 GB/s     2.87 GB/s   108.8%   109.4%
+read-pretty       geometric mean TJSON/yyjson speed: 110.1%  (min 101.6%, max 119.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.18 GB/s   113.2%   112.8%
+read-minified     canada.json                   1.31 GB/s     1.59 GB/s   115.1%   121.3%
+read-minified     citm_catalog.json             1.64 GB/s     2.08 GB/s   126.1%   126.8%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   108.4%   109.0%
+read-minified     gsoc-2018.json                2.99 GB/s     3.16 GB/s   107.6%   105.8%
+read-minified     instruments.json              1.84 GB/s     2.18 GB/s   118.9%   118.7%
+read-minified     marine_ik.json                0.95 GB/s     1.12 GB/s   120.8%   118.6%
+read-minified     mesh.json                     1.22 GB/s     1.43 GB/s   122.0%   116.9%
+read-minified     numbers.json                  1.36 GB/s     1.62 GB/s   118.7%   119.4%
+read-minified     random.json                   1.66 GB/s     1.82 GB/s   109.5%   109.8%
+read-minified     twitter.json                  2.74 GB/s     3.01 GB/s   111.0%   110.0%
+read-minified     update-center.json            2.06 GB/s     2.26 GB/s   108.1%   110.0%
+read-minified     geometric mean TJSON/yyjson speed: 114.8%  (min 105.8%, max 126.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.28 GB/s     2.52 GB/s   110.8%   110.9%
+read-in-place     canada.json                   1.32 GB/s     1.59 GB/s   116.9%   120.1%
+read-in-place     citm_catalog.json             3.41 GB/s     3.68 GB/s   108.0%   108.2%
+read-in-place     github_events.json            3.38 GB/s     3.67 GB/s   109.0%   108.5%
+read-in-place     gsoc-2018.json                3.16 GB/s     3.29 GB/s   105.7%   104.3%
+read-in-place     instruments.json              2.65 GB/s     2.92 GB/s   110.6%   110.1%
+read-in-place     marine_ik.json                1.03 GB/s     1.12 GB/s   109.7%   108.3%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   111.0%   110.2%
+read-in-place     numbers.json                  1.40 GB/s     1.67 GB/s   119.4%   118.9%
+read-in-place     random.json                   1.57 GB/s     1.58 GB/s   100.8%   100.4%
+read-in-place     twitter.json                  3.31 GB/s     3.62 GB/s   109.0%   109.3%
+read-in-place     update-center.json            2.03 GB/s     2.27 GB/s   110.0%   111.5%
+read-in-place     geometric mean TJSON/yyjson speed: 109.9%  (min 100.4%, max 120.1%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.20 GB/s     2.43 GB/s   110.8%   110.5%
+read              canada.json                   1.43 GB/s     1.67 GB/s   114.9%   116.9%
+read              citm_catalog.json             3.51 GB/s     3.80 GB/s   108.5%   108.4%
+read              github_events.json            3.46 GB/s     3.76 GB/s   107.6%   108.7%
+read              gsoc-2018.json                3.14 GB/s     3.24 GB/s   100.8%   103.2%
+read              instruments.json              2.63 GB/s     2.88 GB/s   116.9%   109.5%
+read              marine_ik.json                1.02 GB/s     1.08 GB/s   112.6%   106.1%
+read              mesh.json                     1.22 GB/s     1.35 GB/s   109.3%   110.5%
+read              numbers.json                  1.45 GB/s     1.74 GB/s   118.0%   119.9%
+read              random.json                   1.57 GB/s     1.56 GB/s   100.6%    99.8%
+read              twitter.json                  3.30 GB/s     3.63 GB/s   108.2%   110.0%
+read              update-center.json            2.01 GB/s     2.25 GB/s   111.8%   111.7%
+read              geometric mean TJSON/yyjson speed: 109.5%  (min 99.8%, max 119.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.63 GB/s     2.88 GB/s   110.2%   109.8%
+read-pretty       canada.json                   3.06 GB/s     3.30 GB/s   124.6%   108.0%
+read-pretty       citm_catalog.json             3.57 GB/s     3.86 GB/s   116.9%   108.1%
+read-pretty       github_events.json            3.55 GB/s     3.91 GB/s   110.8%   110.1%
+read-pretty       gsoc-2018.json                3.22 GB/s     3.34 GB/s   103.0%   103.9%
+read-pretty       instruments.json              3.31 GB/s     3.98 GB/s   119.8%   120.4%
+read-pretty       marine_ik.json                3.47 GB/s     3.93 GB/s   111.7%   113.3%
+read-pretty       mesh.json                     2.21 GB/s     2.47 GB/s   110.3%   111.8%
+read-pretty       numbers.json                  1.82 GB/s     2.04 GB/s   112.0%   112.2%
+read-pretty       random.json                   2.72 GB/s     2.99 GB/s   109.3%   109.9%
+read-pretty       twitter.json                  3.60 GB/s     3.95 GB/s   110.4%   109.6%
+read-pretty       update-center.json            2.68 GB/s     2.94 GB/s   107.6%   109.9%
+read-pretty       geometric mean TJSON/yyjson speed: 110.5%  (min 103.9%, max 120.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            2.03 GB/s     2.27 GB/s   111.0%   112.0%
+read-minified     canada.json                   1.42 GB/s     1.69 GB/s   118.5%   119.5%
+read-minified     citm_catalog.json             1.69 GB/s     2.17 GB/s   126.4%   128.4%
+read-minified     github_events.json            3.13 GB/s     3.40 GB/s   108.4%   108.8%
+read-minified     gsoc-2018.json                3.01 GB/s     3.16 GB/s   102.1%   105.0%
+read-minified     instruments.json              1.91 GB/s     2.26 GB/s   119.5%   118.5%
+read-minified     marine_ik.json                0.98 GB/s     1.16 GB/s   120.4%   117.8%
+read-minified     mesh.json                     1.27 GB/s     1.51 GB/s   117.9%   118.5%
+read-minified     numbers.json                  1.42 GB/s     1.72 GB/s   118.7%   121.5%
+read-minified     random.json                   1.66 GB/s     1.82 GB/s   110.6%   109.6%
+read-minified     twitter.json                  2.73 GB/s     3.00 GB/s   112.6%   109.9%
+read-minified     update-center.json            2.07 GB/s     2.26 GB/s   108.8%   109.4%
+read-minified     geometric mean TJSON/yyjson speed: 114.7%  (min 105.0%, max 128.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.22 GB/s     2.44 GB/s   112.2%   110.0%
+read-in-place     canada.json                   1.34 GB/s     1.56 GB/s   121.4%   116.4%
+read-in-place     citm_catalog.json             3.36 GB/s     3.62 GB/s   116.8%   107.8%
+read-in-place     github_events.json            3.25 GB/s     3.54 GB/s   107.0%   108.8%
+read-in-place     gsoc-2018.json                3.16 GB/s     3.35 GB/s   105.3%   106.2%
+read-in-place     instruments.json              2.58 GB/s     2.84 GB/s   112.4%   110.4%
+read-in-place     marine_ik.json                1.10 GB/s     1.17 GB/s   109.8%   107.1%
+read-in-place     mesh.json                     1.17 GB/s     1.29 GB/s   112.7%   110.2%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   117.3%   119.3%
+read-in-place     random.json                   1.52 GB/s     1.53 GB/s   101.0%   100.0%
+read-in-place     twitter.json                  3.27 GB/s     3.56 GB/s   111.0%   108.6%
+read-in-place     update-center.json            2.01 GB/s     2.26 GB/s   109.4%   112.4%
+read-in-place     geometric mean TJSON/yyjson speed: 109.7%  (min 100.0%, max 119.3%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.21 GB/s     2.44 GB/s   110.9%   110.4%
+read              canada.json                   1.37 GB/s     1.61 GB/s   113.7%   116.8%
+read              citm_catalog.json             3.40 GB/s     3.68 GB/s   110.3%   108.3%
+read              github_events.json            3.24 GB/s     3.53 GB/s   108.0%   108.8%
+read              gsoc-2018.json                3.20 GB/s     3.36 GB/s    99.6%   104.9%
+read              instruments.json              2.58 GB/s     2.85 GB/s   113.5%   110.5%
+read              marine_ik.json                1.14 GB/s     1.24 GB/s   108.9%   108.8%
+read              mesh.json                     1.18 GB/s     1.30 GB/s   110.9%   110.4%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   118.3%   119.6%
+read              random.json                   1.52 GB/s     1.52 GB/s   100.6%   100.0%
+read              twitter.json                  3.25 GB/s     3.54 GB/s   108.6%   108.7%
+read              update-center.json            2.01 GB/s     2.25 GB/s   111.4%   112.2%
+read              geometric mean TJSON/yyjson speed: 109.8%  (min 100.0%, max 119.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.54 GB/s     2.77 GB/s   109.6%   109.0%
+read-pretty       canada.json                   3.17 GB/s     3.33 GB/s   102.3%   105.2%
+read-pretty       citm_catalog.json             3.40 GB/s     3.68 GB/s   108.3%   108.1%
+read-pretty       github_events.json            3.48 GB/s     3.82 GB/s   109.7%   109.9%
+read-pretty       gsoc-2018.json                3.24 GB/s     3.39 GB/s   103.1%   104.5%
+read-pretty       instruments.json              3.08 GB/s     3.70 GB/s   119.6%   120.0%
+read-pretty       marine_ik.json                3.36 GB/s     3.73 GB/s   107.6%   111.1%
+read-pretty       mesh.json                     2.21 GB/s     2.45 GB/s   108.7%   110.8%
+read-pretty       numbers.json                  1.75 GB/s     1.97 GB/s   111.7%   112.0%
+read-pretty       random.json                   2.71 GB/s     2.96 GB/s   108.9%   109.1%
+read-pretty       twitter.json                  3.65 GB/s     4.06 GB/s   111.0%   111.2%
+read-pretty       update-center.json            2.72 GB/s     2.96 GB/s   110.4%   108.9%
+read-pretty       geometric mean TJSON/yyjson speed: 109.9%  (min 104.5%, max 120.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.19 GB/s   111.9%   112.5%
+read-minified     canada.json                   1.36 GB/s     1.61 GB/s   119.2%   118.5%
+read-minified     citm_catalog.json             1.66 GB/s     2.10 GB/s   127.4%   126.7%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   109.0%   109.3%
+read-minified     gsoc-2018.json                3.06 GB/s     3.21 GB/s   103.4%   104.7%
+read-minified     instruments.json              1.84 GB/s     2.19 GB/s   120.2%   118.9%
+read-minified     marine_ik.json                0.94 GB/s     1.13 GB/s   122.8%   119.4%
+read-minified     mesh.json                     1.23 GB/s     1.43 GB/s   117.5%   116.8%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   120.8%   119.5%
+read-minified     random.json                   1.67 GB/s     1.83 GB/s   111.1%   109.9%
+read-minified     twitter.json                  2.75 GB/s     3.04 GB/s   110.6%   110.6%
+read-minified     update-center.json            2.06 GB/s     2.25 GB/s   109.2%   108.8%
+read-minified     geometric mean TJSON/yyjson speed: 114.5%  (min 104.7%, max 126.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.22 GB/s     2.44 GB/s   109.8%   110.0%
+read-in-place     canada.json                   1.37 GB/s     1.59 GB/s   115.6%   116.1%
+read-in-place     citm_catalog.json             3.38 GB/s     3.65 GB/s   109.4%   108.2%
+read-in-place     github_events.json            3.26 GB/s     3.55 GB/s   108.5%   108.9%
+read-in-place     gsoc-2018.json                3.21 GB/s     3.38 GB/s   104.0%   105.4%
+read-in-place     instruments.json              2.58 GB/s     2.85 GB/s   113.7%   110.5%
+read-in-place     marine_ik.json                1.15 GB/s     1.26 GB/s   111.9%   110.0%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   109.3%   110.2%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   118.0%   119.8%
+read-in-place     random.json                   1.53 GB/s     1.53 GB/s   101.1%   100.0%
+read-in-place     twitter.json                  3.28 GB/s     3.56 GB/s   108.2%   108.6%
+read-in-place     update-center.json            2.03 GB/s     2.26 GB/s   111.5%   111.6%
+read-in-place     geometric mean TJSON/yyjson speed: 109.8%  (min 100.0%, max 119.8%)
+==== variant -Xswiftc -DRV6
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.24 GB/s     2.48 GB/s   107.0%   110.9%
+read              canada.json                   1.35 GB/s     1.54 GB/s   115.2%   114.5%
+read              citm_catalog.json             3.37 GB/s     3.67 GB/s   105.7%   108.9%
+read              github_events.json            3.35 GB/s     3.61 GB/s   106.4%   107.9%
+read              gsoc-2018.json                3.12 GB/s     3.26 GB/s   104.0%   104.6%
+read              instruments.json              2.58 GB/s     2.72 GB/s   103.2%   105.1%
+read              marine_ik.json                1.20 GB/s     1.31 GB/s   113.4%   109.3%
+read              mesh.json                     1.23 GB/s     1.44 GB/s   119.5%   117.2%
+read              numbers.json                  1.46 GB/s     1.72 GB/s   116.9%   117.9%
+read              random.json                   1.54 GB/s     1.51 GB/s   102.9%    98.3%
+read              twitter.json                  3.27 GB/s     3.55 GB/s   108.0%   108.6%
+read              update-center.json            2.01 GB/s     2.24 GB/s   109.7%   111.3%
+read              geometric mean TJSON/yyjson speed: 109.4%  (min 98.3%, max 117.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.62 GB/s     2.88 GB/s   109.9%   110.0%
+read-pretty       canada.json                   3.07 GB/s     3.28 GB/s   101.8%   106.7%
+read-pretty       citm_catalog.json             3.44 GB/s     3.67 GB/s   109.5%   106.7%
+read-pretty       github_events.json            3.44 GB/s     3.80 GB/s   110.0%   110.2%
+read-pretty       gsoc-2018.json                3.17 GB/s     3.32 GB/s   103.8%   104.8%
+read-pretty       instruments.json              3.07 GB/s     3.70 GB/s   120.5%   120.4%
+read-pretty       marine_ik.json                3.38 GB/s     3.76 GB/s   111.4%   111.1%
+read-pretty       mesh.json                     2.21 GB/s     2.46 GB/s   111.4%   111.3%
+read-pretty       numbers.json                  1.82 GB/s     2.04 GB/s   111.5%   112.3%
+read-pretty       random.json                   2.72 GB/s     2.96 GB/s   110.5%   109.1%
+read-pretty       twitter.json                  3.63 GB/s     4.10 GB/s   111.3%   112.8%
+read-pretty       update-center.json            2.71 GB/s     2.95 GB/s   108.9%   108.8%
+read-pretty       geometric mean TJSON/yyjson speed: 110.3%  (min 104.8%, max 120.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            2.02 GB/s     2.39 GB/s   115.9%   118.4%
+read-minified     canada.json                   1.36 GB/s     1.64 GB/s   120.7%   120.3%
+read-minified     citm_catalog.json             1.66 GB/s     2.12 GB/s   127.8%   127.9%
+read-minified     github_events.json            2.93 GB/s     3.20 GB/s   109.0%   109.3%
+read-minified     gsoc-2018.json                3.07 GB/s     3.22 GB/s   104.3%   104.8%
+read-minified     instruments.json              1.82 GB/s     2.24 GB/s   122.1%   123.1%
+read-minified     marine_ik.json                0.95 GB/s     1.14 GB/s   120.4%   120.0%
+read-minified     mesh.json                     1.23 GB/s     1.48 GB/s   118.2%   120.2%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   117.2%   118.1%
+read-minified     random.json                   1.67 GB/s     1.80 GB/s   109.0%   107.7%
+read-minified     twitter.json                  2.74 GB/s     3.04 GB/s   110.7%   111.1%
+read-minified     update-center.json            2.05 GB/s     2.23 GB/s   108.4%   108.9%
+read-minified     geometric mean TJSON/yyjson speed: 115.6%  (min 104.8%, max 127.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.19 GB/s     2.44 GB/s   111.3%   111.5%
+read-in-place     canada.json                   1.34 GB/s     1.53 GB/s   116.9%   114.3%
+read-in-place     citm_catalog.json             3.40 GB/s     3.67 GB/s   110.1%   108.0%
+read-in-place     github_events.json            3.22 GB/s     3.54 GB/s   110.8%   110.2%
+read-in-place     gsoc-2018.json                3.24 GB/s     3.41 GB/s   106.0%   105.2%
+read-in-place     instruments.json              2.57 GB/s     2.73 GB/s   106.7%   106.2%
+read-in-place     marine_ik.json                1.12 GB/s     1.26 GB/s   112.2%   111.6%
+read-in-place     mesh.json                     1.18 GB/s     1.38 GB/s   117.1%   117.0%
+read-in-place     numbers.json                  1.37 GB/s     1.61 GB/s   118.5%   118.2%
+read-in-place     random.json                   1.51 GB/s     1.51 GB/s   101.0%   100.3%
+read-in-place     twitter.json                  3.23 GB/s     3.55 GB/s   108.7%   110.0%
+read-in-place     update-center.json            2.03 GB/s     2.23 GB/s   110.6%   110.2%
+read-in-place     geometric mean TJSON/yyjson speed: 110.1%  (min 100.3%, max 118.2%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.22 GB/s     2.44 GB/s   109.8%   110.1%
+read              canada.json                   1.37 GB/s     1.58 GB/s   124.0%   115.0%
+read              citm_catalog.json             3.40 GB/s     3.67 GB/s   106.7%   108.1%
+read              github_events.json            3.25 GB/s     3.52 GB/s   108.4%   108.3%
+read              gsoc-2018.json                3.22 GB/s     3.39 GB/s   103.0%   105.1%
+read              instruments.json              2.59 GB/s     2.72 GB/s   106.1%   105.2%
+read              marine_ik.json                1.15 GB/s     1.28 GB/s   110.0%   111.5%
+read              mesh.json                     1.18 GB/s     1.38 GB/s   117.9%   117.2%
+read              numbers.json                  1.36 GB/s     1.61 GB/s   117.2%   117.9%
+read              random.json                   1.53 GB/s     1.52 GB/s   100.1%    99.4%
+read              twitter.json                  3.26 GB/s     3.54 GB/s   109.6%   108.5%
+read              update-center.json            2.02 GB/s     2.25 GB/s   111.1%   111.2%
+read              geometric mean TJSON/yyjson speed: 109.7%  (min 99.4%, max 117.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.53 GB/s     2.78 GB/s   111.3%   109.8%
+read-pretty       canada.json                   3.11 GB/s     3.30 GB/s   106.7%   106.3%
+read-pretty       citm_catalog.json             3.40 GB/s     3.67 GB/s   107.5%   107.9%
+read-pretty       github_events.json            3.46 GB/s     3.81 GB/s   110.2%   110.0%
+read-pretty       gsoc-2018.json                3.26 GB/s     3.42 GB/s   103.0%   104.9%
+read-pretty       instruments.json              3.08 GB/s     3.72 GB/s   119.5%   120.7%
+read-pretty       marine_ik.json                3.47 GB/s     3.91 GB/s   113.4%   112.8%
+read-pretty       mesh.json                     2.23 GB/s     2.47 GB/s   112.3%   111.1%
+read-pretty       numbers.json                  1.76 GB/s     1.97 GB/s   111.6%   112.4%
+read-pretty       random.json                   2.71 GB/s     2.96 GB/s   113.0%   109.2%
+read-pretty       twitter.json                  3.61 GB/s     4.02 GB/s   109.6%   111.4%
+read-pretty       update-center.json            2.65 GB/s     2.91 GB/s   119.0%   109.8%
+read-pretty       geometric mean TJSON/yyjson speed: 110.5%  (min 104.9%, max 120.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.95 GB/s     2.28 GB/s   115.8%   116.9%
+read-minified     canada.json                   1.36 GB/s     1.63 GB/s   128.0%   120.2%
+read-minified     citm_catalog.json             1.66 GB/s     2.12 GB/s   128.1%   127.7%
+read-minified     github_events.json            2.93 GB/s     3.21 GB/s   107.1%   109.5%
+read-minified     gsoc-2018.json                3.10 GB/s     3.23 GB/s   101.8%   104.1%
+read-minified     instruments.json              1.82 GB/s     2.24 GB/s   122.2%   122.8%
+read-minified     marine_ik.json                0.94 GB/s     1.14 GB/s   119.1%   121.6%
+read-minified     mesh.json                     1.23 GB/s     1.47 GB/s   120.7%   119.8%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   118.0%   118.2%
+read-minified     random.json                   1.67 GB/s     1.80 GB/s   108.5%   108.0%
+read-minified     twitter.json                  2.75 GB/s     3.05 GB/s   111.8%   111.1%
+read-minified     update-center.json            2.06 GB/s     2.24 GB/s   108.4%   108.8%
+read-minified     geometric mean TJSON/yyjson speed: 115.5%  (min 104.1%, max 127.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.20 GB/s     2.45 GB/s   110.7%   111.4%
+read-in-place     canada.json                   1.38 GB/s     1.57 GB/s   114.6%   114.3%
+read-in-place     citm_catalog.json             3.38 GB/s     3.66 GB/s   108.3%   108.2%
+read-in-place     github_events.json            3.22 GB/s     3.54 GB/s   109.2%   110.0%
+read-in-place     gsoc-2018.json                3.15 GB/s     3.31 GB/s   104.7%   104.9%
+read-in-place     instruments.json              2.56 GB/s     2.72 GB/s   107.5%   106.3%
+read-in-place     marine_ik.json                1.17 GB/s     1.30 GB/s   110.4%   110.9%
+read-in-place     mesh.json                     1.18 GB/s     1.38 GB/s   116.3%   117.2%
+read-in-place     numbers.json                  1.37 GB/s     1.61 GB/s   117.5%   118.1%
+read-in-place     random.json                   1.51 GB/s     1.51 GB/s   102.5%   100.2%
+read-in-place     twitter.json                  3.18 GB/s     3.52 GB/s   109.7%   110.5%
+read-in-place     update-center.json            1.99 GB/s     2.24 GB/s   111.6%   112.8%
+read-in-place     geometric mean TJSON/yyjson speed: 110.3%  (min 100.2%, max 118.1%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.21 GB/s     2.44 GB/s   110.8%   110.2%
+read              canada.json                   1.36 GB/s     1.55 GB/s   114.1%   114.4%
+read              citm_catalog.json             3.40 GB/s     3.67 GB/s   108.3%   108.0%
+read              github_events.json            3.25 GB/s     3.52 GB/s   108.4%   108.3%
+read              gsoc-2018.json                3.22 GB/s     3.38 GB/s   103.4%   105.2%
+read              instruments.json              2.59 GB/s     2.72 GB/s   105.8%   105.1%
+read              marine_ik.json                1.06 GB/s     1.16 GB/s   109.1%   108.9%
+read              mesh.json                     1.18 GB/s     1.38 GB/s   116.6%   117.1%
+read              numbers.json                  1.36 GB/s     1.61 GB/s   117.7%   117.9%
+read              random.json                   1.52 GB/s     1.51 GB/s   102.7%    99.2%
+read              twitter.json                  3.27 GB/s     3.56 GB/s   109.2%   108.8%
+read              update-center.json            2.01 GB/s     2.24 GB/s   110.8%   111.0%
+read              geometric mean TJSON/yyjson speed: 109.4%  (min 99.2%, max 117.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.54 GB/s     2.79 GB/s   109.6%   109.8%
+read-pretty       canada.json                   3.15 GB/s     3.35 GB/s   105.7%   106.1%
+read-pretty       citm_catalog.json             3.40 GB/s     3.66 GB/s   108.3%   107.8%
+read-pretty       github_events.json            3.46 GB/s     3.82 GB/s   109.6%   110.3%
+read-pretty       gsoc-2018.json                3.20 GB/s     3.33 GB/s   104.1%   104.0%
+read-pretty       instruments.json              3.09 GB/s     3.71 GB/s   120.1%   120.3%
+read-pretty       marine_ik.json                3.25 GB/s     3.73 GB/s   111.5%   114.7%
+read-pretty       mesh.json                     2.20 GB/s     2.45 GB/s   110.0%   111.5%
+read-pretty       numbers.json                  1.76 GB/s     1.97 GB/s   110.8%   112.3%
+read-pretty       random.json                   2.71 GB/s     2.96 GB/s   110.8%   109.4%
+read-pretty       twitter.json                  3.66 GB/s     4.08 GB/s   112.6%   111.6%
+read-pretty       update-center.json            2.71 GB/s     2.95 GB/s   109.8%   108.6%
+read-pretty       geometric mean TJSON/yyjson speed: 110.5%  (min 104.0%, max 120.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.94 GB/s     2.28 GB/s   116.6%   117.0%
+read-minified     canada.json                   1.34 GB/s     1.59 GB/s   120.2%   118.5%
+read-minified     citm_catalog.json             1.66 GB/s     2.12 GB/s   129.1%   128.0%
+read-minified     github_events.json            2.92 GB/s     3.20 GB/s   108.7%   109.5%
+read-minified     gsoc-2018.json                3.12 GB/s     3.23 GB/s   104.3%   103.6%
+read-minified     instruments.json              1.83 GB/s     2.24 GB/s   122.9%   122.7%
+read-minified     marine_ik.json                0.95 GB/s     1.14 GB/s   119.5%   120.0%
+read-minified     mesh.json                     1.23 GB/s     1.48 GB/s   123.3%   120.2%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   118.0%   118.2%
+read-minified     random.json                   1.67 GB/s     1.79 GB/s   107.9%   107.5%
+read-minified     twitter.json                  2.75 GB/s     3.04 GB/s   110.6%   110.7%
+read-minified     update-center.json            2.05 GB/s     2.22 GB/s   108.5%   108.5%
+read-minified     geometric mean TJSON/yyjson speed: 115.1%  (min 103.6%, max 128.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.20 GB/s     2.45 GB/s   111.6%   111.3%
+read-in-place     canada.json                   1.37 GB/s     1.58 GB/s   114.9%   115.3%
+read-in-place     citm_catalog.json             3.40 GB/s     3.69 GB/s   108.9%   108.3%
+read-in-place     github_events.json            3.22 GB/s     3.55 GB/s   110.1%   110.2%
+read-in-place     gsoc-2018.json                3.24 GB/s     3.40 GB/s   105.8%   104.8%
+read-in-place     instruments.json              2.56 GB/s     2.72 GB/s   107.3%   106.4%
+read-in-place     marine_ik.json                1.11 GB/s     1.26 GB/s   105.8%   113.3%
+read-in-place     mesh.json                     1.18 GB/s     1.38 GB/s   116.9%   117.0%
+read-in-place     numbers.json                  1.36 GB/s     1.61 GB/s   118.3%   118.2%
+read-in-place     random.json                   1.51 GB/s     1.51 GB/s   103.9%   100.3%
+read-in-place     twitter.json                  3.23 GB/s     3.54 GB/s   110.1%   109.8%
+read-in-place     update-center.json            2.01 GB/s     2.21 GB/s   110.1%   110.0%
+read-in-place     geometric mean TJSON/yyjson speed: 110.3%  (min 100.3%, max 118.2%)
+==== variant -Xswiftc -Xllvm -Xswiftc -align-all-functions=5
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.43 GB/s   113.0%   111.5%
+read              canada.json                   1.35 GB/s     1.56 GB/s   126.8%   115.5%
+read              citm_catalog.json             3.37 GB/s     3.67 GB/s   113.7%   108.7%
+read              github_events.json            3.25 GB/s     3.54 GB/s   106.9%   108.8%
+read              gsoc-2018.json                3.16 GB/s     3.33 GB/s   103.7%   105.3%
+read              instruments.json              2.58 GB/s     3.03 GB/s   116.8%   117.1%
+read              marine_ik.json                1.17 GB/s     1.26 GB/s   106.7%   107.7%
+read              mesh.json                     1.18 GB/s     1.30 GB/s   110.1%   110.6%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   119.5%   119.4%
+read              random.json                   1.50 GB/s     1.51 GB/s   101.4%   100.7%
+read              twitter.json                  3.24 GB/s     3.53 GB/s   109.2%   109.2%
+read              update-center.json            2.01 GB/s     2.25 GB/s   111.6%   111.6%
+read              geometric mean TJSON/yyjson speed: 110.4%  (min 100.7%, max 119.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.52 GB/s     2.79 GB/s   110.9%   110.6%
+read-pretty       canada.json                   3.14 GB/s     3.34 GB/s   108.3%   106.3%
+read-pretty       citm_catalog.json             3.38 GB/s     3.71 GB/s   109.6%   109.6%
+read-pretty       github_events.json            3.47 GB/s     3.85 GB/s   109.6%   110.8%
+read-pretty       gsoc-2018.json                3.14 GB/s     3.35 GB/s   101.2%   106.8%
+read-pretty       instruments.json              3.09 GB/s     3.72 GB/s   123.1%   120.4%
+read-pretty       marine_ik.json                3.26 GB/s     3.63 GB/s   104.6%   111.4%
+read-pretty       mesh.json                     2.21 GB/s     2.34 GB/s   108.4%   105.7%
+read-pretty       numbers.json                  1.75 GB/s     1.90 GB/s   108.4%   108.1%
+read-pretty       random.json                   2.71 GB/s     3.01 GB/s   111.0%   111.2%
+read-pretty       twitter.json                  3.65 GB/s     4.08 GB/s   111.3%   111.9%
+read-pretty       update-center.json            2.70 GB/s     3.00 GB/s   111.2%   111.1%
+read-pretty       geometric mean TJSON/yyjson speed: 110.3%  (min 105.7%, max 120.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.95 GB/s     2.19 GB/s   112.4%   112.1%
+read-minified     canada.json                   1.35 GB/s     1.61 GB/s   118.5%   119.0%
+read-minified     citm_catalog.json             1.65 GB/s     2.10 GB/s   124.7%   127.0%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   108.7%   109.3%
+read-minified     gsoc-2018.json                2.97 GB/s     3.10 GB/s   104.8%   104.3%
+read-minified     instruments.json              1.83 GB/s     2.18 GB/s   119.3%   119.3%
+read-minified     marine_ik.json                0.94 GB/s     1.13 GB/s   120.4%   119.8%
+read-minified     mesh.json                     1.23 GB/s     1.44 GB/s   117.0%   117.3%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   118.6%   119.5%
+read-minified     random.json                   1.66 GB/s     1.81 GB/s   108.9%   108.8%
+read-minified     twitter.json                  2.75 GB/s     3.05 GB/s   110.3%   110.6%
+read-minified     update-center.json            2.06 GB/s     2.25 GB/s   108.8%   109.0%
+read-minified     geometric mean TJSON/yyjson speed: 114.5%  (min 104.3%, max 127.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.18 GB/s     2.45 GB/s   111.9%   112.0%
+read-in-place     canada.json                   1.35 GB/s     1.58 GB/s   115.3%   117.2%
+read-in-place     citm_catalog.json             3.36 GB/s     3.70 GB/s   110.6%   110.3%
+read-in-place     github_events.json            3.27 GB/s     3.57 GB/s   110.3%   109.1%
+read-in-place     gsoc-2018.json                3.24 GB/s     3.39 GB/s   104.6%   104.7%
+read-in-place     instruments.json              2.59 GB/s     3.03 GB/s   118.2%   117.2%
+read-in-place     marine_ik.json                1.12 GB/s     1.23 GB/s   106.1%   109.4%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   110.2%   110.6%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   119.5%   119.6%
+read-in-place     random.json                   1.51 GB/s     1.52 GB/s   101.8%   100.4%
+read-in-place     twitter.json                  3.25 GB/s     3.56 GB/s   112.6%   109.5%
+read-in-place     update-center.json            2.02 GB/s     2.27 GB/s   110.2%   112.0%
+read-in-place     geometric mean TJSON/yyjson speed: 110.9%  (min 100.4%, max 119.6%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.43 GB/s   110.2%   111.6%
+read              canada.json                   1.36 GB/s     1.60 GB/s   115.2%   117.4%
+read              citm_catalog.json             3.38 GB/s     3.71 GB/s   109.0%   109.6%
+read              github_events.json            3.25 GB/s     3.54 GB/s   110.3%   109.1%
+read              gsoc-2018.json                3.12 GB/s     3.27 GB/s   103.7%   104.6%
+read              instruments.json              2.57 GB/s     3.02 GB/s   117.4%   117.2%
+read              marine_ik.json                1.05 GB/s     1.12 GB/s   105.6%   107.2%
+read              mesh.json                     1.18 GB/s     1.30 GB/s   109.4%   110.5%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   118.4%   119.5%
+read              random.json                   1.50 GB/s     1.52 GB/s   101.0%   101.0%
+read              twitter.json                  3.26 GB/s     3.56 GB/s   109.8%   109.0%
+read              update-center.json            2.04 GB/s     2.28 GB/s   111.2%   112.0%
+read              geometric mean TJSON/yyjson speed: 110.6%  (min 101.0%, max 119.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.79 GB/s   111.7%   111.2%
+read-pretty       canada.json                   3.03 GB/s     3.19 GB/s   106.4%   105.4%
+read-pretty       citm_catalog.json             3.37 GB/s     3.69 GB/s   110.5%   109.3%
+read-pretty       github_events.json            3.47 GB/s     3.85 GB/s   111.0%   111.0%
+read-pretty       gsoc-2018.json                3.15 GB/s     3.30 GB/s   104.4%   104.5%
+read-pretty       instruments.json              3.09 GB/s     3.72 GB/s   120.0%   120.7%
+read-pretty       marine_ik.json                3.41 GB/s     3.79 GB/s   109.4%   111.4%
+read-pretty       mesh.json                     2.21 GB/s     2.37 GB/s   106.8%   107.5%
+read-pretty       numbers.json                  1.75 GB/s     1.90 GB/s   108.6%   108.2%
+read-pretty       random.json                   2.70 GB/s     3.00 GB/s   115.7%   111.2%
+read-pretty       twitter.json                  3.60 GB/s     4.02 GB/s   109.0%   111.8%
+read-pretty       update-center.json            2.68 GB/s     2.98 GB/s   117.7%   111.1%
+read-pretty       geometric mean TJSON/yyjson speed: 110.2%  (min 104.5%, max 120.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.95 GB/s     2.18 GB/s   112.5%   112.1%
+read-minified     canada.json                   1.34 GB/s     1.60 GB/s   123.6%   119.1%
+read-minified     citm_catalog.json             1.65 GB/s     2.10 GB/s   128.0%   127.1%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   108.9%   108.8%
+read-minified     gsoc-2018.json                3.09 GB/s     3.26 GB/s   103.9%   105.2%
+read-minified     instruments.json              1.83 GB/s     2.19 GB/s   120.2%   119.4%
+read-minified     marine_ik.json                0.95 GB/s     1.13 GB/s   119.6%   118.9%
+read-minified     mesh.json                     1.22 GB/s     1.43 GB/s   117.1%   117.4%
+read-minified     numbers.json                  1.36 GB/s     1.62 GB/s   118.6%   119.3%
+read-minified     random.json                   1.65 GB/s     1.80 GB/s   109.4%   109.1%
+read-minified     twitter.json                  2.73 GB/s     3.01 GB/s   109.8%   110.3%
+read-minified     update-center.json            2.06 GB/s     2.30 GB/s   110.5%   111.5%
+read-minified     geometric mean TJSON/yyjson speed: 114.7%  (min 105.2%, max 127.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.19 GB/s     2.45 GB/s   112.5%   112.0%
+read-in-place     canada.json                   1.38 GB/s     1.61 GB/s   117.4%   117.4%
+read-in-place     citm_catalog.json             3.40 GB/s     3.72 GB/s   109.2%   109.4%
+read-in-place     github_events.json            3.26 GB/s     3.57 GB/s   109.2%   109.4%
+read-in-place     gsoc-2018.json                3.20 GB/s     3.35 GB/s   103.7%   104.6%
+read-in-place     instruments.json              2.58 GB/s     3.03 GB/s   117.9%   117.3%
+read-in-place     marine_ik.json                1.05 GB/s     1.19 GB/s   105.5%   113.2%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   108.4%   110.8%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   119.0%   119.5%
+read-in-place     random.json                   1.51 GB/s     1.52 GB/s   101.1%   100.2%
+read-in-place     twitter.json                  3.25 GB/s     3.54 GB/s   108.3%   108.8%
+read-in-place     update-center.json            2.02 GB/s     2.26 GB/s   110.6%   111.5%
+read-in-place     geometric mean TJSON/yyjson speed: 111.1%  (min 100.2%, max 119.5%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.43 GB/s   111.6%   111.4%
+read              canada.json                   1.36 GB/s     1.59 GB/s   116.4%   117.3%
+read              citm_catalog.json             3.35 GB/s     3.67 GB/s   109.3%   109.7%
+read              github_events.json            3.25 GB/s     3.54 GB/s   108.8%   109.1%
+read              gsoc-2018.json                3.24 GB/s     3.38 GB/s   104.7%   104.2%
+read              instruments.json              2.58 GB/s     3.02 GB/s   116.0%   117.0%
+read              marine_ik.json                1.09 GB/s     1.17 GB/s   106.2%   107.5%
+read              mesh.json                     1.18 GB/s     1.31 GB/s   110.4%   110.7%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   118.3%   119.4%
+read              random.json                   1.50 GB/s     1.51 GB/s   101.7%   100.8%
+read              twitter.json                  3.26 GB/s     3.56 GB/s   108.9%   109.3%
+read              update-center.json            2.02 GB/s     2.27 GB/s   111.6%   112.4%
+read              geometric mean TJSON/yyjson speed: 110.6%  (min 100.8%, max 119.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.79 GB/s   111.0%   111.3%
+read-pretty       canada.json                   3.17 GB/s     3.38 GB/s   106.9%   106.4%
+read-pretty       citm_catalog.json             3.40 GB/s     3.73 GB/s   111.1%   109.7%
+read-pretty       github_events.json            3.48 GB/s     3.85 GB/s   110.8%   110.8%
+read-pretty       gsoc-2018.json                3.23 GB/s     3.41 GB/s   104.5%   105.5%
+read-pretty       instruments.json              3.08 GB/s     3.72 GB/s   120.8%   120.8%
+read-pretty       marine_ik.json                3.30 GB/s     3.73 GB/s   108.8%   113.2%
+read-pretty       mesh.json                     2.19 GB/s     2.36 GB/s   104.9%   107.6%
+read-pretty       numbers.json                  1.75 GB/s     1.89 GB/s   106.9%   108.1%
+read-pretty       random.json                   2.71 GB/s     3.02 GB/s   114.2%   111.7%
+read-pretty       twitter.json                  3.64 GB/s     4.07 GB/s   110.8%   111.8%
+read-pretty       update-center.json            2.70 GB/s     2.99 GB/s   110.1%   111.0%
+read-pretty       geometric mean TJSON/yyjson speed: 110.6%  (min 105.5%, max 120.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.96 GB/s     2.18 GB/s   111.2%   111.5%
+read-minified     canada.json                   1.35 GB/s     1.60 GB/s   118.8%   118.6%
+read-minified     citm_catalog.json             1.65 GB/s     2.10 GB/s   127.8%   127.1%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   108.8%   108.8%
+read-minified     gsoc-2018.json                3.05 GB/s     3.21 GB/s   104.8%   105.1%
+read-minified     instruments.json              1.83 GB/s     2.18 GB/s   119.3%   119.1%
+read-minified     marine_ik.json                0.95 GB/s     1.14 GB/s   120.3%   119.4%
+read-minified     mesh.json                     1.23 GB/s     1.43 GB/s   115.9%   117.1%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   118.7%   119.5%
+read-minified     random.json                   1.67 GB/s     1.81 GB/s   109.5%   108.7%
+read-minified     twitter.json                  2.75 GB/s     3.03 GB/s   109.6%   110.2%
+read-minified     update-center.json            2.06 GB/s     2.24 GB/s   108.8%   108.5%
+read-minified     geometric mean TJSON/yyjson speed: 114.3%  (min 105.1%, max 127.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.19 GB/s     2.45 GB/s   111.5%   111.8%
+read-in-place     canada.json                   1.35 GB/s     1.56 GB/s   116.3%   115.7%
+read-in-place     citm_catalog.json             3.40 GB/s     3.72 GB/s   109.5%   109.6%
+read-in-place     github_events.json            3.27 GB/s     3.57 GB/s   110.0%   109.1%
+read-in-place     gsoc-2018.json                3.24 GB/s     3.33 GB/s   106.4%   102.6%
+read-in-place     instruments.json              2.58 GB/s     3.03 GB/s   118.1%   117.4%
+read-in-place     marine_ik.json                0.97 GB/s     1.05 GB/s   108.1%   108.2%
+read-in-place     mesh.json                     1.15 GB/s     1.29 GB/s   120.0%   111.9%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   115.3%   119.4%
+read-in-place     random.json                   1.50 GB/s     1.50 GB/s   106.1%    99.8%
+read-in-place     twitter.json                  3.22 GB/s     3.57 GB/s   107.8%   110.7%
+read-in-place     update-center.json            2.01 GB/s     2.26 GB/s   109.8%   112.2%
+read-in-place     geometric mean TJSON/yyjson speed: 110.6%  (min 99.8%, max 119.4%)
+==== variant -Xswiftc -DRV5 -Xswiftc -Xllvm -Xswiftc -align-all-functions=5
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.15 GB/s     2.45 GB/s   114.6%   113.8%
+read              canada.json                   1.37 GB/s     1.59 GB/s   117.0%   116.3%
+read              citm_catalog.json             3.39 GB/s     3.68 GB/s   110.9%   108.6%
+read              github_events.json            3.21 GB/s     3.54 GB/s   110.0%   110.2%
+read              gsoc-2018.json                3.22 GB/s     3.41 GB/s   105.2%   105.9%
+read              instruments.json              2.56 GB/s     2.89 GB/s   113.1%   112.9%
+read              marine_ik.json                1.12 GB/s     1.23 GB/s   109.0%   109.9%
+read              mesh.json                     1.18 GB/s     1.30 GB/s   109.7%   110.9%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   119.1%   119.5%
+read              random.json                   1.50 GB/s     1.52 GB/s   102.5%   101.2%
+read              twitter.json                  3.21 GB/s     3.58 GB/s   111.7%   111.3%
+read              update-center.json            2.04 GB/s     2.28 GB/s   111.3%   112.1%
+read              geometric mean TJSON/yyjson speed: 111.0%  (min 101.2%, max 119.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.81 GB/s   111.9%   111.7%
+read-pretty       canada.json                   3.16 GB/s     3.37 GB/s   105.4%   106.7%
+read-pretty       citm_catalog.json             3.39 GB/s     3.68 GB/s   115.3%   108.6%
+read-pretty       github_events.json            3.47 GB/s     3.83 GB/s   110.4%   110.3%
+read-pretty       gsoc-2018.json                3.21 GB/s     3.41 GB/s   103.9%   106.2%
+read-pretty       instruments.json              3.09 GB/s     3.71 GB/s   119.4%   120.0%
+read-pretty       marine_ik.json                3.48 GB/s     3.89 GB/s   114.1%   111.8%
+read-pretty       mesh.json                     2.22 GB/s     2.48 GB/s   110.0%   111.9%
+read-pretty       numbers.json                  1.76 GB/s     1.96 GB/s   112.1%   111.8%
+read-pretty       random.json                   2.72 GB/s     2.99 GB/s   110.9%   110.1%
+read-pretty       twitter.json                  3.63 GB/s     4.07 GB/s   111.5%   112.1%
+read-pretty       update-center.json            2.69 GB/s     2.97 GB/s   111.1%   110.7%
+read-pretty       geometric mean TJSON/yyjson speed: 110.9%  (min 106.2%, max 120.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.95 GB/s     2.19 GB/s   111.3%   112.0%
+read-minified     canada.json                   1.34 GB/s     1.60 GB/s   116.8%   118.9%
+read-minified     citm_catalog.json             1.64 GB/s     2.10 GB/s   127.7%   127.9%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   108.2%   109.0%
+read-minified     gsoc-2018.json                3.11 GB/s     3.26 GB/s   104.3%   104.9%
+read-minified     instruments.json              1.84 GB/s     2.19 GB/s   119.3%   119.1%
+read-minified     marine_ik.json                0.96 GB/s     1.14 GB/s   119.1%   119.6%
+read-minified     mesh.json                     1.23 GB/s     1.44 GB/s   117.0%   117.3%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   119.0%   119.6%
+read-minified     random.json                   1.66 GB/s     1.81 GB/s   109.5%   108.6%
+read-minified     twitter.json                  2.76 GB/s     3.03 GB/s   110.9%   110.0%
+read-minified     update-center.json            2.07 GB/s     2.26 GB/s   109.9%   109.2%
+read-minified     geometric mean TJSON/yyjson speed: 114.5%  (min 104.9%, max 127.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.19 GB/s     2.46 GB/s   114.7%   112.6%
+read-in-place     canada.json                   1.38 GB/s     1.61 GB/s   114.1%   116.6%
+read-in-place     citm_catalog.json             3.39 GB/s     3.69 GB/s   108.8%   108.7%
+read-in-place     github_events.json            3.26 GB/s     3.56 GB/s   109.2%   109.1%
+read-in-place     gsoc-2018.json                3.21 GB/s     3.42 GB/s   106.0%   106.6%
+read-in-place     instruments.json              2.59 GB/s     2.89 GB/s   111.5%   111.8%
+read-in-place     marine_ik.json                1.11 GB/s     1.24 GB/s   110.2%   111.3%
+read-in-place     mesh.json                     1.18 GB/s     1.31 GB/s   110.7%   110.8%
+read-in-place     numbers.json                  1.36 GB/s     1.64 GB/s   119.6%   119.9%
+read-in-place     random.json                   1.52 GB/s     1.52 GB/s   101.4%   100.5%
+read-in-place     twitter.json                  3.29 GB/s     3.59 GB/s   109.8%   109.3%
+read-in-place     update-center.json            2.03 GB/s     2.28 GB/s   108.9%   112.4%
+read-in-place     geometric mean TJSON/yyjson speed: 110.7%  (min 100.5%, max 119.9%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.16 GB/s     2.45 GB/s   113.6%   113.6%
+read              canada.json                   1.36 GB/s     1.58 GB/s   115.5%   116.2%
+read              citm_catalog.json             3.39 GB/s     3.67 GB/s   112.2%   108.5%
+read              github_events.json            3.20 GB/s     3.54 GB/s   110.7%   110.6%
+read              gsoc-2018.json                3.18 GB/s     3.41 GB/s   105.2%   107.4%
+read              instruments.json              2.56 GB/s     2.89 GB/s   113.2%   112.8%
+read              marine_ik.json                1.12 GB/s     1.24 GB/s   107.4%   110.5%
+read              mesh.json                     1.18 GB/s     1.31 GB/s   111.8%   110.7%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   118.2%   119.5%
+read              random.json                   1.50 GB/s     1.52 GB/s   101.2%   101.5%
+read              twitter.json                  3.24 GB/s     3.57 GB/s   110.5%   110.3%
+read              update-center.json            2.00 GB/s     2.24 GB/s   111.2%   112.0%
+read              geometric mean TJSON/yyjson speed: 111.0%  (min 101.5%, max 119.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.52 GB/s     2.79 GB/s   111.3%   111.0%
+read-pretty       canada.json                   3.18 GB/s     3.36 GB/s   108.0%   105.6%
+read-pretty       citm_catalog.json             3.39 GB/s     3.69 GB/s   112.2%   108.8%
+read-pretty       github_events.json            3.47 GB/s     3.83 GB/s   106.1%   110.3%
+read-pretty       gsoc-2018.json                3.23 GB/s     3.41 GB/s   107.7%   105.6%
+read-pretty       instruments.json              3.10 GB/s     3.71 GB/s   124.3%   119.8%
+read-pretty       marine_ik.json                3.46 GB/s     3.84 GB/s   117.6%   111.2%
+read-pretty       mesh.json                     2.21 GB/s     2.47 GB/s   113.2%   112.0%
+read-pretty       numbers.json                  1.75 GB/s     1.96 GB/s   108.3%   111.8%
+read-pretty       random.json                   2.70 GB/s     2.99 GB/s   111.1%   110.6%
+read-pretty       twitter.json                  3.63 GB/s     4.06 GB/s   110.5%   112.0%
+read-pretty       update-center.json            2.71 GB/s     2.99 GB/s   110.2%   110.4%
+read-pretty       geometric mean TJSON/yyjson speed: 110.7%  (min 105.6%, max 119.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.96 GB/s     2.19 GB/s   110.8%   111.5%
+read-minified     canada.json                   1.36 GB/s     1.62 GB/s   118.7%   119.3%
+read-minified     citm_catalog.json             1.66 GB/s     2.11 GB/s   128.0%   127.3%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   109.1%   109.0%
+read-minified     gsoc-2018.json                3.12 GB/s     3.22 GB/s   104.7%   103.5%
+read-minified     instruments.json              1.83 GB/s     2.19 GB/s   119.4%   119.5%
+read-minified     marine_ik.json                0.95 GB/s     1.13 GB/s   119.4%   119.5%
+read-minified     mesh.json                     1.23 GB/s     1.44 GB/s   118.1%   117.4%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   120.0%   119.5%
+read-minified     random.json                   1.65 GB/s     1.80 GB/s   110.2%   109.0%
+read-minified     twitter.json                  2.77 GB/s     3.05 GB/s   109.6%   110.1%
+read-minified     update-center.json            2.07 GB/s     2.24 GB/s   108.3%   108.1%
+read-minified     geometric mean TJSON/yyjson speed: 114.3%  (min 103.5%, max 127.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.18 GB/s     2.47 GB/s   112.4%   112.8%
+read-in-place     canada.json                   1.35 GB/s     1.58 GB/s   116.7%   117.4%
+read-in-place     citm_catalog.json             3.39 GB/s     3.68 GB/s   109.6%   108.6%
+read-in-place     github_events.json            3.26 GB/s     3.55 GB/s   111.8%   108.9%
+read-in-place     gsoc-2018.json                3.22 GB/s     3.38 GB/s   104.0%   105.1%
+read-in-place     instruments.json              2.59 GB/s     2.89 GB/s   112.0%   111.6%
+read-in-place     marine_ik.json                1.13 GB/s     1.25 GB/s   108.7%   110.9%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   110.2%   110.6%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s   119.0%   119.5%
+read-in-place     random.json                   1.51 GB/s     1.51 GB/s   101.2%   100.4%
+read-in-place     twitter.json                  3.26 GB/s     3.58 GB/s   108.4%   109.6%
+read-in-place     update-center.json            2.01 GB/s     2.25 GB/s   111.3%   111.6%
+read-in-place     geometric mean TJSON/yyjson speed: 110.5%  (min 100.4%, max 119.5%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.16 GB/s     2.46 GB/s   116.4%   113.7%
+read              canada.json                   1.38 GB/s     1.61 GB/s   115.6%   117.3%
+read              citm_catalog.json             3.38 GB/s     3.69 GB/s   109.3%   109.0%
+read              github_events.json            3.20 GB/s     3.54 GB/s   110.0%   110.7%
+read              gsoc-2018.json                3.20 GB/s     3.38 GB/s   104.8%   105.9%
+read              instruments.json              2.55 GB/s     2.88 GB/s   113.3%   113.0%
+read              marine_ik.json                0.99 GB/s     1.12 GB/s   110.1%   112.8%
+read              mesh.json                     1.17 GB/s     1.28 GB/s   112.2%   109.8%
+read              numbers.json                  1.36 GB/s     1.63 GB/s   119.2%   119.5%
+read              random.json                   1.50 GB/s     1.52 GB/s   102.4%   101.3%
+read              twitter.json                  3.21 GB/s     3.57 GB/s   110.9%   111.1%
+read              update-center.json            2.01 GB/s     2.28 GB/s   112.3%   113.1%
+read              geometric mean TJSON/yyjson speed: 111.3%  (min 101.3%, max 119.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.80 GB/s   111.2%   111.5%
+read-pretty       canada.json                   3.07 GB/s     3.29 GB/s   107.4%   107.0%
+read-pretty       citm_catalog.json             3.38 GB/s     3.67 GB/s   107.7%   108.6%
+read-pretty       github_events.json            3.47 GB/s     3.83 GB/s   116.8%   110.3%
+read-pretty       gsoc-2018.json                3.16 GB/s     3.36 GB/s   105.4%   106.5%
+read-pretty       instruments.json              3.09 GB/s     3.70 GB/s   119.2%   119.8%
+read-pretty       marine_ik.json                3.35 GB/s     3.79 GB/s   114.4%   113.0%
+read-pretty       mesh.json                     2.21 GB/s     2.46 GB/s   109.6%   111.3%
+read-pretty       numbers.json                  1.76 GB/s     1.96 GB/s   112.4%   111.8%
+read-pretty       random.json                   2.72 GB/s     3.00 GB/s   110.2%   110.5%
+read-pretty       twitter.json                  3.65 GB/s     4.08 GB/s   111.8%   111.7%
+read-pretty       update-center.json            2.69 GB/s     2.97 GB/s   110.6%   110.5%
+read-pretty       geometric mean TJSON/yyjson speed: 111.0%  (min 106.5%, max 119.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.96 GB/s     2.18 GB/s   110.7%   111.1%
+read-minified     canada.json                   1.35 GB/s     1.60 GB/s   119.3%   118.7%
+read-minified     citm_catalog.json             1.65 GB/s     2.11 GB/s   128.4%   127.4%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   108.7%   109.0%
+read-minified     gsoc-2018.json                3.09 GB/s     3.20 GB/s   104.0%   103.7%
+read-minified     instruments.json              1.85 GB/s     2.19 GB/s   120.2%   118.5%
+read-minified     marine_ik.json                0.92 GB/s     1.10 GB/s   119.5%   119.3%
+read-minified     mesh.json                     1.23 GB/s     1.44 GB/s   117.0%   117.6%
+read-minified     numbers.json                  1.36 GB/s     1.63 GB/s   119.3%   119.4%
+read-minified     random.json                   1.66 GB/s     1.80 GB/s   108.8%   108.7%
+read-minified     twitter.json                  2.75 GB/s     3.02 GB/s   110.0%   109.9%
+read-minified     update-center.json            2.08 GB/s     2.25 GB/s   108.6%   108.5%
+read-minified     geometric mean TJSON/yyjson speed: 114.1%  (min 103.7%, max 127.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.18 GB/s     2.47 GB/s   116.4%   113.1%
+read-in-place     canada.json                   1.36 GB/s     1.60 GB/s   119.6%   117.3%
+read-in-place     citm_catalog.json             3.38 GB/s     3.66 GB/s   110.3%   108.4%
+read-in-place     github_events.json            3.26 GB/s     3.54 GB/s   111.5%   108.6%
+read-in-place     gsoc-2018.json                3.13 GB/s     3.34 GB/s   102.4%   106.9%
+read-in-place     instruments.json              2.57 GB/s     2.88 GB/s   118.0%   112.0%
+read-in-place     marine_ik.json                1.08 GB/s     1.17 GB/s   108.7%   108.4%
+read-in-place     mesh.json                     1.18 GB/s     1.30 GB/s   110.8%   110.6%
+read-in-place     numbers.json                  1.36 GB/s     1.63 GB/s    91.2%   119.4%
+read-in-place     random.json                   1.51 GB/s     1.52 GB/s    96.9%   100.5%
+read-in-place     twitter.json                  3.26 GB/s     3.59 GB/s   109.7%   110.1%
+read-in-place     update-center.json            2.03 GB/s     2.26 GB/s   111.4%   111.7%
+read-in-place     geometric mean TJSON/yyjson speed: 110.5%  (min 100.5%, max 119.4%)
+==== variant -Xswiftc -DRV6 -Xswiftc -Xllvm -Xswiftc -align-all-functions=5
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.45 GB/s   111.9%   112.3%
+read              canada.json                   1.36 GB/s     1.54 GB/s   115.7%   113.7%
+read              citm_catalog.json             3.32 GB/s     3.61 GB/s   113.1%   108.8%
+read              github_events.json            3.25 GB/s     3.54 GB/s   108.3%   109.1%
+read              gsoc-2018.json                3.19 GB/s     3.30 GB/s   104.7%   103.3%
+read              instruments.json              2.58 GB/s     2.89 GB/s   111.7%   111.9%
+read              marine_ik.json                1.13 GB/s     1.25 GB/s   110.5%   110.8%
+read              mesh.json                     1.18 GB/s     1.38 GB/s   117.4%   117.3%
+read              numbers.json                  1.36 GB/s     1.61 GB/s   118.9%   118.6%
+read              random.json                   1.51 GB/s     1.56 GB/s   101.6%   103.5%
+read              twitter.json                  3.26 GB/s     3.56 GB/s   109.9%   109.4%
+read              update-center.json            2.01 GB/s     2.23 GB/s   110.7%   110.9%
+read              geometric mean TJSON/yyjson speed: 110.7%  (min 103.3%, max 118.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.78 GB/s   111.7%   110.7%
+read-pretty       canada.json                   3.05 GB/s     3.27 GB/s   106.7%   107.1%
+read-pretty       citm_catalog.json             3.39 GB/s     3.67 GB/s   110.2%   108.5%
+read-pretty       github_events.json            3.49 GB/s     3.85 GB/s   108.9%   110.3%
+read-pretty       gsoc-2018.json                3.26 GB/s     3.39 GB/s   105.3%   104.1%
+read-pretty       instruments.json              3.09 GB/s     3.71 GB/s   120.5%   120.1%
+read-pretty       marine_ik.json                3.36 GB/s     3.66 GB/s   112.2%   109.1%
+read-pretty       mesh.json                     2.19 GB/s     2.42 GB/s   110.9%   110.9%
+read-pretty       numbers.json                  1.75 GB/s     1.97 GB/s   112.1%   112.2%
+read-pretty       random.json                   2.71 GB/s     2.96 GB/s   110.0%   109.2%
+read-pretty       twitter.json                  3.64 GB/s     4.08 GB/s   110.7%   112.0%
+read-pretty       update-center.json            2.71 GB/s     2.98 GB/s   110.1%   110.0%
+read-pretty       geometric mean TJSON/yyjson speed: 110.3%  (min 104.1%, max 120.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.95 GB/s     2.29 GB/s   117.8%   117.5%
+read-minified     canada.json                   1.33 GB/s     1.61 GB/s   131.1%   120.9%
+read-minified     citm_catalog.json             1.66 GB/s     2.12 GB/s   127.7%   128.4%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   109.3%   108.8%
+read-minified     gsoc-2018.json                3.05 GB/s     3.15 GB/s   104.3%   103.5%
+read-minified     instruments.json              1.84 GB/s     2.24 GB/s   121.3%   121.8%
+read-minified     marine_ik.json                0.95 GB/s     1.14 GB/s   120.2%   119.7%
+read-minified     mesh.json                     1.23 GB/s     1.48 GB/s   120.9%   120.0%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   118.3%   118.3%
+read-minified     random.json                   1.66 GB/s     1.86 GB/s   111.5%   112.1%
+read-minified     twitter.json                  2.77 GB/s     3.04 GB/s   110.3%   109.5%
+read-minified     update-center.json            2.06 GB/s     2.23 GB/s   109.1%   108.5%
+read-minified     geometric mean TJSON/yyjson speed: 115.5%  (min 103.5%, max 128.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.18 GB/s     2.45 GB/s   111.9%   112.1%
+read-in-place     canada.json                   1.36 GB/s     1.55 GB/s   113.0%   114.2%
+read-in-place     citm_catalog.json             3.35 GB/s     3.62 GB/s   107.9%   108.0%
+read-in-place     github_events.json            3.26 GB/s     3.56 GB/s   107.2%   109.1%
+read-in-place     gsoc-2018.json                3.20 GB/s     3.42 GB/s   104.6%   106.9%
+read-in-place     instruments.json              2.58 GB/s     2.89 GB/s   112.8%   111.8%
+read-in-place     marine_ik.json                1.09 GB/s     1.19 GB/s   106.7%   109.1%
+read-in-place     mesh.json                     1.18 GB/s     1.38 GB/s   115.7%   117.4%
+read-in-place     numbers.json                  1.36 GB/s     1.61 GB/s   116.6%   118.3%
+read-in-place     random.json                   1.51 GB/s     1.56 GB/s   104.9%   103.9%
+read-in-place     twitter.json                  3.26 GB/s     3.56 GB/s   109.7%   109.4%
+read-in-place     update-center.json            2.02 GB/s     2.22 GB/s   108.6%   109.9%
+read-in-place     geometric mean TJSON/yyjson speed: 110.8%  (min 103.9%, max 118.3%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.45 GB/s   108.1%   112.5%
+read              canada.json                   1.38 GB/s     1.58 GB/s   116.3%   114.2%
+read              citm_catalog.json             3.40 GB/s     3.69 GB/s   108.1%   108.4%
+read              github_events.json            3.24 GB/s     3.54 GB/s   109.3%   109.0%
+read              gsoc-2018.json                3.22 GB/s     3.40 GB/s   104.6%   105.7%
+read              instruments.json              2.58 GB/s     2.88 GB/s   112.4%   111.7%
+read              marine_ik.json                0.99 GB/s     1.11 GB/s   108.8%   112.1%
+read              mesh.json                     1.17 GB/s     1.37 GB/s   117.5%   117.4%
+read              numbers.json                  1.36 GB/s     1.61 GB/s   118.5%   118.4%
+read              random.json                   1.51 GB/s     1.56 GB/s   105.2%   103.4%
+read              twitter.json                  3.26 GB/s     3.56 GB/s   108.7%   109.2%
+read              update-center.json            2.03 GB/s     2.22 GB/s   111.6%   109.7%
+read              geometric mean TJSON/yyjson speed: 110.9%  (min 103.4%, max 118.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.79 GB/s   111.4%   111.2%
+read-pretty       canada.json                   3.14 GB/s     3.30 GB/s   100.6%   105.3%
+read-pretty       citm_catalog.json             3.38 GB/s     3.64 GB/s   116.0%   107.8%
+read-pretty       github_events.json            3.46 GB/s     3.82 GB/s   110.2%   110.3%
+read-pretty       gsoc-2018.json                3.20 GB/s     3.29 GB/s    98.5%   102.7%
+read-pretty       instruments.json              3.08 GB/s     3.68 GB/s   120.6%   119.5%
+read-pretty       marine_ik.json                3.33 GB/s     3.79 GB/s   111.1%   113.8%
+read-pretty       mesh.json                     2.22 GB/s     2.46 GB/s   111.3%   110.8%
+read-pretty       numbers.json                  1.76 GB/s     1.97 GB/s   111.6%   112.1%
+read-pretty       random.json                   2.71 GB/s     2.98 GB/s   108.6%   109.6%
+read-pretty       twitter.json                  3.61 GB/s     4.04 GB/s   115.2%   111.8%
+read-pretty       update-center.json            2.68 GB/s     2.94 GB/s   109.3%   109.9%
+read-pretty       geometric mean TJSON/yyjson speed: 110.3%  (min 102.7%, max 119.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.96 GB/s     2.28 GB/s   115.2%   116.5%
+read-minified     canada.json                   1.34 GB/s     1.62 GB/s   117.8%   120.7%
+read-minified     citm_catalog.json             1.66 GB/s     2.12 GB/s   130.7%   128.1%
+read-minified     github_events.json            2.94 GB/s     3.20 GB/s   108.5%   108.7%
+read-minified     gsoc-2018.json                3.10 GB/s     3.24 GB/s   103.0%   104.5%
+read-minified     instruments.json              1.83 GB/s     2.24 GB/s   122.1%   122.0%
+read-minified     marine_ik.json                0.96 GB/s     1.14 GB/s   118.5%   118.9%
+read-minified     mesh.json                     1.23 GB/s     1.47 GB/s   120.6%   119.8%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   118.3%   118.5%
+read-minified     random.json                   1.65 GB/s     1.85 GB/s   111.8%   111.8%
+read-minified     twitter.json                  2.74 GB/s     3.04 GB/s   109.4%   110.9%
+read-minified     update-center.json            2.07 GB/s     2.27 GB/s   111.2%   109.5%
+read-minified     geometric mean TJSON/yyjson speed: 115.6%  (min 104.5%, max 128.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.19 GB/s     2.46 GB/s   112.7%   112.3%
+read-in-place     canada.json                   1.38 GB/s     1.58 GB/s   113.1%   115.0%
+read-in-place     citm_catalog.json             3.39 GB/s     3.67 GB/s   108.5%   108.3%
+read-in-place     github_events.json            3.27 GB/s     3.56 GB/s   109.1%   108.9%
+read-in-place     gsoc-2018.json                3.11 GB/s     3.29 GB/s   105.2%   105.8%
+read-in-place     instruments.json              2.58 GB/s     2.89 GB/s   112.7%   112.0%
+read-in-place     marine_ik.json                1.06 GB/s     1.15 GB/s   109.1%   107.9%
+read-in-place     mesh.json                     1.17 GB/s     1.38 GB/s   117.2%   117.5%
+read-in-place     numbers.json                  1.36 GB/s     1.61 GB/s   117.8%   118.3%
+read-in-place     random.json                   1.52 GB/s     1.57 GB/s   104.4%   103.3%
+read-in-place     twitter.json                  3.25 GB/s     3.56 GB/s   109.1%   109.6%
+read-in-place     update-center.json            2.02 GB/s     2.24 GB/s   110.7%   110.8%
+read-in-place     geometric mean TJSON/yyjson speed: 110.7%  (min 103.3%, max 118.3%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            2.18 GB/s     2.45 GB/s   112.4%   112.4%
+read              canada.json                   1.37 GB/s     1.56 GB/s   114.3%   114.0%
+read              citm_catalog.json             3.39 GB/s     3.68 GB/s   108.2%   108.5%
+read              github_events.json            3.24 GB/s     3.53 GB/s   108.6%   108.8%
+read              gsoc-2018.json                3.17 GB/s     3.31 GB/s   104.1%   104.5%
+read              instruments.json              2.58 GB/s     2.89 GB/s   112.3%   111.7%
+read              marine_ik.json                1.09 GB/s     1.21 GB/s   110.1%   110.7%
+read              mesh.json                     1.18 GB/s     1.38 GB/s   118.3%   117.3%
+read              numbers.json                  1.36 GB/s     1.61 GB/s   121.5%   118.4%
+read              random.json                   1.51 GB/s     1.56 GB/s   102.6%   103.9%
+read              twitter.json                  3.27 GB/s     3.55 GB/s   110.2%   108.4%
+read              update-center.json            2.01 GB/s     2.25 GB/s   109.3%   112.1%
+read              geometric mean TJSON/yyjson speed: 110.8%  (min 103.9%, max 118.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            2.51 GB/s     2.78 GB/s   111.4%   110.9%
+read-pretty       canada.json                   3.16 GB/s     3.38 GB/s   106.7%   106.8%
+read-pretty       citm_catalog.json             3.38 GB/s     3.68 GB/s   108.1%   108.8%
+read-pretty       github_events.json            3.48 GB/s     3.84 GB/s   110.7%   110.3%
+read-pretty       gsoc-2018.json                3.22 GB/s     3.41 GB/s   104.0%   105.9%
+read-pretty       instruments.json              3.09 GB/s     3.70 GB/s   119.5%   119.9%
+read-pretty       marine_ik.json                3.30 GB/s     3.68 GB/s   109.4%   111.8%
+read-pretty       mesh.json                     2.19 GB/s     2.44 GB/s   113.1%   111.0%
+read-pretty       numbers.json                  1.75 GB/s     1.97 GB/s   112.3%   112.2%
+read-pretty       random.json                   2.71 GB/s     2.96 GB/s   111.0%   109.3%
+read-pretty       twitter.json                  3.64 GB/s     4.08 GB/s   112.1%   112.1%
+read-pretty       update-center.json            2.71 GB/s     2.98 GB/s   111.1%   110.3%
+read-pretty       geometric mean TJSON/yyjson speed: 110.7%  (min 105.9%, max 119.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-minified     apache_builds.json            1.96 GB/s     2.29 GB/s   117.0%   117.0%
+read-minified     canada.json                   1.35 GB/s     1.62 GB/s   119.0%   120.8%
+read-minified     citm_catalog.json             1.65 GB/s     2.12 GB/s   129.4%   128.4%
+read-minified     github_events.json            2.94 GB/s     3.21 GB/s   107.7%   109.0%
+read-minified     gsoc-2018.json                3.05 GB/s     3.16 GB/s   103.1%   103.4%
+read-minified     instruments.json              1.83 GB/s     2.23 GB/s   122.3%   121.8%
+read-minified     marine_ik.json                0.94 GB/s     1.13 GB/s   116.5%   120.1%
+read-minified     mesh.json                     1.23 GB/s     1.48 GB/s   121.1%   120.3%
+read-minified     numbers.json                  1.36 GB/s     1.61 GB/s   119.0%   118.4%
+read-minified     random.json                   1.67 GB/s     1.86 GB/s   110.5%   111.6%
+read-minified     twitter.json                  2.74 GB/s     3.03 GB/s   107.5%   110.7%
+read-minified     update-center.json            2.02 GB/s     2.24 GB/s   112.1%   110.7%
+read-minified     geometric mean TJSON/yyjson speed: 115.8%  (min 103.4%, max 128.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-in-place     apache_builds.json            2.18 GB/s     2.44 GB/s   115.0%   111.9%
+read-in-place     canada.json                   1.32 GB/s     1.54 GB/s   115.6%   116.0%
+read-in-place     citm_catalog.json             3.39 GB/s     3.66 GB/s   112.5%   108.0%
+read-in-place     github_events.json            3.26 GB/s     3.55 GB/s   112.3%   109.1%
+read-in-place     gsoc-2018.json                3.22 GB/s     3.43 GB/s   104.9%   106.5%
+read-in-place     instruments.json              2.58 GB/s     2.89 GB/s   114.4%   111.9%
+read-in-place     marine_ik.json                1.12 GB/s     1.23 GB/s   117.8%   110.4%
+read-in-place     mesh.json                     1.18 GB/s     1.38 GB/s   116.8%   117.0%
+read-in-place     numbers.json                  1.36 GB/s     1.61 GB/s   117.7%   118.4%
+read-in-place     random.json                   1.51 GB/s     1.57 GB/s   104.8%   103.9%
+read-in-place     twitter.json                  3.26 GB/s     3.56 GB/s   109.8%   109.4%
+read-in-place     update-center.json            2.02 GB/s     2.23 GB/s   109.6%   110.6%
+read-in-place     geometric mean TJSON/yyjson speed: 111.0%  (min 103.9%, max 118.4%)
