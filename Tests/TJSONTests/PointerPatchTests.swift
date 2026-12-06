@@ -149,6 +149,35 @@ struct PointerPatchTests {
         #expect(document.value(atPointer: "/extra")?.bool == true)
     }
 
+    @Test(arguments: 0 ..< 4)
+    func longArrays(shape: Int) throws {
+        let value = { Self.longObjectValue(shape, $0) }
+        let count = 200
+        let text = "[" + (0 ..< count).map(value).joined(separator: ",") + "]"
+        let document = MutableJSONDocument(copying: try JSONDocument(reading: text))
+        for i in 0 ..< count {
+            #expect(try document.resolve(pointer: "/\(i)").jsonString() == value(i))
+        }
+        #expect(document.value(atPointer: "/\(count)") == nil)
+
+        #expect(try document.remove(atPointer: "/3").jsonString() == value(3))
+        #expect(try document.remove(atPointer: "/120").jsonString() == value(121))
+        try document.add("in", atPointer: "/50")
+        #expect(try document.replace(atPointer: "/150", with: "new").jsonString() == value(151))
+        try document.add(true, atPointer: "/-")
+        var expected = (0 ..< count).map(value)
+        expected.remove(at: 3)
+        expected.remove(at: 120)
+        expected.insert(#""in""#, at: 50)
+        expected[150] = #""new""#
+        expected.append("true")
+        for i in 0 ..< expected.count {
+            #expect(try document.resolve(pointer: "/\(i)").jsonString() == expected[i])
+        }
+        #expect(document.value(atPointer: "/\(expected.count)") == nil)
+        #expect(try document.jsonString() == "[" + expected.joined(separator: ",") + "]")
+    }
+
     @Test
     func mutation() throws {
         let document = MutableJSONDocument(["a": [1, 2, 3], "b": ["c": true]])

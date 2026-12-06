@@ -287,6 +287,18 @@ private func ptrMutWalk(_ from: MutValPtr, _ count: UInt) -> MutValPtr {
         val += 4
         num &-= 4
     }
+    if num >= 8 {
+        // Elements that are not single values, as in an array of arrays, fail the guess above at
+        // once. If they are all of one shape they are still a constant distance apart, so a long
+        // walk takes the distance to the next element as the guess for all that follow.
+        let step = Int(bitPattern: val.next) &- Int(bitPattern: val)
+        while num > 0 {
+            let guess = UnsafeMutableRawPointer(val).advanced(by: step).assumingMemoryBound(to: RawMutableValue.self)
+            if _slowPath(val.next != guess) { break }
+            val = guess
+            num &-= 1
+        }
+    }
     while num > 0 {
         num &-= 1
         val = val.next
@@ -321,7 +333,7 @@ private func ptrMutArrGet(
     return val.pointee.next
 }
 
-@inline(__always)
+@_transparent
 private func ptrMutObjGet(
     _ obj: MutValPtr,
     _ token: UnsafePointer<UInt8>,
@@ -329,6 +341,8 @@ private func ptrMutObjGet(
     _ esc: Int,
     _ pre: inout MutValPtr?
 ) -> MutValPtr? {
+    // This is `@_transparent` because `@inline(__always)` left it a function of its own that both
+    // callers called, with six registers saved and restored for every token of a pointer.
     var num = obj.len
     pre = nil
     if _slowPath(num == 0) { return nil }

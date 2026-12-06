@@ -334,13 +334,14 @@ gh api -X POST repos/<owner>/<repo>/actions/workflows/bench.yml/dispatches -f re
 | Input | Meaning |
 | --- | --- |
 | `runners` | space-separated runner labels; default is all six |
-| `filters` | space-separated group prefixes; empty runs every group except the controls |
+| `filters` | space-separated group prefixes; empty runs every group except the controls; `all` stands for the same, so `all control` runs every group and every control in one job |
 | `seconds` | seconds per case, default 1 |
 | `repeat` | number of rounds, default 1 |
 | `profile` | jobs for `Benchmarks/Scratch/tools/ci-prof.sh` separated by `;`; replaces the benchmark. Sampling and counting jobs run on Linux and macOS, the `fuse` and `dump` jobs on Windows too |
 | `build_flags` | extra arguments for `swift build`, for example `-Xswiftc -Xllvm -Xswiftc -align-all-blocks=4` to move every block of the Swift code without changing an instruction |
 | `synthetic` | `1` adds the datasets of `Benchmarks/Scratch/tools/synth.py` (strings of one fixed length each, mixed lengths, integers, objects) to `Benchmarks/Data` |
 | `environment` | space-separated `NAME=value` pairs for the benchmark process: `TJSON_BENCH_ADDR=1` prints the addresses of the documents and output buffers of the write groups; `TJSON_BENCH_SOURCE=c` or `swift` makes both sides of `mut-mut-copy` copy that side's document |
+| `placements` | space-separated values of `TJSON_BENCH_PLACE`, each benchmarked in turn with the default build: `4096` (the default) puts every document the timed code walks on a page boundary on both sides, `4096+16` sixteen bytes after one, `malloc` leaves it to malloc |
 | `variants` | sets of extra `swift build` arguments separated by `;`. Each set is built in its own scratch directory and benchmarked after the default build, on the same machine; the log marks each with `==== variant ...` |
 | `hand_build` | variants for `Benchmarks/Scratch/tools/hand-build.sh`: `plain`, or `pad-swift`, `pad-c`, `swap-base`, `table-base`, `phaseN`, `shiftN`, `baseN` and `defineNAME` joined by `+` (x86_64 Linux and macOS). Replaces the SwiftPM build with one that goes through assembly and LLVM 18's assembler, so that a script can edit the assembly between compiler and assembler. The plain variant has the same instructions at the same addresses as the SwiftPM build (section 9). Every variant of one dispatch runs on the same machine, which is what makes them comparable. With it, the filter `all` stands for every group, and `environment` reaches the script too |
 
@@ -387,8 +388,9 @@ tools stand in:
   for each matching function, the compares of memory with an immediate that sit before a
   conditional jump, and how many of them carry a displacement or have r13 or rbp as their base
   (section 10, fusion on AMD). A job `dump <name> ...` prints the disassembly of the matching
-  functions from the same object files. Both work on Windows, where nothing else here does; they
-  are how the code the Windows compiler generated was read.
+  functions from the same object files and from the benchmark's own, which is where the loops
+  of the `build` and `obj-iter` groups are. Both work on Windows, where nothing else here
+  does; they are how the code the Windows compiler generated was read.
 
 ### Latest numbers
 
@@ -637,6 +639,71 @@ Library, each found from a row that fell outside the noise on at least one platf
   groups read 93–97% of C on Zen 3 before. The string reader takes either form through the
   `CharacterTables` protocol; the other readers keep the pointer subscript.
 
+After the full run at fe02803 the owner's check rejected "inside the control spread" as an
+answer for single rows, and every row under 100% was taken up again. What came of it:
+
+- `Core/MutableDocument.swift`, `valMutCopy` and `valMutCopyFlat`: an array of two scalars and a
+  longer array without nested values are copied and linked in one pass, where yyjson's copy
+  visits every value through its main loop. `imut-mut-copy` and `merge-patch` of the number
+  documents were the rows that sat at 91–98% on the Intel Mac and on Zen 4 (`canada.json`,
+  `mesh.json`, `numbers.json`). With the change, on eighteen machines: `numbers.json` from
+  100–118% to 199–238% on x86-64 Linux, 97% to 145% on the Intel Mac, 156% to 261% on Zen 3
+  under Windows, 234% to 608% on the M1; `mesh.json` 100–114% to 140–206%; `canada.json`
+  100–102% to 113–137% on x86-64 Linux and 98.5–99.8% to 107–117% on the Intel Mac. The copy
+  takes 52–58% of C's instructions and 21–28% of its taken jumps on the two flat documents.
+- `Core/Writer.swift`, `writeNumbers` and the four `…WriteNumbers…` functions: the numbers an
+  array of four or more values starts with are written in a loop of their own that has the
+  float writer inside it. This is what closed the one row the last version of this file called
+  unexplained: `mut-write-minify` of `numbers.json` and `mesh.json` on Zen 5 under Linux went
+  from 93–96% to 103–104%, `write-pretty numbers.json` from 97–98.5% to 109% there, to 111% on
+  Zen 5 under Windows and from 97% to 108% on Zen 3 under Windows. The cause was the one
+  suspected: in the main loop the compiler stores and reloads four values around every call of
+  the float writer where C keeps them in callee-saved registers, and Zen 5 under the System V
+  calling convention is where that showed.
+- `Core/Writer.swift`, the four `…Escaping` writers: the two flags that send every string
+  through the escaping path (escape Unicode, escape slashes) get specializations of their own,
+  chosen once where the flags are read. With one function for both string paths the
+  escaping one was the cold side and took the spills after the number loop went in:
+  `write-escape` of the string documents had fallen 3 to 7 points on several processors. On
+  twenty machines the string rows of `write-escape` rose 3 to 20 points (Windows Zen 3 and Zen
+  4 rows that had read 86–97% among them) and its taken jumps went from 95–114% of C to 78–100%.
+- `Core/Writer.swift`, the four `…WriteFormattedNumbers…` and four `…WriteLeadingNumbers…`
+  functions: with a floating-point format in the write flags the leading numbers of an array
+  get a loop too, one that calls the float writer as yyjson does. Before, those documents
+  went through the main loop, which reloads the value pointer from the stack after every call
+  on x86-64 System V (C keeps it in `rbx`). `write-float` of `numbers.json`, `mesh.json` and
+  `canada.json` read 94–99% on Zen 3, Zen 4, Zen 5 and Ice Lake under Linux and 99.5% on the
+  Intel Mac. A/B on one machine each (`writers-b-*.txt`): Zen 3 under Linux `numbers.json`
+  94.4% to 101.6%, `mesh.json` 96.4% to 103.3%; Zen 4 98.6% to 102.8% and 98.8% to 103.1%; Zen
+  5 97.9% to 99.5% and 98.0% to 99.9%; Intel Mac 99.7% to 103.8% and 99.5% to 103.1%; Zen 3
+  under Windows 100.7% to 107.9%. Three ways of reaching the new loops were measured on the
+  runners; the notes in `writeLeadingNumbers` and above `numberRunThreshold` say why the one
+  with a two-jump function in between stayed (section 10, "A constant can re-lay a loop").
+- `Core/NumberWriter.swift`, `writeF64RawInline`: the address of the digit table is taken at
+  each use. Held in a local from the first line it did not survive the conversion in the
+  middle, so every number paid a store and a load that yyjson, whose table is a global, does
+  not have (222 instructions a number on `canada.json` now against yyjson's 223). The same edit
+  to the float32 and fixed-notation writers measured 0.5 to 3 points worse on Zen 3, Zen 4 and
+  Ice Lake and was taken back there.
+- `Core/Pointer.swift`, `ptrMutObjGet`, and `Core/MutableObject.swift`, `mutObjGetn` and
+  `mutObjGetnFollowing`: a lookup in a mutable object of 64 or more keys takes the distance
+  between its first two keys as a guess for all the others and checks each guess against the
+  links (section 10, "A pointer chase is bound by cache lines"). `mut-ptr-get gsoc-2018.json`,
+  85–100% on Zen 3 under Windows with a time that was bimodal between runs of one binary, reads
+  204–213% there and 182–458% on every machine; `mut-merge gsoc-2018.json` (98–99% on the Xeon
+  6975P-C) reads 162–346%, `mut-merge update-center.json` (96–98% on Zen 3 and Zen 4)
+  135–154%.
+
+Tried on the runners and not adopted: a small function for arrays of two or three numbers
+(`canada.json` 101% to 98.5% on Zen 4 and the Xeon 8573C although it took 43% fewer jumps);
+telling the compiler that a float flag other than a precision is the float32 flag, and moving
+the trailing-zero loop of the fixed writer out of line (each restores the jump count of the
+float-flag path and measured ±1–2 points both ways on nineteen machines); returning the value
+pointer from the float writer so that it need not be reloaded (2 to 3 points up on
+`canada.json` on Zen 4 under Linux and the Intel Mac, 2 to 5 points down on `write-pretty
+marine_ik.json` on all five x86-64 System V processors, and down on ARM and Windows where
+nothing is reloaded in the first place).
+
 Harness, benchmark and CI:
 
 - `tjson-diff` lists files without `FileManager.enumerator`, refuses an empty directory, and runs on
@@ -646,6 +713,14 @@ Harness, benchmark and CI:
   groups, and a key length for the object benchmarks that the optimizer cannot see. With a
   compile-time key length the C side was specialised differently on each platform and the 8-key
   lookup row swung between 72% and 404% for reasons that had nothing to do with either library.
+- `tjson-bench` allocates every document that the timed code walks at the same offset from a
+  page boundary on both sides (`Placement.swift`; `TJSON_BENCH_PLACE` and the `placements`
+  input of the Bench workflow change the offset). Left to malloc, the two sides' documents
+  landed 16 bytes apart within a cache line on the Xeon 6975P-C and `merge-patch
+  gsoc-2018.json` read 84–89% there while two copies of yyjson read 75–77% against each
+  other; with equal placement the control is 98.7–103.4% and the row 105–115%.
+- `control-ptr-get` and `control-mut-ptr-get` were added; `control-*` groups now run with
+  the filter `all control` in one job with the rows they belong to.
 - All temporary probes listed in the previous version of this file are gone.
 - The two workflows of sections 4 and 5.
 - `Benchmarks/Scratch/audit/` was regenerated against the current sources.
@@ -737,6 +812,11 @@ Lessons about the measurement itself, each of which produced a false result at l
   column per build. `ab.py <log> <marker> [group] [-v]` is for a log with two forms of some code
   at several placements each (the builds whose name contains the marker against the others): the
   rows where one form wins at every placement, and the group means.
+- `evidence.py [-t threshold] [-v] <log>...`: for job logs that hold a default build and other
+  builds on one machine, with the control groups in the same run: per processor, the rows
+  under the threshold (100) in the default build, each with its best in any other build and
+  its control. `means.py [-r regex] <log>...` prints the per-processor mean of each row in
+  each build and the difference to the first build, for an A/B under a compile flag.
 - `asan-run.sh`: the sanitizer run.
 - `doccheck.py`, `pubcheck.py`: the style checks of section 7.
 - `linux.sh`, `linux-full.sh`, `linux-bench.sh`, `wasm-test.sh`, `wasm-diff-build.sh`,
@@ -762,7 +842,13 @@ executed, its unconditional jumps, and how many of its conditional jumps were ta
 `jumps.py <profile> <name part> [count]` lists that function's jumps by how often they were
 taken, with the addresses to look up in a disassembly; `jdiff.py <profile> <name part> <name
 part>` sets two functions that do the same work side by side and prints only the jumps one of
-them takes and the other does not. `jumpboard.sh <tjson-bench> <data-dir> <work-dir>` runs the
+them takes and the other does not. `writerboard.sh <data-dir> <work-dir> <tjson-bench>...` does for the writers what
+`jumpboard.sh` does for the reader, for several builds side by side. `trace.py` (run inside
+gdb; `TRACE_AT` is an offset in the binary, `TRACE_SKIP` how many visits to let pass) writes
+the instructions executed from that point on, and `tomca.py <trace> <offset> [periods]` turns
+whole iterations of that trace into assembly for `llvm-mca`. `fnnorm.py <objdump output>
+<name part>` prints one function with its addresses replaced by offsets, to diff two builds
+of it. `jumpboard.sh <tjson-bench> <data-dir> <work-dir>` runs the
 `read` group under callgrind for the twelve documents as they are, minified and indented, and prints
 TJSON's taken jumps and instructions as a percentage of yyjson's for each: the table of section
 10, in a few minutes, on any Linux machine with valgrind.
@@ -810,6 +896,56 @@ those of the head commit:
   `next` wraps to the head, so guessing must begin after that first hop. See `ptrMutWalk` and
   `ptrMutObjGet` in `Core/Pointer.swift` and `mutObjGetn` in `Core/MutableObject.swift`. This is why
   node adjacency (the layout check) matters for speed as well as fidelity.
+- **A pointer chase is bound by cache lines.** For a long mutable object even the guessed walk
+  has one load a key that depends on the previous key's line (`key.next`, to step over the
+  value), so one cache line is in flight at a time and the walk runs at the speed the lines
+  arrive. `mut-ptr-get gsoc-2018.json` (one object whose values are objects of one shape)
+  showed what that is worth on Zen 3 under Windows: with one binary on one machine TJSON took
+  1,340 ns in some runs and 2,100–2,370 ns in others, C a steady 1,950–2,190, and two copies
+  of yyjson read 91–107% against each other. The walk for objects of 64 keys or more now takes
+  the distance between the first two keys as the distance between all of them, computes each
+  key's address from the one before without loading anything, and uses the links only to check
+  the guess. The loads of many keys are then in flight together, and the first wrong guess
+  falls back to the old walk. `ptrMutObjGet` has it for pointer lookups and
+  `mutObjGetnFollowing` for key lookups in objects whose values are not single values (the
+  short walk of `mutObjGetn` already guesses two values a key). The test `longObjects` in
+  `PointerPatchTests.swift` runs lookups, removals and merge patches over four shapes of
+  200-key objects, regular and not.
+- **Values spilled around a call, and a small reorder window.** On x86-64 System V the main
+  loop of the writers has more values live across the call of the float writer than
+  callee-saved registers to keep them in (the tables pointer is one that C, with global
+  tables, does not need), and the compiler chose the value pointer among those it stores
+  before the call and loads after it. The load goes through `rbp`, which the callee has just
+  restored with a `pop`, so the next value's tag waits on two loads in a row after every
+  return; C has the pointer in `rbx`. The loop is 45 instructions a number against C's 42 on
+  that path. It was found by tracing the instructions the loop really executes with gdb
+  (`linuxprof/trace.py`) and giving the trace to `llvm-mca -bottleneck-analysis`
+  (`linuxprof/tomca.py`), whose critical sequence ran through that reload. On the runners it
+  shows as 1 to 6 points on Skylake, Zen 3, Zen 4, Ice Lake and, less, Zen 5, and not at all on
+  Granite Rapids and Emerald Rapids. Those are the processors with the smaller reorder windows
+  (224 to 448 entries against 512), which fits a cost that is a late load at the head of the
+  next number; no experiment varied the window, so that part is an inference. The Windows x64
+  and AArch64 conventions have more callee-saved registers, and returning the pointer from
+  the float writer, which helps only where it is spilled, measured 0 to 3.5 points down on
+  the ARM and Windows runners. Taking number arrays out of the main loop
+  (section 6) removed the rows it had put under 100% except the ones named in section 5 for
+  `canada.json`, whose arrays of two numbers stay in the main loop.
+- **A constant can re-lay a loop.** The length from which an array's leading numbers go to
+  their own loop is `flags without a float format ? 4 : 5`, and the difference is the point:
+  written as a plain 4, the main loop of the mutable minifying writer came out with half
+  again as many taken jumps on string documents (61.8% of C's to 88.9% on `twitter.json`,
+  47.3% to 75.2% on `apache_builds.json`) and 2 to 10 points slower on the x86-64 Linux
+  runners. With the test for a float format inside the main loop instead, `mut-write-minify`
+  of four string documents fell to 89–97% on an M1; with it at the top of the number loops,
+  those loops kept different values in registers. A function of two jumps between the main
+  loop and the number loops leaves all three as they were, which `linuxprof/writerboard.sh`
+  confirms in minutes: instructions and taken jumps of the default-flag groups are the same
+  to the first decimal before and after.
+- **Fewer jumps is not always faster.** A function for arrays of two or three numbers took
+  43% fewer jumps and 7% fewer instructions than C on `canada.json` and measured 2.5 points
+  slower than without it on Zen 4 and the Xeon 8573C. The reader lesson below (count jumps)
+  holds for code whose time is in its branches; a float conversion's time is in its multiply
+  chain, and what matters around it is which values wait on a load.
 - **Jump tables**: a `switch` or an `if` chain over four or more constants becomes an indirect
   jump. In a loop that runs a few instructions per element that costs more than a chain of
   conditional branches on Zen 3 and Coffee Lake. Test bits instead.
