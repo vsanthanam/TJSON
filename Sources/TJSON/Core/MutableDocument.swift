@@ -156,12 +156,8 @@ func mutDocMutCopy(_ doc: MutDocPtr?, _ alc: JSONAllocator?) -> MutDocPtr? {
     return mDoc
 }
 
-#if MC3
 private let pairTag = UInt64(2) << tagBit | UInt64(typeArr)
 private let pairOfs = UInt64(3 * MemoryLayout<RawValue>.stride)
-#endif
-
-#if MC1
 private let flatCopyThreshold = 2
 
 @inline(never)
@@ -194,7 +190,6 @@ private func valMutCopyFlat(_ mDoc: MutDocPtr, _ iArr: ValPtr, _ mArr: MutValPtr
     mArr.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mElem - 1))
     return true
 }
-#endif
 
 func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
     guard let mDoc, let iVals else { return nil }
@@ -226,20 +221,15 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
         } else if type & (typeArr & typeObj) == typeArr & typeObj {
             if type == typeArr {
                 var len = Int(truncatingIfNeeded: tag >> tagBit)
-                #if MC1
+                // An array of two scalars that are not strings, and a longer array without nested
+                // values, are copied whole here and in `valMutCopyFlat`. Both branches then fall
+                // into the end of the loop's body like every other value: a second way back to
+                // the top of this loop made the optimizer add a taken jump to every value.
                 let flat = _slowPath(len > flatCopyThreshold) && iVal.isFlatArray
-                #else
-                let flat = false
-                #endif
-                #if MC3
                 let pair = tag == pairTag && iVal.pointee.uni == pairOfs
                     && UInt8(truncatingIfNeeded: (iVal + 1).pointee.tag) & 0x03 != typeRaw
                     && UInt8(truncatingIfNeeded: (iVal + 2).pointee.tag) & 0x03 != typeRaw
-                #else
-                let pair = false
-                #endif
                 if pair {
-                    #if MC3
                     let mFirst = mVal + 1
                     let mSecond = mVal + 2
                     mFirst.pointee.tag = (iVal + 1).pointee.tag
@@ -251,13 +241,10 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
                     mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mSecond))
                     iVal += 2
                     mVal += 2
-                    #endif
                 } else if _slowPath(flat) {
-                    #if MC1
                     guard valMutCopyFlat(mDoc, iVal, mVal, len) else { return nil }
                     iVal += len
                     mVal += len
-                    #endif
                 } else if len > 0 {
                     var iiVal = iVal + 1
                     var mmVal = mVal + 1

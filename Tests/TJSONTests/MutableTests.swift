@@ -210,6 +210,29 @@ struct MutableTests {
         #expect(try recursive.jsonString() == "[1,[1],[1,[1]]]")
     }
 
+    @Test(arguments: [
+        "[1,2]",
+        "[[1,2],[3.5,4.5],[true,null],[5,\"s\"],[\"s\",6],[[],7],[{},{}]]",
+        "[1,2,3]",
+        "[1,\"two\",3.5,null,true,\"six\"]",
+        "[[1,2,3],[4,[5],6],[7,8,{\"a\":9}],[\"a\",\"b\",\"c\"]]",
+        "{\"a\":[1,2],\"b\":[1,2,3,4],\"c\":{\"d\":[[1,2],[3,4]],\"e\":[[],[],[]]}}",
+    ])
+    func copiesOfArrays(text: String) throws {
+        let immutable = try JSONDocument(reading: text)
+        let mutable = MutableJSONDocument(copying: immutable)
+        #expect(try mutable.jsonString() == text)
+        #expect(try MutableJSONDocument(copying: mutable).jsonString() == text)
+        let frozen = try #require(mutable.immutableCopy())
+        #expect(frozen.root == immutable.root)
+        if let array = mutable.root?.array {
+            array.append(0)
+            #expect(try mutable.jsonString() == text.dropLast() + ",0]")
+            array.removeLast()
+            #expect(try mutable.jsonString() == text)
+        }
+    }
+
     @Test
     func equality() throws {
         let first = MutableJSONDocument(["a": 1, "b": [1, 2, ["c": nil]]])

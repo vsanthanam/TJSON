@@ -224,7 +224,6 @@ private func writeRootSingle(
     return hdr
 }
 
-#if MW4
 @inline(__always)
 private func writeNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     // The numbers an array starts with are written here, in a loop of its own with the code that
@@ -286,7 +285,6 @@ private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur
         ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeNumbersPretty(t, cur, ctx, val, len, flg, indent))
         : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, len, flg) : writeNumbersMinify(t, cur, ctx, val, len, flg))
 }
-#endif
 
 @inline(__always)
 private func writeRootContainer(
@@ -357,12 +355,12 @@ private func writeRootContainer(
     } else {
         val += 1
     }
-    #if MW4
-    #if MW4T4
+    // An array of at least this many values that starts with a number has its leading numbers
+    // written by `writeNumbers`. With a floating-point format in the flags no array is that
+    // long, and every number is written from the loop below as yyjson writes it. The root's
+    // last value is kept back here so that the loop below has a value to start with; inside the
+    // loop the same call leaves through the end of the loop's body like any other value.
     let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 4 : Int.max
-    #else
-    let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 2 : Int.max
-    #endif
     if !ctnObj && ctnLen >= numberRunThreshold && val.typeBits == typeNum {
         let runExt = fpBufLen &+ (pretty ? level &* 4 : 0)
         if _slowPath(UInt(bitPattern: runExt) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
@@ -381,7 +379,6 @@ private func writeRootContainer(
         val = mutable ? mutNext(run.val) : run.val + 1
         ctnLen = run.left
     }
-    #endif
 
     values: while true {
         valType = val.typeBits
@@ -497,7 +494,6 @@ private func writeRootContainer(
                     } else {
                         val += 1
                     }
-                    #if MW4
                     if _slowPath(!ctnObj && ctnLen >= numberRunThreshold) && val.typeBits == typeNum {
                         let runExt = fpBufLen &+ (pretty ? level &* 4 : 0)
                         if _slowPath(UInt(bitPattern: runExt) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
@@ -517,7 +513,6 @@ private func writeRootContainer(
                         ctnLen = run.left
                         break scalar
                     }
-                    #endif
                     continue values
                 }
             }

@@ -116,6 +116,65 @@ struct WritingTests {
         #expect(try write(text, read: .allowInfAndNaN, [.infAndNaNAsNull, .allowInfAndNaN]) == "[null,null,null]")
     }
 
+    @Test(arguments: [
+        "[1,2,3,4]",
+        "[1.5,-2,3e30,4,5.25]",
+        "[1,2,3,\"x\"]",
+        "[1,2,3,4,\"x\",5,6,7,8]",
+        "[1,\"x\",3,4,5]",
+        "[0.5,1.5,2.5,[3.5,4.5,5.5,6.5,[7.5]],8.5]",
+        "{\"a\":[1,2,3,4,5],\"b\":[[1,2,3,4],[5,6,7,8]],\"c\":[1,2,3,{\"d\":4}]}",
+        "[[1,2,3,4,5,6],{\"a\":1,\"b\":2,\"c\":3,\"d\":4},[true,1,2,3,4]]",
+    ])
+    func arraysOfNumbers(text: String) throws {
+        let document = try JSONDocument(reading: text)
+        let mutable = MutableJSONDocument(copying: document)
+        #expect(try document.jsonString() == text)
+        #expect(try mutable.jsonString() == text)
+        for options in [.pretty, .prettyTwoSpaces, .prettyTabs, .trailingCommas, [.pretty, .trailingCommas]] as [JSONWriteOptions] {
+            let written = try document.jsonString(options: options)
+            #expect(try mutable.jsonString(options: options) == written)
+            #expect(try JSONDocument(reading: written, options: .allowTrailingCommas).jsonString() == text)
+        }
+        #expect(try document.jsonString(options: .pretty).split(separator: "\n").allSatisfy { $0.last != " " })
+    }
+
+    @Test
+    func longArraysOfNumbers() throws {
+        let values = (0 ..< 20000).map { $0 % 3 == 0 ? "\($0)" : "\(Double($0) / 7)" }
+        let text = "[" + values.joined(separator: ",") + "]"
+        let document = try JSONDocument(reading: text)
+        let mutable = MutableJSONDocument(copying: document)
+        #expect(try document.jsonString() == text)
+        #expect(try mutable.jsonString() == text)
+        let pretty = "[\n" + values.map { "    " + $0 }.joined(separator: ",\n") + "\n]"
+        #expect(try document.jsonString(options: .pretty) == pretty)
+        #expect(try mutable.jsonString(options: .pretty) == pretty)
+        let nested = "{\"a\":[" + text + "," + text + "]}"
+        #expect(try JSONDocument(reading: nested).jsonString() == nested)
+        #expect(try JSONDocument(reading: text).jsonString(options: .singlePrecision) == (try JSONDocument(reading: try document.jsonString(options: .singlePrecision)).jsonString(options: .singlePrecision)))
+    }
+
+    @Test
+    func infAndNaNInArraysOfNumbers() throws {
+        let text = "[1,2,3,4,NaN,6,7,8,9]"
+        for pretty in [false, true] {
+            let options: JSONWriteOptions = pretty ? .pretty : []
+            #expect {
+                try write(text, read: .allowInfAndNaN, options)
+            } throws: { error in
+                (error as? JSONWriteError)?.code == .nanOrInf
+            }
+            #expect {
+                try MutableJSONDocument(copying: JSONDocument(reading: text, options: .allowInfAndNaN)).jsonString(options: options)
+            } throws: { error in
+                (error as? JSONWriteError)?.code == .nanOrInf
+            }
+        }
+        #expect(try write(text, read: .allowInfAndNaN, .allowInfAndNaN) == text)
+        #expect(try write(text, read: .allowInfAndNaN, .infAndNaNAsNull) == "[1,2,3,4,null,6,7,8,9]")
+    }
+
     @Test
     func floatFormats() throws {
         #expect(try write("[0.1,3.141592653589793,1e30]", .singlePrecision) == "[0.1,3.1415927,1e30]")
