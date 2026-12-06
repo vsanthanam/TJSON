@@ -156,6 +156,11 @@ func mutDocMutCopy(_ doc: MutDocPtr?, _ alc: JSONAllocator?) -> MutDocPtr? {
     return mDoc
 }
 
+#if MC3
+private let pairTag = UInt64(2) << tagBit | UInt64(typeArr)
+private let pairOfs = UInt64(3 * MemoryLayout<RawValue>.stride)
+#endif
+
 #if MC1
 private let flatCopyThreshold = 2
 
@@ -226,7 +231,28 @@ func valMutCopy(_ mDoc: MutDocPtr?, _ iVals: ValPtr?) -> MutValPtr? {
                 #else
                 let flat = false
                 #endif
-                if _slowPath(flat) {
+                #if MC3
+                let pair = tag == pairTag && iVal.pointee.uni == pairOfs
+                    && UInt8(truncatingIfNeeded: (iVal + 1).pointee.tag) & 0x03 != typeRaw
+                    && UInt8(truncatingIfNeeded: (iVal + 2).pointee.tag) & 0x03 != typeRaw
+                #else
+                let pair = false
+                #endif
+                if pair {
+                    #if MC3
+                    let mFirst = mVal + 1
+                    let mSecond = mVal + 2
+                    mFirst.pointee.tag = (iVal + 1).pointee.tag
+                    mFirst.pointee.uni = (iVal + 1).pointee.uni
+                    mFirst.pointee.next = mSecond
+                    mSecond.pointee.tag = (iVal + 2).pointee.tag
+                    mSecond.pointee.uni = (iVal + 2).pointee.uni
+                    mSecond.pointee.next = mFirst
+                    mVal.pointee.uni = UInt64(truncatingIfNeeded: UInt(bitPattern: mSecond))
+                    iVal += 2
+                    mVal += 2
+                    #endif
+                } else if _slowPath(flat) {
                     #if MC1
                     guard valMutCopyFlat(mDoc, iVal, mVal, len) else { return nil }
                     iVal += len
