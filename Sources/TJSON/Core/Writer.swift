@@ -261,7 +261,7 @@ private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, 
 
 @inline(never)
 private func writeNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    #if FQ2
+    #if FQ2 || FQ3
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersMinify(t, cur, ctx, val, len, flg) }
     #endif
     return writeNumbers(pretty: false, mutable: false, t, cur, ctx, val, len, flg, 0)
@@ -269,7 +269,7 @@ private func writeNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutabl
 
 @inline(never)
 private func writeNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    #if FQ2
+    #if FQ2 || FQ3
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
     #endif
     return writeNumbers(pretty: true, mutable: false, t, cur, ctx, val, len, flg, indent)
@@ -277,7 +277,7 @@ private func writeNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutabl
 
 @inline(never)
 private func mutWriteNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    #if FQ2
+    #if FQ2 || FQ3
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersMinify(t, cur, ctx, val, len, flg) }
     #endif
     return writeNumbers(pretty: false, mutable: true, t, cur, ctx, val, len, flg, 0)
@@ -285,13 +285,13 @@ private func mutWriteNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMut
 
 @inline(never)
 private func mutWriteNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    #if FQ2
+    #if FQ2 || FQ3
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
     #endif
     return writeNumbers(pretty: true, mutable: true, t, cur, ctx, val, len, flg, indent)
 }
 
-#if FQ2
+#if FQ2 || FQ3 || FQ4
 @inline(never)
 private func writeFormattedNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     writeNumbers(pretty: false, mutable: false, formatted: true, t, cur, ctx, val, len, flg, 0)
@@ -313,11 +313,44 @@ private func mutWriteFormattedNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: 
 }
 #endif
 
+#if FQ4
+@inline(never)
+private func writeLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersMinify(t, cur, ctx, val, len, flg) }
+    return writeNumbersMinify(t, cur, ctx, val, len, flg)
+}
+
+@inline(never)
+private func writeLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    return writeNumbersPretty(t, cur, ctx, val, len, flg, indent)
+}
+
+@inline(never)
+private func mutWriteLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersMinify(t, cur, ctx, val, len, flg) }
+    return mutWriteNumbersMinify(t, cur, ctx, val, len, flg)
+}
+
+@inline(never)
+private func mutWriteLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    return mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent)
+}
+
+#endif
+
 @inline(__always)
 private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    #if FQ4
+    return pretty
+        ? (mutable ? mutWriteLeadingNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeLeadingNumbersPretty(t, cur, ctx, val, len, flg, indent))
+        : (mutable ? mutWriteLeadingNumbersMinify(t, cur, ctx, val, len, flg) : writeLeadingNumbersMinify(t, cur, ctx, val, len, flg))
+    #else
     return pretty
         ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeNumbersPretty(t, cur, ctx, val, len, flg, indent))
         : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, len, flg) : writeNumbersMinify(t, cur, ctx, val, len, flg))
+    #endif
 }
 
 @inline(__always)
@@ -395,7 +428,9 @@ private func writeRootContainer(
     // long, and every number is written from the loop below as yyjson writes it. The root's
     // last value is kept back here so that the loop below has a value to start with; inside the
     // loop the same call leaves through the end of the loop's body like any other value.
-    #if FQ2
+    #if FQ3 || FQ4
+    let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 4 : 5
+    #elseif FQ2
     let numberRunThreshold = 4
     #else
     let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 4 : Int.max
