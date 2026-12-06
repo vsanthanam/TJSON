@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base]
 # Builds tjson-bench without SwiftPM, through assembly, so that an assembler of our choosing lays
 # the code out. With pad-swift or pad-c, that side's functions start on 32-byte boundaries and
 # $MC (an llvm-mc that honours --x86-branches-within-32B-boundaries for the object format) keeps
@@ -11,17 +11,23 @@
 # needs a displacement byte, and AMD processors do not fuse a compare that has both a displacement
 # and an immediate with the jump after it; the rewritten instruction has none. Used to test
 # whether a gap on Zen is that missing fusion.
+# With table-base, every such test whose base is a scratch register and whose index is rbx, r12,
+# r14 or r15 (the registers a table pointer lives in across calls) gets the two exchanged, so the
+# table becomes the base. Nothing else in the instruction changes, not even its length. Used to
+# test whether the order of base and index alone matters to a processor.
 set -eu
 out="$1"
 shift
 pad_swift=""
 pad_c=""
 swap_base=""
+table_base=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
         pad-c) pad_c=1 ;;
         swap-base) swap_base=1 ;;
+        table-base) table_base=1 ;;
     esac
 done
 cd "$(dirname "$0")/../../.."
@@ -47,6 +53,10 @@ swiftc $swift_flags @"$out/tjson.files" -emit-module -emit-module-path "$out/TJS
 if [ -n "$swap_base" ]; then
     sed -E -i.orig 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%r13,%(r[a-ds][a-z]|r[89]|r1[0-24-5])\)$/\1(%\3,%r13)/' "$out/TJSON.s"
     echo "swap-base: rewrote $(diff "$out/TJSON.s.orig" "$out/TJSON.s" | grep -c '^>') instructions"
+fi
+if [ -n "$table_base" ]; then
+    sed -E -i.plain 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%(r[acd]x|r[sd]i|r[89]|r1[01]),%(rbx|r12|r14|r15)\)$/\1(%\4,%\3)/' "$out/TJSON.s"
+    echo "table-base: rewrote $(diff "$out/TJSON.s.plain" "$out/TJSON.s" | grep -c '^>') instructions"
 fi
 assemble "$out/TJSON" "$pad_swift"
 

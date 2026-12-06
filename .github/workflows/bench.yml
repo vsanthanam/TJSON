@@ -28,7 +28,7 @@ on:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses, TJSON_BENCH_SOURCE=c or swift makes both sides of mut-mut-copy read that side's document)
         default: ""
       hand_build:
-        description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or pad-swift, pad-c and swap-base joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build)
+        description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or pad-swift, pad-c, swap-base and table-base joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build)
         default: ""
 
 permissions:
