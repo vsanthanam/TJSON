@@ -145,7 +145,11 @@ func writeStr(
                 st = .copyUTF8
                 continue fsm
             }
-            #if TJSON_BYTE_SCAN
+            // Two forms of yyjson's four-byte scan. AArch64 gets one 32-bit load with the bytes
+            // taken from the register, because with four byte loads the compiler indexes the loop
+            // and spends two extra adds per pass there. On x86-64 the byte loads are what
+            // measured faster on Zen 4 and Zen 5, so that form stays as yyjson has it.
+            #if !(arch(arm64) || arch(arm64_32))
             while end - src >= 4 {
                 var stop = 0
                 scan: do {

@@ -543,6 +543,7 @@ private func readRoot(
             return readFail(hdr, cur, eof, rcUnexpectedCharacter, .objKey, flg, valHdr, alc, err)
 
         case .objKeyEnd:
+            #if TJSON_READ_OLD
             if pretty {
                 if load16(cur) == pat16(0x3A, 0x20) {
                     cur += 2
@@ -556,6 +557,21 @@ private func readRoot(
                 st = .objValBegin
                 continue
             }
+            #else
+            if pretty {
+                if _fastPath(load16(cur) == pat16(0x3A, 0x20)) {
+                    cur += 2
+                    st = .objValBegin
+                    continue
+                }
+            }
+            let c = cur.pointee
+            if c == 0x3A {
+                cur += 1
+                st = .objValBegin
+                continue
+            }
+            #endif
             if charIsSpace(t, c) {
                 repeat { cur += 1 } while charIsSpace(t, cur.pointee)
                 st = .objKeyEnd
@@ -580,6 +596,15 @@ private func readRoot(
                 val += 1
                 ctnLen &+= 1
                 if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) {
+                    #if !TJSON_READ_OLD
+                    if pretty {
+                        if load16(cur) == pat16(0x2C, 0x0A) {
+                            cur += 2
+                            st = .objKeyBegin
+                            continue
+                        }
+                    }
+                    #endif
                     st = .objValEnd
                     continue
                 }

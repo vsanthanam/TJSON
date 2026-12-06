@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN] [defineNAME]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN] [baseN] [defineNAME]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -31,6 +31,11 @@
 # between them. yyjson and the benchmark stay where the plain build has them. Used to separate the
 # rows that are slow in every placement from the rows that are slow in the one placement the
 # linker happened to choose.
+# With baseN, that many bytes of padding precede the code of yyjson, which moves yyjson, its control
+# copy and TJSON together and leaves the benchmark in place. A multiple of 64 keeps every function
+# of both libraries at its offset within a cache line and changes only where they sit within a
+# page and which address bits they have in common with other code. Used to test whether a row that
+# is slow at every shift is slow at every address.
 # With defineNAME, TJSON is compiled with -D NAME, for a source that keeps two forms of some code
 # under #if while they are being compared: build each form at each shift on one machine.
 set -eu
@@ -42,6 +47,7 @@ swap_base=""
 table_base=""
 phase=""
 shift_by=""
+base_by=""
 defines=""
 for arg in "$@"; do
     case "$arg" in
@@ -51,6 +57,7 @@ for arg in "$@"; do
         table-base) table_base=1 ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
+        base*) base_by="${arg#base}" ;;
         define*) defines="$defines -D ${arg#define}" ;;
     esac
 done
@@ -136,6 +143,10 @@ c_flags="-O3 -fPIC -g -fno-omit-frame-pointer"
 if [ -n "$pad_c" ]; then c_flags="$c_flags -falign-functions=32"; fi
 "$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSON/yyjson.c" -o "$out/yyjson.s"
 "$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSONControl/yyjson_control.c" -o "$out/yyjson_control.s"
+if [ -n "$base_by" ]; then
+    { printf '\t.text\n\t.skip\t%s, 0x90\n' "$base_by"; cat "$out/yyjson.s"; } > "$out/yyjson.s.based"
+    mv "$out/yyjson.s.based" "$out/yyjson.s"
+fi
 assemble "$out/yyjson" "$pad_c"
 assemble "$out/yyjson_control" "$pad_c"
 
