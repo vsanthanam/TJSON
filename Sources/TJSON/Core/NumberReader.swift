@@ -179,7 +179,7 @@ func readNum(
                     return false
                 }
             }
-            while cur.pointee == 0x30 { cur += 1 }
+            while _slowPath(cur.pointee == 0x30) { cur += 1 }
             if _fastPath(charIsDigit(t, cur.pointee)) {
                 sig = (UInt64(cur.pointee) &- 0x30)
                 cur -= 1

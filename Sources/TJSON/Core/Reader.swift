@@ -203,11 +203,7 @@ func readRootSingle(
     return doc
 }
 
-#if TJSON_READ_INLINE
-@inline(__always)
-#else
 @_transparent
-#endif
 private func readRoot(
     pretty: Bool,
     _ t: Tables,
@@ -218,6 +214,10 @@ private func readRoot(
     _ flg: UInt32,
     _ err: UnsafeMutablePointer<RawReadError>
 ) -> DocPtr? {
+    // Transparent rather than always-inline, so that this body reaches each of the two readers
+    // before any optimization, with `pretty` already a constant. As an always-inline function
+    // it was optimized once with `pretty` unknown, and an edit to one reader's path changed
+    // the code of the other.
     var cur = start
     var msg = Msg.none
     var pre = eof
@@ -287,15 +287,24 @@ private func readRoot(
                 }
                 ctnLen &+= 1
                 if _fastPath(readNum(t, &cur, &pre, flg, val, &msg)) {
-                    #if !TJSON_READ_INLINE
-                    if !pretty {
+                    // The separator test of the next state, repeated where the value was read
+                    // (here and after a string value in an object). With it the step from one
+                    // value to the next is one taken jump, as in yyjson's machine code; through
+                    // the next state the compiler laid out two or three, and the reader fell
+                    // behind C on processors where a taken jump costs a cycle.
+                    if pretty {
+                        if load16(cur) == pat16(0x2C, 0x0A) {
+                            cur += 2
+                            st = .arrValBegin
+                            continue
+                        }
+                    } else {
                         if cur.pointee == 0x2C {
                             cur += 1
                             st = .arrValBegin
                             continue
                         }
                     }
-                    #endif
                     st = .arrValEnd
                     continue
                 }
@@ -497,12 +506,7 @@ private func readRoot(
                 }
                 return readFail(hdr, cur, eof, rcInvalidString, msg, flg, valHdr, alc, err)
             }
-            #if TJSON_READ_INLINE
-            let closes = _fastPath(c == 0x7D)
-            #else
-            let closes = c == 0x7D
-            #endif
-            if closes {
+            if c == 0x7D {
                 cur += 1
                 if _fastPath(ctnLen == 0) {
                     st = .objEnd
@@ -561,21 +565,6 @@ private func readRoot(
             return readFail(hdr, cur, eof, rcUnexpectedCharacter, .objKey, flg, valHdr, alc, err)
 
         case .objKeyEnd:
-            #if TJSON_READ_OLD
-            if pretty {
-                if load16(cur) == pat16(0x3A, 0x20) {
-                    cur += 2
-                    st = .objValBegin
-                    continue
-                }
-            }
-            let c = cur.pointee
-            if c == 0x3A {
-                cur += 1
-                st = .objValBegin
-                continue
-            }
-            #else
             if pretty {
                 if _fastPath(load16(cur) == pat16(0x3A, 0x20)) {
                     cur += 2
@@ -589,7 +578,6 @@ private func readRoot(
                 st = .objValBegin
                 continue
             }
-            #endif
             if charIsSpace(t, c) {
                 repeat { cur += 1 } while charIsSpace(t, cur.pointee)
                 st = .objKeyEnd
@@ -614,24 +602,19 @@ private func readRoot(
                 val += 1
                 ctnLen &+= 1
                 if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) {
-                    #if !TJSON_READ_OLD
                     if pretty {
                         if load16(cur) == pat16(0x2C, 0x0A) {
                             cur += 2
                             st = .objKeyBegin
                             continue
                         }
-                    }
-                    #endif
-                    #if !TJSON_READ_INLINE
-                    if !pretty {
+                    } else {
                         if cur.pointee == 0x2C {
                             cur += 1
                             st = .objKeyBegin
                             continue
                         }
                     }
-                    #endif
                     st = .objValEnd
                     continue
                 }
