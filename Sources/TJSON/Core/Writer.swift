@@ -225,7 +225,7 @@ private func writeRootSingle(
 }
 
 @inline(__always)
-private func writeNumbers(pretty: Bool, mutable: Bool, inlineFloat: Bool, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+private func writeNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     // The numbers an array starts with are written here, in a loop of its own with the code that
     // writes a floating-point number inside it, where yyjson calls that code once for each
     // number from its main loop. `first` is the first of `len` values, a number that the caller
@@ -240,7 +240,7 @@ private func writeNumbers(pretty: Bool, mutable: Bool, inlineFloat: Bool, _ t: T
     var left = len
     while true {
         if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-        guard let next = writeNum(inline: inlineFloat, t, cur, val, flg) else { return (nil, val, left) }
+        guard let next = writeNum(inline: true, t, cur, val, flg) else { return (nil, val, left) }
         cur = next
         if pretty {
             store16(cur, pat16(0x2C, 0x0A))
@@ -261,65 +261,30 @@ private func writeNumbers(pretty: Bool, mutable: Bool, inlineFloat: Bool, _ t: T
 
 @inline(never)
 private func writeNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: false, inlineFloat: true, t, cur, ctx, val, len, flg, 0)
+    writeNumbers(pretty: false, mutable: false, t, cur, ctx, val, len, flg, 0)
 }
 
 @inline(never)
 private func writeNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: false, inlineFloat: true, t, cur, ctx, val, len, flg, indent)
+    writeNumbers(pretty: true, mutable: false, t, cur, ctx, val, len, flg, indent)
 }
 
 @inline(never)
 private func mutWriteNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: true, inlineFloat: true, t, cur, ctx, val, len, flg, 0)
+    writeNumbers(pretty: false, mutable: true, t, cur, ctx, val, len, flg, 0)
 }
 
 @inline(never)
 private func mutWriteNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: true, inlineFloat: true, t, cur, ctx, val, len, flg, indent)
+    writeNumbers(pretty: true, mutable: true, t, cur, ctx, val, len, flg, indent)
 }
 
-#if MW5
-@inline(never)
-private func writeFewNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: false, inlineFloat: false, t, cur, ctx, val, len, flg, 0)
-}
-
-@inline(never)
-private func writeFewNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: false, inlineFloat: false, t, cur, ctx, val, len, flg, indent)
-}
-
-@inline(never)
-private func mutWriteFewNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: false, mutable: true, inlineFloat: false, t, cur, ctx, val, len, flg, 0)
-}
-
-@inline(never)
-private func mutWriteFewNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    writeNumbers(pretty: true, mutable: true, inlineFloat: false, t, cur, ctx, val, len, flg, indent)
-}
-
-@inline(__always)
-private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
-    if len >= 4 {
-        return pretty
-            ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeNumbersPretty(t, cur, ctx, val, len, flg, indent))
-            : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, len, flg) : writeNumbersMinify(t, cur, ctx, val, len, flg))
-    } else {
-        return pretty
-            ? (mutable ? mutWriteFewNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeFewNumbersPretty(t, cur, ctx, val, len, flg, indent))
-            : (mutable ? mutWriteFewNumbersMinify(t, cur, ctx, val, len, flg) : writeFewNumbersMinify(t, cur, ctx, val, len, flg))
-    }
-}
-#else
 @inline(__always)
 private func writeLeadingNumbers(pretty: Bool, mutable: Bool, _ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     pretty
         ? (mutable ? mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent) : writeNumbersPretty(t, cur, ctx, val, len, flg, indent))
         : (mutable ? mutWriteNumbersMinify(t, cur, ctx, val, len, flg) : writeNumbersMinify(t, cur, ctx, val, len, flg))
 }
-#endif
 
 @inline(__always)
 private func writeRootContainer(
@@ -396,11 +361,7 @@ private func writeRootContainer(
     // long, and every number is written from the loop below as yyjson writes it. The root's
     // last value is kept back here so that the loop below has a value to start with; inside the
     // loop the same call leaves through the end of the loop's body like any other value.
-    #if MW5
-    let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 2 : Int.max
-    #else
     let numberRunThreshold = flg >> (32 - writeFPFlagBits) == 0 ? 4 : Int.max
-    #endif
     if !ctnObj && ctnLen >= numberRunThreshold && val.typeBits == typeNum {
         let runExt = fpBufLen &+ (pretty ? level &* 4 : 0)
         if _slowPath(UInt(bitPattern: runExt) >= UInt(bitPattern: ctx - UnsafeMutableRawPointer(cur))) {
@@ -693,7 +654,6 @@ private func writeRootContainer(
     return hdr
 }
 
-#if WE2
 @inline(never)
 private func writeRootMinify(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
     writeRootContainer(pretty: false, mutable: false, escapes: false, t, root, 0, flg, alc, buf, datLen, err)
@@ -733,27 +693,6 @@ private func mutWriteRootMinifyEscaping(_ t: Tables, _ root: ValPtr, _ estimated
 private func mutWriteRootPrettyEscaping(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
     writeRootContainer(pretty: true, mutable: true, escapes: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
-#else
-@inline(never)
-private func writeRootMinify(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: false, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, 0, flg, alc, buf, datLen, err)
-}
-
-@inline(never)
-private func writeRootPretty(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: false, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, 0, flg, alc, buf, datLen, err)
-}
-
-@inline(never)
-private func mutWriteRootMinify(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: true, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, estimatedValNum, flg, alc, buf, datLen, err)
-}
-
-@inline(never)
-private func mutWriteRootPretty(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: true, escapes: encTableWithFlag(t, flg) != t.encCpy, t, root, estimatedValNum, flg, alc, buf, datLen, err)
-}
-#endif
 
 func writeValue(
     _ root: ValPtr?,
@@ -772,7 +711,6 @@ func writeValue(
     if !root.isContainer || root.len == 0 {
         return writeRootSingle(t, root, flg, alc, buf, datLen, err)
     }
-    #if WE2
     if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
         if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
             return writeRootPrettyEscaping(t, root, flg, alc, buf, datLen, err)
@@ -780,7 +718,6 @@ func writeValue(
             return writeRootMinifyEscaping(t, root, flg, alc, buf, datLen, err)
         }
     }
-    #endif
     if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
         return writeRootPretty(t, root, flg, alc, buf, datLen, err)
     } else {
@@ -807,7 +744,6 @@ func mutWriteValue(
     if !val.isContainer || val.len == 0 {
         return writeRootSingle(t, val, flg, alc, buf, datLen, err)
     }
-    #if WE2
     if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
         if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
             return mutWriteRootPrettyEscaping(t, val, estimatedValNum, flg, alc, buf, datLen, err)
@@ -815,7 +751,6 @@ func mutWriteValue(
             return mutWriteRootMinifyEscaping(t, val, estimatedValNum, flg, alc, buf, datLen, err)
         }
     }
-    #endif
     if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
         return mutWriteRootPretty(t, val, estimatedValNum, flg, alc, buf, datLen, err)
     } else {
