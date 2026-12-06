@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [shiftN] [defineNAME]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -31,6 +31,8 @@
 # between them. yyjson and the benchmark stay where the plain build has them. Used to separate the
 # rows that are slow in every placement from the rows that are slow in the one placement the
 # linker happened to choose.
+# With defineNAME, TJSON is compiled with -D NAME, for a source that keeps two forms of some code
+# under #if while they are being compared: build each form at each shift on one machine.
 set -eu
 out="$1"
 shift
@@ -40,6 +42,7 @@ swap_base=""
 table_base=""
 phase=""
 shift_by=""
+defines=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
@@ -48,6 +51,7 @@ for arg in "$@"; do
         table-base) table_base=1 ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
+        define*) defines="$defines -D ${arg#define}" ;;
     esac
 done
 cd "$(dirname "$0")/../../.."
@@ -80,7 +84,7 @@ rewritten() {
     diff -r "$out/asm.before" "$out/asm" | grep -c '^>' || true
 }
 
-swift_flags="$common -parse-as-library -module-name TJSON -swift-version 6 -D DifferentialTesting"
+swift_flags="$common -parse-as-library -module-name TJSON -swift-version 6 -D DifferentialTesting$defines"
 if [ -n "$pad_swift" ]; then swift_flags="$swift_flags -Xllvm -align-all-functions=5"; fi
 find Sources/TJSON -name '*.swift' | LC_ALL=C sort > "$out/tjson.files"
 file_map "$out/tjson.files" assembly "$out/asm" s > "$out/tjson.map"
