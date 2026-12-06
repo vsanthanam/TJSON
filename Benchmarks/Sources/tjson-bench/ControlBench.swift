@@ -153,6 +153,16 @@ private func controlMutable(_ name: String, _ bytes: [UInt8], budget: Double) {
 }
 
 private func controlBuild(budget: Double) {
+    guard selected("control-build") || selected("control-obj-iter") else { return }
+    let keyLength = runtimeValue(9)
+    let keyCount = 200_000
+    let keys = UnsafeMutablePointer<CChar>.allocate(capacity: keyCount * (keyLength + 1))
+    defer { keys.deallocate() }
+    for i in 0 ..< keyCount {
+        let text = Array(String(format: "key%06d", i).utf8)
+        for j in 0 ..< keyLength { keys[i * (keyLength + 1) + j] = CChar(bitPattern: text[j]) }
+        keys[i * (keyLength + 1) + keyLength] = 0
+    }
     if selected("control-build") {
         let arrayCount = 1_000_000
         var (c, s) = race(
@@ -182,7 +192,57 @@ private func controlBuild(budget: Double) {
         )
         operationLine("control-build", "array append 1M uint", arrayCount, c, s)
 
-        let count = 200_000
+        (c, s) = race(
+            budget: budget,
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                for round in 0 ..< 5 {
+                    for i in 0 ..< keyCount {
+                        yyjson_mut_arr_append(arr, yyjson_mut_strncpy(doc, keys + i * (keyLength + 1), keyLength))
+                    }
+                    precondition(yyjson_mut_arr_size(arr) == keyCount * (round + 1))
+                }
+                yyjson_mut_doc_free(doc)
+            },
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                for round in 0 ..< 5 {
+                    for i in 0 ..< keyCount {
+                        yyjson_mut_arr_append(arr, yyjson_mut_strncpy(doc, keys + i * (keyLength + 1), keyLength))
+                    }
+                    precondition(yyjson_mut_arr_size(arr) == keyCount * (round + 1))
+                }
+                yyjson_mut_doc_free(doc)
+            }
+        )
+        operationLine("control-build", "array append 1M strncpy", keyCount * 5, c, s)
+
+        (c, s) = race(
+            budget: budget,
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let obj = yyjson_mut_obj(doc)
+                for i in 0 ..< keyCount {
+                    yyjson_mut_obj_add(obj, yyjson_mut_strn(doc, keys + i * (keyLength + 1), keyLength), yyjson_mut_uint(doc, UInt64(i)))
+                }
+                precondition(yyjson_mut_obj_size(obj) == keyCount)
+                yyjson_mut_doc_free(doc)
+            },
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let obj = yyjson_mut_obj(doc)
+                for i in 0 ..< keyCount {
+                    yyjson_mut_obj_add(obj, yyjson_mut_strn(doc, keys + i * (keyLength + 1), keyLength), yyjson_mut_uint(doc, UInt64(i)))
+                }
+                precondition(yyjson_mut_obj_size(obj) == keyCount)
+                yyjson_mut_doc_free(doc)
+            }
+        )
+        operationLine("control-build", "object add 200k strn/uint", keyCount, c, s)
+
+        let count = keyCount
         (c, s) = race(
             budget: budget,
             {
@@ -211,14 +271,6 @@ private func controlBuild(budget: Double) {
         operationLine("control-build", "prepend+remove_first 200k", count * 2, c, s)
     }
     if selected("control-obj-iter") {
-        let keyLength = 9
-        let keys = UnsafeMutablePointer<CChar>.allocate(capacity: 1024 * (keyLength + 1))
-        defer { keys.deallocate() }
-        for i in 0 ..< 1024 {
-            let text = Array(String(format: "key%06d", i).utf8)
-            for j in 0 ..< keyLength { keys[i * (keyLength + 1) + j] = CChar(bitPattern: text[j]) }
-            keys[i * (keyLength + 1) + keyLength] = 0
-        }
         for size in [8, 64, 1024] {
             let firstDoc = yyjson_mut_doc_new(nil)
             let secondDoc = yyjson_mut_doc_new(nil)

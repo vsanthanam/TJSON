@@ -18,7 +18,7 @@ private func race(_ group: String, budget: Double, _ a: () -> Void, _ b: () -> V
 }
 
 @inline(never) @_optimize(none)
-private func runtimeValue(_ value: Int) -> Int {
+func runtimeValue(_ value: Int) -> Int {
     value
 }
 
