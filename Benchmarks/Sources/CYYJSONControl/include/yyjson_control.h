@@ -12,5 +12,6 @@ void *control_yyjson_mut_doc_new(const void *alc);
 void *control_yyjson_mut_doc_mut_copy(void *doc, const void *alc);
 void *control_yyjson_merge_patch(void *doc, void *orig, void *patch);
 void *control_yyjson_mut_merge_patch(void *doc, void *orig, void *patch);
+char *control_yyjson_mut_write_opts(const void *doc, uint32_t flg, const void *alc, size_t *len, void *err);
 
 #endif

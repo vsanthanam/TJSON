@@ -56,6 +56,40 @@ private func controlWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, bud
     }
 }
 
+private func controlMutableWrite(_ name: String, _ bytes: [UInt8], _ flags: UInt32, budget: Double, group: String) {
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let first = yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
+        let second = control_yyjson_read_opts(cptr, raw.count, 0, nil, nil)!
+        let firstMut = yyjson_doc_mut_copy(first, nil)!
+        let secondMut = control_yyjson_doc_mut_copy(second, nil)!
+        defer {
+            yyjson_doc_free(first)
+            yyjson_doc_free(second.assumingMemoryBound(to: yyjson_doc.self))
+            yyjson_mut_doc_free(firstMut)
+            control_yyjson_mut_doc_free(secondMut)
+        }
+        var outLen = 0
+        let (c, s) = race(
+            budget: budget,
+            {
+                var len = 0
+                let out = yyjson_mut_write_opts(firstMut, flags, nil, &len, nil)
+                precondition(out != nil)
+                outLen = len
+                free(out)
+            },
+            {
+                var len = 0
+                let out = control_yyjson_mut_write_opts(secondMut, flags, nil, &len, nil)
+                precondition(out != nil)
+                free(out)
+            }
+        )
+        line(group, name, outLen, c, s)
+    }
+}
+
 private func controlCopy(_ name: String, _ bytes: [UInt8], budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
@@ -348,6 +382,16 @@ func runControlBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("control-write-escape") {
         for (name, bytes) in datasets {
             controlWrite(name, bytes, YYJSON_WRITE_ESCAPE_UNICODE | YYJSON_WRITE_ESCAPE_SLASHES, budget: budget, group: "control-write-escape")
+        }
+    }
+    if selected("control-mut-write-minify") {
+        for (name, bytes) in datasets {
+            controlMutableWrite(name, bytes, 0, budget: budget, group: "control-mut-write-minify")
+        }
+    }
+    if selected("control-mut-write-pretty") {
+        for (name, bytes) in datasets {
+            controlMutableWrite(name, bytes, YYJSON_WRITE_PRETTY, budget: budget, group: "control-mut-write-pretty")
         }
     }
     if selected("control-imut-mut-copy") {
