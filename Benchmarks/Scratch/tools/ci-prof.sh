@@ -59,7 +59,13 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
             $python Benchmarks/Scratch/linuxprof/fuse.py "$tmp/objects.s" ${job#fuse }
         else
             for name in ${job#dump }; do
-                awk -v name="$name" '{ sub(/\r$/, "") } /^[0-9a-f]+ <.*>:$/ { show = index($0, name) > 0 } show' "$tmp/objects.s"
+                awk -v name="$name" '{ sub(/\r$/, "") } /^[0-9a-f]+ <.*>:$/ { show = index($0, name) > 0 } show' "$tmp/objects.s" > "$tmp/dump.s"
+                cat "$tmp/dump.s"
+                if [ ! -s "$tmp/dump.s" ]; then
+                    echo "no function matches $name; $(grep -c '>:' "$tmp/objects.s") functions in:"
+                    find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug
+                    grep '>:' "$tmp/objects.s" | grep -i build | head -n 40
+                fi
             done
         fi
         continue
