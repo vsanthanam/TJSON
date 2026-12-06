@@ -673,7 +673,8 @@ answer for single rows, and every row under 100% was taken up again. What came o
   went through the main loop, which reloads the value pointer from the stack after every call
   on x86-64 System V (C keeps it in `rbx`). `write-float` of `numbers.json`, `mesh.json` and
   `canada.json` read 94–99% on Zen 3, Zen 4, Zen 5 and Ice Lake under Linux and 99.5% on the
-  Intel Mac. A/B on one machine each (`writers-b-*.txt`): Zen 3 under Linux `numbers.json`
+  Intel Mac. A/B on twenty-one machines, the mean of each kind (`writers-b-*.txt` holds one machine of each
+  kind): Zen 3 under Linux `numbers.json`
   94.4% to 101.6%, `mesh.json` 96.4% to 103.3%; Zen 4 98.6% to 102.8% and 98.8% to 103.1%; Zen
   5 97.9% to 99.5% and 98.0% to 99.9%; Intel Mac 99.7% to 103.8% and 99.5% to 103.1%; Zen 3
   under Windows 100.7% to 107.9%. Three ways of reaching the new loops were measured on the
@@ -706,15 +707,45 @@ answer for single rows, and every row under 100% was taken up again. What came o
   as a guess for the rest, as the object lookup does. The guess of `val + 1` that was there
   fails at once for an array of arrays or of objects.
 
-Tried on the runners and not adopted: a small function for arrays of two or three numbers
-(`canada.json` 101% to 98.5% on Zen 4 and the Xeon 8573C although it took 43% fewer jumps);
-telling the compiler that a float flag other than a precision is the float32 flag, and moving
-the trailing-zero loop of the fixed writer out of line (each restores the jump count of the
-float-flag path and measured ±1–2 points both ways on nineteen machines); returning the value
-pointer from the float writer so that it need not be reloaded (2 to 3 points up on
-`canada.json` on Zen 4 under Linux and the Intel Mac, 2 to 5 points down on `write-pretty
-marine_ik.json` on all five x86-64 System V processors, and down on ARM and Windows where
-nothing is reloaded in the first place).
+- `Core/Writer.swift`, the number case of `writeRootContainer`, and `Core/NumberWriter.swift`,
+  `writeNumCarrying` and `writeF64RawCarrying`: on x86-64 Linux the mutable minifying writer
+  passes the value pointer to the float writer and gets it back. `canada.json` is arrays of
+  two numbers, too short for the number loops, and `mut-write-minify canada.json` read
+  97.1–97.9% on the EPYC 9V45 under Linux in eighteen of nineteen rounds on three machines
+  (four builds of 75e616d on two of them, the default build of the A/B on the third). The cause is in section 10 ("Which value waits
+  on a load"). A/B on fourteen machines (`writers-c-*.txt`, three rounds): on the EPYC 9V45
+  99.5–100.6% with the change; on three EPYC 9V74 101.4% to 103.5%; on three EPYC 7763, two
+  Xeon 8573C and two Xeon 6975P-C within a point (101.0%, 104.7%, 103.4%). The loop is laid
+  out differently with it and takes 77–90% of yyjson's jumps on the string documents where it
+  took 45–62% (`gsoc-2018.json` 93% where it took 77%); on the Linux machines those rows moved between 9 points down and 10 up and
+  none is under 108%. On the Intel Mac (Xeon E5-1650 v2, one machine, three rounds) the same
+  change took `canada.json` from 102.1% to 103.0% and the string documents 13 to 33 points
+  down, the same in every round (`apache_builds.json` 186% to 153%, `twitter.json` 136% to
+  122%, TJSON itself 15–18% slower), so it is compiled for Linux only: `#if arch(x86_64) &&
+  os(Linux)`. c5d7339 had it for every System V target; the Linux code of the two is the same
+  instruction for instruction.
+
+Tried on the runners and not adopted:
+
+- A small function for arrays of two or three numbers (`canada.json` 101% to 98.5% on Zen 4
+  and the Xeon 8573C although it took 43% fewer jumps), and, later, sending arrays of two or
+  three numbers to the number loops (`NT2`) or to the loops that call the float writer
+  (`NT2F`): both leave every other document's counts as they are and take 2 to 8% more
+  instructions on `canada.json`, and on the Granite Rapids container `write-minify
+  canada.json` fell from 104% to 92% and 98%.
+- Telling the compiler that a float flag other than a precision is the float32 flag, and
+  moving the trailing-zero loop of the fixed writer out of line (each restores the jump count
+  of the float-flag path and measured ±1–2 points both ways on nineteen machines).
+- Passing the value pointer through the float writer in all four main loops (`CV1`), which is
+  what the mutable minifying writer now does alone. Measured twice. The first time: 2 to 3
+  points up on `canada.json` on Zen 4 under Linux and the Intel Mac, 2 to 5 points down on
+  `write-pretty marine_ik.json` on four x86-64 System V processors, and 0 to 3.5 points down
+  on the ARM and Windows runners. The second time (`writers-c-*.txt`): `write-escape
+  canada.json` 99.1% to 100.5% on the EPYC 9V45 and 100.1% to 102.2% on the EPYC 9V74, and
+  101.1% to 97.3–97.6% on three EPYC 7763; `write-pretty canada.json` on those three 98.3–98.6%
+  to 97.1–98.1%. It moves the row that is under 100% from one processor to another.
+- The same exchange with the float writer loading the number itself (`MV2`): the same layout
+  and the same counts as the adopted form, and a few instructions more on `canada.json`.
 
 Harness, benchmark and CI:
 
@@ -961,28 +992,37 @@ those of the head commit:
   slower than without it on Zen 4 and the Xeon 8573C. The reader lesson below (count jumps)
   holds for code whose time is in its branches; a float conversion's time is in its multiply
   chain, and what matters around it is which values wait on a load.
-- **Count what lies between two calls of the float writer.** `canada.json` is arrays of two
-  numbers, which the main loops write (section 6). `linuxprof/trace.py` records the
-  instructions executed from one call of the float writer to the next and `linuxprof/pathcmp.py`
-  sums them up; from the first number of a pair to the second, and from the second to the
-  first of the next pair, TJSON against yyjson on x86-64 System V:
+- **Which value waits on a load.** `canada.json` is arrays of two numbers, which the main
+  loops write (section 6). `linuxprof/trace.py` records the instructions executed from one
+  call of the float writer to the next and `linuxprof/pathcmp.py` sums them up; from the
+  first number of a pair to the second, and from the second to the first of the next pair,
+  TJSON against yyjson on x86-64 System V before the change of section 6:
 
-  | Writer | first to second, instructions | stack loads and stores | second to next first |
-  | --- | --- | --- | --- |
-  | `write-minify` | 38 / 37 | 3+1 / 2+1 | 110 / 115 |
-  | `write-escape` | 42 / 37 | 5+2 / 2+1 | 110 / 115 |
-  | `write-pretty` | 106 / 98 | 4+2 / 7+1 | 318 / 350 |
-  | `mut-write-minify` | 43 / 37 | 4+2 / 3+0 | 121 / 138 |
-  | `mut-write-pretty` | 105 / 102 | 4+2 / 13+2 | 321 / 381 |
+  | Writer | first to second, instructions | stack loads and stores | second to next first | value pointer between two numbers |
+  | --- | --- | --- | --- | --- |
+  | `write-minify` | 38 / 37 | 3+1 / 2+1 | 110 / 115 | register / register |
+  | `write-escape` | 42 / 37 | 5+2 / 2+1 | 110 / 115 | stack / register |
+  | `write-pretty` | 106 / 98 | 4+2 / 7+1 | 318 / 350 | stack / register |
+  | `mut-write-minify` | 43 / 37 | 4+2 / 3+0 | 121 / 138 | stack / register |
+  | `mut-write-pretty` | 105 / 102 | 4+2 / 13+2 | 321 / 381 | stack / register |
 
-  Over a whole pair TJSON executes as many instructions as yyjson or fewer in all five. The
-  rows of `canada.json` that are under 100% on some processor in every build are the three
-  whose first column is longer than C's by five instructions or more (`write-escape` on Zen 5
-  under Linux and on the Intel Mac, `write-pretty` on Zen 3 under Linux, `mut-write-minify` on
-  Zen 5 under Linux); the two where it is level read 100% and more everywhere. The difference
-  is register allocation: in `mut-write-minify` the value pointer and the buffer limit are
-  stored before the call and loaded after it, and three values are copied into callee-saved
-  registers and back, where yyjson's loop keeps all of them where they are.
+  Over a whole pair TJSON executes as many instructions as yyjson or fewer in all five, and
+  `write-minify canada.json`, where the pointer stays in a register, reads 100% or more on
+  every processor. The rows of `canada.json` that were under 100% on some processor in every
+  build are in the three writers that keep the pointer on the stack and have the longer path
+  besides: `mut-write-minify` on Zen 5 under Linux (97.1–97.9%), `write-escape` on Zen 5
+  under Linux (99.1–99.4%) and on the Intel Mac (98.5–98.8%), `write-pretty` on Zen 3 under
+  Linux (98.3–99.5%). The next number cannot start before its address is known, and that
+  address is the pointer, loaded back after the call, plus one more load in the mutable
+  writers. Handing the pointer to the float writer and taking it back in a register settled
+  it for `mut-write-minify`: on the EPYC 9V45 97.2–97.9% became 99.5–100.6%, with the same
+  number of stack loads and stores as before, because what the loop keeps on the stack
+  instead is the count of values left, which nothing waits for. The same exchange in
+  `write-escape` took that row to 100.5% on the EPYC 9V45 and to 97.3–97.6% on three EPYC 7763
+  that had read 101.1%, and in `write-pretty` did nothing for the EPYC 7763, so those two
+  stay as they are and their rows are listed in section 5. `mut-write-pretty` keeps the
+  pointer on the stack too and reads 100–108% on the x86-64 Linux machines: yyjson's loop does
+  thirteen stack loads there.
 - **`@inline(__always)` is a request.** `ptrMutObjGet` carried the attribute and was a called
   function all the same, with its own prologue, for every token of every mutable pointer
   lookup; nothing in the build says so. `@_transparent` inlines it. To check the rest:
@@ -1189,6 +1229,15 @@ those of the head commit:
   it keeps. Use `shiftN` and `baseN` together before calling a row real, and
   look for a cause in the instructions (the two lessons above, the fusion lesson) only for rows
   that survive both.
+  The cleanest case came with the last A/B (`writers-c-*.txt`): the build with the change to the
+  mutable minifying writer and the build without it contain the same `writeNumbersPretty`,
+  `writeNumbersMinify` and `mutWriteNumbersMinify`, instruction for instruction
+  (`linuxprof/fnnorm.py` on local builds of both, no line differs), 5,264 bytes apart. On three EPYC 7763
+  machines `write-pretty numbers.json` read 102.1–103.4% in one and 95.7–96.0% in the other,
+  `write-minify numbers.json` 98.6–98.7% and 104.2–104.3%, `mut-write-minify numbers.json`
+  101.1–101.3% and 98.7–99.1%. On that processor a number loop is worth four to seven points
+  either way for where it lands, the three machines agree to half a point about which way,
+  and no single build has all of its number rows on the good side.
 - **Indexed loops on AArch64.** yyjson's four-byte string scan reads four bytes one by one and
   copies them with a 32-bit load and store. For that source the Swift compiler indexed the loop
   on AArch64 (two extra adds for each pass, 20 instructions against C's 18) and counted the tail
