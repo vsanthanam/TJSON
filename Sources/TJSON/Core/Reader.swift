@@ -302,41 +302,6 @@ private func readRoot(
                             continue
                         }
                     }
-                    #if RV2
-                    if pretty {
-                        if load16(cur) == pat16(0x2C, 0x0A) {
-                            cur += 2
-                            st = .arrValBegin
-                            continue
-                        }
-                    }
-                    #elseif RV3
-                    if pretty {
-                        if load16(cur) == pat16(0x2C, 0x0A) {
-                            cur += 2
-                            st = .arrValBegin
-                            continue
-                        }
-                        if cur.pointee == 0x2C {
-                            cur += 1
-                            st = .arrValBegin
-                            continue
-                        }
-                    }
-                    #elseif RV4
-                    if pretty {
-                        if _fastPath(load16(cur) == pat16(0x2C, 0x0A)) {
-                            cur += 2
-                            st = .arrValBegin
-                            continue
-                        }
-                        if cur.pointee == 0x2C {
-                            cur += 1
-                            st = .arrValBegin
-                            continue
-                        }
-                    }
-                    #endif
                     st = .arrValEnd
                     continue
                 }
@@ -455,24 +420,14 @@ private func readRoot(
 
         case .arrValEnd:
             if pretty {
-                #if RV5 || RV6
-                let pair = _fastPath(load16(cur) == pat16(0x2C, 0x0A))
-                #else
-                let pair = load16(cur) == pat16(0x2C, 0x0A)
-                #endif
-                if pair {
+                if load16(cur) == pat16(0x2C, 0x0A) {
                     cur += 2
                     st = .arrValBegin
                     continue
                 }
             }
             let c = cur.pointee
-            #if RV6
-            let single = _fastPath(c == 0x2C)
-            #else
-            let single = c == 0x2C
-            #endif
-            if single {
+            if c == 0x2C {
                 cur += 1
                 st = .arrValBegin
                 continue
