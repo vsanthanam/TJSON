@@ -302,6 +302,28 @@ private func readRoot(
                             continue
                         }
                     }
+                    #if RV2
+                    if pretty {
+                        if load16(cur) == pat16(0x2C, 0x0A) {
+                            cur += 2
+                            st = .arrValBegin
+                            continue
+                        }
+                    }
+                    #elseif RV3
+                    if pretty {
+                        if load16(cur) == pat16(0x2C, 0x0A) {
+                            cur += 2
+                            st = .arrValBegin
+                            continue
+                        }
+                        if cur.pointee == 0x2C {
+                            cur += 1
+                            st = .arrValBegin
+                            continue
+                        }
+                    }
+                    #endif
                     st = .arrValEnd
                     continue
                 }
