@@ -420,7 +420,12 @@ private func readRoot(
 
         case .arrValEnd:
             if pretty {
-                if load16(cur) == pat16(0x2C, 0x0A) {
+                #if TJSON_VD
+                let separator = _fastPath(load16(cur) == pat16(0x2C, 0x0A))
+                #else
+                let separator = load16(cur) == pat16(0x2C, 0x0A)
+                #endif
+                if separator {
                     cur += 2
                     st = .arrValBegin
                     continue
