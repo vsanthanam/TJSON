@@ -399,6 +399,17 @@ tools stand in:
 All numbers are the `best` column. The files named are in `Benchmarks/Scratch/results/`
 (section 9).
 
+@@FINAL@@
+
+### Earlier runs
+
+What follows is the record of the runs before the changes of section 6 that begin "After the
+full run at fe02803". It is kept for the experiments in it and for what they showed about
+placement. The rows it lists are not the rows of the head commit: the copies into a mutable
+document, the number loops of the writers, the merge patch, the pointer lookups and the
+pointer exchange of the mutable minifying writer all came after it, and the row it calls
+unexplained has its explanation in section 6.
+
 **Every group on every runner.** `bench-fe02803-*.txt`: commit fe02803; three rounds of one second per case, 238 rows, eighteen machines. A row counts as under
 98% only if it is under in all three rounds.
 

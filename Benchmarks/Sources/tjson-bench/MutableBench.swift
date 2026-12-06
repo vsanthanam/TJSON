@@ -392,9 +392,11 @@ private func benchBuild(budget: Double) {
         for i in 0 ..< keyCount {
             yyjson_mut_arr_prepend(arr, yyjson_mut_real(doc, Double(i)))
         }
+        #if !PREPONLY
         var removed = 0
         while yyjson_mut_arr_remove_first(arr) != nil { removed &+= 1 }
         precondition(removed == keyCount)
+        #endif
         yyjson_mut_doc_free(doc)
     }
     let prependSwift = {
@@ -403,9 +405,11 @@ private func benchBuild(budget: Double) {
         for i in 0 ..< keyCount {
             _ = spiMutArrPrepend(arr, spiMutReal(doc, Double(i)))
         }
+        #if !PREPONLY
         var removed = 0
         while spiMutArrRemoveFirst(arr) != nil { removed &+= 1 }
         precondition(removed == keyCount)
+        #endif
         spiMutDocFree(doc)
     }
     #if SWAPPREP
