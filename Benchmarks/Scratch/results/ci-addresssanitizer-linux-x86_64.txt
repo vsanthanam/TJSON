@@ -12,7 +12,7 @@ files: 22
 checks: 11170209, bytes: 759390224, failures: 0
 == incr Upstream/yyjson/test/data/json
 checks: 1217683, bytes: 641299252, failures: 0
-== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.I0MZG8DhAn
+== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.UAOGQe676t
 checks: 5636528, bytes: 0, failures: 0
 == mut Upstream/yyjson/test/data/json
 checks: 539167, bytes: 182649, failures: 0
