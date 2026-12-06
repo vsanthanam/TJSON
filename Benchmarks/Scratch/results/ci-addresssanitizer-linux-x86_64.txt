@@ -1,0 +1,23 @@
+== read Upstream/yyjson/test/data/json 40
+files: 648
+checks: 203569, bytes: 78635252, failures: 0
+== write Upstream/yyjson/test/data/json 150
+files: 648
+checks: 380012, bytes: 175349884, failures: 0
+== mutwrite Upstream/yyjson/test/data/json
+files: 648
+checks: 689820, bytes: 644929716, failures: 0
+== numbers Upstream/yyjson/test/data/num 20000
+files: 22
+checks: 11170209, bytes: 759390224, failures: 0
+== incr Upstream/yyjson/test/data/json
+checks: 1217683, bytes: 641299252, failures: 0
+== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.I0MZG8DhAn
+checks: 5636528, bytes: 0, failures: 0
+== mut Upstream/yyjson/test/data/json
+checks: 539167, bytes: 182649, failures: 0
+== ptr Upstream/yyjson/test/data/json
+checks: 323045, bytes: 64483, failures: 0
+== patch Upstream/yyjson/test/data/json
+checks: 1335220, bytes: 368146, failures: 0
+== done

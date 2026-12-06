@@ -6,8 +6,8 @@ import re, sys, collections
 thr = float(sys.argv[2]) if len(sys.argv) > 2 else 98.0
 rows = collections.OrderedDict(); geo = collections.OrderedDict()
 for l in open(sys.argv[1], errors='replace'):
-    m = re.match(r'^(\S+)\s+(\S+\.json)\s+[\d.]+ GB/s\s+[\d.]+ GB/s\s+([\d.]+)%\s+([\d.]+)%', l)
-    if m: rows.setdefault((m.group(1), m.group(2)), []).append(float(m.group(4)))
+    m = re.match(r'^(\S+)\s+(.*?)\s+[\d.]+ (?:GB/s|ns/op)\s+[\d.]+ (?:GB/s|ns/op)\s+([\d.]+)%\s+([\d.]+)%\s*$', l.rstrip())
+    if m: rows.setdefault((m.group(1), m.group(2).strip()), []).append(float(m.group(4)))
     m = re.match(r'^(\S+)\s+geometric mean TJSON/yyjson speed: ([\d.]+)%', l)
     if m: geo.setdefault(m.group(1), []).append(float(m.group(2)))
 print('rows', len(rows), 'rounds', max(len(v) for v in rows.values()))
