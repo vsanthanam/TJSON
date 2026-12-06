@@ -152,6 +152,115 @@ private func controlMutable(_ name: String, _ bytes: [UInt8], budget: Double) {
     }
 }
 
+private func controlBuild(budget: Double) {
+    if selected("control-build") {
+        let arrayCount = 1_000_000
+        var (c, s) = race(
+            budget: budget,
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                var i: UInt64 = 0
+                while i < UInt64(arrayCount) {
+                    yyjson_mut_arr_append(arr, yyjson_mut_uint(doc, i))
+                    i &+= 1
+                }
+                precondition(yyjson_mut_arr_size(arr) == arrayCount)
+                yyjson_mut_doc_free(doc)
+            },
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                var i: UInt64 = 0
+                while i < UInt64(arrayCount) {
+                    yyjson_mut_arr_append(arr, yyjson_mut_uint(doc, i))
+                    i &+= 1
+                }
+                precondition(yyjson_mut_arr_size(arr) == arrayCount)
+                yyjson_mut_doc_free(doc)
+            }
+        )
+        operationLine("control-build", "array append 1M uint", arrayCount, c, s)
+
+        let count = 200_000
+        (c, s) = race(
+            budget: budget,
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                for i in 0 ..< count {
+                    yyjson_mut_arr_prepend(arr, yyjson_mut_real(doc, Double(i)))
+                }
+                var removed = 0
+                while yyjson_mut_arr_remove_first(arr) != nil { removed &+= 1 }
+                precondition(removed == count)
+                yyjson_mut_doc_free(doc)
+            },
+            {
+                let doc = yyjson_mut_doc_new(nil)
+                let arr = yyjson_mut_arr(doc)
+                for i in 0 ..< count {
+                    yyjson_mut_arr_prepend(arr, yyjson_mut_real(doc, Double(i)))
+                }
+                var removed = 0
+                while yyjson_mut_arr_remove_first(arr) != nil { removed &+= 1 }
+                precondition(removed == count)
+                yyjson_mut_doc_free(doc)
+            }
+        )
+        operationLine("control-build", "prepend+remove_first 200k", count * 2, c, s)
+    }
+    if selected("control-obj-iter") {
+        let keyLength = 9
+        let keys = UnsafeMutablePointer<CChar>.allocate(capacity: 1024 * (keyLength + 1))
+        defer { keys.deallocate() }
+        for i in 0 ..< 1024 {
+            let text = Array(String(format: "key%06d", i).utf8)
+            for j in 0 ..< keyLength { keys[i * (keyLength + 1) + j] = CChar(bitPattern: text[j]) }
+            keys[i * (keyLength + 1) + keyLength] = 0
+        }
+        for size in [8, 64, 1024] {
+            let firstDoc = yyjson_mut_doc_new(nil)
+            let secondDoc = yyjson_mut_doc_new(nil)
+            let first = yyjson_mut_obj(firstDoc)
+            let second = yyjson_mut_obj(secondDoc)
+            for i in 0 ..< size {
+                yyjson_mut_obj_add(first, yyjson_mut_strn(firstDoc, keys + i * (keyLength + 1), keyLength), yyjson_mut_uint(firstDoc, UInt64(i)))
+                yyjson_mut_obj_add(second, yyjson_mut_strn(secondDoc, keys + i * (keyLength + 1), keyLength), yyjson_mut_uint(secondDoc, UInt64(i)))
+            }
+            let rounds = max(1, 65536 / (size * size / 8 + size))
+            let (c, s) = race(
+                budget: budget,
+                {
+                    var sum: UInt64 = 0
+                    for _ in 0 ..< rounds * 8 {
+                        var iter = yyjson_mut_obj_iter()
+                        yyjson_mut_obj_iter_init(first, &iter)
+                        while let key = yyjson_mut_obj_iter_next(&iter) {
+                            sum &+= yyjson_mut_obj_iter_get_val(key).pointee.uni.u64
+                        }
+                    }
+                    precondition(sum == UInt64(size * (size - 1) / 2 * rounds * 8))
+                },
+                {
+                    var sum: UInt64 = 0
+                    for _ in 0 ..< rounds * 8 {
+                        var iter = yyjson_mut_obj_iter()
+                        yyjson_mut_obj_iter_init(second, &iter)
+                        while let key = yyjson_mut_obj_iter_next(&iter) {
+                            sum &+= yyjson_mut_obj_iter_get_val(key).pointee.uni.u64
+                        }
+                    }
+                    precondition(sum == UInt64(size * (size - 1) / 2 * rounds * 8))
+                }
+            )
+            operationLine("control-obj-iter", "mut_obj_iter \(size) keys", size * rounds * 8, c, s)
+            yyjson_mut_doc_free(firstDoc)
+            yyjson_mut_doc_free(secondDoc)
+        }
+    }
+}
+
 func runControlBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     let numeric = ["canada.json", "mesh.json", "numbers.json", "marine_ik.json"]
     if selected("control-read") {
@@ -197,4 +306,5 @@ func runControlBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     for (name, bytes) in datasets {
         controlMutable(name, bytes, budget: budget)
     }
+    controlBuild(budget: budget)
 }

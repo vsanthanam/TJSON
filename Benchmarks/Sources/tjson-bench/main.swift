@@ -81,6 +81,14 @@ func line(_ group: String, _ name: String, _ bytes: Int, _ c: Measurement, _ s: 
     print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cg), 7)) GB/s  \(lpad(fmt(sg), 7)) GB/s  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
 }
 
+func operationLine(_ group: String, _ name: String, _ ops: Int, _ c: Measurement, _ s: Measurement) {
+    let cn = Double(c.best) / Double(ops)
+    let sn = Double(s.best) / Double(ops)
+    let ratio = Double(c.best) / Double(s.best)
+    ratios[group, default: []].append(ratio)
+    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cn), 7)) ns/op \(lpad(fmt(sn), 7)) ns/op  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
+}
+
 func minifyWithC(_ bytes: [UInt8]) -> [UInt8] {
     bytes.withUnsafeBytes { raw in
         let doc = yyjson_read(raw.baseAddress!.assumingMemoryBound(to: CChar.self), raw.count, 0)

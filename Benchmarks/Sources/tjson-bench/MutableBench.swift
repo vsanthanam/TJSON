@@ -29,11 +29,7 @@ private func byteLine(_ group: String, _ name: String, _ bytes: Int, _ c: Measur
 
 private func opLine(_ group: String, _ name: String, _ ops: Int, _ c: Measurement, _ s: Measurement) {
     guard selected(group) else { return }
-    let cn = Double(c.best) / Double(ops)
-    let sn = Double(s.best) / Double(ops)
-    let ratio = Double(c.best) / Double(s.best)
-    ratios[group, default: []].append(ratio)
-    print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cn), 7)) ns/op \(lpad(fmt(sn), 7)) ns/op  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
+    operationLine(group, name, ops, c, s)
 }
 
 private func appendPathToken(_ out: inout [UInt8], _ token: UnsafeRawBufferPointer) {
