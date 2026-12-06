@@ -1,11 +1,16 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base]
-# Builds tjson-bench without SwiftPM, through assembly, so that an assembler of our choosing lays
-# the code out. With pad-swift or pad-c, that side's functions start on 32-byte boundaries and
-# $MC (an llvm-mc that honours --x86-branches-within-32B-boundaries for the object format) keeps
-# every conditional jump off those boundaries. That is the mitigation for Intel's Skylake jump
-# erratum, which the Swift 6.4 toolchain applies to ELF but silently skips for Mach-O. Used to
-# test whether a gap on an Intel Mac is that erratum: pad one side and see whether the gap moves.
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN]
+# Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
+# assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
+# build (debug information, frame pointers, one object per source file, the same order of files and
+# objects, position-independent C), so the plain build has the same instructions as the SwiftPM
+# build, function for function; check with llvm-objdump before relying on that after a toolchain
+# change.
+# With pad-swift or pad-c, that side's functions start on 32-byte boundaries and $MC (an llvm-mc
+# that honours --x86-branches-within-32B-boundaries for the object format) keeps every conditional
+# jump off those boundaries. That is the mitigation for Intel's Skylake jump erratum, which the
+# Swift 6.4 toolchain applies to ELF but silently skips for Mach-O. Used to test whether a gap on
+# an Intel Mac is that erratum: pad one side and see whether the gap moves.
 # With swap-base, every byte test or compare of TJSON that has an immediate and addresses memory
 # as r13 plus an index register is rewritten to use the index register as the base. r13 as a base
 # needs a displacement byte, and AMD processors do not fuse a compare that has both a displacement
@@ -15,6 +20,11 @@
 # r14 or r15 (the registers a table pointer lives in across calls) gets the two exchanged, so the
 # table becomes the base. Nothing else in the instruction changes, not even its length. Used to
 # test whether the order of base and index alone matters to a processor.
+# With phase0, phase16, phase32 or phase48 (ELF only), the functions of TJSON whose mangled name
+# starts with one of the prefixes in PHASE_FUNCTIONS (writeF32Raw and writeF64Raw by default) start
+# that many bytes after a 64-byte boundary, and the code after each of them resumes on a 64-byte
+# boundary, so every other function keeps its place relative to the cache lines whatever the
+# number is. Used to test whether a row depends on where one function sits: compare the four.
 set -eu
 out="$1"
 shift
@@ -22,21 +32,25 @@ pad_swift=""
 pad_c=""
 swap_base=""
 table_base=""
+phase=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
         pad-c) pad_c=1 ;;
         swap-base) swap_base=1 ;;
         table-base) table_base=1 ;;
+        phase*) phase="${arg#phase}" ;;
     esac
 done
 cd "$(dirname "$0")/../../.."
-mkdir -p "$out/maps/CYYJSON" "$out/maps/CYYJSONControl"
+rm -rf "$out/asm" "$out/bench"
+mkdir -p "$out/asm" "$out/bench" "$out/maps/CYYJSON" "$out/maps/CYYJSONControl"
 mc="${MC:-llvm-mc}"
 cc="$(dirname "$(command -v swiftc)")/clang"
 if [ ! -x "$cc" ]; then cc=clang; fi
 triple="$(swiftc -print-target-info | sed -n 's/.*"triple": "\(.*\)",/\1/p' | head -1)"
 src="Benchmarks/Sources"
+common="-O -wmo -g -Xcc -fno-omit-frame-pointer -num-threads 4 -D SWIFT_PACKAGE"
 
 assemble() {
     if [ -n "$2" ]; then
@@ -46,21 +60,62 @@ assemble() {
     fi
 }
 
-swift_flags="-O -wmo -parse-as-library -module-name TJSON -swift-version 6 -D DifferentialTesting"
+file_map() {
+    printf '{\n'
+    while read -r file; do
+        printf '"%s": {"%s": "%s/%s.%s"},\n' "$file" "$2" "$3" "$(basename "$file" .swift)" "$4"
+    done < "$1"
+    printf '"": {}\n}\n'
+}
+
+rewritten() {
+    diff -r "$out/asm.before" "$out/asm" | grep -c '^>' || true
+}
+
+swift_flags="$common -parse-as-library -module-name TJSON -swift-version 6 -D DifferentialTesting"
 if [ -n "$pad_swift" ]; then swift_flags="$swift_flags -Xllvm -align-all-functions=5"; fi
-find Sources/TJSON -name '*.swift' > "$out/tjson.files"
-swiftc $swift_flags @"$out/tjson.files" -emit-module -emit-module-path "$out/TJSON.swiftmodule" -emit-assembly -o "$out/TJSON.s"
+find Sources/TJSON -name '*.swift' | LC_ALL=C sort > "$out/tjson.files"
+file_map "$out/tjson.files" assembly "$out/asm" s > "$out/tjson.map"
+swiftc $swift_flags @"$out/tjson.files" -emit-module -emit-module-path "$out/TJSON.swiftmodule" -emit-assembly -output-file-map "$out/tjson.map"
 if [ -n "$swap_base" ]; then
-    sed -E -i.orig 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%r13,%(r[a-ds][a-z]|r[89]|r1[0-24-5])\)$/\1(%\3,%r13)/' "$out/TJSON.s"
-    echo "swap-base: rewrote $(diff "$out/TJSON.s.orig" "$out/TJSON.s" | grep -c '^>') instructions"
+    rm -rf "$out/asm.before" && cp -R "$out/asm" "$out/asm.before"
+    sed -E -i.bak 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%r13,%(r[a-ds][a-z]|r[89]|r1[0-24-5])\)$/\1(%\3,%r13)/' "$out"/asm/*.s
+    rm -f "$out"/asm/*.bak
+    echo "swap-base: rewrote $(rewritten) instructions"
 fi
 if [ -n "$table_base" ]; then
-    sed -E -i.plain 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%(r[acd]x|r[sd]i|r[89]|r1[01]),%(rbx|r12|r14|r15)\)$/\1(%\4,%\3)/' "$out/TJSON.s"
-    echo "table-base: rewrote $(diff "$out/TJSON.s.plain" "$out/TJSON.s" | grep -c '^>') instructions"
+    rm -rf "$out/asm.before" && cp -R "$out/asm" "$out/asm.before"
+    sed -E -i.bak 's/^([[:space:]]+(test|cmp)b[[:space:]]+\$[^,]+, )\(%(r[acd]x|r[sd]i|r[89]|r1[01]),%(rbx|r12|r14|r15)\)$/\1(%\4,%\3)/' "$out"/asm/*.s
+    rm -f "$out"/asm/*.bak
+    echo "table-base: rewrote $(rewritten) instructions"
 fi
-assemble "$out/TJSON" "$pad_swift"
+if [ -n "$phase" ]; then
+    for file in "$out"/asm/*.s; do
+        awk -v skip="$phase" -v names="${PHASE_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON11writeF64Raw}" '
+            BEGIN { count = split(names, prefix, " ") }
+            /^[^ \t.#][^ \t]*:/ {
+                for (k = 1; k <= count; k++) if (index($0, prefix[k]) == 1) {
+                    print "\t.p2align\t6, 0x90"
+                    if (skip > 0) print "\t.skip\t" skip ", 0x90"
+                    inside = 1
+                    print "phase " skip ": moved " substr($1, 1, 40) > "/dev/stderr"
+                }
+            }
+            { print }
+            inside && /^\t\.size\t/ { print "\t.p2align\t6, 0x90"; inside = 0 }
+        ' "$file" > "$file.phased"
+        mv "$file.phased" "$file"
+    done
+fi
+objects=""
+while read -r file; do
+    name="$out/asm/$(basename "$file" .swift)"
+    assemble "$name" "$pad_swift"
+    objects="$objects $name.o"
+done < "$out/tjson.files"
+"$cc" -r -nostdlib -o "$out/TJSON.o" $objects
 
-c_flags="-O3"
+c_flags="-O3 -fPIC -g -fno-omit-frame-pointer"
 if [ -n "$pad_c" ]; then c_flags="$c_flags -falign-functions=32"; fi
 "$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSON/yyjson.c" -o "$out/yyjson.s"
 "$cc" $c_flags -I "$src/CYYJSON/include" -S "$src/CYYJSONControl/yyjson_control.c" -o "$out/yyjson_control.s"
@@ -69,6 +124,17 @@ assemble "$out/yyjson_control" "$pad_c"
 
 printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSON/include" > "$out/maps/CYYJSON/module.modulemap"
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
-swiftc -O -wmo -swift-version 5 -module-name tjson_bench -I "$out" -I "$out/maps/CYYJSON" -I "$out/maps/CYYJSONControl" \
-    "$src"/tjson-bench/*.swift "$out/TJSON.o" "$out/yyjson.o" "$out/yyjson_control.o" -o "$out/tjson-bench"
+find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
+file_map "$out/bench.files" object "$out/bench" o > "$out/bench.map"
+swiftc $common -swift-version 5 -module-name tjson_bench -I "$out" -I "$out/maps/CYYJSON" -I "$out/maps/CYYJSONControl" \
+    @"$out/bench.files" -c -output-file-map "$out/bench.map"
+objects=""
+while read -r file; do
+    objects="$objects $out/bench/$(basename "$file" .swift).o"
+done < "$out/bench.files"
+case "$triple" in
+    *linux*) dead="-Xlinker --gc-sections" ;;
+    *) dead="" ;;
+esac
+swiftc $objects "$out/yyjson.o" "$out/yyjson_control.o" "$out/TJSON.o" $dead -o "$out/tjson-bench"
 echo "$out/tjson-bench"
