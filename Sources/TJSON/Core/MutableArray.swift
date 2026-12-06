@@ -482,7 +482,12 @@ func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
             let prev = arr.child.unsafelyUnwrapped
             let next = prev.next
             prev.pointee.next = next.pointee.next
+            #if RV1
+            let kept = UnsafeRawPointer(arr).load(as: UInt64.self) & 0xFF
+            arr.pointee.tag = kept | (UInt64(truncatingIfNeeded: len &- 1) << 8)
+            #else
             arr.setLen(len &- 1)
+            #endif
             return next
         } else if len == 1 {
             let prev = arr.child
