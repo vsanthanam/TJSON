@@ -1,5 +1,6 @@
-#if TJSON_BENCH_REUSE
+#if TJSON_BENCH_EXTRA
 import CYYJSON
+import CYYJSONControl
 import Foundation
 @_spi(Testing) import TJSON
 
@@ -126,7 +127,91 @@ private func reuseIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budg
     }
 }
 
-func runReuseBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
+private func yyjsonIncremental(_ cptr: UnsafeMutablePointer<CChar>, _ len: Int, _ chunk: Int) {
+    let state = yyjson_incr_new(cptr, len, 0, nil)
+    var err = yyjson_read_err()
+    var readLen = 0
+    var doc: UnsafeMutablePointer<yyjson_doc>?
+    repeat {
+        readLen = chunk >= len - readLen ? len : readLen + chunk
+        doc = yyjson_incr_read(state, readLen, &err)
+    } while doc == nil && err.code == YYJSON_READ_ERROR_MORE
+    precondition(doc != nil)
+    yyjson_doc_free(doc)
+    yyjson_incr_free(state)
+}
+
+private func swappedRead(_ name: String, _ bytes: [UInt8], budget: Double, group: String) {
+    bytes.withUnsafeBytes { raw in
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let (s, c) = race(
+            budget: budget,
+            {
+                let doc = try! UnsafeJSONDocument.read(raw)
+                doc.free()
+            },
+            {
+                let doc = yyjson_read_opts(cptr, raw.count, 0, nil, nil)
+                precondition(doc != nil)
+                yyjson_doc_free(doc)
+            }
+        )
+        line(group, name, raw.count, c, s)
+    }
+}
+
+private func swappedIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String) {
+    bytes.withUnsafeBytes { raw in
+        let len = raw.count
+        let sptr = UnsafeMutableRawPointer(mutating: raw.baseAddress!)
+        let cptr = sptr.assumingMemoryBound(to: CChar.self)
+        let (s, c) = race(
+            budget: budget,
+            {
+                let state = spiIncrNew(sptr, len, 0)
+                var err = SPIReadError()
+                var readLen = 0
+                var doc: UnsafeJSONDocument?
+                repeat {
+                    readLen = chunk >= len - readLen ? len : readLen + chunk
+                    doc = spiIncrRead(state, readLen, &err)
+                } while doc == nil && err.code == 14
+                precondition(doc != nil)
+                doc!.free()
+                spiIncrFree(state)
+            },
+            { yyjsonIncremental(cptr, len, chunk) }
+        )
+        line(group, name, len, c, s)
+    }
+}
+
+private func controlIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String) {
+    bytes.withUnsafeBytes { raw in
+        let len = raw.count
+        let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+        let (first, second) = race(
+            budget: budget,
+            { yyjsonIncremental(cptr, len, chunk) },
+            {
+                let state = control_yyjson_incr_new(cptr, len, 0, nil)
+                var err = yyjson_read_err()
+                var readLen = 0
+                var doc: UnsafeMutableRawPointer?
+                repeat {
+                    readLen = chunk >= len - readLen ? len : readLen + chunk
+                    doc = control_yyjson_incr_read(state, readLen, &err)
+                } while doc == nil && err.code == YYJSON_READ_ERROR_MORE
+                precondition(doc != nil)
+                yyjson_doc_free(doc?.assumingMemoryBound(to: yyjson_doc.self))
+                control_yyjson_incr_free(state)
+            }
+        )
+        line(group, name, len, first, second)
+    }
+}
+
+func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("reuse-read") {
         for (name, bytes) in datasets {
             reuseRead(name, bytes, budget: budget, group: "reuse-read")
@@ -140,6 +225,21 @@ func runReuseBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("reuse-incr-whole") {
         for (name, bytes) in datasets {
             reuseIncremental(name, bytes, chunk: Int.max, budget: budget, group: "reuse-incr-whole")
+        }
+    }
+    if selected("swap-read") {
+        for (name, bytes) in datasets {
+            swappedRead(name, bytes, budget: budget, group: "swap-read")
+        }
+    }
+    if selected("swap-incr-whole") {
+        for (name, bytes) in datasets {
+            swappedIncremental(name, bytes, chunk: Int.max, budget: budget, group: "swap-incr-whole")
+        }
+    }
+    if selected("control-incr-whole") {
+        for (name, bytes) in datasets {
+            controlIncremental(name, bytes, chunk: Int.max, budget: budget, group: "control-incr-whole")
         }
     }
 }

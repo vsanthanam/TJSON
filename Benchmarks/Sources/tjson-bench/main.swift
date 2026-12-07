@@ -324,8 +324,8 @@ if enabled("incr-whole") {
 }
 runMutableBenchmarks(dataDir: dir, budget: budget)
 runControlBenchmarks(datasets, budget: budget)
-#if TJSON_BENCH_REUSE
-runReuseBenchmarks(datasets, budget: budget)
+#if TJSON_BENCH_EXTRA
+runExtraBenchmarks(datasets, budget: budget)
 #endif
 
 print("")
