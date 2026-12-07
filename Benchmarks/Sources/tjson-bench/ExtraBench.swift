@@ -295,7 +295,191 @@ private func phasedIncremental(_ name: String, _ bytes: [UInt8], budget: Double)
     }
 }
 
+private struct ProbeArena {
+    var base: UnsafeMutableRawPointer
+    var capacity: Int
+    var offset: Int
+}
+
+private let probeArena: UnsafeMutablePointer<ProbeArena> = {
+    let arena = UnsafeMutablePointer<ProbeArena>.allocate(capacity: 1)
+    let capacity = 64 << 20
+    let base = malloc(capacity)!
+    memset(base, 0, capacity)
+    arena.initialize(to: ProbeArena(base: base, capacity: capacity, offset: 0))
+    return arena
+}()
+
+private let probeMalloc: JSONAllocator.Malloc = { context, size in
+    guard size >= reuseThreshold, let context else { return malloc(size) }
+    let arena = context.assumingMemoryBound(to: ProbeArena.self)
+    precondition(size + arena.pointee.offset <= arena.pointee.capacity)
+    return arena.pointee.base + arena.pointee.offset
+}
+
+private let probeFree: JSONAllocator.Free = { context, pointer in
+    guard let pointer else { return }
+    if let context {
+        let arena = context.assumingMemoryBound(to: ProbeArena.self)
+        if pointer == arena.pointee.base + arena.pointee.offset { return }
+    }
+    free(pointer)
+}
+
+private let probeRealloc: JSONAllocator.Realloc = { context, pointer, _, size in
+    guard let pointer else { return probeMalloc(context, size) }
+    if let context {
+        let arena = context.assumingMemoryBound(to: ProbeArena.self)
+        if pointer == arena.pointee.base + arena.pointee.offset {
+            precondition(size + arena.pointee.offset <= arena.pointee.capacity)
+            return pointer
+        }
+    }
+    return realloc(pointer, size)
+}
+
+private let probeYYJSON: UnsafeMutablePointer<yyjson_alc> = {
+    let alc = UnsafeMutablePointer<yyjson_alc>.allocate(capacity: 1)
+    alc.initialize(to: yyjson_alc(malloc: probeMalloc, realloc: probeRealloc, free: probeFree, ctx: UnsafeMutableRawPointer(probeArena)))
+    return alc
+}()
+
+private let probeTJSON = JSONAllocator(malloc: probeMalloc, realloc: probeRealloc, free: probeFree, context: UnsafeMutableRawPointer(probeArena))
+
+@inline(never)
+private func probePass(
+    _ raw: UnsafeRawBufferPointer,
+    _ work: UnsafeMutableRawPointer,
+    swift: Bool
+) -> UInt64 {
+    let len = raw.count
+    memcpy(work, raw.baseAddress!, len)
+    if swift {
+        let state = spiIncrNew(work, len, 1, probeTJSON)
+        var err = SPIReadError()
+        let t0 = now()
+        let doc = spiIncrRead(state, len, &err)
+        let t1 = now()
+        doc!.free()
+        spiIncrFree(state)
+        return t1 - t0
+    }
+    let state = yyjson_incr_new(work.assumingMemoryBound(to: CChar.self), len, 1, probeYYJSON)
+    var err = yyjson_read_err()
+    let t0 = now()
+    let doc = yyjson_incr_read(state, len, &err)
+    let t1 = now()
+    precondition(doc != nil)
+    yyjson_doc_free(doc)
+    yyjson_incr_free(state)
+    return t1 - t0
+}
+
+@inline(never)
+private func probeLoop(
+    _ raw: UnsafeRawBufferPointer,
+    _ work: UnsafeMutableRawPointer,
+    budget: Double,
+    swiftFirst: Bool,
+    times: UnsafeMutablePointer<([UInt64], [UInt64])>? = nil
+) -> (Measurement, Measurement) {
+    var c = Measurement()
+    var s = Measurement()
+    let deadline = now() + UInt64(budget * 1e9)
+    repeat {
+        let first = probePass(raw, work, swift: swiftFirst)
+        let second = probePass(raw, work, swift: !swiftFirst)
+        let ct = swiftFirst ? second : first
+        let st = swiftFirst ? first : second
+        c.add(ct)
+        s.add(st)
+        if let times {
+            times.pointee.0.append(ct)
+            times.pointee.1.append(st)
+        }
+    } while now() < deadline || c.runs < 5
+    return (c, s)
+}
+
+private func probeQuantiles(_ label: String, _ values: [UInt64]) {
+    let sorted = values.sorted()
+    let picks = [0, 10, 25, 50, 75, 90, 100].map { sorted[min(sorted.count - 1, sorted.count * $0 / 100)] }
+    print("probe-dist \(label) passes \(sorted.count) us at 0/10/25/50/75/90/100%: " + picks.map { String($0 / 1000) }.joined(separator: " "))
+}
+
+private func probeIncremental(_ datasets: [(String, [UInt8])], budget: Double) {
+    let group = "probe-incr"
+    let slack = 8192
+    func run(_ label: String, _ bytes: [UInt8], stack: Int = 0, buffer: Int = 0, values: Int = 0, swiftFirst: Bool = false) {
+        let block = malloc(bytes.count + slack)!
+        memset(block, 0, bytes.count + slack)
+        probeArena.pointee.offset = values
+        bytes.withUnsafeBytes { raw in
+            let work = block + buffer
+            var result = (Measurement(), Measurement())
+            if stack == 0 {
+                result = probeLoop(raw, work, budget: budget, swiftFirst: swiftFirst)
+            } else {
+                withUnsafeTemporaryAllocation(byteCount: stack, alignment: 16) { shift in
+                    shift.baseAddress!.storeBytes(of: 0, as: UInt8.self)
+                    result = probeLoop(raw, work, budget: budget, swiftFirst: swiftFirst)
+                }
+            }
+            line(group, label, raw.count, result.0, result.1)
+        }
+        probeArena.pointee.offset = 0
+        free(block)
+    }
+    for (name, bytes) in datasets where name == "gsoc-2018.json" || name == "twitter.json" || name == "update-center.json" {
+        run("doc " + name.dropLast(5), bytes)
+    }
+    guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
+    var plain = gsoc
+    var index = 0
+    while index < plain.count - 1 {
+        if plain[index] == 0x5C {
+            plain[index] = 0x20
+            plain[index + 1] = 0x20
+            index += 2
+        } else {
+            index += 1
+        }
+    }
+    let ascii = gsoc.map { $0 >= 0x80 ? UInt8(0x78) : $0 }
+    let both = plain.map { $0 >= 0x80 ? UInt8(0x78) : $0 }
+    run("doc gsoc no escapes", plain)
+    run("doc gsoc ascii", ascii)
+    run("doc gsoc neither", both)
+    run("order swapped", gsoc, swiftFirst: true)
+    for shift in [16, 32, 48, 64, 128, 256, 512, 1008] {
+        run("stack +\(shift)", gsoc, stack: shift)
+    }
+    for shift in [1, 8, 16, 32, 48, 64, 1024, 2048, 4080] {
+        run("buffer +\(shift)", gsoc, buffer: shift)
+    }
+    for shift in [16, 32, 48, 64, 1024, 2048, 4080] {
+        run("values +\(shift)", gsoc, values: shift)
+    }
+    run("doc gsoc-2018 again", gsoc)
+
+    let block = malloc(gsoc.count + slack)!
+    memset(block, 0, gsoc.count + slack)
+    var times: ([UInt64], [UInt64]) = ([], [])
+    var local = 0
+    gsoc.withUnsafeBytes { raw in
+        _ = probeLoop(raw, block, budget: budget, swiftFirst: false, times: &times)
+        withUnsafeMutablePointer(to: &local) { stack in
+            let code = unsafeBitCast(yyjson_incr_read as @convention(c) (OpaquePointer?, Int, UnsafeMutablePointer<yyjson_read_err>?) -> UnsafeMutablePointer<yyjson_doc>?, to: UInt.self)
+            print("probe-addr stack \(String(UInt(bitPattern: stack), radix: 16)) buffer \(String(UInt(bitPattern: block), radix: 16)) values \(String(UInt(bitPattern: probeArena.pointee.base), radix: 16)) input \(String(UInt(bitPattern: raw.baseAddress!), radix: 16)) yyjson_incr_read \(String(code, radix: 16))")
+        }
+    }
+    probeQuantiles("yyjson", times.0)
+    probeQuantiles("TJSON", times.1)
+    free(block)
+}
+
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
+    if selected("probe-incr") { probeIncremental(datasets, budget: budget) }
     #if !os(Windows)
     if selected("faults-read") {
         for (name, bytes) in datasets { faultProbe(name, bytes) }
