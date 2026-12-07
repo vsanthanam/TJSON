@@ -66,6 +66,23 @@ let charTypeNonZero: UInt8 = 1 << 2
 let charTypeExp: UInt8 = 1 << 3
 let charTypeDot: UInt8 = 1 << 4
 
+#if TJSON_COPY32K || TJSON_COPY256K
+@inline(__always)
+func copyInput(_ dst: UnsafeMutableRawPointer, _ src: UnsafeRawPointer, _ len: Int) {
+    #if TJSON_COPY32K
+    let chunk = 32 << 10
+    #else
+    let chunk = 256 << 10
+    #endif
+    var done = 0
+    while len &- done > chunk {
+        memcpy(dst + done, src + done, chunk)
+        done &+= chunk
+    }
+    memcpy(dst + done, src + done, len &- done)
+}
+#endif
+
 @inline(__always)
 func load16(_ p: UnsafeRawPointer) -> UInt16 {
     p.loadUnaligned(as: UInt16.self)

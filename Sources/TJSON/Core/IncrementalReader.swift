@@ -107,7 +107,11 @@ func incrNew(
             return nil
         }
         hdr = copy.assumingMemoryBound(to: UInt8.self)
+        #if TJSON_COPY32K || TJSON_COPY256K
+        copyInput(hdr, buf, bufLen)
+        #else
         memcpy(hdr, buf, bufLen)
+        #endif
     }
     store32(hdr + bufLen, 0)
 

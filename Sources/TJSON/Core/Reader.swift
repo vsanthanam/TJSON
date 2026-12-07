@@ -860,7 +860,11 @@ func readDocument(
             return nil
         }
         hdr = mem.assumingMemoryBound(to: UInt8.self)
+        #if TJSON_COPY32K || TJSON_COPY256K
+        copyInput(hdr, dat, len)
+        #else
         memcpy(hdr, dat, len)
+        #endif
     }
     let eof = hdr + len
     var cur = hdr
