@@ -324,4 +324,15 @@ struct ReadingTests {
         }
         #expect(sums == Array(repeating: 499_500, count: 8))
     }
+
+    @Test
+    func whiteSpaceBeforeClosingBrackets() throws {
+        let gaps = ["", " ", "  ", "   ", "    ", "\n", "\n ", "\n  ", "\n   ", "\n        ", "\n         ", "\r\n    ", "\n\t", "\t\n  ", " \n", "  \n\n   ", "\n" + String(repeating: " ", count: 70), "\n" + String(repeating: " ", count: 71)]
+        for gap in gaps {
+            let array = "[\n    [\n        1,\n        2" + gap + "],\n    [" + gap + "]," + gap + "\n    3" + gap + "]"
+            #expect(try JSONDocument(reading: array).jsonString() == "[[1,2],[],3]")
+            let object = "{\n    \"a\": {\n        \"b\": 1" + gap + "},\n    \"c\": {" + gap + "}," + gap + "\n    \"d\": [\n        true" + gap + "]" + gap + "}"
+            #expect(try JSONDocument(reading: object).jsonString() == "{\"a\":{\"b\":1},\"c\":{},\"d\":[true]}")
+        }
+    }
 }

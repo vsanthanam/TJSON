@@ -444,7 +444,16 @@ private func readRoot(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                if pretty {
+                    // yyjson steps over the line break and the indentation before a
+                    // closing bracket one byte at a time. The indented reader takes
+                    // the spaces in pairs here, as both do before a value.
+                    cur += 1
+                    skipSpacePairs(&cur)
+                    while charIsSpace(t, cur.pointee) { cur += 1 }
+                } else {
+                    repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                }
                 st = .arrValEnd
                 continue
             }
@@ -739,7 +748,13 @@ private func readRoot(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                if pretty {
+                    cur += 1
+                    skipSpacePairs(&cur)
+                    while charIsSpace(t, cur.pointee) { cur += 1 }
+                } else {
+                    repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                }
                 st = .objValEnd
                 continue
             }
