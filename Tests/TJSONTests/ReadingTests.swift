@@ -362,4 +362,42 @@ struct ReadingTests {
             #expect(throws: (any Error).self) { try JSONDocument(reading: "\"\\t" + run) }
         }
     }
+
+    @Test(arguments: [false, true])
+    func plainRunsInDocumentsOfLongStrings(indented: Bool) throws {
+        let plain = (0x20...0x7F).filter { $0 != 0x22 && $0 != 0x5C }.map { Character(Unicode.Scalar(UInt8($0))) }
+        let stops: [(source: String, written: String)] = [
+            ("", ""), ("\\n", "\\n"), ("\\\"", "\\\""), ("\\\\", "\\\\"), ("\\u00e9", "é"), ("é", "é"), ("€", "€"), ("😀", "😀"),
+        ]
+        let separator = indented ? ",\n  " : ","
+        let opening = indented ? "[\n  " : "["
+        let closing = indented ? "\n]" : "]"
+        let filler = "\"" + String(repeating: "long strings send a document to the second pair of readers; ", count: 4) + "\""
+        let lead = opening + Array(repeating: filler, count: 1200).joined(separator: separator)
+        #expect(lead.utf8.count >= 1 << 18)
+
+        var source = lead
+        var written = "[" + Array(repeating: filler, count: 1200).joined(separator: ",")
+        for length in 0...90 {
+            let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
+            for stop in stops {
+                for tail in [0, 1, 7, 8, 9, 30] {
+                    let rest = String((0..<tail).map { plain[($0 * 11 + length + 3) % plain.count] })
+                    source += separator + "\"" + run + stop.source + rest + "\"" + separator + "\"\\t" + run + stop.source + rest + "\""
+                    written += ",\"" + run + stop.written + rest + "\",\"\\t" + run + stop.written + rest + "\""
+                }
+            }
+        }
+        #expect(try JSONDocument(reading: source + closing).jsonString() == written + "]")
+
+        for length in [0, 1, 7, 8, 9, 15, 16, 17, 23, 24, 25, 31, 32, 33, 47, 48, 49, 90] {
+            let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
+            for control in ["\u{01}", "\n", "\u{1F}"] {
+                #expect(throws: (any Error).self) { try JSONDocument(reading: lead + separator + "\"" + run + control + "\"" + closing) }
+                #expect(throws: (any Error).self) { try JSONDocument(reading: lead + separator + "\"\\t" + run + control + "x\"" + closing) }
+            }
+            #expect(throws: (any Error).self) { try JSONDocument(reading: lead + separator + "\"" + run) }
+            #expect(throws: (any Error).self) { try JSONDocument(reading: lead + separator + "\"\\t" + run) }
+        }
+    }
 }

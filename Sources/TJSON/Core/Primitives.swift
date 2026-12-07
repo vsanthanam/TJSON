@@ -243,6 +243,19 @@ func firstStop(_ stops: UInt64) -> Int {
 }
 
 @inline(__always)
+func wordQuotesAndBackslashes(_ word: UInt64) -> UInt64 {
+    let ones: UInt64 = 0x0101_0101_0101_0101
+    #if _endian(little)
+    let bytes = word
+    #else
+    let bytes = word.byteSwapped
+    #endif
+    let quote = bytes ^ (ones &* 0x22)
+    let backslash = bytes ^ (ones &* 0x5C)
+    return (((quote &- ones) & ~quote) | ((backslash &- ones) & ~backslash)) & (ones &* 0x80)
+}
+
+@inline(__always)
 func charIsAsciiSkipSQ(_ t: some CharacterTables, _ c: UInt8) -> Bool {
     t.type1(c) & charTypeAsciiSQ != 0
 }

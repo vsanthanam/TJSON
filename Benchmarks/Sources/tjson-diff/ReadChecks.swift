@@ -1,8 +1,15 @@
 import CYYJSON
 import Foundation
-import TJSON
+@_spi(Testing) import TJSON
 
 func checkRead(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32) {
+    checkReadOnce(name, bytes, flags)
+    spiReadsWithLongStringReaders = true
+    checkReadOnce(name + " (long-string readers)", bytes, flags)
+    spiReadsWithLongStringReaders = false
+}
+
+func checkReadOnce(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32) {
     checks += 1
     var cerr = yyjson_read_err()
     var dummy: CChar = 0
@@ -43,6 +50,13 @@ func checkRead(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32)
 }
 
 func checkReadInPlace(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32) {
+    checkReadInPlaceOnce(name, bytes, flags)
+    spiReadsWithLongStringReaders = true
+    checkReadInPlaceOnce(name + " (long-string readers)", bytes, flags)
+    spiReadsWithLongStringReaders = false
+}
+
+func checkReadInPlaceOnce(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32) {
     guard bytes.count > 0 else { return }
     checks += 1
     let size = bytes.count + 4

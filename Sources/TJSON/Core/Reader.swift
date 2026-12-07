@@ -139,7 +139,7 @@ func readRootSingle(
             return readFail(hdr, cur, eof, rcInvalidNumber, msg, flg, valHdr, alc, err)
         }
         if c == 0x22 {
-            if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) { break value }
+            if _fastPath(readStr(t, &cur, eof, flg, val, &msg, false)) { break value }
             return readFail(hdr, cur, eof, rcInvalidString, msg, flg, valHdr, alc, err)
         }
         if c == 0x74 {
@@ -206,6 +206,7 @@ func readRootSingle(
 @_transparent
 private func readRoot(
     pretty: Bool,
+    longStrings: Bool,
     _ t: Tables,
     _ hdr: BytePtr,
     _ start: BytePtr,
@@ -312,7 +313,7 @@ private func readRoot(
                     return readFail(hdr, cur, eof, rcMemoryAllocation, .malloc, flg, valHdr, alc, err)
                 }
                 ctnLen &+= 1
-                if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) {
+                if _fastPath(readStr(t, &cur, eof, flg, val, &msg, longStrings)) {
                     st = .arrValEnd
                     continue
                 }
@@ -512,7 +513,7 @@ private func readRoot(
                     return readFail(hdr, cur, eof, rcMemoryAllocation, .malloc, flg, valHdr, alc, err)
                 }
                 ctnLen &+= 1
-                if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) {
+                if _fastPath(readStr(t, &cur, eof, flg, val, &msg, longStrings)) {
                     st = .objKeyEnd
                     continue
                 }
@@ -613,7 +614,7 @@ private func readRoot(
             if c == 0x22 {
                 val += 1
                 ctnLen &+= 1
-                if _fastPath(readStr(t, &cur, eof, flg, val, &msg)) {
+                if _fastPath(readStr(t, &cur, eof, flg, val, &msg, longStrings)) {
                     if pretty {
                         if load16(cur) == pat16(0x2C, 0x0A) {
                             cur += 2
@@ -829,7 +830,7 @@ func readRootMinify(
     _ flg: UInt32,
     _ err: UnsafeMutablePointer<RawReadError>
 ) -> DocPtr? {
-    readRoot(pretty: false, t, hdr, cur, eof, alc, flg, err)
+    readRoot(pretty: false, longStrings: false, t, hdr, cur, eof, alc, flg, err)
 }
 
 @inline(never)
@@ -842,7 +843,67 @@ func readRootPretty(
     _ flg: UInt32,
     _ err: UnsafeMutablePointer<RawReadError>
 ) -> DocPtr? {
-    readRoot(pretty: true, t, hdr, cur, eof, alc, flg, err)
+    readRoot(pretty: true, longStrings: false, t, hdr, cur, eof, alc, flg, err)
+}
+
+@inline(never)
+func readRootMinifyLongStrings(
+    _ t: Tables,
+    _ hdr: BytePtr,
+    _ cur: BytePtr,
+    _ eof: BytePtr,
+    _ alc: JSONAllocator,
+    _ flg: UInt32,
+    _ err: UnsafeMutablePointer<RawReadError>
+) -> DocPtr? {
+    readRoot(pretty: false, longStrings: true, t, hdr, cur, eof, alc, flg, err)
+}
+
+@inline(never)
+func readRootPrettyLongStrings(
+    _ t: Tables,
+    _ hdr: BytePtr,
+    _ cur: BytePtr,
+    _ eof: BytePtr,
+    _ alc: JSONAllocator,
+    _ flg: UInt32,
+    _ err: UnsafeMutablePointer<RawReadError>
+) -> DocPtr? {
+    readRoot(pretty: true, longStrings: true, t, hdr, cur, eof, alc, flg, err)
+}
+
+@inline(never)
+func startsWithLongStrings(_ start: BytePtr, _ end: BytePtr) -> Bool {
+    var src = start
+    var strings = 0
+    var bytes = 0
+    scan: while strings < 64 {
+        while true {
+            if end - src < 8 { break scan }
+            let stops = wordQuotesAndBackslashes(load64(src))
+            if stops == 0 {
+                src += 8
+                continue
+            }
+            src += firstStop(stops) + 1
+            if src[-1] == 0x22 { break }
+        }
+        let open = src
+        while end - src >= 8 {
+            let stops = wordQuotesAndBackslashes(load64(src))
+            if stops == 0 {
+                src += 8
+                continue
+            }
+            src += firstStop(stops)
+            if src.pointee == 0x22 { break }
+            src += 2
+        }
+        strings += 1
+        bytes += src - open
+        src += 1
+    }
+    return strings != 0 && bytes >= strings * 48
 }
 
 func readDocument(
@@ -910,10 +971,28 @@ func readDocument(
 
     let doc: DocPtr?
     if _fastPath(charIsCtn(cur.pointee)) {
+        // yyjson picks one of its two readers by the two bytes after the first bracket.
+        // Here a document of 256 KB or more whose first 4 KB hold strings of 48 bytes or
+        // more on average goes to a second pair of readers, the same code except that a
+        // string's plain bytes after the first sixteen are tested eight at once. That loop
+        // is not in the first pair: with it there, the compiler keeps less of the reader's
+        // state in registers and documents of short strings are read more slowly.
+        var longStrings = eof - cur >= 1 << 18 && startsWithLongStrings(cur, cur + 4096)
+        #if DifferentialTesting
+        longStrings = longStrings || spiReadsWithLongStringReaders
+        #endif
         if charIsSpace(t, cur[1]) && charIsSpace(t, cur[2]) {
-            doc = readRootPretty(t, hdr, cur, eof, alc, flg, err)
+            if _slowPath(longStrings) {
+                doc = readRootPrettyLongStrings(t, hdr, cur, eof, alc, flg, err)
+            } else {
+                doc = readRootPretty(t, hdr, cur, eof, alc, flg, err)
+            }
         } else {
-            doc = readRootMinify(t, hdr, cur, eof, alc, flg, err)
+            if _slowPath(longStrings) {
+                doc = readRootMinifyLongStrings(t, hdr, cur, eof, alc, flg, err)
+            } else {
+                doc = readRootMinify(t, hdr, cur, eof, alc, flg, err)
+            }
         }
     } else {
         doc = readRootSingle(t, hdr, cur, eof, alc, flg, err)

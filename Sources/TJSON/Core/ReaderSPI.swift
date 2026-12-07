@@ -14,6 +14,9 @@ import ucrt
 #endif
 
 @_spi(Testing)
+public nonisolated(unsafe) var spiReadsWithLongStringReaders = false
+
+@_spi(Testing)
 public struct SPIReadError {
     var raw = RawReadError()
 

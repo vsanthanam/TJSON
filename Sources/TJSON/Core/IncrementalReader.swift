@@ -291,7 +291,7 @@ private func incrResumeStr(
 ) -> IncrStrResult {
     var cur = ptr
     var msg = Msg.none
-    let ok = readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, state.strCon)
+    let ok = readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, state.strCon, false)
     return IncrStrResult(cur: cur, msg: msg, ok: ok)
 }
 
@@ -327,7 +327,7 @@ private func incrReadRootValue(
         return IncrRootResult(cur: cur, pre: pre, code: rcInvalidNumber, msg: msg)
     }
     if c == 0x22 {
-        if _fastPath(readStrOpt(t, 0x22, &cur, end, flg, val, &msg, state.strCon)) {
+        if _fastPath(readStrOpt(t, 0x22, &cur, end, flg, val, &msg, state.strCon, false)) {
             return IncrRootResult(cur: cur, pre: pre, code: rcSuccess, msg: .none)
         }
         return IncrRootResult(cur: cur, pre: pre, code: rcInvalidString, msg: msg)
@@ -563,7 +563,7 @@ func incrRead(
                     st = .fail
                     continue
                 }
-                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con)) {
+                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, false)) {
                     st = .arrValEnd
                     continue
                 }
@@ -766,7 +766,7 @@ func incrRead(
                 st = .fail
                 continue
             }
-            if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con)) {
+            if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, false)) {
                 st = .objKeyEnd
                 continue
             }
@@ -821,7 +821,7 @@ func incrRead(
                     st = .fail
                     continue
                 }
-                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con)) {
+                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, false)) {
                     st = .objValEnd
                     continue
                 }

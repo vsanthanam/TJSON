@@ -79,41 +79,6 @@ func readUniEsc(_ t: Tables, _ srcPtr: inout BytePtr, _ dstPtr: inout BytePtr, _
     return true
 }
 
-@inline(never)
-func skipPlainWords(_ ptr: BytePtr, _ eof: BytePtr) -> BytePtr {
-    var src = ptr
-    while src + 8 <= eof {
-        let stops = wordAsciiStops(load64(src))
-        if stops != 0 { return src + firstStop(stops) }
-        src += 8
-    }
-    return src
-}
-
-@inline(never)
-func copyPlainWords(_ dst: BytePtr, _ src: BytePtr, _ eof: BytePtr) -> Int {
-    var count = 0
-    while src + count + 8 <= eof {
-        let word = load64(src + count)
-        let stops = wordAsciiStops(word)
-        if stops != 0 {
-            let end = count + firstStop(stops)
-            // yyjson moves the bytes before a stop two at a time, so after an odd
-            // number of them the stop itself is moved too. An in-place read leaves
-            // that byte in the caller's buffer, and it is left there here as well.
-            let moved = end + (end & 1)
-            while count < moved {
-                dst[count] = src[count]
-                count += 1
-            }
-            return end
-        }
-        store64(dst + count, word)
-        count += 8
-    }
-    return count
-}
-
 @_transparent
 func readStrOpt(
     _ t: some CharacterTables,
@@ -123,7 +88,8 @@ func readStrOpt(
     _ flg: UInt32,
     _ val: ValPtr,
     _ msg: inout Msg,
-    _ con: UnsafeMutablePointer<BytePtr?>?
+    _ con: UnsafeMutablePointer<BytePtr?>?,
+    _ wordwise: Bool
 ) -> Bool {
     let hdr = ptr + 1
     var src = hdr
@@ -160,16 +126,16 @@ func readStrOpt(
                 if _slowPath(!charIsAsciiSkip(t, src[13])) { src += 13; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[14])) { src += 14; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[15])) { src += 15; st = .skipAsciiEnd; continue }
-                if con == nil, src - hdr >= 32 {
-                    // yyjson goes on sixteen bytes at a time, one test a byte. After
-                    // forty-eight plain bytes the readers of a whole document test eight
-                    // at once, out of line, up to the first byte that is not plain or to
-                    // the end of the input, and the tests above take over from there.
-                    src = skipPlainWords(src + 16, eof)
-                    st = .skipAscii
-                    continue
-                }
                 src += 16
+                if wordwise {
+                    var stops: UInt64 = 0
+                    while eof - src >= 8 {
+                        stops = wordAsciiStops(load64(src))
+                        if stops != 0 { break }
+                        src += 8
+                    }
+                    if stops != 0 { src += firstStop(stops); st = .skipAsciiEnd; continue }
+                }
                 st = .skipAscii
                 continue
             } else {
@@ -385,10 +351,14 @@ func readStrOpt(
                 copy16(dst, src)
                 dst += 16
                 src += 16
-                if con == nil {
-                    let plain = copyPlainWords(dst, src, eof)
-                    dst += plain
-                    src += plain
+                if wordwise {
+                    while eof - src >= 8 {
+                        let word = load64(src)
+                        if wordAsciiStops(word) != 0 { break }
+                        store64(dst, word)
+                        dst += 8
+                        src += 8
+                    }
                 }
                 st = .copyAscii
                 continue
@@ -467,8 +437,16 @@ func readStrOpt(
 }
 
 @_transparent
-func readStr(_ t: Tables, _ ptr: inout BytePtr, _ eof: BytePtr, _ flg: UInt32, _ val: ValPtr, _ msg: inout Msg) -> Bool {
-    readStrOpt(t, 0x22, &ptr, eof, flg, val, &msg, nil)
+func readStr(
+    _ t: Tables,
+    _ ptr: inout BytePtr,
+    _ eof: BytePtr,
+    _ flg: UInt32,
+    _ val: ValPtr,
+    _ msg: inout Msg,
+    _ wordwise: Bool
+) -> Bool {
+    readStrOpt(t, 0x22, &ptr, eof, flg, val, &msg, nil, wordwise)
 }
 
 struct StrResult {
@@ -485,7 +463,7 @@ struct StrResult {
 func readStrSQ(_ t: Tables, _ ptr: BytePtr, _ eof: BytePtr, _ flg: UInt32, _ val: ValPtr) -> StrResult {
     var cur = ptr
     var msg = Msg.none
-    if readStrOpt(t, 0x27, &cur, eof, flg, val, &msg, nil) {
+    if readStrOpt(t, 0x27, &cur, eof, flg, val, &msg, nil, false) {
         return StrResult(cur: cur, msg: .none)
     }
     return StrResult(cur: cur, msg: msg)
