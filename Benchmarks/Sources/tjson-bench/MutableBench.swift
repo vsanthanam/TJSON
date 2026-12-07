@@ -448,6 +448,12 @@ private func benchBuild(budget: Double) {
         )
         opLine("obj-get", "mut_obj_getn \(size) keys", size * rounds, c, s)
 
+        #if TJSON_BENCH_EXTRA
+        let (iterC, iterS) = arrangedObjects(cobj, sobj, size)
+        #else
+        let iterC = cobj
+        let iterS = sobj
+        #endif
         (c, s) = race(
             "obj-iter",
             budget: budget,
@@ -455,7 +461,7 @@ private func benchBuild(budget: Double) {
                 var sum: UInt64 = 0
                 for _ in 0 ..< rounds * 8 {
                     var iter = yyjson_mut_obj_iter()
-                    yyjson_mut_obj_iter_init(cobj, &iter)
+                    yyjson_mut_obj_iter_init(iterC, &iter)
                     while let key = yyjson_mut_obj_iter_next(&iter) {
                         sum &+= yyjson_mut_obj_iter_get_val(key).pointee.uni.u64
                     }
@@ -466,7 +472,7 @@ private func benchBuild(budget: Double) {
                 var sum: UInt64 = 0
                 for _ in 0 ..< rounds * 8 {
                     var iter = yyjson_mut_obj_iter()
-                    _ = spiMutObjIterInit(sobj, &iter)
+                    _ = spiMutObjIterInit(iterS, &iter)
                     while let key = spiMutObjIterNext(&iter) {
                         sum &+= spiMutObjIterGetVal(key)!.assumingMemoryBound(to: yyjson_mut_val.self).pointee.uni.u64
                     }

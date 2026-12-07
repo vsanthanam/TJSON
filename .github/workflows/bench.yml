@@ -28,7 +28,7 @@ on:
         description: Space-separated NAME=value pairs for the benchmark process (TJSON_BENCH_ADDR=1 prints buffer addresses, TJSON_BENCH_SOURCE=c or swift makes both sides of mut-mut-copy read that side's document)
         default: ""
       placements:
-        description: Space-separated values of TJSON_BENCH_PLACE, each benchmarked in turn with the default build ("default" leaves it unset, which is 4096; 4096+16 puts every document the timed code walks 16 bytes after a page boundary on both sides; malloc leaves the placement to malloc)
+        description: Space-separated values of TJSON_BENCH_PLACE, each benchmarked in turn with the default build ("default" leaves it unset, which is 4096; 4096+16 puts every document the timed code walks 16 bytes after a page boundary on both sides; malloc leaves the placement to malloc; a value of the form NAME=value sets that variable instead, such as TJSON_BENCH_OBJECTS=swap for a build with TJSON_BENCH_EXTRA)
         default: ""
       variants:
         description: Sets of extra swift build arguments separated by ";", each built in its own directory and benchmarked on the same machine after the default build
@@ -194,7 +194,11 @@ jobs:
             for placement in ${BENCH_PLACEMENTS:-default}; do
               if [ -n "$BENCH_PLACEMENTS" ]; then echo "==== placement $placement"; fi
               place=""
-              if [ "$placement" != default ]; then place="TJSON_BENCH_PLACE=$placement"; fi
+              case "$placement" in
+                default) ;;
+                *=*) place="$placement" ;;
+                *) place="TJSON_BENCH_PLACE=$placement" ;;
+              esac
               for round in $(seq "$BENCH_REPEAT"); do
                 echo "== round $round"
                 if [ -z "$BENCH_FILTERS" ]; then

@@ -867,6 +867,36 @@ private func probeReplica(budget: Double) {
 }
 #endif
 
+private func printObjectPlaces(_ label: String, _ object: UnsafeMutablePointer<yyjson_mut_val>?) {
+    var places = "\(label) object at \(String(UInt(bitPattern: object), radix: 16)), keys and values at"
+    var iter = yyjson_mut_obj_iter()
+    yyjson_mut_obj_iter_init(object, &iter)
+    while let key = yyjson_mut_obj_iter_next(&iter) {
+        places += " " + String(UInt(bitPattern: key), radix: 16) + " " + String(UInt(bitPattern: yyjson_mut_obj_iter_get_val(key)), radix: 16)
+    }
+    print(places)
+}
+
+func arrangedObjects(
+    _ cobj: UnsafeMutablePointer<yyjson_mut_val>?,
+    _ sobj: UnsafeMutableRawPointer?,
+    _ size: Int
+) -> (UnsafeMutablePointer<yyjson_mut_val>?, UnsafeMutableRawPointer?) {
+    guard let arrangement = ProcessInfo.processInfo.environment["TJSON_BENCH_OBJECTS"] else { return (cobj, sobj) }
+    let cdata = UnsafeMutableRawPointer(cobj)
+    let sdata = sobj?.assumingMemoryBound(to: yyjson_mut_val.self)
+    if size == 8 {
+        printObjectPlaces("probe-objects \(arrangement), yyjson", cobj)
+        printObjectPlaces("probe-objects \(arrangement), TJSON", sdata)
+    }
+    switch arrangement {
+    case "swap": return (sdata, cdata)
+    case "c": return (cobj, cdata)
+    case "swift": return (sdata, sobj)
+    default: return (cobj, sobj)
+    }
+}
+
 @inline(never)
 private func probeIterateC(_ obj: UnsafeMutablePointer<yyjson_mut_val>?, _ passes: Int) -> UInt64 {
     var sum: UInt64 = 0
@@ -947,15 +977,8 @@ private func probeObjectIteration(budget: Double) {
             text.removeLast()
             print(text)
             if size == 8 {
-                for (label, object) in [("yyjson", cobj), ("TJSON", sdata)] {
-                    var places = "probe-objiter \(size) keys, objects \(trial), \(label) object at \(String(UInt(bitPattern: object), radix: 16)), keys and values at"
-                    var iter = yyjson_mut_obj_iter()
-                    yyjson_mut_obj_iter_init(object, &iter)
-                    while let key = yyjson_mut_obj_iter_next(&iter) {
-                        places += " " + String(UInt(bitPattern: key), radix: 16) + " " + String(UInt(bitPattern: yyjson_mut_obj_iter_get_val(key)), radix: 16)
-                    }
-                    print(places)
-                }
+                printObjectPlaces("probe-objiter \(size) keys, objects \(trial), yyjson", cobj)
+                printObjectPlaces("probe-objiter \(size) keys, objects \(trial), TJSON", sdata)
             }
             yyjson_mut_doc_free(cdoc)
             spiMutDocFree(sdoc)
