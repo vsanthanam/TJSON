@@ -1,0 +1,133 @@
+2 macos-15-intel Intel Core i7-8700B
+1 macos-26 Apple M1 (Virtual)
+4 ubuntu-24.04 AMD EPYC 7763
+1 ubuntu-24.04 AMD EPYC 9V45
+6 ubuntu-24.04 AMD EPYC 9V74
+13 ubuntu-24.04 Intel Xeon 6975P-C
+3 ubuntu-24.04-arm Neoverse-N2
+2 windows-11-arm Cobalt 100
+3 windows-2025 AMD EPYC 7763
+1 windows-2025 Intel Xeon 6973P-C
+rows under 100 in every build of a form on some machine:
+  ubuntu-24.04 AMD EPYC 9V74                   read-pretty        numbers        base on 1 of 6: 99.5/98.8
+first build, range over machines of the best round: base | new
+  macos-15-intel Intel Core i7-8700B       read-pretty        apache_builds  102.9-103.2 | 111.8-120.4  +13.0
+  macos-15-intel Intel Core i7-8700B       read-pretty        canada         103.5-105.4 | 104.5-118.7   +7.1
+  macos-15-intel Intel Core i7-8700B       read-pretty        citm_catalog   111.5-111.8 | 115.1-132.8  +12.3
+  macos-15-intel Intel Core i7-8700B       read-pretty        github_events  103.6-104.3 | 114.3-116.5  +11.5
+  macos-15-intel Intel Core i7-8700B       read-pretty        gsoc-2018      100.7-102.2 | 103.3-104.0   +2.2
+  macos-15-intel Intel Core i7-8700B       read-pretty        instruments    114.6-114.7 | 126.0-135.2  +15.9
+  macos-15-intel Intel Core i7-8700B       read-pretty        marine_ik      104.5-104.9 | 105.5-118.0   +7.0
+  macos-15-intel Intel Core i7-8700B       read-pretty        mesh            98.5- 98.8 | 100.8-100.9   +2.2
+  macos-15-intel Intel Core i7-8700B       read-pretty        numbers        103.4-103.5 | 102.2-102.2   -1.2
+  macos-15-intel Intel Core i7-8700B       read-pretty        random         106.5-106.6 | 112.5-120.0   +9.7
+  macos-15-intel Intel Core i7-8700B       read-pretty        twitter        102.8-103.7 | 110.6-115.0   +9.5
+  macos-15-intel Intel Core i7-8700B       read-pretty        update-center  104.0-104.1 | 110.2-118.7  +10.4
+  macos-26 Apple M1 (Virtual)              read-pretty        apache_builds  110.1-110.1 | 109.6-109.6   -0.5
+  macos-26 Apple M1 (Virtual)              read-pretty        canada         106.2-106.2 | 104.8-104.8   -1.4
+  macos-26 Apple M1 (Virtual)              read-pretty        citm_catalog   109.0-109.0 | 108.2-108.2   -0.8
+  macos-26 Apple M1 (Virtual)              read-pretty        github_events  111.9-111.9 | 110.4-110.4   -1.5
+  macos-26 Apple M1 (Virtual)              read-pretty        gsoc-2018      106.1-106.1 | 105.8-105.8   -0.3
+  macos-26 Apple M1 (Virtual)              read-pretty        instruments    120.3-120.3 | 120.3-120.3   +0.0
+  macos-26 Apple M1 (Virtual)              read-pretty        marine_ik      109.3-109.3 | 113.5-113.5   +4.2
+  macos-26 Apple M1 (Virtual)              read-pretty        mesh           111.1-111.1 | 111.8-111.8   +0.7
+  macos-26 Apple M1 (Virtual)              read-pretty        numbers        107.8-107.8 | 113.9-113.9   +6.1
+  macos-26 Apple M1 (Virtual)              read-pretty        random         112.8-112.8 | 109.1-109.1   -3.7
+  macos-26 Apple M1 (Virtual)              read-pretty        twitter        114.0-114.0 | 111.4-111.4   -2.6
+  macos-26 Apple M1 (Virtual)              read-pretty        update-center  111.2-111.2 | 109.3-109.3   -1.9
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        apache_builds  105.0-105.5 | 105.2-105.6   +0.0
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        canada         106.0-106.4 | 104.9-105.5   -1.0
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        citm_catalog   111.7-112.5 | 110.6-111.2   -1.3
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        github_events  108.2-109.5 | 107.6-108.8   -0.7
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        gsoc-2018      103.4-104.5 | 103.1-104.9   -0.3
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        instruments    131.6-133.6 | 131.6-133.4   -0.2
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        marine_ik      114.8-121.2 | 122.0-123.0   +3.3
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        mesh            98.4- 99.6 | 106.7-108.2   +8.4
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        numbers        104.4-105.1 |  98.8-100.8   -4.8
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        random         115.3-117.7 | 113.3-115.4   -2.2
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        twitter        108.0-112.5 | 106.8-111.6   -1.5
+  ubuntu-24.04 AMD EPYC 7763               read-pretty        update-center  103.2-103.8 | 100.2-101.5   -2.5
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        apache_builds  104.4-104.4 | 110.8-110.8   +6.4
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        canada         107.9-107.9 | 107.4-107.4   -0.5
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        citm_catalog   112.1-112.1 | 112.2-112.2   +0.1
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        github_events  111.2-111.2 | 107.5-107.5   -3.7
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        gsoc-2018      101.9-101.9 | 102.3-102.3   +0.4
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        instruments    117.3-117.3 | 114.0-114.0   -3.3
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        marine_ik      128.5-128.5 | 128.3-128.3   -0.2
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        mesh           108.0-108.0 | 109.2-109.2   +1.2
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        numbers        101.6-101.6 | 106.8-106.8   +5.2
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        random         106.6-106.6 | 106.4-106.4   -0.2
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        twitter        111.8-111.8 | 112.4-112.4   +0.6
+  ubuntu-24.04 AMD EPYC 9V45               read-pretty        update-center  103.5-103.5 |  99.1- 99.1   -4.4
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        apache_builds  102.0-103.8 | 101.8-104.3   +0.3
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        canada         104.6-105.0 | 102.3-103.3   -2.0
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        citm_catalog   105.9-106.5 | 105.6-106.5   -0.2
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        github_events  103.1-104.5 | 103.2-104.8   +0.5
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        gsoc-2018      102.3-104.5 | 101.1-102.9   -1.0
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        instruments    119.2-120.5 | 119.7-120.7   -0.2
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        marine_ik      110.2-121.0 | 120.8-122.7   +5.1
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        mesh           101.4-103.5 | 104.6-106.2   +3.2
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        numbers         99.0-100.5 | 100.3-103.0   +2.1
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        random         102.6-103.3 | 102.4-103.0   -0.1
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        twitter        104.0-107.2 | 105.9-109.4   +1.9
+  ubuntu-24.04 AMD EPYC 9V74               read-pretty        update-center  101.3-102.6 | 101.6-103.6   +0.1
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        apache_builds  106.2-110.0 | 104.6-108.5   -0.6
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        canada         100.9-102.0 |  98.9-100.5   -1.6
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        citm_catalog   107.0-108.5 | 100.0-101.7   -6.8
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        github_events  107.3-107.6 | 106.1-106.3   -1.2
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        gsoc-2018      101.0-101.5 | 101.7-102.0   +0.6
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        instruments    113.5-114.2 | 113.8-114.6   +0.5
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        marine_ik      100.5-101.3 |  97.4- 98.5   -3.0
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        mesh           103.4-104.2 | 102.9-103.6   -0.6
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        numbers        104.2-105.1 | 104.9-105.8   +0.7
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        random         103.4-105.6 | 101.1-102.1   -2.6
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        twitter        105.9-107.6 | 107.0-108.4   +0.7
+  ubuntu-24.04 Intel Xeon 6975P-C          read-pretty        update-center  102.1-102.7 | 102.0-102.8   +0.0
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        apache_builds  119.2-119.5 | 118.0-118.9   -1.0
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        canada         118.6-119.0 | 117.2-117.4   -1.5
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        citm_catalog   128.4-128.9 | 125.4-126.0   -3.0
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        github_events  121.7-122.2 | 119.4-120.0   -2.3
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        gsoc-2018      107.1-107.3 | 106.6-107.0   -0.4
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        instruments    140.6-141.7 | 137.7-138.0   -3.4
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        marine_ik      120.9-121.7 | 120.0-121.0   -0.7
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        mesh           115.1-115.3 | 116.9-117.0   +1.7
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        numbers        113.3-113.5 | 115.0-115.1   +1.6
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        random         127.9-128.1 | 124.3-124.7   -3.5
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        twitter        122.2-122.5 | 122.4-122.8   +0.2
+  ubuntu-24.04-arm Neoverse-N2             read-pretty        update-center  121.3-121.6 | 118.2-118.5   -3.1
+  windows-11-arm Cobalt 100                read-pretty        apache_builds  118.3-118.6 | 118.7-118.9   +0.4
+  windows-11-arm Cobalt 100                read-pretty        canada         111.0-111.0 | 110.2-110.4   -0.7
+  windows-11-arm Cobalt 100                read-pretty        citm_catalog   128.1-128.4 | 126.8-126.9   -1.4
+  windows-11-arm Cobalt 100                read-pretty        github_events  121.4-121.8 | 119.2-119.6   -2.2
+  windows-11-arm Cobalt 100                read-pretty        gsoc-2018      106.3-106.9 | 106.8-106.9   +0.2
+  windows-11-arm Cobalt 100                read-pretty        instruments    139.4-139.8 | 137.2-137.3   -2.4
+  windows-11-arm Cobalt 100                read-pretty        marine_ik      111.7-112.0 | 111.5-112.0   -0.1
+  windows-11-arm Cobalt 100                read-pretty        mesh           116.1-116.2 | 116.5-116.5   +0.3
+  windows-11-arm Cobalt 100                read-pretty        numbers        111.7-114.9 | 115.0-115.4   +1.9
+  windows-11-arm Cobalt 100                read-pretty        random         127.6-128.1 | 126.0-126.4   -1.6
+  windows-11-arm Cobalt 100                read-pretty        twitter        121.0-121.3 | 121.3-121.5   +0.2
+  windows-11-arm Cobalt 100                read-pretty        update-center  121.9-122.1 | 120.1-120.4   -1.8
+  windows-2025 AMD EPYC 7763               read-pretty        apache_builds  104.8-105.1 | 105.3-105.5   +0.4
+  windows-2025 AMD EPYC 7763               read-pretty        canada         108.6-108.9 | 105.6-107.3   -2.3
+  windows-2025 AMD EPYC 7763               read-pretty        citm_catalog   106.8-107.5 | 107.6-108.9   +1.0
+  windows-2025 AMD EPYC 7763               read-pretty        github_events  103.6-104.0 | 102.9-102.9   -1.0
+  windows-2025 AMD EPYC 7763               read-pretty        gsoc-2018      100.5-100.8 |  99.1-100.5   -0.6
+  windows-2025 AMD EPYC 7763               read-pretty        instruments    114.2-114.6 | 114.2-115.1   +0.3
+  windows-2025 AMD EPYC 7763               read-pretty        marine_ik      114.5-115.2 | 115.0-116.1   +0.8
+  windows-2025 AMD EPYC 7763               read-pretty        mesh           107.0-108.1 | 109.4-111.0   +2.5
+  windows-2025 AMD EPYC 7763               read-pretty        numbers        104.1-104.4 | 107.0-107.3   +3.0
+  windows-2025 AMD EPYC 7763               read-pretty        random         107.5-108.6 | 106.8-107.2   -0.9
+  windows-2025 AMD EPYC 7763               read-pretty        twitter        107.6-111.4 | 104.2-104.6   -4.9
+  windows-2025 AMD EPYC 7763               read-pretty        update-center  103.7-104.5 | 103.7-103.9   -0.4
+  windows-2025 Intel Xeon 6973P-C          read-pretty        apache_builds  110.9-110.9 | 108.3-108.3   -2.6
+  windows-2025 Intel Xeon 6973P-C          read-pretty        canada          93.4- 93.4 |  99.0- 99.0   +5.6
+  windows-2025 Intel Xeon 6973P-C          read-pretty        citm_catalog   106.3-106.3 | 106.3-106.3   +0.0
+  windows-2025 Intel Xeon 6973P-C          read-pretty        github_events  109.5-109.5 | 105.6-105.6   -3.9
+  windows-2025 Intel Xeon 6973P-C          read-pretty        gsoc-2018      104.0-104.0 | 112.7-112.7   +8.7
+  windows-2025 Intel Xeon 6973P-C          read-pretty        instruments    114.9-114.9 | 112.6-112.6   -2.3
+  windows-2025 Intel Xeon 6973P-C          read-pretty        marine_ik      104.3-104.3 | 102.7-102.7   -1.6
+  windows-2025 Intel Xeon 6973P-C          read-pretty        mesh            99.7- 99.7 | 102.6-102.6   +2.9
+  windows-2025 Intel Xeon 6973P-C          read-pretty        numbers        103.0-103.0 | 103.7-103.7   +0.7
+  windows-2025 Intel Xeon 6973P-C          read-pretty        random         109.4-109.4 | 103.9-103.9   -5.5
+  windows-2025 Intel Xeon 6973P-C          read-pretty        twitter        109.1-109.1 | 104.1-104.1   -5.0
+  windows-2025 Intel Xeon 6973P-C          read-pretty        update-center  103.2-103.2 | 101.5-101.5   -1.7

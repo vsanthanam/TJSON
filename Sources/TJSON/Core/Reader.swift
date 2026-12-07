@@ -419,24 +419,20 @@ private func readRoot(
             return readFail(hdr, cur, eof, rcUnexpectedCharacter, .char, flg, valHdr, alc, err)
 
         case .arrValEnd:
+            // Both separator tests are marked likely in the indented reader and
+            // neither in the minified one. Without the marks the indented reader
+            // takes one more jump for every number of an indented array, which
+            // is two points on Zen 4. Marking the comma in the minified reader
+            // as well moved rows of that reader six points in both directions.
             if pretty {
-                #if RV7
-                let pair = _fastPath(load16(cur) == pat16(0x2C, 0x0A))
-                #else
-                let pair = load16(cur) == pat16(0x2C, 0x0A)
-                #endif
-                if pair {
+                if _fastPath(load16(cur) == pat16(0x2C, 0x0A)) {
                     cur += 2
                     st = .arrValBegin
                     continue
                 }
             }
             let c = cur.pointee
-            #if RV7
             let single = pretty ? _fastPath(c == 0x2C) : c == 0x2C
-            #else
-            let single = c == 0x2C
-            #endif
             if single {
                 cur += 1
                 st = .arrValBegin
