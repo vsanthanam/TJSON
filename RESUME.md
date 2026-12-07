@@ -64,7 +64,7 @@ Sources/TJSON/
   Managed/                    managed classes (JSONDocument, JSONValue, ...)
   Pointers/ Patching/         JSON Pointer, JSON Patch, JSON Merge Patch
   YYJSONVersion.swift
-Tests/TJSONTests/             Swift Testing, 7 suites, 89 tests
+Tests/TJSONTests/             Swift Testing, 7 suites, 90 tests
 .github/workflows/ci.yml      correctness and a benchmark on every platform (section 4)
 .github/workflows/bench.yml   benchmarks and profiles on chosen runners (section 5)
 Benchmarks/                   nested package "TJSONBenchmarks" (Swift 5 language mode)
@@ -156,7 +156,7 @@ was added to `TreeWalk`.
 ### Unit tests
 
 ```sh
-swift test          # 89 tests in 7 suites
+swift test          # 90 tests in 7 suites
 ```
 
 Swift Testing notes: a closure whose only `try` sits inside `#expect(...)` needs an explicit
@@ -187,12 +187,13 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47684119693 on commit d2618a5 (2026-12-06, dispatched on the development
-branch), all nine jobs passed; so did run 47668615699 on 106ed83, the commit before the arm64
-change of section 6. The seven jobs that run the unit tests each report `Test run with
-89 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
+Latest result: run 47724302673 on commit 2f84692 (2026-12-07, dispatched on the development
+branch), all nine jobs passed; the commits after it add results and this file only. Run
+47707329145 on fc89772, before the indentation of section 6, passed all nine as well. The
+seven jobs that run the unit tests each report `Test run with 90 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
-counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`.
+counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`
+(`tools/ci_results.sh <run> <dir>` writes them).
 The wasm32 job takes 33 minutes to an hour with the same counts: it runs in an interpreter and
 its speed is the runner's.
 
@@ -934,6 +935,80 @@ answer for single rows, and every row under 100% was taken up again. What came o
   to 101.4% and `read random.json` 101.1% to 107.6%, on the M1 `read instruments.json`
   117.9% to 105.2%. The reader stays as it was; a build of it has the code it had before
   the flags went in and came out.
+- `Core/Writer.swift` and `Core/StringWriter.swift`, the indentation before a number in the
+  indented writers: sixteen bytes of indentation or more are written sixteen at a time and
+  exactly as wide as they are (`writeIndentExact`), where yyjson, and this port until now,
+  stores four bytes for every level. `write-pretty canada.json` was the one row of the
+  library under 100% in every build on Zen 3: 97.9–98.3% in the default build on ten EPYC
+  7763, 99.5–100.1% in the best other build, under 100% in all four on three of the ten, and
+  about a point behind yyjson's control copy. Its numbers sit under seven levels,
+  twenty-eight spaces each. Three forms were measured before the fourth was taken
+  (`indent-a-*`, `indent-b-*`, `indent-c-*`), and what each lost is the lesson:
+
+  - Stores of sixteen or of eight bytes that run past the end of the indentation were slower
+    than the loop they replaced on every number document on the development machine
+    (`write-pretty numbers.json` 115% to 103%, `mesh.json` 116% to 99%, three forms, the
+    same loss in each). The bytes past the indentation are where the number is written next.
+  - The exact stores behind a test of the width, at both places that write a number:
+    `canada.json` 102.6–107.5% on three EPYC 7763, but every number under shallow
+    indentation took one more jump (`numbers.json` from 77.8% of yyjson's taken jumps to
+    88.9%, `mesh.json` from 74.6% to 90.6%) and `write-pretty numbers.json` fell from
+    101.6–104.2% to 95.4–97.4% on an EPYC 9V74 at both placements measured.
+  - The same with the level tested first and the stores out of line: no more jumps on any
+    document, fewer instructions on `numbers.json` (89.2% of yyjson's to 84.9%), and still
+    `write-pretty numbers.json` read 95.4–101.0% at four placements on five EPYC 9V74, where
+    it had read 100.9–108.8%, and 106.2–107.2% on two Neoverse-N2, where it had read
+    110.1–110.6%. With the level known to be under four the compiler made other code for
+    shallow indentation, and that code is the slower one on those two processors.
+
+  What was taken leaves shallow indentation alone. The number loops `writeNumbersPretty` and
+  `mutWriteNumbersPretty` are the instructions they were (`tools/samecode.py`); the two
+  functions that choose a loop send indentation of sixteen bytes or more to a second copy
+  of it, which calls `writeIndentExact`; and the number case of the main loop, which writes
+  the arrays of two numbers, tests the level first and has the exact stores out of line.
+  `numbers.json` executes the instructions and the jumps it did, `mesh.json` a few fewer
+  (88.8% of yyjson's instructions and 72.5% of its taken jumps, from 89.2% and 74.6%),
+  `canada.json` 90.1% of yyjson's instructions and 71.9% of its taken jumps (from 97.1% and
+  97.8%) and `marine_ik.json` 80.6% and 53.2% (from 94.3% and 78.6%). With and without, on
+  one machine in one job, four placements each (the SwiftPM build, `-align-all-functions=5`
+  and `=6`, `-align-all-nofallthru-blocks=5`), two rounds (`indent-c-*.txt`); the ranges are
+  over machines and rounds, the SwiftPM build first and the other three together:
+
+  | CPU (machines) | `write-pretty canada.json` before | after |
+  | --- | --- | --- |
+  | EPYC 7763, Zen 3 (3) | 97.8–98.0%; 98.3–100.0% | 102.1–103.7%; 102.0–105.7% |
+  | EPYC 9V74, Zen 4 (2) | 102.3–102.7%; 99.9–102.6% | 110.4–110.8%; 108.8–111.2% |
+  | EPYC 9V45, Zen 5 (1) | 105.0–105.6%; 104.3–105.1% | 111.4–111.6%; 110.6–111.4% |
+  | Xeon 6975P-C (7) | 104.4–105.0%; 104.7–105.6% | 108.6–109.5%; 109.0–110.6% |
+  | Xeon 8573C (1) | 103.6–104.0%; 103.8–104.4% | 109.7%; 109.5–110.1% |
+  | Neoverse-N2 (1) | 104.0–104.2%; 104.8–106.7% | 110.8%; 114.0–115.4% |
+  | Neoverse-V3 (1) | 111.0–111.1%; 111.0–112.4% | 115.7–116.0%; 115.4–117.1% |
+  | Apple M1 (1) | 97.5–100.4%; 101.0–102.2% | 107.6%; 104.5–109.5% |
+  | i7-8700B, macOS (2) | 97.1–105.7%; 97.4–103.1% | 103.6–105.8%; 100.5–106.9% |
+  | EPYC 7763, Windows (2) | 99.0–100.6%; 98.0–100.6% | 102.5–103.8%; 102.2–105.4% |
+  | EPYC 9V74, Windows (1) | 101.1–101.2%; 101.4–103.6% | 103.9%; 103.9–105.2% |
+  | Cobalt 100, Windows (2; two other placements) | 101.4–118.7%; 90.4–121.0% | 104.1–104.9%; 104.3–113.6% |
+
+  `write-pretty marine_ik.json` gained 11 to 17 points at every placement on the x86-64 and
+  Neoverse machines under Linux and 5 to 11 on the Macs and under Windows, and
+  `mut-write-pretty` of the two documents about what `write-pretty` gained
+  (`canada.json` on the EPYC 7763 from 98.6–100.0% in the SwiftPM build to 104.6–105.0%).
+  Under Linux and on the M1 `numbers.json` and `mesh.json` read what they read before at
+  every placement in both groups, within a point and a half. Their loop is the same
+  instructions, and where it lands still counts: `write-pretty numbers.json` moved at one
+  placement of four on the EPYC 7763 under Windows (106.6–106.8% to 100.2–100.6% with
+  `-align-all-functions=5`, 105.3–105.7% to 106.9–107.6% in the SwiftPM build) and on the
+  Intel Macs (123.3–124.2% to 114.7–114.9% in the SwiftPM build, 113.9–114.6% before and
+  after in the other three). No row of the two groups fails the rule of section 5 with the
+  change on any of these twenty-two machines (`tools/abrule.py`); without it
+  `write-pretty canada.json` failed it on two of the three EPYC 7763. The other rows move
+  as they do whenever these functions move: in the SwiftPM build `write-pretty twitter.json`
+  went from 107–109% to 124–125% on the EPYC 7763 and `write-pretty random.json` on the
+  Neoverse-V3 from 133.5% to 125.7%, and both execute the instructions and jumps they did
+  to within half a point of yyjson's. The strings, the literals and the containers keep the
+  loop of four bytes a level: with the exact stores at all seven places that indent, the
+  string documents lost 10 to 30 points on the development machine (`write-pretty
+  apache_builds.json` 140% to 110%), and no row needed it.
 - Not adopted, for the record: a `_fastPath` in `mutVal` (the pool's fast path of
   `MutableDocument`) left the taken jumps of the `build object add` loop as they were; the
   cause of that row is where the closure sits (section 5).
@@ -1112,6 +1187,21 @@ Lessons about the measurement itself, each of which produced a false result at l
   under the threshold (100) in the default build, each with its best in any other build and
   its control. `means.py [-r regex] <log>...` prints the per-processor mean of each row in
   each build and the difference to the first build, for an A/B under a compile flag.
+  `evidence_table.py <log>...` prints the table of section 5 from the same logs, one row per
+  system and processor. `forms.py <log>...` is for an A/B of several forms under `-D` flags,
+  each at the default placement and with `-align-all-functions=5`: per processor and form,
+  the rows whose best round is under 100% on some machine at both placements. `results.py
+  <prefix> <out-dir> <log>...` writes the result files of a run, one per machine, named by
+  system and processor (`ONE=1`: one per processor).
+- `abrule.py <flag> <log>...`: for an A/B whose variants pair every placement with and without
+  `-D<flag>`: applies the rule of section 5 to each form on each machine and prints the rows
+  that fail it in either form, then per processor and row how the first build moved.
+  `samecode.py <binary> <binary> [symbol regex] [--big]` compares two builds function by
+  function with the addresses removed and, with `--big`, lists the largest functions with
+  where each starts in both: the proof that a build with other alignment flags runs the same
+  instructions somewhere else. `steady.py <log>...` prints per job how far yyjson's own speed
+  on one row moves between the rounds and builds of that job, which is how to tell a machine
+  that cannot carry a statement about one percent from one that can.
 - `asan-run.sh`: the sanitizer run.
 - `doccheck.py`, `pubcheck.py`: the style checks of section 7.
 - `linux.sh`, `linux-full.sh`, `linux-bench.sh`, `wasm-test.sh`, `wasm-diff-build.sh`,
@@ -1198,6 +1288,10 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
   B of the last reader entry of section 6 (the builds named `-DRV2` and `-DRV3`). `h`:
   the reader as it is and forms D and E (`-DRV5`, `-DRV6`); `reader-h-zen4-*` is the same
   job on thirteen EPYC 9V74.
+- `indent-a-*`, `indent-b-*`, `indent-c-*`: the two indented writer groups and their
+  controls with and without three forms of the indentation before a number (section 6):
+  `-DIV4` at two placements, three rounds; `-DIV7` and `-DIV9` at four placements, two
+  rounds. `-DIV9` is the form in the sources; the flags are gone.
 - `writers-d-*`: the escaping minifying writer with and without the exchange of the value
   pointer (`-DEV1`), three placements each. `build-phase-*`: the `build` group with the
   closure of `object add` at four offsets from a 64-byte boundary, on five EPYC 7763.

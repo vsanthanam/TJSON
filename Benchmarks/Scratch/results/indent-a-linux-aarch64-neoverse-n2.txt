@@ -1,0 +1,689 @@
+cpu: Neoverse-N2
+==== variant default
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.03 GB/s   122.9%   122.6%
+write-pretty      canada.json                   2.75 GB/s     2.88 GB/s   104.4%   104.6%
+write-pretty      citm_catalog.json             4.65 GB/s     5.38 GB/s   115.1%   115.7%
+write-pretty      github_events.json            5.28 GB/s     6.30 GB/s   120.3%   119.3%
+write-pretty      gsoc-2018.json                3.81 GB/s     4.09 GB/s   107.8%   107.4%
+write-pretty      instruments.json              4.18 GB/s     4.84 GB/s   116.2%   115.7%
+write-pretty      marine_ik.json                3.43 GB/s     3.73 GB/s   108.7%   108.8%
+write-pretty      mesh.json                     1.91 GB/s     2.15 GB/s   112.7%   112.6%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.3%   110.4%
+write-pretty      random.json                   3.94 GB/s     5.20 GB/s   131.4%   132.1%
+write-pretty      twitter.json                  4.63 GB/s     5.29 GB/s   113.4%   114.1%
+write-pretty      update-center.json            3.68 GB/s     4.86 GB/s   131.2%   131.9%
+write-pretty      geometric mean TJSON/yyjson speed: 116.0%  (min 104.6%, max 132.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.79 GB/s     4.70 GB/s   124.6%   124.1%
+mut-write-pretty  canada.json                   2.73 GB/s     2.87 GB/s   105.2%   105.3%
+mut-write-pretty  citm_catalog.json             4.11 GB/s     4.66 GB/s   112.2%   113.5%
+mut-write-pretty  github_events.json            4.95 GB/s     5.83 GB/s   119.0%   117.7%
+mut-write-pretty  gsoc-2018.json                3.75 GB/s     4.02 GB/s   107.3%   107.2%
+mut-write-pretty  instruments.json              3.88 GB/s     4.46 GB/s   115.5%   115.0%
+mut-write-pretty  marine_ik.json                3.41 GB/s     3.64 GB/s   106.9%   106.9%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.18 GB/s   114.5%   114.9%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   113.5%   113.7%
+mut-write-pretty  random.json                   3.71 GB/s     4.77 GB/s   127.2%   128.6%
+mut-write-pretty  twitter.json                  4.29 GB/s     4.90 GB/s   113.8%   114.2%
+mut-write-pretty  update-center.json            3.41 GB/s     4.43 GB/s   126.4%   129.9%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 115.7%  (min 105.3%, max 129.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.01 GB/s     4.07 GB/s   101.4%   101.5%
+control-write-pretty canada.json                   2.75 GB/s     2.75 GB/s    99.8%    99.8%
+control-write-pretty citm_catalog.json             4.65 GB/s     4.69 GB/s   101.0%   100.8%
+control-write-pretty github_events.json            5.20 GB/s     5.37 GB/s   102.8%   103.3%
+control-write-pretty gsoc-2018.json                3.57 GB/s     3.56 GB/s    99.8%    99.9%
+control-write-pretty instruments.json              4.19 GB/s     4.19 GB/s   100.0%   100.0%
+control-write-pretty marine_ik.json                3.43 GB/s     3.44 GB/s   100.2%   100.4%
+control-write-pretty mesh.json                     1.90 GB/s     1.91 GB/s   100.4%   100.4%
+control-write-pretty numbers.json                  1.11 GB/s     1.11 GB/s   100.0%    99.9%
+control-write-pretty random.json                   3.92 GB/s     3.94 GB/s   100.1%   100.3%
+control-write-pretty twitter.json                  4.57 GB/s     4.55 GB/s    99.2%    99.5%
+control-write-pretty update-center.json            3.59 GB/s     3.58 GB/s    99.9%    99.8%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.5%  (min 99.5%, max 103.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.74 GB/s     3.82 GB/s   101.7%   102.3%
+control-mut-write-pretty canada.json                   2.73 GB/s     2.72 GB/s    99.8%    99.7%
+control-mut-write-pretty citm_catalog.json             4.13 GB/s     4.18 GB/s   100.6%   101.2%
+control-mut-write-pretty github_events.json            4.85 GB/s     4.95 GB/s   101.9%   102.1%
+control-mut-write-pretty gsoc-2018.json                3.75 GB/s     3.77 GB/s   100.5%   100.5%
+control-mut-write-pretty instruments.json              3.88 GB/s     3.97 GB/s   100.6%   102.3%
+control-mut-write-pretty marine_ik.json                3.42 GB/s     3.39 GB/s    99.4%    99.0%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%   100.2%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.6%   100.5%
+control-mut-write-pretty random.json                   3.71 GB/s     3.80 GB/s   101.0%   102.3%
+control-mut-write-pretty twitter.json                  4.24 GB/s     4.35 GB/s   101.4%   102.7%
+control-mut-write-pretty update-center.json            3.31 GB/s     3.37 GB/s   100.9%   101.8%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.2%  (min 99.0%, max 102.7%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.07 GB/s     5.02 GB/s   123.7%   123.4%
+write-pretty      canada.json                   2.75 GB/s     2.88 GB/s   104.7%   104.8%
+write-pretty      citm_catalog.json             4.66 GB/s     5.39 GB/s   115.2%   115.8%
+write-pretty      github_events.json            5.31 GB/s     6.28 GB/s   118.4%   118.2%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.08 GB/s   107.3%   107.2%
+write-pretty      instruments.json              4.18 GB/s     4.85 GB/s   116.7%   116.0%
+write-pretty      marine_ik.json                3.43 GB/s     3.73 GB/s   108.6%   108.6%
+write-pretty      mesh.json                     1.91 GB/s     2.15 GB/s   112.9%   112.7%
+write-pretty      numbers.json                  1.12 GB/s     1.23 GB/s   110.3%   110.3%
+write-pretty      random.json                   3.95 GB/s     5.21 GB/s   131.0%   132.0%
+write-pretty      twitter.json                  4.64 GB/s     5.26 GB/s   113.0%   113.5%
+write-pretty      update-center.json            3.70 GB/s     4.86 GB/s   130.8%   131.2%
+write-pretty      geometric mean TJSON/yyjson speed: 115.8%  (min 104.8%, max 132.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.77 GB/s     4.70 GB/s   125.1%   124.7%
+mut-write-pretty  canada.json                   2.73 GB/s     2.88 GB/s   105.3%   105.5%
+mut-write-pretty  citm_catalog.json             4.12 GB/s     4.68 GB/s   112.7%   113.4%
+mut-write-pretty  github_events.json            4.94 GB/s     5.82 GB/s   118.9%   117.7%
+mut-write-pretty  gsoc-2018.json                3.74 GB/s     4.01 GB/s   107.3%   107.2%
+mut-write-pretty  instruments.json              3.89 GB/s     4.47 GB/s   115.6%   115.0%
+mut-write-pretty  marine_ik.json                3.42 GB/s     3.66 GB/s   107.4%   106.9%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.17 GB/s   114.3%   114.6%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   113.7%   113.8%
+mut-write-pretty  random.json                   3.70 GB/s     4.77 GB/s   128.1%   129.0%
+mut-write-pretty  twitter.json                  4.31 GB/s     4.90 GB/s   113.4%   113.9%
+mut-write-pretty  update-center.json            3.40 GB/s     4.38 GB/s   127.1%   128.7%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 115.6%  (min 105.5%, max 129.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.03 GB/s     4.08 GB/s   101.7%   101.3%
+control-write-pretty canada.json                   2.76 GB/s     2.75 GB/s    99.8%    99.8%
+control-write-pretty citm_catalog.json             4.65 GB/s     4.70 GB/s   101.1%   101.2%
+control-write-pretty github_events.json            5.25 GB/s     5.34 GB/s   102.0%   101.8%
+control-write-pretty gsoc-2018.json                3.58 GB/s     3.58 GB/s    99.5%    99.8%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   100.7%   100.9%
+control-write-pretty marine_ik.json                3.43 GB/s     3.45 GB/s   100.2%   100.4%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s   100.1%   100.1%
+control-write-pretty numbers.json                  1.11 GB/s     1.11 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.93 GB/s     3.95 GB/s   100.2%   100.4%
+control-write-pretty twitter.json                  4.63 GB/s     4.53 GB/s    98.3%    97.9%
+control-write-pretty update-center.json            3.59 GB/s     3.60 GB/s   100.4%   100.4%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.3%  (min 97.9%, max 101.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.73 GB/s     3.80 GB/s   101.1%   101.7%
+control-mut-write-pretty canada.json                   2.73 GB/s     2.72 GB/s    99.6%    99.6%
+control-mut-write-pretty citm_catalog.json             4.12 GB/s     4.18 GB/s   100.7%   101.5%
+control-mut-write-pretty github_events.json            4.84 GB/s     4.90 GB/s   101.4%   101.4%
+control-mut-write-pretty gsoc-2018.json                3.75 GB/s     3.77 GB/s   100.7%   100.3%
+control-mut-write-pretty instruments.json              3.87 GB/s     3.95 GB/s   100.2%   102.1%
+control-mut-write-pretty marine_ik.json                3.42 GB/s     3.41 GB/s    99.6%    99.7%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%   100.3%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.5%   100.6%
+control-mut-write-pretty random.json                   3.70 GB/s     3.79 GB/s   101.4%   102.4%
+control-mut-write-pretty twitter.json                  4.23 GB/s     4.32 GB/s   101.1%   102.0%
+control-mut-write-pretty update-center.json            3.36 GB/s     3.44 GB/s   101.0%   102.3%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.2%  (min 99.6%, max 102.4%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.01 GB/s   121.5%   122.1%
+write-pretty      canada.json                   2.75 GB/s     2.88 GB/s   104.8%   104.8%
+write-pretty      citm_catalog.json             4.66 GB/s     5.39 GB/s   115.3%   115.7%
+write-pretty      github_events.json            5.33 GB/s     6.29 GB/s   118.6%   117.9%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.08 GB/s   107.4%   107.4%
+write-pretty      instruments.json              4.18 GB/s     4.84 GB/s   116.1%   115.8%
+write-pretty      marine_ik.json                3.43 GB/s     3.74 GB/s   108.7%   108.9%
+write-pretty      mesh.json                     1.91 GB/s     2.15 GB/s   112.7%   112.6%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.3%   110.4%
+write-pretty      random.json                   3.94 GB/s     5.20 GB/s   131.4%   132.1%
+write-pretty      twitter.json                  4.66 GB/s     5.28 GB/s   112.7%   113.2%
+write-pretty      update-center.json            3.70 GB/s     4.87 GB/s   131.2%   131.5%
+write-pretty      geometric mean TJSON/yyjson speed: 115.7%  (min 104.8%, max 132.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.77 GB/s     4.70 GB/s   125.6%   124.5%
+mut-write-pretty  canada.json                   2.74 GB/s     2.88 GB/s   105.3%   105.3%
+mut-write-pretty  citm_catalog.json             4.12 GB/s     4.66 GB/s   112.3%   113.2%
+mut-write-pretty  github_events.json            4.96 GB/s     5.81 GB/s   117.7%   117.1%
+mut-write-pretty  gsoc-2018.json                3.74 GB/s     4.02 GB/s   107.2%   107.5%
+mut-write-pretty  instruments.json              3.88 GB/s     4.45 GB/s   114.9%   114.6%
+mut-write-pretty  marine_ik.json                3.42 GB/s     3.66 GB/s   107.0%   107.0%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.17 GB/s   114.4%   114.5%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   113.6%   113.8%
+mut-write-pretty  random.json                   3.71 GB/s     4.78 GB/s   128.1%   129.1%
+mut-write-pretty  twitter.json                  4.28 GB/s     4.90 GB/s   113.7%   114.5%
+mut-write-pretty  update-center.json            3.40 GB/s     4.38 GB/s   126.7%   129.0%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 115.6%  (min 105.3%, max 129.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.03 GB/s     4.06 GB/s   100.8%   100.7%
+control-write-pretty canada.json                   2.75 GB/s     2.75 GB/s   100.0%    99.9%
+control-write-pretty citm_catalog.json             4.66 GB/s     4.72 GB/s   101.3%   101.3%
+control-write-pretty github_events.json            5.30 GB/s     5.34 GB/s   101.0%   100.7%
+control-write-pretty gsoc-2018.json                3.57 GB/s     3.56 GB/s    99.6%    99.6%
+control-write-pretty instruments.json              4.18 GB/s     4.20 GB/s   100.6%   100.6%
+control-write-pretty marine_ik.json                3.43 GB/s     3.44 GB/s   100.0%   100.2%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s   100.1%   100.2%
+control-write-pretty numbers.json                  1.11 GB/s     1.11 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.93 GB/s     3.95 GB/s   100.1%   100.6%
+control-write-pretty twitter.json                  4.63 GB/s     4.58 GB/s    99.2%    99.0%
+control-write-pretty update-center.json            3.59 GB/s     3.61 GB/s   100.6%   100.4%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.3%  (min 99.0%, max 101.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.71 GB/s     3.82 GB/s   102.9%   103.1%
+control-mut-write-pretty canada.json                   2.73 GB/s     2.72 GB/s    99.7%    99.7%
+control-mut-write-pretty citm_catalog.json             4.09 GB/s     4.18 GB/s   100.8%   102.1%
+control-mut-write-pretty github_events.json            4.81 GB/s     4.98 GB/s   103.3%   103.5%
+control-mut-write-pretty gsoc-2018.json                3.74 GB/s     3.77 GB/s   100.7%   100.8%
+control-mut-write-pretty instruments.json              3.89 GB/s     3.97 GB/s   100.8%   102.0%
+control-mut-write-pretty marine_ik.json                3.42 GB/s     3.39 GB/s    99.5%    99.1%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%   100.3%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.3%   100.5%
+control-mut-write-pretty random.json                   3.70 GB/s     3.80 GB/s   101.8%   102.7%
+control-mut-write-pretty twitter.json                  4.22 GB/s     4.33 GB/s   101.2%   102.6%
+control-mut-write-pretty update-center.json            3.30 GB/s     3.41 GB/s   101.4%   103.3%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.6%  (min 99.1%, max 103.5%)
+==== variant -Xswiftc -DIV4
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.11 GB/s   124.4%   124.4%
+write-pretty      canada.json                   2.75 GB/s     3.13 GB/s   113.7%   113.7%
+write-pretty      citm_catalog.json             4.63 GB/s     5.34 GB/s   114.0%   115.2%
+write-pretty      github_events.json            5.36 GB/s     6.31 GB/s   118.1%   117.8%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.07 GB/s   107.1%   107.1%
+write-pretty      instruments.json              4.18 GB/s     4.71 GB/s   113.9%   112.7%
+write-pretty      marine_ik.json                3.43 GB/s     4.07 GB/s   118.9%   118.8%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   112.2%   112.2%
+write-pretty      numbers.json                  1.11 GB/s     1.22 GB/s   109.8%   109.9%
+write-pretty      random.json                   3.93 GB/s     5.17 GB/s   130.7%   131.6%
+write-pretty      twitter.json                  4.67 GB/s     5.23 GB/s   111.7%   112.0%
+write-pretty      update-center.json            3.69 GB/s     4.88 GB/s   131.1%   132.4%
+write-pretty      geometric mean TJSON/yyjson speed: 117.1%  (min 107.1%, max 132.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.78 GB/s     4.88 GB/s   129.5%   129.2%
+mut-write-pretty  canada.json                   2.73 GB/s     3.07 GB/s   112.4%   112.5%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.74 GB/s   114.1%   114.9%
+mut-write-pretty  github_events.json            4.97 GB/s     5.88 GB/s   118.2%   118.4%
+mut-write-pretty  gsoc-2018.json                3.74 GB/s     4.02 GB/s   107.3%   107.3%
+mut-write-pretty  instruments.json              3.87 GB/s     4.47 GB/s   115.7%   115.4%
+mut-write-pretty  marine_ik.json                3.43 GB/s     4.07 GB/s   118.7%   118.7%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.15 GB/s   113.1%   113.6%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   112.3%   113.2%
+mut-write-pretty  random.json                   3.70 GB/s     4.83 GB/s   129.4%   130.6%
+mut-write-pretty  twitter.json                  4.32 GB/s     4.97 GB/s   114.2%   115.1%
+mut-write-pretty  update-center.json            3.40 GB/s     4.47 GB/s   129.0%   131.4%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 118.1%  (min 107.3%, max 131.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.03 GB/s     4.06 GB/s   101.1%   100.7%
+control-write-pretty canada.json                   2.75 GB/s     2.75 GB/s   100.0%    99.9%
+control-write-pretty citm_catalog.json             4.65 GB/s     4.70 GB/s   101.0%   101.1%
+control-write-pretty github_events.json            5.28 GB/s     5.32 GB/s   100.9%   100.8%
+control-write-pretty gsoc-2018.json                3.57 GB/s     3.55 GB/s    99.7%    99.6%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   100.9%   100.9%
+control-write-pretty marine_ik.json                3.43 GB/s     3.45 GB/s   100.1%   100.3%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s   100.0%   100.0%
+control-write-pretty numbers.json                  1.11 GB/s     1.11 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.93 GB/s     3.94 GB/s    99.8%   100.2%
+control-write-pretty twitter.json                  4.58 GB/s     4.57 GB/s    99.8%    99.9%
+control-write-pretty update-center.json            3.60 GB/s     3.59 GB/s   101.2%    99.8%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.3%  (min 99.6%, max 101.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.73 GB/s     3.82 GB/s   101.9%   102.3%
+control-mut-write-pretty canada.json                   2.72 GB/s     2.72 GB/s    99.8%    99.8%
+control-mut-write-pretty citm_catalog.json             4.06 GB/s     4.12 GB/s   100.6%   101.4%
+control-mut-write-pretty github_events.json            4.83 GB/s     5.00 GB/s   103.1%   103.5%
+control-mut-write-pretty gsoc-2018.json                3.74 GB/s     3.75 GB/s   100.5%   100.3%
+control-mut-write-pretty instruments.json              3.86 GB/s     3.97 GB/s   101.1%   102.8%
+control-mut-write-pretty marine_ik.json                3.41 GB/s     3.38 GB/s    99.4%    99.1%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%   100.3%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.4%   100.5%
+control-mut-write-pretty random.json                   3.72 GB/s     3.78 GB/s   101.0%   101.8%
+control-mut-write-pretty twitter.json                  4.24 GB/s     4.30 GB/s   101.0%   101.3%
+control-mut-write-pretty update-center.json            3.33 GB/s     3.34 GB/s   101.1%   100.2%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.1%  (min 99.1%, max 103.5%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.10 GB/s     5.13 GB/s   125.5%   125.1%
+write-pretty      canada.json                   2.75 GB/s     3.13 GB/s   113.7%   113.9%
+write-pretty      citm_catalog.json             4.65 GB/s     5.32 GB/s   114.0%   114.5%
+write-pretty      github_events.json            5.30 GB/s     6.25 GB/s   118.5%   118.1%
+write-pretty      gsoc-2018.json                3.79 GB/s     4.08 GB/s   107.5%   107.4%
+write-pretty      instruments.json              4.19 GB/s     4.71 GB/s   113.0%   112.4%
+write-pretty      marine_ik.json                3.43 GB/s     4.07 GB/s   118.8%   118.8%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   112.1%   112.3%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   109.7%   109.9%
+write-pretty      random.json                   3.94 GB/s     5.16 GB/s   130.3%   130.9%
+write-pretty      twitter.json                  4.67 GB/s     5.25 GB/s   112.0%   112.4%
+write-pretty      update-center.json            3.71 GB/s     4.87 GB/s   130.1%   131.3%
+write-pretty      geometric mean TJSON/yyjson speed: 117.0%  (min 107.4%, max 131.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.77 GB/s     4.82 GB/s   127.6%   127.8%
+mut-write-pretty  canada.json                   2.72 GB/s     3.06 GB/s   112.4%   112.4%
+mut-write-pretty  citm_catalog.json             4.07 GB/s     4.73 GB/s   114.6%   116.3%
+mut-write-pretty  github_events.json            4.90 GB/s     5.96 GB/s   122.1%   121.6%
+mut-write-pretty  gsoc-2018.json                3.73 GB/s     4.01 GB/s   107.6%   107.6%
+mut-write-pretty  instruments.json              3.85 GB/s     4.46 GB/s   116.0%   115.7%
+mut-write-pretty  marine_ik.json                3.40 GB/s     4.04 GB/s   118.9%   118.8%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.16 GB/s   113.3%   114.0%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   112.3%   113.1%
+mut-write-pretty  random.json                   3.69 GB/s     4.83 GB/s   129.2%   131.1%
+mut-write-pretty  twitter.json                  4.29 GB/s     4.97 GB/s   114.4%   115.8%
+mut-write-pretty  update-center.json            3.44 GB/s     4.48 GB/s   129.0%   130.2%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 118.5%  (min 107.6%, max 131.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.05 GB/s     4.06 GB/s   100.8%   100.4%
+control-write-pretty canada.json                   2.75 GB/s     2.75 GB/s   100.0%   100.0%
+control-write-pretty citm_catalog.json             4.66 GB/s     4.73 GB/s   101.3%   101.4%
+control-write-pretty github_events.json            5.26 GB/s     5.33 GB/s   101.2%   101.3%
+control-write-pretty gsoc-2018.json                3.58 GB/s     3.55 GB/s    99.4%    99.3%
+control-write-pretty instruments.json              4.18 GB/s     4.21 GB/s   100.7%   100.7%
+control-write-pretty marine_ik.json                3.44 GB/s     3.44 GB/s   100.1%   100.2%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s   100.3%   100.1%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.94 GB/s     3.96 GB/s   100.1%   100.5%
+control-write-pretty twitter.json                  4.62 GB/s     4.60 GB/s    99.5%    99.6%
+control-write-pretty update-center.json            3.60 GB/s     3.61 GB/s   100.6%   100.1%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.3%  (min 99.3%, max 101.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.73 GB/s     3.81 GB/s   101.9%   102.0%
+control-mut-write-pretty canada.json                   2.73 GB/s     2.72 GB/s    99.7%    99.4%
+control-mut-write-pretty citm_catalog.json             4.11 GB/s     4.18 GB/s   100.7%   101.7%
+control-mut-write-pretty github_events.json            4.84 GB/s     5.00 GB/s   103.2%   103.2%
+control-mut-write-pretty gsoc-2018.json                3.73 GB/s     3.75 GB/s   100.3%   100.5%
+control-mut-write-pretty instruments.json              3.86 GB/s     3.95 GB/s   101.0%   102.4%
+control-mut-write-pretty marine_ik.json                3.40 GB/s     3.38 GB/s    99.4%    99.4%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%   100.3%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.5%   100.6%
+control-mut-write-pretty random.json                   3.68 GB/s     3.80 GB/s   101.6%   103.1%
+control-mut-write-pretty twitter.json                  4.23 GB/s     4.30 GB/s   100.7%   101.7%
+control-mut-write-pretty update-center.json            3.31 GB/s     3.35 GB/s   100.9%   101.0%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.3%  (min 99.4%, max 103.2%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.09 GB/s     5.11 GB/s   124.1%   125.0%
+write-pretty      canada.json                   2.75 GB/s     3.13 GB/s   113.9%   113.9%
+write-pretty      citm_catalog.json             4.66 GB/s     5.32 GB/s   113.5%   114.2%
+write-pretty      github_events.json            5.33 GB/s     6.24 GB/s   117.8%   117.1%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.07 GB/s   107.1%   107.3%
+write-pretty      instruments.json              4.18 GB/s     4.71 GB/s   113.6%   112.7%
+write-pretty      marine_ik.json                3.43 GB/s     4.08 GB/s   119.0%   119.0%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   112.2%   112.3%
+write-pretty      numbers.json                  1.12 GB/s     1.23 GB/s   109.7%   109.9%
+write-pretty      random.json                   3.93 GB/s     5.17 GB/s   130.7%   131.3%
+write-pretty      twitter.json                  4.69 GB/s     5.26 GB/s   112.0%   112.2%
+write-pretty      update-center.json            3.70 GB/s     4.88 GB/s   130.6%   131.7%
+write-pretty      geometric mean TJSON/yyjson speed: 117.0%  (min 107.3%, max 131.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.79 GB/s     4.86 GB/s   127.9%   128.3%
+mut-write-pretty  canada.json                   2.73 GB/s     3.08 GB/s   112.4%   112.5%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.76 GB/s   114.3%   115.1%
+mut-write-pretty  github_events.json            4.91 GB/s     5.95 GB/s   121.9%   121.2%
+mut-write-pretty  gsoc-2018.json                3.75 GB/s     4.02 GB/s   107.4%   107.3%
+mut-write-pretty  instruments.json              3.88 GB/s     4.49 GB/s   116.5%   115.7%
+mut-write-pretty  marine_ik.json                3.41 GB/s     4.07 GB/s   119.2%   119.1%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.16 GB/s   113.2%   113.8%
+mut-write-pretty  numbers.json                  1.11 GB/s     1.26 GB/s   112.2%   113.1%
+mut-write-pretty  random.json                   3.69 GB/s     4.85 GB/s   129.3%   131.2%
+mut-write-pretty  twitter.json                  4.30 GB/s     4.97 GB/s   115.3%   115.7%
+mut-write-pretty  update-center.json            3.39 GB/s     4.53 GB/s   129.8%   133.4%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 118.6%  (min 107.3%, max 133.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.03 GB/s     4.06 GB/s   101.0%   100.9%
+control-write-pretty canada.json                   2.75 GB/s     2.75 GB/s   100.0%   100.1%
+control-write-pretty citm_catalog.json             4.66 GB/s     4.72 GB/s   100.8%   101.3%
+control-write-pretty github_events.json            5.29 GB/s     5.27 GB/s    99.7%    99.8%
+control-write-pretty gsoc-2018.json                3.46 GB/s     3.41 GB/s    99.7%    98.7%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   101.2%   101.0%
+control-write-pretty marine_ik.json                3.43 GB/s     3.44 GB/s   100.1%   100.3%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s   100.2%   100.1%
+control-write-pretty numbers.json                  1.12 GB/s     1.11 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.94 GB/s     3.96 GB/s    99.7%   100.4%
+control-write-pretty twitter.json                  4.63 GB/s     4.58 GB/s    98.9%    98.9%
+control-write-pretty update-center.json            3.60 GB/s     3.62 GB/s   100.8%   100.6%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.2%  (min 98.7%, max 101.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.74 GB/s     3.80 GB/s   101.3%   101.7%
+control-mut-write-pretty canada.json                   2.73 GB/s     2.72 GB/s    99.7%    99.5%
+control-mut-write-pretty citm_catalog.json             4.09 GB/s     4.15 GB/s   100.5%   101.5%
+control-mut-write-pretty github_events.json            4.82 GB/s     4.98 GB/s   103.4%   103.3%
+control-mut-write-pretty gsoc-2018.json                3.72 GB/s     3.75 GB/s   100.8%   100.9%
+control-mut-write-pretty instruments.json              3.87 GB/s     3.98 GB/s   101.3%   102.9%
+control-mut-write-pretty marine_ik.json                3.40 GB/s     3.38 GB/s    99.6%    99.5%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.3%   100.3%
+control-mut-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.5%   100.5%
+control-mut-write-pretty random.json                   3.70 GB/s     3.79 GB/s   101.3%   102.4%
+control-mut-write-pretty twitter.json                  4.24 GB/s     4.32 GB/s   100.6%   101.8%
+control-mut-write-pretty update-center.json            3.30 GB/s     3.40 GB/s   101.2%   103.1%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 101.4%  (min 99.5%, max 103.3%)
+==== variant -Xswiftc -Xllvm -Xswiftc -align-all-functions=6
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.12 GB/s   125.5%   124.6%
+write-pretty      canada.json                   2.76 GB/s     2.90 GB/s   105.1%   105.0%
+write-pretty      citm_catalog.json             4.70 GB/s     5.40 GB/s   115.0%   114.9%
+write-pretty      github_events.json            5.37 GB/s     6.35 GB/s   119.5%   118.4%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.08 GB/s   107.6%   107.2%
+write-pretty      instruments.json              4.17 GB/s     4.85 GB/s   117.0%   116.2%
+write-pretty      marine_ik.json                3.39 GB/s     3.64 GB/s   106.9%   107.3%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   112.1%   112.4%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.5%   110.5%
+write-pretty      random.json                   3.95 GB/s     5.18 GB/s   132.1%   131.2%
+write-pretty      twitter.json                  4.61 GB/s     5.33 GB/s   115.3%   115.7%
+write-pretty      update-center.json            3.75 GB/s     4.87 GB/s   129.7%   130.1%
+write-pretty      geometric mean TJSON/yyjson speed: 115.8%  (min 105.0%, max 131.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.81 GB/s     4.78 GB/s   125.4%   125.5%
+mut-write-pretty  canada.json                   2.68 GB/s     2.87 GB/s   106.7%   106.8%
+mut-write-pretty  citm_catalog.json             4.12 GB/s     4.78 GB/s   114.6%   116.1%
+mut-write-pretty  github_events.json            4.92 GB/s     5.88 GB/s   120.4%   119.6%
+mut-write-pretty  gsoc-2018.json                3.75 GB/s     4.03 GB/s   107.1%   107.3%
+mut-write-pretty  instruments.json              3.94 GB/s     4.55 GB/s   116.6%   115.5%
+mut-write-pretty  marine_ik.json                3.40 GB/s     3.66 GB/s   107.4%   107.6%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.17 GB/s   114.6%   114.2%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.26 GB/s   113.0%   112.9%
+mut-write-pretty  random.json                   3.78 GB/s     4.84 GB/s   126.9%   128.0%
+mut-write-pretty  twitter.json                  4.37 GB/s     4.98 GB/s   112.8%   113.9%
+mut-write-pretty  update-center.json            3.44 GB/s     4.43 GB/s   126.8%   128.5%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 116.1%  (min 106.8%, max 128.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.02 GB/s     4.03 GB/s   100.3%   100.4%
+control-write-pretty canada.json                   2.76 GB/s     2.78 GB/s   100.5%   100.7%
+control-write-pretty citm_catalog.json             4.69 GB/s     4.71 GB/s   101.3%   100.4%
+control-write-pretty github_events.json            5.34 GB/s     5.32 GB/s    99.6%    99.6%
+control-write-pretty gsoc-2018.json                3.81 GB/s     3.81 GB/s   100.0%    99.9%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   101.9%   100.9%
+control-write-pretty marine_ik.json                3.39 GB/s     3.47 GB/s   102.3%   102.4%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s    99.9%   100.2%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.2%   100.2%
+control-write-pretty random.json                   3.93 GB/s     3.97 GB/s   101.6%   100.8%
+control-write-pretty twitter.json                  4.59 GB/s     4.59 GB/s   100.7%   100.2%
+control-write-pretty update-center.json            3.66 GB/s     3.66 GB/s   100.0%    99.9%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.5%  (min 99.6%, max 102.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.73 GB/s     3.74 GB/s    99.4%   100.2%
+control-mut-write-pretty canada.json                   2.68 GB/s     2.68 GB/s    99.3%    99.7%
+control-mut-write-pretty citm_catalog.json             4.13 GB/s     4.10 GB/s    99.6%    99.3%
+control-mut-write-pretty github_events.json            4.81 GB/s     4.87 GB/s   100.9%   101.2%
+control-mut-write-pretty gsoc-2018.json                3.77 GB/s     3.77 GB/s    99.9%    99.9%
+control-mut-write-pretty instruments.json              3.94 GB/s     3.89 GB/s    98.4%    98.7%
+control-mut-write-pretty marine_ik.json                3.41 GB/s     3.40 GB/s    99.5%    99.5%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.0%    99.7%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s   100.0%   100.0%
+control-mut-write-pretty random.json                   3.80 GB/s     3.73 GB/s    97.6%    98.0%
+control-mut-write-pretty twitter.json                  4.25 GB/s     4.20 GB/s    98.7%    99.0%
+control-mut-write-pretty update-center.json            3.37 GB/s     3.41 GB/s   100.7%   101.4%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 99.7%  (min 98.0%, max 101.4%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.11 GB/s   126.2%   124.4%
+write-pretty      canada.json                   2.76 GB/s     2.89 GB/s   105.0%   104.9%
+write-pretty      citm_catalog.json             4.69 GB/s     5.37 GB/s   114.7%   114.6%
+write-pretty      github_events.json            5.37 GB/s     6.35 GB/s   119.0%   118.2%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.09 GB/s   107.4%   107.5%
+write-pretty      instruments.json              4.16 GB/s     4.85 GB/s   117.8%   116.8%
+write-pretty      marine_ik.json                3.39 GB/s     3.63 GB/s   106.8%   107.1%
+write-pretty      mesh.json                     1.90 GB/s     2.15 GB/s   112.5%   112.7%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.4%   110.5%
+write-pretty      random.json                   3.93 GB/s     5.19 GB/s   132.4%   132.2%
+write-pretty      twitter.json                  4.61 GB/s     5.34 GB/s   115.7%   115.9%
+write-pretty      update-center.json            3.73 GB/s     4.89 GB/s   130.5%   131.2%
+write-pretty      geometric mean TJSON/yyjson speed: 116.0%  (min 104.9%, max 132.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.81 GB/s     4.77 GB/s   126.0%   125.1%
+mut-write-pretty  canada.json                   2.69 GB/s     2.87 GB/s   106.7%   106.8%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.77 GB/s   114.2%   115.4%
+mut-write-pretty  github_events.json            4.94 GB/s     5.91 GB/s   120.1%   119.6%
+mut-write-pretty  gsoc-2018.json                3.76 GB/s     4.03 GB/s   107.1%   107.3%
+mut-write-pretty  instruments.json              3.93 GB/s     4.55 GB/s   116.1%   115.8%
+mut-write-pretty  marine_ik.json                3.41 GB/s     3.66 GB/s   107.1%   107.4%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.17 GB/s   114.5%   114.1%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.26 GB/s   112.8%   112.8%
+mut-write-pretty  random.json                   3.79 GB/s     4.88 GB/s   128.0%   128.9%
+mut-write-pretty  twitter.json                  4.37 GB/s     4.99 GB/s   113.5%   114.0%
+mut-write-pretty  update-center.json            3.46 GB/s     4.41 GB/s   126.6%   127.3%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 116.0%  (min 106.8%, max 128.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.01 GB/s     4.03 GB/s   101.4%   100.3%
+control-write-pretty canada.json                   2.76 GB/s     2.78 GB/s   100.4%   100.9%
+control-write-pretty citm_catalog.json             4.68 GB/s     4.72 GB/s   101.2%   100.7%
+control-write-pretty github_events.json            5.33 GB/s     5.34 GB/s   100.5%   100.3%
+control-write-pretty gsoc-2018.json                3.81 GB/s     3.80 GB/s   100.0%    99.8%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   101.8%   100.8%
+control-write-pretty marine_ik.json                3.39 GB/s     3.47 GB/s   101.8%   102.2%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s    99.9%   100.3%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.2%   100.1%
+control-write-pretty random.json                   3.94 GB/s     3.96 GB/s   101.9%   100.7%
+control-write-pretty twitter.json                  4.59 GB/s     4.59 GB/s   100.4%   100.2%
+control-write-pretty update-center.json            3.64 GB/s     3.64 GB/s   100.3%   100.1%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.5%  (min 99.8%, max 102.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.75 GB/s     3.77 GB/s   100.5%   100.5%
+control-mut-write-pretty canada.json                   2.69 GB/s     2.68 GB/s    99.5%    99.9%
+control-mut-write-pretty citm_catalog.json             4.16 GB/s     4.14 GB/s    99.8%    99.6%
+control-mut-write-pretty github_events.json            4.80 GB/s     4.89 GB/s   101.0%   102.0%
+control-mut-write-pretty gsoc-2018.json                3.75 GB/s     3.76 GB/s   100.1%   100.1%
+control-mut-write-pretty instruments.json              3.93 GB/s     3.90 GB/s    98.4%    99.2%
+control-mut-write-pretty marine_ik.json                3.40 GB/s     3.39 GB/s    99.7%    99.7%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%    99.7%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s    99.7%    99.9%
+control-mut-write-pretty random.json                   3.79 GB/s     3.74 GB/s    98.0%    98.6%
+control-mut-write-pretty twitter.json                  4.27 GB/s     4.24 GB/s    99.3%    99.4%
+control-mut-write-pretty update-center.json            3.38 GB/s     3.41 GB/s   100.7%   100.9%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 100.0%  (min 98.6%, max 102.0%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.13 GB/s   125.8%   124.8%
+write-pretty      canada.json                   2.76 GB/s     2.90 GB/s   105.2%   105.2%
+write-pretty      citm_catalog.json             4.71 GB/s     5.39 GB/s   114.7%   114.6%
+write-pretty      github_events.json            5.38 GB/s     6.28 GB/s   117.2%   116.7%
+write-pretty      gsoc-2018.json                3.80 GB/s     4.08 GB/s   107.6%   107.6%
+write-pretty      instruments.json              4.18 GB/s     4.84 GB/s   116.0%   115.8%
+write-pretty      marine_ik.json                3.38 GB/s     3.63 GB/s   107.1%   107.4%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   112.3%   112.5%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.7%   110.5%
+write-pretty      random.json                   3.92 GB/s     5.18 GB/s   132.4%   132.1%
+write-pretty      twitter.json                  4.60 GB/s     5.39 GB/s   116.1%   117.2%
+write-pretty      update-center.json            3.74 GB/s     4.87 GB/s   129.4%   130.5%
+write-pretty      geometric mean TJSON/yyjson speed: 115.9%  (min 105.2%, max 132.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.82 GB/s     4.76 GB/s   124.8%   124.5%
+mut-write-pretty  canada.json                   2.69 GB/s     2.86 GB/s   106.7%   106.5%
+mut-write-pretty  citm_catalog.json             4.16 GB/s     4.83 GB/s   115.2%   116.0%
+mut-write-pretty  github_events.json            5.04 GB/s     5.89 GB/s   118.9%   116.8%
+mut-write-pretty  gsoc-2018.json                3.76 GB/s     4.03 GB/s   107.1%   107.0%
+mut-write-pretty  instruments.json              3.94 GB/s     4.57 GB/s   116.1%   115.8%
+mut-write-pretty  marine_ik.json                3.40 GB/s     3.65 GB/s   107.3%   107.3%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.17 GB/s   114.6%   114.3%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.26 GB/s   113.0%   112.9%
+mut-write-pretty  random.json                   3.79 GB/s     4.87 GB/s   127.7%   128.7%
+mut-write-pretty  twitter.json                  4.39 GB/s     4.99 GB/s   113.0%   113.7%
+mut-write-pretty  update-center.json            3.49 GB/s     4.46 GB/s   126.7%   127.8%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 115.7%  (min 106.5%, max 128.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.05 GB/s     4.03 GB/s   100.8%    99.7%
+control-write-pretty canada.json                   2.76 GB/s     2.78 GB/s   100.5%   100.8%
+control-write-pretty citm_catalog.json             4.70 GB/s     4.73 GB/s   101.3%   100.6%
+control-write-pretty github_events.json            5.29 GB/s     5.32 GB/s   101.2%   100.6%
+control-write-pretty gsoc-2018.json                3.57 GB/s     3.57 GB/s   100.0%   100.0%
+control-write-pretty instruments.json              4.18 GB/s     4.22 GB/s   102.1%   100.9%
+control-write-pretty marine_ik.json                3.38 GB/s     3.46 GB/s   102.4%   102.4%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s    99.8%   100.1%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.1%   100.1%
+control-write-pretty random.json                   3.93 GB/s     3.97 GB/s   101.9%   100.8%
+control-write-pretty twitter.json                  4.57 GB/s     4.53 GB/s   100.1%    99.3%
+control-write-pretty update-center.json            3.66 GB/s     3.66 GB/s   100.1%    99.9%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.4%  (min 99.3%, max 102.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.75 GB/s     3.77 GB/s   100.5%   100.4%
+control-mut-write-pretty canada.json                   2.69 GB/s     2.68 GB/s    99.4%    99.7%
+control-mut-write-pretty citm_catalog.json             4.16 GB/s     4.13 GB/s    99.6%    99.4%
+control-mut-write-pretty github_events.json            4.81 GB/s     4.85 GB/s   101.3%   100.9%
+control-mut-write-pretty gsoc-2018.json                3.77 GB/s     3.77 GB/s   100.1%   100.1%
+control-mut-write-pretty instruments.json              3.94 GB/s     3.89 GB/s    98.0%    98.6%
+control-mut-write-pretty marine_ik.json                3.42 GB/s     3.39 GB/s    99.5%    99.3%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.2%    99.7%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s   100.1%    99.9%
+control-mut-write-pretty random.json                   3.79 GB/s     3.75 GB/s    98.1%    98.9%
+control-mut-write-pretty twitter.json                  4.30 GB/s     4.22 GB/s    98.4%    98.0%
+control-mut-write-pretty update-center.json            3.40 GB/s     3.44 GB/s   100.8%   101.2%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 99.7%  (min 98.0%, max 101.2%)
+==== variant -Xswiftc -DIV4 -Xswiftc -Xllvm -Xswiftc -align-all-functions=6
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.06 GB/s   122.9%   123.0%
+write-pretty      canada.json                   2.76 GB/s     3.13 GB/s   113.6%   113.5%
+write-pretty      citm_catalog.json             4.72 GB/s     5.33 GB/s   113.4%   113.0%
+write-pretty      github_events.json            5.43 GB/s     6.28 GB/s   116.4%   115.7%
+write-pretty      gsoc-2018.json                3.79 GB/s     4.07 GB/s   107.1%   107.2%
+write-pretty      instruments.json              4.18 GB/s     4.71 GB/s   113.0%   112.7%
+write-pretty      marine_ik.json                3.39 GB/s     4.05 GB/s   119.9%   119.8%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   111.6%   112.2%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   109.9%   110.1%
+write-pretty      random.json                   3.93 GB/s     5.16 GB/s   131.2%   131.4%
+write-pretty      twitter.json                  4.60 GB/s     5.21 GB/s   113.3%   113.1%
+write-pretty      update-center.json            3.74 GB/s     4.88 GB/s   130.2%   130.7%
+write-pretty      geometric mean TJSON/yyjson speed: 116.6%  (min 107.2%, max 131.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.78 GB/s     4.92 GB/s   130.5%   130.4%
+mut-write-pretty  canada.json                   2.68 GB/s     3.06 GB/s   114.1%   114.3%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.76 GB/s   113.1%   115.2%
+mut-write-pretty  github_events.json            4.92 GB/s     5.98 GB/s   121.6%   121.6%
+mut-write-pretty  gsoc-2018.json                3.75 GB/s     4.03 GB/s   107.0%   107.2%
+mut-write-pretty  instruments.json              3.94 GB/s     4.48 GB/s   113.5%   113.8%
+mut-write-pretty  marine_ik.json                3.38 GB/s     4.04 GB/s   118.9%   119.3%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.16 GB/s   113.5%   113.8%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.25 GB/s   111.8%   112.0%
+mut-write-pretty  random.json                   3.78 GB/s     4.83 GB/s   126.4%   128.0%
+mut-write-pretty  twitter.json                  4.38 GB/s     4.98 GB/s   113.5%   113.9%
+mut-write-pretty  update-center.json            3.45 GB/s     4.48 GB/s   127.8%   129.9%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 118.1%  (min 107.2%, max 130.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.00 GB/s     4.04 GB/s   102.4%   101.2%
+control-write-pretty canada.json                   2.76 GB/s     2.78 GB/s   100.4%   100.6%
+control-write-pretty citm_catalog.json             4.70 GB/s     4.72 GB/s   101.2%   100.5%
+control-write-pretty github_events.json            5.39 GB/s     5.28 GB/s    97.4%    97.9%
+control-write-pretty gsoc-2018.json                3.79 GB/s     3.80 GB/s   100.0%   100.1%
+control-write-pretty instruments.json              4.19 GB/s     4.21 GB/s   101.2%   100.5%
+control-write-pretty marine_ik.json                3.39 GB/s     3.46 GB/s   102.3%   102.1%
+control-write-pretty mesh.json                     1.91 GB/s     1.90 GB/s    99.7%    99.9%
+control-write-pretty numbers.json                  1.11 GB/s     1.11 GB/s   100.0%   100.0%
+control-write-pretty random.json                   3.95 GB/s     3.97 GB/s   101.6%   100.6%
+control-write-pretty twitter.json                  4.57 GB/s     4.57 GB/s   100.6%   100.1%
+control-write-pretty update-center.json            3.64 GB/s     3.65 GB/s   100.3%   100.2%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.3%  (min 97.9%, max 102.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.75 GB/s     3.78 GB/s   100.5%   100.6%
+control-mut-write-pretty canada.json                   2.68 GB/s     2.67 GB/s    99.4%    99.7%
+control-mut-write-pretty citm_catalog.json             4.12 GB/s     4.10 GB/s    99.6%    99.4%
+control-mut-write-pretty github_events.json            4.78 GB/s     4.87 GB/s   101.2%   101.8%
+control-mut-write-pretty gsoc-2018.json                3.76 GB/s     3.76 GB/s   100.0%    99.9%
+control-mut-write-pretty instruments.json              3.94 GB/s     3.90 GB/s    98.7%    99.1%
+control-mut-write-pretty marine_ik.json                3.40 GB/s     3.39 GB/s    99.6%    99.5%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.3%    99.9%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s   100.0%    99.9%
+control-mut-write-pretty random.json                   3.78 GB/s     3.74 GB/s    98.0%    99.0%
+control-mut-write-pretty twitter.json                  4.29 GB/s     4.19 GB/s    98.2%    97.9%
+control-mut-write-pretty update-center.json            3.32 GB/s     3.36 GB/s   101.3%   101.2%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 99.8%  (min 97.9%, max 101.8%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.13 GB/s     5.02 GB/s   122.5%   121.7%
+write-pretty      canada.json                   2.76 GB/s     3.13 GB/s   113.6%   113.6%
+write-pretty      citm_catalog.json             4.69 GB/s     5.30 GB/s   113.0%   113.0%
+write-pretty      github_events.json            5.41 GB/s     6.23 GB/s   114.7%   115.0%
+write-pretty      gsoc-2018.json                3.79 GB/s     4.05 GB/s   106.9%   106.9%
+write-pretty      instruments.json              4.17 GB/s     4.71 GB/s   113.5%   112.9%
+write-pretty      marine_ik.json                3.38 GB/s     4.06 GB/s   119.8%   120.0%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   111.4%   112.2%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.3%   110.5%
+write-pretty      random.json                   3.94 GB/s     5.16 GB/s   131.0%   130.9%
+write-pretty      twitter.json                  4.62 GB/s     5.24 GB/s   113.5%   113.4%
+write-pretty      update-center.json            3.75 GB/s     4.86 GB/s   129.3%   129.8%
+write-pretty      geometric mean TJSON/yyjson speed: 116.4%  (min 106.9%, max 130.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.76 GB/s     4.90 GB/s   130.3%   130.1%
+mut-write-pretty  canada.json                   2.68 GB/s     3.07 GB/s   113.7%   114.4%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.73 GB/s   112.8%   114.5%
+mut-write-pretty  github_events.json            4.98 GB/s     5.93 GB/s   119.2%   119.1%
+mut-write-pretty  gsoc-2018.json                3.75 GB/s     4.02 GB/s   106.9%   107.2%
+mut-write-pretty  instruments.json              3.95 GB/s     4.49 GB/s   113.7%   113.7%
+mut-write-pretty  marine_ik.json                3.40 GB/s     4.05 GB/s   118.7%   119.0%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.16 GB/s   113.7%   113.7%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.26 GB/s   112.2%   112.4%
+mut-write-pretty  random.json                   3.78 GB/s     4.82 GB/s   126.0%   127.5%
+mut-write-pretty  twitter.json                  4.37 GB/s     4.93 GB/s   112.5%   112.8%
+mut-write-pretty  update-center.json            3.44 GB/s     4.49 GB/s   127.4%   130.6%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 117.7%  (min 107.2%, max 130.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.02 GB/s     4.05 GB/s   101.2%   100.7%
+control-write-pretty canada.json                   2.77 GB/s     2.78 GB/s   100.3%   100.4%
+control-write-pretty citm_catalog.json             4.67 GB/s     4.71 GB/s   101.6%   101.0%
+control-write-pretty github_events.json            5.25 GB/s     5.34 GB/s   101.7%   101.8%
+control-write-pretty gsoc-2018.json                3.80 GB/s     3.80 GB/s    99.9%    99.9%
+control-write-pretty instruments.json              4.19 GB/s     4.22 GB/s   101.9%   100.8%
+control-write-pretty marine_ik.json                3.37 GB/s     3.45 GB/s   102.3%   102.4%
+control-write-pretty mesh.json                     1.91 GB/s     1.91 GB/s    99.9%   100.1%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.2%   100.1%
+control-write-pretty random.json                   3.95 GB/s     3.97 GB/s   101.4%   100.6%
+control-write-pretty twitter.json                  4.54 GB/s     4.56 GB/s   100.8%   100.4%
+control-write-pretty update-center.json            3.67 GB/s     3.67 GB/s   100.2%    99.8%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.7%  (min 99.8%, max 102.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.75 GB/s     3.74 GB/s    99.7%    99.9%
+control-mut-write-pretty canada.json                   2.68 GB/s     2.68 GB/s    99.5%    99.8%
+control-mut-write-pretty citm_catalog.json             4.12 GB/s     4.10 GB/s    99.8%    99.4%
+control-mut-write-pretty github_events.json            4.81 GB/s     4.89 GB/s   101.2%   101.7%
+control-mut-write-pretty gsoc-2018.json                3.76 GB/s     3.77 GB/s   100.2%   100.1%
+control-mut-write-pretty instruments.json              3.92 GB/s     3.88 GB/s    99.0%    99.0%
+control-mut-write-pretty marine_ik.json                3.39 GB/s     3.37 GB/s    99.7%    99.4%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.89 GB/s    99.8%    99.6%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s   100.0%    99.9%
+control-mut-write-pretty random.json                   3.77 GB/s     3.73 GB/s    98.1%    98.8%
+control-mut-write-pretty twitter.json                  4.24 GB/s     4.22 GB/s    99.3%    99.5%
+control-mut-write-pretty update-center.json            3.34 GB/s     3.37 GB/s   100.9%   100.8%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 99.8%  (min 98.8%, max 101.7%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+write-pretty      apache_builds.json            4.11 GB/s     5.04 GB/s   122.8%   122.5%
+write-pretty      canada.json                   2.76 GB/s     3.13 GB/s   113.2%   113.3%
+write-pretty      citm_catalog.json             4.68 GB/s     5.32 GB/s   113.9%   113.7%
+write-pretty      github_events.json            5.40 GB/s     6.27 GB/s   116.1%   116.0%
+write-pretty      gsoc-2018.json                3.79 GB/s     4.07 GB/s   106.8%   107.2%
+write-pretty      instruments.json              4.19 GB/s     4.70 GB/s   112.1%   112.2%
+write-pretty      marine_ik.json                3.38 GB/s     4.06 GB/s   119.9%   120.1%
+write-pretty      mesh.json                     1.91 GB/s     2.14 GB/s   111.4%   112.2%
+write-pretty      numbers.json                  1.11 GB/s     1.23 GB/s   110.1%   110.3%
+write-pretty      random.json                   3.94 GB/s     5.16 GB/s   131.0%   130.8%
+write-pretty      twitter.json                  4.65 GB/s     5.20 GB/s   112.3%   111.9%
+write-pretty      update-center.json            3.74 GB/s     4.89 GB/s   129.8%   130.7%
+write-pretty      geometric mean TJSON/yyjson speed: 116.5%  (min 107.2%, max 130.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+mut-write-pretty  apache_builds.json            3.77 GB/s     4.90 GB/s   129.3%   130.0%
+mut-write-pretty  canada.json                   2.67 GB/s     3.06 GB/s   114.2%   114.4%
+mut-write-pretty  citm_catalog.json             4.13 GB/s     4.75 GB/s   113.7%   114.9%
+mut-write-pretty  github_events.json            4.92 GB/s     5.92 GB/s   120.7%   120.5%
+mut-write-pretty  gsoc-2018.json                3.76 GB/s     4.02 GB/s   106.7%   106.9%
+mut-write-pretty  instruments.json              3.94 GB/s     4.45 GB/s   113.0%   112.8%
+mut-write-pretty  marine_ik.json                3.38 GB/s     4.04 GB/s   118.6%   119.3%
+mut-write-pretty  mesh.json                     1.90 GB/s     2.16 GB/s   113.6%   113.8%
+mut-write-pretty  numbers.json                  1.12 GB/s     1.26 GB/s   112.2%   112.4%
+mut-write-pretty  random.json                   3.78 GB/s     4.83 GB/s   126.3%   127.8%
+mut-write-pretty  twitter.json                  4.35 GB/s     4.96 GB/s   112.9%   113.8%
+mut-write-pretty  update-center.json            3.43 GB/s     4.49 GB/s   126.7%   130.7%
+mut-write-pretty  geometric mean TJSON/yyjson speed: 117.9%  (min 106.9%, max 130.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-write-pretty apache_builds.json            4.04 GB/s     4.03 GB/s   100.6%    99.9%
+control-write-pretty canada.json                   2.76 GB/s     2.78 GB/s   100.3%   100.7%
+control-write-pretty citm_catalog.json             4.67 GB/s     4.71 GB/s   101.4%   100.7%
+control-write-pretty github_events.json            5.32 GB/s     5.33 GB/s    99.6%   100.2%
+control-write-pretty gsoc-2018.json                3.79 GB/s     3.79 GB/s   100.0%   100.0%
+control-write-pretty instruments.json              4.13 GB/s     4.22 GB/s   103.4%   102.1%
+control-write-pretty marine_ik.json                3.39 GB/s     3.46 GB/s   102.5%   102.3%
+control-write-pretty mesh.json                     1.90 GB/s     1.91 GB/s   100.2%   100.3%
+control-write-pretty numbers.json                  1.11 GB/s     1.12 GB/s   100.2%   100.1%
+control-write-pretty random.json                   3.95 GB/s     3.97 GB/s   101.6%   100.5%
+control-write-pretty twitter.json                  4.57 GB/s     4.58 GB/s   100.5%   100.2%
+control-write-pretty update-center.json            3.66 GB/s     3.66 GB/s   100.3%   100.1%
+control-write-pretty geometric mean TJSON/yyjson speed: 100.6%  (min 99.9%, max 102.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-mut-write-pretty apache_builds.json            3.75 GB/s     3.77 GB/s   100.7%   100.5%
+control-mut-write-pretty canada.json                   2.67 GB/s     2.67 GB/s    99.4%   100.0%
+control-mut-write-pretty citm_catalog.json             4.11 GB/s     4.10 GB/s    99.5%   100.0%
+control-mut-write-pretty github_events.json            4.84 GB/s     4.89 GB/s   100.9%   101.1%
+control-mut-write-pretty gsoc-2018.json                3.75 GB/s     3.76 GB/s   100.1%   100.2%
+control-mut-write-pretty instruments.json              3.95 GB/s     3.89 GB/s    98.6%    98.5%
+control-mut-write-pretty marine_ik.json                3.37 GB/s     3.36 GB/s    99.7%    99.7%
+control-mut-write-pretty mesh.json                     1.90 GB/s     1.90 GB/s   100.1%    99.8%
+control-mut-write-pretty numbers.json                  1.12 GB/s     1.12 GB/s   100.3%   100.1%
+control-mut-write-pretty random.json                   3.78 GB/s     3.74 GB/s    98.1%    98.9%
+control-mut-write-pretty twitter.json                  4.22 GB/s     4.22 GB/s   100.0%   100.1%
+control-mut-write-pretty update-center.json            3.38 GB/s     3.35 GB/s   100.8%    99.2%
+control-mut-write-pretty geometric mean TJSON/yyjson speed: 99.8%  (min 98.5%, max 101.1%)

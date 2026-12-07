@@ -1,4 +1,4 @@
-✔ Test run with 89 tests in 7 suites passed after 32.560 seconds.
+✔ Test run with 90 tests in 7 suites passed after 25.637 seconds.
 == read /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 3
 checks: 155853, bytes: 62948308, failures: 0
 == write /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 15
