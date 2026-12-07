@@ -420,14 +420,24 @@ private func readRoot(
 
         case .arrValEnd:
             if pretty {
-                if load16(cur) == pat16(0x2C, 0x0A) {
+                #if RV7
+                let pair = _fastPath(load16(cur) == pat16(0x2C, 0x0A))
+                #else
+                let pair = load16(cur) == pat16(0x2C, 0x0A)
+                #endif
+                if pair {
                     cur += 2
                     st = .arrValBegin
                     continue
                 }
             }
             let c = cur.pointee
-            if c == 0x2C {
+            #if RV7
+            let single = pretty ? _fastPath(c == 0x2C) : c == 0x2C
+            #else
+            let single = c == 0x2C
+            #endif
+            if single {
                 cur += 1
                 st = .arrValBegin
                 continue
