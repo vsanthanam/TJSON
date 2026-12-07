@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [shiftN] [baseN] [defineNAME]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -29,6 +29,10 @@
 # name starts with one of the prefixes in BENCH_PHASE_FUNCTIONS, and the benchmark goes through
 # assembly like TJSON. The closures of the build and obj-iter groups hold the loops those rows
 # time, so this is the test for one of those rows.
+# With benchalign, the block named in BENCH_ALIGN_BLOCK as <prefix of a mangled name>:<block number>
+# gets the 16-byte alignment the compiler gives some blocks (.p2align 4 before .LBB<n>_<block>),
+# and with benchunalign the block named the same way in BENCH_UNALIGN_BLOCK loses the one it has.
+# Used when two closures are the same instructions and differ in one such directive.
 # With shift16, shift32 or shift48, that many bytes of padding precede the code of TJSON, so that
 # together with the plain build every function of TJSON is seen at each of the four offsets a
 # function can have within a 64-byte cache line, with the same instructions and the same distances
@@ -51,6 +55,8 @@ swap_base=""
 table_base=""
 phase=""
 bench_phase=""
+bench_align=""
+bench_unalign=""
 shift_by=""
 base_by=""
 defines=""
@@ -60,6 +66,8 @@ for arg in "$@"; do
         pad-c) pad_c=1 ;;
         swap-base) swap_base=1 ;;
         table-base) table_base=1 ;;
+        benchalign) bench_align=1 ;;
+        benchunalign) bench_unalign=1 ;;
         benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
@@ -132,6 +140,21 @@ move_functions() {
         mv "$file.phased" "$file"
     done
 }
+align_block() {
+    for file in "$1"/*.s; do
+        awk -v name="${2%:*}" -v block="${2##*:}" -v mode="$3" '
+            function flush() { if (held != "") print held; held = "" }
+            /^[^ \t.#][^ \t]*:/ { inside = index($0, name) == 1 }
+            inside && $0 ~ ("^\\.LBB[0-9]+_" block ":") {
+                if (mode == "remove" && held ~ /^\t\.p2align/) { held = ""; print "align: removed before " $1 > "/dev/stderr" }
+                if (mode == "add") { flush(); print "\t.p2align\t4"; print "align: added before " $1 > "/dev/stderr" }
+            }
+            { flush(); held = $0 }
+            END { flush() }
+        ' "$file" > "$file.aligned"
+        mv "$file.aligned" "$file"
+    done
+}
 if [ -n "$phase" ]; then
     move_functions "$out/asm" "$phase" "${PHASE_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON11writeF64Raw}"
 fi
@@ -163,10 +186,12 @@ printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJS
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
 find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
 bench_flags="$common -swift-version 5 -module-name tjson_bench -I $out -I $out/maps/CYYJSON -I $out/maps/CYYJSONControl"
-if [ -n "$bench_phase" ]; then
+if [ -n "$bench_phase$bench_align$bench_unalign" ]; then
     file_map "$out/bench.files" assembly "$out/bench" s > "$out/bench.map"
     swiftc $bench_flags @"$out/bench.files" -emit-assembly -output-file-map "$out/bench.map"
-    move_functions "$out/bench" "$bench_phase" "$BENCH_PHASE_FUNCTIONS"
+    if [ -n "$bench_phase" ]; then move_functions "$out/bench" "$bench_phase" "$BENCH_PHASE_FUNCTIONS"; fi
+    if [ -n "$bench_align" ]; then align_block "$out/bench" "$BENCH_ALIGN_BLOCK" add; fi
+    if [ -n "$bench_unalign" ]; then align_block "$out/bench" "$BENCH_UNALIGN_BLOCK" remove; fi
     while read -r file; do
         assemble "$out/bench/$(basename "$file" .swift)" ""
     done < "$out/bench.files"
