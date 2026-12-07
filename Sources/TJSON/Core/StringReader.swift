@@ -160,11 +160,16 @@ func readStrOpt(
                 if _slowPath(!charIsAsciiSkip(t, src[13])) { src += 13; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[14])) { src += 14; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[15])) { src += 15; st = .skipAsciiEnd; continue }
-                // yyjson goes on sixteen bytes at a time, one test a byte. After sixteen
-                // plain bytes this reader tests eight at once, out of line, up to the
-                // first byte that is not plain or to the end of the input, and the
-                // tests above take over from there.
-                src = skipPlainWords(src + 16, eof)
+                if con == nil, src - hdr >= 32 {
+                    // yyjson goes on sixteen bytes at a time, one test a byte. After
+                    // forty-eight plain bytes the readers of a whole document test eight
+                    // at once, out of line, up to the first byte that is not plain or to
+                    // the end of the input, and the tests above take over from there.
+                    src = skipPlainWords(src + 16, eof)
+                    st = .skipAscii
+                    continue
+                }
+                src += 16
                 st = .skipAscii
                 continue
             } else {
@@ -380,9 +385,11 @@ func readStrOpt(
                 copy16(dst, src)
                 dst += 16
                 src += 16
-                let plain = copyPlainWords(dst, src, eof)
-                dst += plain
-                src += plain
+                if con == nil {
+                    let plain = copyPlainWords(dst, src, eof)
+                    dst += plain
+                    src += plain
+                }
                 st = .copyAscii
                 continue
             } else {

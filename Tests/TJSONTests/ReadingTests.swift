@@ -342,7 +342,7 @@ struct ReadingTests {
         let stops: [(source: String, written: String)] = [
             ("", ""), ("\\n", "\\n"), ("\\\"", "\\\""), ("\\\\", "\\\\"), ("\\u00e9", "é"), ("é", "é"), ("€", "€"), ("😀", "😀"),
         ]
-        for length in 0...45 {
+        for length in 0...90 {
             let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
             for stop in stops {
                 for tail in [0, 1, 7, 8, 9, 30] {
