@@ -241,6 +241,11 @@ guard args.count >= 2 else {
 }
 let dir = args[1]
 let budget = args.count >= 3 ? Double(args[2]) ?? 0.5 : 0.5
+#if TJSON_BENCH_EXTRA
+if ProcessInfo.processInfo.environment["TJSON_BENCH_LONG_STRINGS"] != nil {
+    spiReadsWithLongStringReaders = true
+}
+#endif
 let filter = args.count >= 4 ? args[3] : ""
 
 let names = try FileManager.default.contentsOfDirectory(atPath: dir).filter { $0.hasSuffix(".json") }.sorted()
