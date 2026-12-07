@@ -232,7 +232,10 @@ private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, 
     // loop calls it as yyjson's main loop does. `first` is the first of `len` values, a number
     // that the caller has made room for. The loop ends after the last of them, before a value
     // that is not a number, or where the buffer has no room for another number, and returns the
-    // last value written and how many of the `len` are left counting it.
+    // last value written and how many of the `len` are left counting it. With `deep` the
+    // indentation is sixteen bytes or more and is written by `writeIndentExact`. That is a
+    // second copy of the loop and not a test inside one: with the test inside, numbers under
+    // shallow indentation lost three points on Zen 4 wherever the code was placed.
     let tabs = flg & wfPrettyTabs != 0
     let spaces = tabs ? 1 : (flg & wfPrettyTwoSpaces != 0 ? 2 : 4)
     let extLen = fpBufLen &+ (pretty ? indent &* 4 : 0)
@@ -300,7 +303,6 @@ private func mutWriteFormattedNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: 
     writeNumbers(pretty: true, mutable: true, formatted: true, t, cur, ctx, val, len, flg, indent)
 }
 
-#if IV9
 @inline(never)
 private func writeDeepNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     writeNumbers(pretty: true, mutable: false, deep: true, t, cur, ctx, val, len, flg, indent)
@@ -315,7 +317,6 @@ private func mutWriteDeepNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: Unsaf
 private func indentIsDeep(_ flg: UInt32, _ indent: Int) -> Bool {
     flg & wfPrettyTabs == 0 && indent &* (flg & wfPrettyTwoSpaces != 0 ? 2 : 4) >= 16
 }
-#endif
 
 @inline(never)
 private func writeLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
@@ -326,9 +327,7 @@ private func writeLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: Unsaf
 @inline(never)
 private func writeLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
-    #if IV9
     if indentIsDeep(flg, indent) { return writeDeepNumbersPretty(t, cur, ctx, val, len, flg, indent) }
-    #endif
     return writeNumbersPretty(t, cur, ctx, val, len, flg, indent)
 }
 
@@ -341,9 +340,7 @@ private func mutWriteLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: Un
 @inline(never)
 private func mutWriteLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
-    #if IV9
     if indentIsDeep(flg, indent) { return mutWriteDeepNumbersPretty(t, cur, ctx, val, len, flg, indent) }
-    #endif
     return mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent)
 }
 
@@ -507,17 +504,19 @@ private func writeRootContainer(
                     end = grown.end
                     ctx = grown.ctx
                 }
-                #if IV9
                 if pretty {
+                    // Sixteen bytes of indentation or more are written sixteen at a time and
+                    // exactly as wide as they are, where yyjson stores four bytes for every
+                    // level. Bytes stored past the indentation, where the number is written
+                    // next, cost more than the wider stores save. The level is tested first
+                    // and the rest is kept out of line so that shallow indentation runs the
+                    // loop it ran before.
                     if _slowPath(indent >= 4) && !tabs && indent &* spaces >= 16 {
                         cur = writeIndentExact(cur, indent &* spaces)
                     } else {
                         cur = writeIndent(cur, indent, spaces, tabs)
                     }
                 }
-                #else
-                if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                #endif
                 #if arch(x86_64) && (os(Linux) || canImport(Darwin))
                 // On x86-64 Linux and macOS the escaping minifying writer hands the value
                 // pointer to the float writer and takes it back from it, and on Linux the

@@ -140,6 +140,48 @@ struct WritingTests {
     }
 
     @Test
+    func numbersUnderDeepIndentation() throws {
+        indirect enum Node {
+            case scalar(String)
+            case array([Node])
+        }
+        func minified(_ node: Node) -> String {
+            switch node {
+            case let .scalar(text): text
+            case let .array(items): "[" + items.map(minified).joined(separator: ",") + "]"
+            }
+        }
+        func indented(_ node: Node, _ unit: String, _ level: Int = 0) -> String {
+            switch node {
+            case let .scalar(text):
+                return text
+            case let .array(items):
+                let inner = String(repeating: unit, count: level + 1)
+                return "[\n" + items.map { inner + indented($0, unit, level + 1) }.joined(separator: ",\n") + "\n" + String(repeating: unit, count: level) + "]"
+            }
+        }
+        let leaves: [[Node]] = [
+            [.scalar("0.5")],
+            [.scalar("-1.25"), .scalar("3")],
+            [.scalar("1"), .scalar("2.5"), .scalar("-3e30"), .scalar("4"), .scalar("5.75")],
+            [.scalar("\"x\""), .scalar("1.5"), .scalar("true"), .scalar("2.5"), .scalar("null"), .scalar("3")],
+        ]
+        var node = Node.array(leaves.map(Node.array))
+        for _ in 1 ... 13 {
+            let text = minified(node)
+            let document = try JSONDocument(reading: text)
+            let mutable = MutableJSONDocument(copying: document)
+            #expect(try mutable.jsonString() == text)
+            for (options, unit) in [(JSONWriteOptions.pretty, "    "), (.prettyTwoSpaces, "  "), (.prettyTabs, "\t")] {
+                let expected = indented(node, unit)
+                #expect(try document.jsonString(options: options) == expected)
+                #expect(try mutable.jsonString(options: options) == expected)
+            }
+            node = .array([.scalar("7.5"), node, .scalar("8")])
+        }
+    }
+
+    @Test
     func longArraysOfNumbers() throws {
         let values = (0 ..< 20000).map { $0 % 3 == 0 ? "\($0)" : "\(Double($0) / 7)" }
         let text = "[" + values.joined(separator: ",") + "]"
