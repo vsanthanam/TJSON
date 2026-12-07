@@ -17,7 +17,7 @@ for log in sorted(sys.argv[3:]):
         s = l.rstrip('\n')
         m = re.match(r'^(Model name:\s*|cpu: |machdep.cpu.brand_string: )?((Intel\(R\)|INTEL\(R\)|AMD EPYC|Neoverse|Apple M|Cobalt|Ampere).*)$', s.strip())
         if m and not cpu: cpu = re.sub(r'\s+', ' ', m.group(2).strip())
-        if re.match(r'^== round|^==== (variant|placement)|^benchmark +dataset', s) or re.search(r'(GB/s|ns/op)\s+[\d.]+ (GB/s|ns/op)|geometric mean', s):
+        if re.match(r'^== round|^==== (variant|placement)|^benchmark +dataset', s) or re.search(r'(GB/s|ns/op)\s+[\d.]+ (GB/s|ns/op)|geometric mean', s) or s.startswith('probe-'):
             if 'echo ' in s or 'tee ' in s or s.lstrip().startswith('"'): continue
             lines.append(s)
     if not lines: continue

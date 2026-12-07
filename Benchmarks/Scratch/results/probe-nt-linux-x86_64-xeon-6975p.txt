@@ -1,0 +1,131 @@
+cpu: Intel(R) Xeon(R) 6975P-C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-size        gsoc                          2.62 GB/s     2.56 GB/s    94.5%    97.6%
+probe-size-median gsoc: yyjson 1432 us, TJSON 1541 us, 92.9%
+probe-size        gsoc state fixed              2.62 GB/s     2.60 GB/s    95.1%    99.3%
+probe-size-median gsoc state fixed: yyjson 1489 us, TJSON 1590 us, 93.7%
+probe-size        gsoc buffer reread            2.74 GB/s     2.76 GB/s    99.7%   100.8%
+probe-size-median gsoc buffer reread: yyjson 1258 us, TJSON 1256 us, 100.2%
+probe-size        gsoc first 128K               3.24 GB/s     3.32 GB/s   103.1%   102.4%
+probe-size-median gsoc first 128K: yyjson 49 us, TJSON 46 us, 106.5%
+probe-size        gsoc first 256K               3.08 GB/s     3.13 GB/s   100.8%   101.5%
+probe-size-median gsoc first 256K: yyjson 112 us, TJSON 112 us, 100.0%
+probe-size        gsoc first 512K               2.95 GB/s     2.99 GB/s   101.7%   101.2%
+probe-size-median gsoc first 512K: yyjson 238 us, TJSON 235 us, 101.4%
+probe-size        gsoc first 1024K              2.83 GB/s     2.85 GB/s    94.3%   100.8%
+probe-size-median gsoc first 1024K: yyjson 474 us, TJSON 509 us, 93.2%
+probe-size        gsoc first 1536K              2.78 GB/s     2.80 GB/s    92.2%   100.4%
+probe-size-median gsoc first 1536K: yyjson 675 us, TJSON 747 us, 90.4%
+probe-size        gsoc first 2048K              2.78 GB/s     2.76 GB/s    93.6%    99.5%
+probe-size-median gsoc first 2048K: yyjson 909 us, TJSON 971 us, 93.6%
+probe-size        gsoc first 2560K              2.64 GB/s     2.59 GB/s    91.9%    98.0%
+probe-size-median gsoc first 2560K: yyjson 1109 us, TJSON 1208 us, 91.8%
+probe-size        twitter                       2.34 GB/s     2.38 GB/s   102.9%   101.9%
+probe-size-median twitter: yyjson 288 us, TJSON 278 us, 103.6%
+probe-size        twitter x5                    2.23 GB/s     2.28 GB/s    98.9%   101.9%
+probe-size-median twitter x5: yyjson 1491 us, TJSON 1505 us, 99.1%
+probe-size        update-center                 1.78 GB/s     1.82 GB/s   101.4%   102.3%
+probe-size-median update-center: yyjson 313 us, TJSON 309 us, 101.4%
+probe-size        update-center x6              1.77 GB/s     1.78 GB/s    99.4%   100.3%
+probe-size-median update-center x6: yyjson 1875 us, TJSON 1870 us, 100.3%
+probe-size        gsoc x2                       2.56 GB/s     2.52 GB/s    97.3%    98.5%
+probe-size-median gsoc x2: yyjson 2855 us, TJSON 2931 us, 97.4%
+probe-size        gsoc again                    2.61 GB/s     2.64 GB/s    94.6%   101.1%
+probe-size-median gsoc again: yyjson 1401 us, TJSON 1496 us, 93.6%
+probe-chunks gsoc passes 238, median us per 64K chunk, yyjson/TJSON: 26/26 27/26 33/32 37/38 38/36 38/36 35/35 36/36 35/33 35/34 37/38 38/37 35/36 37/37 35/35 34/36 36/36 35/34 38/35 35/34 35/36 36/35 37/35 35/38 35/34 38/36 36/36 36/34 35/34 36/35 36/37 37/36 35/36 36/36 37/35 35/36 36/35 37/37 36/35 35/35 34/35 36/36 36/35 36/36 35/35 35/35 34/35 35/34 35/36 35/36 28/29
+probe-chunks gsoc sum of medians: yyjson 1825 us, TJSON 1808 us
+probe-size        geometric mean TJSON/yyjson speed: 100.5%  (min 97.6%, max 102.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.44 GB/s     1.47 GB/s   100.5%   101.8%
+incr-whole        canada.json                   1.11 GB/s     1.28 GB/s   111.9%   115.3%
+incr-whole        citm_catalog.json             1.85 GB/s     1.99 GB/s   105.4%   107.7%
+incr-whole        github_events.json            2.63 GB/s     2.74 GB/s   104.2%   104.3%
+incr-whole        gsoc-2018.json                2.12 GB/s     2.03 GB/s    91.9%    96.0%
+incr-whole        instruments.json              1.49 GB/s     1.58 GB/s   105.3%   106.0%
+incr-whole        marine_ik.json                1.06 GB/s     1.15 GB/s   107.2%   108.4%
+incr-whole        mesh.json                     1.06 GB/s     1.20 GB/s   111.0%   112.6%
+incr-whole        numbers.json                  1.12 GB/s     1.38 GB/s   106.7%   123.0%
+incr-whole        random.json                   1.21 GB/s     1.27 GB/s   103.1%   105.0%
+incr-whole        twitter.json                  1.63 GB/s     1.68 GB/s   102.8%   102.7%
+incr-whole        update-center.json            1.35 GB/s     1.35 GB/s   100.5%    99.8%
+incr-whole        geometric mean TJSON/yyjson speed: 106.7%  (min 96.0%, max 123.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            1.85 GB/s     1.84 GB/s    99.1%    99.5%
+read              canada.json                   1.24 GB/s     1.31 GB/s   106.6%   105.6%
+read              citm_catalog.json             2.69 GB/s     2.40 GB/s    89.9%    89.0%
+read              github_events.json            3.41 GB/s     3.60 GB/s   106.5%   105.8%
+read              gsoc-2018.json                2.23 GB/s     2.32 GB/s    93.9%   103.7%
+read              instruments.json              1.90 GB/s     2.05 GB/s   107.2%   107.8%
+read              marine_ik.json                1.27 GB/s     1.34 GB/s   105.8%   105.5%
+read              mesh.json                     1.17 GB/s     1.29 GB/s   109.4%   110.3%
+read              numbers.json                  1.27 GB/s     1.43 GB/s   102.4%   112.6%
+read              random.json                   1.28 GB/s     1.26 GB/s    96.5%    98.1%
+read              twitter.json                  2.06 GB/s     2.15 GB/s   103.7%   104.3%
+read              update-center.json            1.40 GB/s     1.46 GB/s   107.0%   104.4%
+read              geometric mean TJSON/yyjson speed: 103.7%  (min 89.0%, max 112.6%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-size        gsoc                          2.60 GB/s     2.60 GB/s    94.6%    99.8%
+probe-size-median gsoc: yyjson 1407 us, TJSON 1504 us, 93.6%
+probe-size        gsoc state fixed              2.62 GB/s     2.61 GB/s    94.1%    99.5%
+probe-size-median gsoc state fixed: yyjson 1382 us, TJSON 1481 us, 93.3%
+probe-size        gsoc buffer reread            2.75 GB/s     2.78 GB/s    99.9%   100.9%
+probe-size-median gsoc buffer reread: yyjson 1250 us, TJSON 1243 us, 100.5%
+probe-size        gsoc first 128K               3.24 GB/s     3.31 GB/s    99.3%   102.2%
+probe-size-median gsoc first 128K: yyjson 46 us, TJSON 47 us, 97.4%
+probe-size        gsoc first 256K               3.06 GB/s     3.12 GB/s    99.2%   101.9%
+probe-size-median gsoc first 256K: yyjson 112 us, TJSON 112 us, 99.9%
+probe-size        gsoc first 512K               2.92 GB/s     2.97 GB/s    99.7%   101.9%
+probe-size-median gsoc first 512K: yyjson 237 us, TJSON 239 us, 98.9%
+probe-size        gsoc first 1024K              2.77 GB/s     2.77 GB/s    95.5%    99.7%
+probe-size-median gsoc first 1024K: yyjson 483 us, TJSON 513 us, 94.2%
+probe-size        gsoc first 1536K              2.73 GB/s     2.75 GB/s    94.6%   100.7%
+probe-size-median gsoc first 1536K: yyjson 705 us, TJSON 766 us, 92.0%
+probe-size        gsoc first 2048K              2.71 GB/s     2.66 GB/s    92.2%    98.0%
+probe-size-median gsoc first 2048K: yyjson 935 us, TJSON 1052 us, 88.8%
+probe-size        gsoc first 2560K              2.61 GB/s     2.62 GB/s    94.9%   100.2%
+probe-size-median gsoc first 2560K: yyjson 1146 us, TJSON 1246 us, 92.0%
+probe-size        twitter                       2.33 GB/s     2.41 GB/s   102.6%   103.4%
+probe-size-median twitter: yyjson 290 us, TJSON 281 us, 103.0%
+probe-size        twitter x5                    2.22 GB/s     2.28 GB/s   100.0%   102.3%
+probe-size-median twitter x5: yyjson 1509 us, TJSON 1516 us, 99.6%
+probe-size        update-center                 1.79 GB/s     1.81 GB/s   100.8%   101.5%
+probe-size-median update-center: yyjson 313 us, TJSON 310 us, 100.9%
+probe-size        update-center x6              1.77 GB/s     1.77 GB/s   100.0%   100.4%
+probe-size-median update-center x6: yyjson 1879 us, TJSON 1869 us, 100.5%
+probe-size        gsoc x2                       2.60 GB/s     2.50 GB/s    93.8%    96.3%
+probe-size-median gsoc x2: yyjson 2866 us, TJSON 3065 us, 93.5%
+probe-size        gsoc again                    2.63 GB/s     2.54 GB/s    95.2%    96.5%
+probe-size-median gsoc again: yyjson 1443 us, TJSON 1544 us, 93.5%
+probe-chunks gsoc passes 237, median us per 64K chunk, yyjson/TJSON: 30/28 28/30 32/33 35/34 40/38 37/35 35/34 35/37 37/37 35/34 36/35 34/35 36/36 34/35 37/35 35/35 36/34 36/37 37/34 36/35 34/34 36/35 37/36 35/35 36/35 36/35 36/34 36/34 38/37 37/36 35/35 35/36 39/36 36/34 36/37 35/34 36/35 36/34 37/36 35/34 36/36 37/36 37/36 37/36 35/34 36/35 36/36 36/34 35/35 36/35 28/27
+probe-chunks gsoc sum of medians: yyjson 1839 us, TJSON 1797 us
+probe-size        geometric mean TJSON/yyjson speed: 100.3%  (min 96.3%, max 103.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.43 GB/s     1.48 GB/s   100.9%   103.7%
+incr-whole        canada.json                   1.10 GB/s     1.28 GB/s   113.3%   116.3%
+incr-whole        citm_catalog.json             1.83 GB/s     1.98 GB/s   107.6%   108.2%
+incr-whole        github_events.json            2.64 GB/s     2.74 GB/s   104.0%   103.9%
+incr-whole        gsoc-2018.json                2.12 GB/s     2.05 GB/s    92.0%    96.3%
+incr-whole        instruments.json              1.50 GB/s     1.58 GB/s   104.8%   105.7%
+incr-whole        marine_ik.json                1.07 GB/s     1.16 GB/s   106.7%   108.8%
+incr-whole        mesh.json                     1.06 GB/s     1.20 GB/s   111.1%   112.7%
+incr-whole        numbers.json                  1.14 GB/s     1.41 GB/s   108.0%   124.5%
+incr-whole        random.json                   1.23 GB/s     1.26 GB/s   102.6%   102.7%
+incr-whole        twitter.json                  1.65 GB/s     1.68 GB/s   102.5%   102.0%
+incr-whole        update-center.json            1.35 GB/s     1.36 GB/s   100.6%   100.6%
+incr-whole        geometric mean TJSON/yyjson speed: 106.9%  (min 96.3%, max 124.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+read              apache_builds.json            1.79 GB/s     1.85 GB/s   100.0%   102.9%
+read              canada.json                   1.24 GB/s     1.32 GB/s   107.5%   106.0%
+read              citm_catalog.json             2.58 GB/s     2.44 GB/s    90.6%    94.6%
+read              github_events.json            3.41 GB/s     3.61 GB/s   106.4%   105.9%
+read              gsoc-2018.json                2.23 GB/s     2.22 GB/s    92.1%    99.4%
+read              instruments.json              1.91 GB/s     2.05 GB/s   107.2%   107.6%
+read              marine_ik.json                1.27 GB/s     1.33 GB/s   103.6%   104.9%
+read              mesh.json                     1.17 GB/s     1.30 GB/s   109.1%   111.0%
+read              numbers.json                  1.26 GB/s     1.42 GB/s   103.3%   112.5%
+read              random.json                   1.29 GB/s     1.26 GB/s    96.4%    98.0%
+read              twitter.json                  2.08 GB/s     2.17 GB/s   101.5%   104.3%
+read              update-center.json            1.42 GB/s     1.47 GB/s   107.7%   103.6%
+read              geometric mean TJSON/yyjson speed: 104.1%  (min 94.6%, max 112.5%)

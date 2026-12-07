@@ -1,0 +1,389 @@
+cpu: Intel(R) Xeon(R) 6973P-C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.85 GB/s     1.93 GB/s   102.8%   104.4%
+incr-whole        canada.json                   0.71 GB/s     0.73 GB/s   105.0%   102.2%
+incr-whole        citm_catalog.json             1.07 GB/s     1.07 GB/s   100.1%    99.4%
+incr-whole        github_events.json            2.42 GB/s     2.49 GB/s   101.2%   102.7%
+incr-whole        gsoc-2018.json                1.22 GB/s     1.10 GB/s    88.0%    90.6%
+incr-whole        instruments.json              1.87 GB/s     1.98 GB/s   104.6%   105.7%
+incr-whole        marine_ik.json                0.62 GB/s     0.64 GB/s   104.9%   103.6%
+incr-whole        mesh.json                     0.75 GB/s     0.78 GB/s   102.9%   103.2%
+incr-whole        numbers.json                  1.32 GB/s     1.41 GB/s   106.6%   107.0%
+incr-whole        random.json                   0.93 GB/s     0.96 GB/s   102.0%   102.8%
+incr-whole        twitter.json                  1.47 GB/s     1.48 GB/s   100.8%   100.8%
+incr-whole        update-center.json            1.12 GB/s     1.14 GB/s   101.0%   101.4%
+incr-whole        geometric mean TJSON/yyjson speed: 101.9%  (min 90.6%, max 107.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+phase-incr-new    apache_builds.json           45.46 GB/s    45.46 GB/s   100.0%   100.0%
+phase-incr-read   apache_builds.json            1.95 GB/s     2.05 GB/s   105.6%   105.3%
+phase-incr-free   apache_builds.json         1272.75 GB/s  1272.75 GB/s   101.8%   100.0%
+phase-incr-new    canada.json                   4.02 GB/s     4.01 GB/s   100.3%    99.8%
+phase-incr-read   canada.json                   0.94 GB/s     0.97 GB/s   106.4%   102.8%
+phase-incr-free   canada.json                  12.64 GB/s    12.63 GB/s    99.7%    99.9%
+phase-incr-new    citm_catalog.json             3.84 GB/s     3.84 GB/s   100.1%   100.1%
+phase-incr-read   citm_catalog.json             1.67 GB/s     1.64 GB/s   101.8%    98.5%
+phase-incr-free   citm_catalog.json            15.83 GB/s    15.89 GB/s    99.0%   100.4%
+phase-incr-new    github_events.json           46.52 GB/s    46.52 GB/s   102.2%   100.0%
+phase-incr-read   github_events.json            2.58 GB/s     2.66 GB/s   101.2%   102.9%
+phase-incr-free   github_events.json          651.32 GB/s   651.32 GB/s   101.0%   100.0%
+phase-incr-new    gsoc-2018.json                3.90 GB/s     3.93 GB/s    99.9%   100.5%
+phase-incr-read   gsoc-2018.json                2.05 GB/s     1.82 GB/s    82.9%    89.2%
+phase-incr-free   gsoc-2018.json               20.05 GB/s    20.10 GB/s    99.4%   100.2%
+phase-incr-new    instruments.json             47.90 GB/s    47.90 GB/s   101.1%   100.0%
+phase-incr-read   instruments.json              1.96 GB/s     2.08 GB/s   105.6%   106.2%
+phase-incr-free   instruments.json           2203.46 GB/s  2203.46 GB/s   100.6%   100.0%
+phase-incr-new    marine_ik.json                3.90 GB/s     3.88 GB/s    99.5%    99.4%
+phase-incr-read   marine_ik.json                0.81 GB/s     0.84 GB/s   104.2%   103.5%
+phase-incr-free   marine_ik.json               10.37 GB/s    10.39 GB/s   100.3%   100.2%
+phase-incr-new    mesh.json                    33.66 GB/s    33.50 GB/s   103.0%    99.5%
+phase-incr-read   mesh.json                     0.83 GB/s     0.85 GB/s   102.9%   102.5%
+phase-incr-free   mesh.json                    16.83 GB/s    16.63 GB/s    98.1%    98.9%
+phase-incr-new    numbers.json                 48.43 GB/s    48.43 GB/s   101.6%   100.0%
+phase-incr-read   numbers.json                  1.36 GB/s     1.44 GB/s   106.2%   106.2%
+phase-incr-free   numbers.json               1501.24 GB/s  1501.24 GB/s    99.7%   100.0%
+phase-incr-new    random.json                  45.58 GB/s    46.41 GB/s   101.8%   101.8%
+phase-incr-read   random.json                   1.03 GB/s     1.05 GB/s   103.5%   101.8%
+phase-incr-free   random.json                  19.86 GB/s    20.26 GB/s   100.2%   102.0%
+phase-incr-new    twitter.json                 47.48 GB/s    47.48 GB/s    99.7%   100.0%
+phase-incr-read   twitter.json                  1.67 GB/s     1.66 GB/s   101.1%    99.8%
+phase-incr-free   twitter.json                 25.46 GB/s    25.46 GB/s   100.4%   100.0%
+phase-incr-new    update-center.json           47.18 GB/s    47.18 GB/s   103.4%   100.0%
+phase-incr-read   update-center.json            1.25 GB/s     1.26 GB/s   100.7%   100.3%
+phase-incr-free   update-center.json           19.53 GB/s    19.46 GB/s    98.1%    99.6%
+phase-incr-free   geometric mean TJSON/yyjson speed: 100.1%  (min 98.9%, max 102.0%)
+phase-incr-new    geometric mean TJSON/yyjson speed: 100.1%  (min 99.4%, max 101.8%)
+phase-incr-read   geometric mean TJSON/yyjson speed: 101.5%  (min 89.2%, max 106.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-incr-whole  apache_builds.json            1.88 GB/s     1.95 GB/s   103.9%   103.4%
+reuse-incr-whole  canada.json                   1.17 GB/s     1.21 GB/s   103.5%   103.1%
+reuse-incr-whole  citm_catalog.json             1.96 GB/s     1.96 GB/s    96.2%   100.0%
+reuse-incr-whole  github_events.json            2.43 GB/s     2.50 GB/s   101.4%   102.7%
+reuse-incr-whole  gsoc-2018.json                1.95 GB/s     1.93 GB/s    85.8%    99.2%
+reuse-incr-whole  instruments.json              1.88 GB/s     1.99 GB/s   104.7%   105.5%
+reuse-incr-whole  marine_ik.json                1.03 GB/s     1.07 GB/s   101.9%   103.6%
+reuse-incr-whole  mesh.json                     1.12 GB/s     1.17 GB/s   101.6%   104.3%
+reuse-incr-whole  numbers.json                  1.33 GB/s     1.41 GB/s   106.6%   106.3%
+reuse-incr-whole  random.json                   1.39 GB/s     1.44 GB/s   103.6%   103.5%
+reuse-incr-whole  twitter.json                  2.09 GB/s     2.08 GB/s    99.0%    99.1%
+reuse-incr-whole  update-center.json            1.58 GB/s     1.58 GB/s   100.5%    99.6%
+reuse-incr-whole  geometric mean TJSON/yyjson speed: 102.5%  (min 99.1%, max 106.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+swap-incr-whole   apache_builds.json            1.86 GB/s     1.91 GB/s   103.4%   102.5%
+swap-incr-whole   canada.json                   0.71 GB/s     0.72 GB/s   103.4%   101.1%
+swap-incr-whole   citm_catalog.json             1.04 GB/s     1.03 GB/s    99.7%    99.0%
+swap-incr-whole   github_events.json            2.42 GB/s     2.49 GB/s   101.4%   102.7%
+swap-incr-whole   gsoc-2018.json                1.23 GB/s     1.14 GB/s    88.1%    92.4%
+swap-incr-whole   instruments.json              1.87 GB/s     1.99 GB/s   104.6%   106.1%
+swap-incr-whole   marine_ik.json                0.62 GB/s     0.63 GB/s   104.0%   101.1%
+swap-incr-whole   mesh.json                     0.76 GB/s     0.79 GB/s   102.8%   104.1%
+swap-incr-whole   numbers.json                  1.33 GB/s     1.42 GB/s   106.2%   106.8%
+swap-incr-whole   random.json                   0.93 GB/s     0.93 GB/s   102.5%   100.9%
+swap-incr-whole   twitter.json                  1.41 GB/s     1.42 GB/s   101.6%   100.5%
+swap-incr-whole   update-center.json            1.08 GB/s     1.09 GB/s   100.7%   101.3%
+swap-incr-whole   geometric mean TJSON/yyjson speed: 101.5%  (min 92.4%, max 106.8%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-incr-whole apache_builds.json            1.85 GB/s     1.83 GB/s    99.9%    99.1%
+control-incr-whole canada.json                   0.71 GB/s     0.72 GB/s   103.2%   100.7%
+control-incr-whole citm_catalog.json             1.07 GB/s     1.08 GB/s   101.1%   100.2%
+control-incr-whole github_events.json            2.41 GB/s     2.41 GB/s    99.8%   100.0%
+control-incr-whole gsoc-2018.json                1.25 GB/s     1.24 GB/s    99.8%    98.7%
+control-incr-whole instruments.json              1.88 GB/s     1.86 GB/s    99.8%    99.2%
+control-incr-whole marine_ik.json                0.62 GB/s     0.62 GB/s   100.0%   100.1%
+control-incr-whole mesh.json                     0.77 GB/s     0.78 GB/s    99.4%   100.7%
+control-incr-whole numbers.json                  1.33 GB/s     1.32 GB/s   100.1%    99.9%
+control-incr-whole random.json                   0.95 GB/s     0.95 GB/s   100.1%   100.3%
+control-incr-whole twitter.json                  1.48 GB/s     1.48 GB/s   100.1%    99.7%
+control-incr-whole update-center.json            1.13 GB/s     1.13 GB/s   100.1%   100.2%
+control-incr-whole geometric mean TJSON/yyjson speed: 99.9%  (min 98.7%, max 100.7%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.86 GB/s     1.92 GB/s   102.8%   103.2%
+incr-whole        canada.json                   0.71 GB/s     0.72 GB/s   102.5%   101.7%
+incr-whole        citm_catalog.json             1.06 GB/s     1.06 GB/s    99.9%   100.9%
+incr-whole        github_events.json            2.42 GB/s     2.50 GB/s   101.9%   103.1%
+incr-whole        gsoc-2018.json                1.24 GB/s     1.12 GB/s    87.5%    90.6%
+incr-whole        instruments.json              1.87 GB/s     1.99 GB/s   104.5%   106.3%
+incr-whole        marine_ik.json                0.62 GB/s     0.64 GB/s   106.3%   104.2%
+incr-whole        mesh.json                     0.77 GB/s     0.80 GB/s   103.2%   103.0%
+incr-whole        numbers.json                  1.33 GB/s     1.41 GB/s   106.5%   106.7%
+incr-whole        random.json                   0.95 GB/s     0.97 GB/s   101.5%   102.2%
+incr-whole        twitter.json                  1.47 GB/s     1.49 GB/s   101.5%   101.6%
+incr-whole        update-center.json            1.12 GB/s     1.13 GB/s   101.5%   101.0%
+incr-whole        geometric mean TJSON/yyjson speed: 102.0%  (min 90.6%, max 106.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+phase-incr-new    apache_builds.json           47.14 GB/s    47.14 GB/s   100.9%   100.0%
+phase-incr-read   apache_builds.json            1.95 GB/s     2.06 GB/s   104.6%   105.8%
+phase-incr-free   apache_builds.json          636.38 GB/s  1272.75 GB/s   101.5%   200.0%
+phase-incr-new    canada.json                   3.95 GB/s     3.95 GB/s    99.6%    99.9%
+phase-incr-read   canada.json                   0.94 GB/s     0.97 GB/s   104.2%   103.0%
+phase-incr-free   canada.json                  12.20 GB/s    12.13 GB/s    99.8%    99.4%
+phase-incr-new    citm_catalog.json             3.85 GB/s     3.86 GB/s   100.7%   100.3%
+phase-incr-read   citm_catalog.json             1.66 GB/s     1.66 GB/s    97.1%   100.2%
+phase-incr-free   citm_catalog.json            15.31 GB/s    15.02 GB/s    98.9%    98.1%
+phase-incr-new    github_events.json           50.10 GB/s    50.10 GB/s   102.8%   100.0%
+phase-incr-read   github_events.json            2.58 GB/s     2.67 GB/s   101.2%   103.3%
+phase-incr-free   github_events.json          651.32 GB/s   651.32 GB/s   104.1%   100.0%
+phase-incr-new    gsoc-2018.json                3.88 GB/s     3.88 GB/s    99.5%   100.1%
+phase-incr-read   gsoc-2018.json                2.05 GB/s     1.94 GB/s    81.8%    94.8%
+phase-incr-free   gsoc-2018.json               18.89 GB/s    18.84 GB/s   101.3%    99.8%
+phase-incr-new    instruments.json             47.90 GB/s    50.08 GB/s   101.9%   104.5%
+phase-incr-read   instruments.json              1.95 GB/s     2.09 GB/s   104.8%   107.0%
+phase-incr-free   instruments.json           1101.73 GB/s  1101.73 GB/s    99.5%   100.0%
+phase-incr-new    marine_ik.json                3.86 GB/s     3.85 GB/s    98.6%    99.8%
+phase-incr-read   marine_ik.json                0.80 GB/s     0.83 GB/s   103.5%   103.8%
+phase-incr-free   marine_ik.json               10.26 GB/s    10.28 GB/s    99.5%   100.2%
+phase-incr-new    mesh.json                    33.04 GB/s    33.19 GB/s    99.3%   100.5%
+phase-incr-read   mesh.json                     0.82 GB/s     0.85 GB/s   103.9%   103.0%
+phase-incr-free   mesh.json                    15.53 GB/s    15.56 GB/s    99.3%   100.2%
+phase-incr-new    numbers.json                 48.43 GB/s    48.43 GB/s   101.6%   100.0%
+phase-incr-read   numbers.json                  1.36 GB/s     1.44 GB/s   106.4%   106.1%
+phase-incr-free   numbers.json               1501.24 GB/s  1501.24 GB/s    99.5%   100.0%
+phase-incr-new    random.json                  47.27 GB/s    47.27 GB/s   102.3%   100.0%
+phase-incr-read   random.json                   1.00 GB/s     1.03 GB/s   102.2%   102.3%
+phase-incr-free   random.json                  17.25 GB/s    17.25 GB/s   101.1%   100.0%
+phase-incr-new    twitter.json                 47.13 GB/s    47.13 GB/s    98.9%   100.0%
+phase-incr-read   twitter.json                  1.59 GB/s     1.59 GB/s   101.3%   100.2%
+phase-incr-free   twitter.json                 23.65 GB/s    23.65 GB/s    99.5%   100.0%
+phase-incr-new    update-center.json           47.61 GB/s    47.61 GB/s   100.4%   100.0%
+phase-incr-read   update-center.json            1.21 GB/s     1.22 GB/s   101.3%   100.4%
+phase-incr-free   update-center.json           18.58 GB/s    18.45 GB/s   100.0%    99.3%
+phase-incr-free   geometric mean TJSON/yyjson speed: 105.7%  (min 98.1%, max 200.0%)
+phase-incr-new    geometric mean TJSON/yyjson speed: 100.4%  (min 99.8%, max 104.5%)
+phase-incr-read   geometric mean TJSON/yyjson speed: 102.4%  (min 94.8%, max 107.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-incr-whole  apache_builds.json            1.87 GB/s     1.95 GB/s   104.1%   104.4%
+reuse-incr-whole  canada.json                   1.17 GB/s     1.21 GB/s   102.5%   103.9%
+reuse-incr-whole  citm_catalog.json             1.99 GB/s     2.04 GB/s    94.4%   102.8%
+reuse-incr-whole  github_events.json            2.43 GB/s     2.50 GB/s   101.5%   102.7%
+reuse-incr-whole  gsoc-2018.json                1.98 GB/s     2.07 GB/s    87.9%   104.2%
+reuse-incr-whole  instruments.json              1.88 GB/s     1.99 GB/s   104.6%   105.6%
+reuse-incr-whole  marine_ik.json                1.03 GB/s     1.07 GB/s   101.7%   103.3%
+reuse-incr-whole  mesh.json                     1.12 GB/s     1.19 GB/s   101.5%   105.8%
+reuse-incr-whole  numbers.json                  1.33 GB/s     1.42 GB/s   106.9%   106.4%
+reuse-incr-whole  random.json                   1.39 GB/s     1.44 GB/s   103.0%   103.6%
+reuse-incr-whole  twitter.json                  2.08 GB/s     2.08 GB/s    99.7%   100.0%
+reuse-incr-whole  update-center.json            1.58 GB/s     1.58 GB/s   100.5%    99.9%
+reuse-incr-whole  geometric mean TJSON/yyjson speed: 103.5%  (min 99.9%, max 106.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+swap-incr-whole   apache_builds.json            1.85 GB/s     1.93 GB/s   103.1%   104.4%
+swap-incr-whole   canada.json                   0.70 GB/s     0.73 GB/s   104.3%   104.0%
+swap-incr-whole   citm_catalog.json             1.03 GB/s     1.05 GB/s   102.0%   101.7%
+swap-incr-whole   github_events.json            2.41 GB/s     2.49 GB/s   100.7%   103.1%
+swap-incr-whole   gsoc-2018.json                1.22 GB/s     1.14 GB/s    89.0%    93.6%
+swap-incr-whole   instruments.json              1.87 GB/s     1.98 GB/s   105.2%   105.8%
+swap-incr-whole   marine_ik.json                0.61 GB/s     0.64 GB/s   102.5%   104.2%
+swap-incr-whole   mesh.json                     0.74 GB/s     0.77 GB/s   104.6%   103.6%
+swap-incr-whole   numbers.json                  1.32 GB/s     1.42 GB/s   106.2%   107.0%
+swap-incr-whole   random.json                   0.89 GB/s     0.92 GB/s   101.9%   103.0%
+swap-incr-whole   twitter.json                  1.39 GB/s     1.40 GB/s   100.8%   100.4%
+swap-incr-whole   update-center.json            1.05 GB/s     1.05 GB/s   101.1%   100.1%
+swap-incr-whole   geometric mean TJSON/yyjson speed: 102.5%  (min 93.6%, max 107.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-incr-whole apache_builds.json            1.85 GB/s     1.83 GB/s   100.1%    98.7%
+control-incr-whole canada.json                   0.71 GB/s     0.71 GB/s   100.4%   100.4%
+control-incr-whole citm_catalog.json             1.04 GB/s     1.05 GB/s   101.7%   101.5%
+control-incr-whole github_events.json            2.42 GB/s     2.41 GB/s    99.9%    99.6%
+control-incr-whole gsoc-2018.json                1.21 GB/s     1.21 GB/s   100.1%   100.6%
+control-incr-whole instruments.json              1.87 GB/s     1.86 GB/s    99.8%    99.4%
+control-incr-whole marine_ik.json                0.60 GB/s     0.60 GB/s   102.4%   100.6%
+control-incr-whole mesh.json                     0.76 GB/s     0.78 GB/s    99.9%   103.0%
+control-incr-whole numbers.json                  1.32 GB/s     1.32 GB/s    99.8%    99.9%
+control-incr-whole random.json                   0.93 GB/s     0.93 GB/s    98.8%   100.1%
+control-incr-whole twitter.json                  1.46 GB/s     1.46 GB/s   100.5%   100.0%
+control-incr-whole update-center.json            1.11 GB/s     1.13 GB/s   100.3%   102.3%
+control-incr-whole geometric mean TJSON/yyjson speed: 100.5%  (min 98.7%, max 103.0%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.84 GB/s     1.91 GB/s   102.4%   103.6%
+incr-whole        canada.json                   0.67 GB/s     0.69 GB/s   103.8%   101.8%
+incr-whole        citm_catalog.json             0.96 GB/s     0.97 GB/s   102.0%   100.8%
+incr-whole        github_events.json            2.42 GB/s     2.48 GB/s   101.6%   102.3%
+incr-whole        gsoc-2018.json                1.15 GB/s     1.11 GB/s    93.5%    97.2%
+incr-whole        instruments.json              1.87 GB/s     1.98 GB/s   105.1%   105.9%
+incr-whole        marine_ik.json                0.60 GB/s     0.62 GB/s   107.2%   103.9%
+incr-whole        mesh.json                     0.72 GB/s     0.77 GB/s   104.2%   107.6%
+incr-whole        numbers.json                  1.33 GB/s     1.41 GB/s   106.2%   106.6%
+incr-whole        random.json                   0.88 GB/s     0.90 GB/s   101.6%   102.1%
+incr-whole        twitter.json                  1.38 GB/s     1.40 GB/s   100.9%   101.0%
+incr-whole        update-center.json            1.07 GB/s     1.07 GB/s   101.6%   100.7%
+incr-whole        geometric mean TJSON/yyjson speed: 102.8%  (min 97.2%, max 107.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+phase-incr-new    apache_builds.json           45.46 GB/s    47.14 GB/s   100.1%   103.7%
+phase-incr-read   apache_builds.json            1.95 GB/s     2.04 GB/s   104.1%   105.0%
+phase-incr-free   apache_builds.json         1272.75 GB/s  1272.75 GB/s   100.0%   100.0%
+phase-incr-new    canada.json                   3.99 GB/s     3.99 GB/s   100.5%    99.8%
+phase-incr-read   canada.json                   0.94 GB/s     0.96 GB/s   102.6%   102.3%
+phase-incr-free   canada.json                  12.78 GB/s    12.83 GB/s   100.6%   100.3%
+phase-incr-new    citm_catalog.json             3.53 GB/s     3.53 GB/s   100.9%   100.1%
+phase-incr-read   citm_catalog.json             1.61 GB/s     1.61 GB/s   101.9%   100.2%
+phase-incr-free   citm_catalog.json            14.18 GB/s    14.32 GB/s   101.6%   101.0%
+phase-incr-new    github_events.json           46.52 GB/s    46.52 GB/s   103.2%   100.0%
+phase-incr-read   github_events.json            2.58 GB/s     2.66 GB/s   101.4%   102.9%
+phase-incr-free   github_events.json          651.32 GB/s   651.32 GB/s    99.9%   100.0%
+phase-incr-new    gsoc-2018.json                3.74 GB/s     3.75 GB/s    99.1%   100.2%
+phase-incr-read   gsoc-2018.json                2.10 GB/s     2.00 GB/s    93.3%    94.9%
+phase-incr-free   gsoc-2018.json               20.86 GB/s    21.08 GB/s    99.0%   101.0%
+phase-incr-new    instruments.json             46.88 GB/s    46.88 GB/s    99.9%   100.0%
+phase-incr-read   instruments.json              1.96 GB/s     2.08 GB/s   104.9%   106.2%
+phase-incr-free   instruments.json           2203.46 GB/s  2203.46 GB/s   100.6%   100.0%
+phase-incr-new    marine_ik.json                3.76 GB/s     3.75 GB/s   100.3%    99.7%
+phase-incr-read   marine_ik.json                0.81 GB/s     0.83 GB/s   103.2%   103.0%
+phase-incr-free   marine_ik.json               10.67 GB/s    10.76 GB/s   100.4%   100.8%
+phase-incr-new    mesh.json                    32.59 GB/s    32.59 GB/s    99.5%   100.0%
+phase-incr-read   mesh.json                     0.79 GB/s     0.81 GB/s   103.5%   102.6%
+phase-incr-free   mesh.json                    15.14 GB/s    15.01 GB/s   101.8%    99.2%
+phase-incr-new    numbers.json                 48.43 GB/s    50.04 GB/s   102.0%   103.3%
+phase-incr-read   numbers.json                  1.36 GB/s     1.45 GB/s   105.9%   106.1%
+phase-incr-free   numbers.json               1501.24 GB/s  1501.24 GB/s   100.3%   100.0%
+phase-incr-new    random.json                  46.41 GB/s    46.83 GB/s   102.6%   100.9%
+phase-incr-read   random.json                   0.94 GB/s     0.95 GB/s   103.1%   101.7%
+phase-incr-free   random.json                  13.36 GB/s    13.43 GB/s    99.6%   100.5%
+phase-incr-new    twitter.json                 47.13 GB/s    47.48 GB/s    99.6%   100.8%
+phase-incr-read   twitter.json                  1.53 GB/s     1.53 GB/s   100.9%    99.9%
+phase-incr-free   twitter.json                 23.83 GB/s    23.65 GB/s   100.8%    99.3%
+phase-incr-new    update-center.json           47.18 GB/s    47.61 GB/s   102.1%   100.9%
+phase-incr-read   update-center.json            1.13 GB/s     1.14 GB/s   100.7%   100.8%
+phase-incr-free   update-center.json           18.45 GB/s    18.39 GB/s   100.8%    99.7%
+phase-incr-free   geometric mean TJSON/yyjson speed: 100.1%  (min 99.2%, max 101.0%)
+phase-incr-new    geometric mean TJSON/yyjson speed: 100.8%  (min 99.7%, max 103.7%)
+phase-incr-read   geometric mean TJSON/yyjson speed: 102.1%  (min 94.9%, max 106.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-incr-whole  apache_builds.json            1.88 GB/s     1.95 GB/s   104.4%   103.7%
+reuse-incr-whole  canada.json                   1.16 GB/s     1.21 GB/s   104.2%   105.0%
+reuse-incr-whole  citm_catalog.json             1.99 GB/s     2.05 GB/s    95.0%   103.1%
+reuse-incr-whole  github_events.json            2.44 GB/s     2.51 GB/s   101.6%   102.7%
+reuse-incr-whole  gsoc-2018.json                2.00 GB/s     1.92 GB/s    87.3%    95.8%
+reuse-incr-whole  instruments.json              1.88 GB/s     2.00 GB/s   105.6%   106.4%
+reuse-incr-whole  marine_ik.json                1.02 GB/s     1.06 GB/s   103.7%   103.7%
+reuse-incr-whole  mesh.json                     1.12 GB/s     1.16 GB/s   102.0%   103.9%
+reuse-incr-whole  numbers.json                  1.33 GB/s     1.42 GB/s   106.9%   106.4%
+reuse-incr-whole  random.json                   1.39 GB/s     1.44 GB/s   103.1%   103.7%
+reuse-incr-whole  twitter.json                  2.08 GB/s     2.07 GB/s    99.4%    99.6%
+reuse-incr-whole  update-center.json            1.58 GB/s     1.58 GB/s   100.1%    99.9%
+reuse-incr-whole  geometric mean TJSON/yyjson speed: 102.8%  (min 95.8%, max 106.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+swap-incr-whole   apache_builds.json            1.86 GB/s     1.93 GB/s   102.8%   103.9%
+swap-incr-whole   canada.json                   0.72 GB/s     0.73 GB/s   102.8%   101.5%
+swap-incr-whole   citm_catalog.json             1.05 GB/s     1.04 GB/s   100.8%    99.1%
+swap-incr-whole   github_events.json            2.41 GB/s     2.49 GB/s   101.5%   103.1%
+swap-incr-whole   gsoc-2018.json                1.23 GB/s     1.11 GB/s    87.2%    90.7%
+swap-incr-whole   instruments.json              1.88 GB/s     1.98 GB/s   103.5%   105.5%
+swap-incr-whole   marine_ik.json                0.62 GB/s     0.64 GB/s   105.2%   104.0%
+swap-incr-whole   mesh.json                     0.74 GB/s     0.76 GB/s   102.6%   103.0%
+swap-incr-whole   numbers.json                  1.32 GB/s     1.41 GB/s   106.1%   106.9%
+swap-incr-whole   random.json                   0.93 GB/s     0.94 GB/s   102.8%   101.7%
+swap-incr-whole   twitter.json                  1.44 GB/s     1.46 GB/s   101.6%   101.3%
+swap-incr-whole   update-center.json            1.12 GB/s     1.12 GB/s   100.9%   100.1%
+swap-incr-whole   geometric mean TJSON/yyjson speed: 101.6%  (min 90.7%, max 106.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-incr-whole apache_builds.json            1.87 GB/s     1.86 GB/s   100.5%    99.0%
+control-incr-whole canada.json                   0.71 GB/s     0.71 GB/s   101.7%    99.5%
+control-incr-whole citm_catalog.json             1.03 GB/s     1.02 GB/s   100.1%    99.5%
+control-incr-whole github_events.json            2.41 GB/s     2.42 GB/s   100.1%   100.4%
+control-incr-whole gsoc-2018.json                1.22 GB/s     1.24 GB/s   100.1%   101.7%
+control-incr-whole instruments.json              1.88 GB/s     1.86 GB/s    99.3%    99.2%
+control-incr-whole marine_ik.json                0.61 GB/s     0.62 GB/s   101.5%   100.6%
+control-incr-whole mesh.json                     0.75 GB/s     0.75 GB/s   100.0%    99.6%
+control-incr-whole numbers.json                  1.32 GB/s     1.32 GB/s   100.2%   100.2%
+control-incr-whole random.json                   0.89 GB/s     0.88 GB/s   100.8%    98.9%
+control-incr-whole twitter.json                  1.40 GB/s     1.42 GB/s    99.9%   101.3%
+control-incr-whole update-center.json            1.05 GB/s     1.06 GB/s   100.4%   100.8%
+control-incr-whole geometric mean TJSON/yyjson speed: 100.1%  (min 98.9%, max 101.7%)
+== round 4
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            1.86 GB/s     1.93 GB/s   103.1%   104.3%
+incr-whole        canada.json                   0.71 GB/s     0.73 GB/s   103.0%   103.2%
+incr-whole        citm_catalog.json             1.03 GB/s     1.01 GB/s    99.2%    98.1%
+incr-whole        github_events.json            2.42 GB/s     2.50 GB/s   101.5%   103.1%
+incr-whole        gsoc-2018.json                1.22 GB/s     1.07 GB/s    86.4%    87.6%
+incr-whole        instruments.json              1.87 GB/s     1.99 GB/s   104.0%   105.9%
+incr-whole        marine_ik.json                0.62 GB/s     0.64 GB/s   102.7%   103.3%
+incr-whole        mesh.json                     0.75 GB/s     0.76 GB/s   102.8%   102.6%
+incr-whole        numbers.json                  1.33 GB/s     1.44 GB/s   106.1%   108.2%
+incr-whole        random.json                   0.91 GB/s     0.92 GB/s   101.1%   101.6%
+incr-whole        twitter.json                  1.40 GB/s     1.41 GB/s   100.6%   100.8%
+incr-whole        update-center.json            1.07 GB/s     1.08 GB/s   101.0%   100.8%
+incr-whole        geometric mean TJSON/yyjson speed: 101.5%  (min 87.6%, max 108.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+phase-incr-new    apache_builds.json           45.46 GB/s    47.14 GB/s   101.4%   103.7%
+phase-incr-read   apache_builds.json            1.95 GB/s     2.07 GB/s   105.0%   106.3%
+phase-incr-free   apache_builds.json         1272.75 GB/s  1272.75 GB/s   100.2%   100.0%
+phase-incr-new    canada.json                   4.06 GB/s     4.04 GB/s   100.4%    99.4%
+phase-incr-read   canada.json                   0.93 GB/s     0.95 GB/s   104.6%   102.5%
+phase-incr-free   canada.json                  12.42 GB/s    12.49 GB/s   101.0%   100.6%
+phase-incr-new    citm_catalog.json             3.54 GB/s     3.54 GB/s   100.4%   100.2%
+phase-incr-read   citm_catalog.json             1.64 GB/s     1.61 GB/s    98.2%    98.3%
+phase-incr-free   citm_catalog.json            16.67 GB/s    16.66 GB/s   102.1%    99.9%
+phase-incr-new    github_events.json           46.52 GB/s    46.52 GB/s   102.6%   100.0%
+phase-incr-read   github_events.json            2.64 GB/s     2.71 GB/s   101.6%   102.9%
+phase-incr-free   github_events.json          651.32 GB/s   651.32 GB/s   100.1%   100.0%
+phase-incr-new    gsoc-2018.json                3.84 GB/s     3.82 GB/s   100.0%    99.6%
+phase-incr-read   gsoc-2018.json                2.04 GB/s     1.61 GB/s    79.6%    78.7%
+phase-incr-free   gsoc-2018.json               21.71 GB/s    21.69 GB/s   100.3%    99.9%
+phase-incr-new    instruments.json             47.90 GB/s    47.90 GB/s   100.7%   100.0%
+phase-incr-read   instruments.json              1.96 GB/s     2.07 GB/s   105.2%   106.0%
+phase-incr-free   instruments.json           2203.46 GB/s  2203.46 GB/s   100.2%   100.0%
+phase-incr-new    marine_ik.json                3.70 GB/s     3.70 GB/s   100.4%    99.9%
+phase-incr-read   marine_ik.json                0.77 GB/s     0.81 GB/s   103.5%   105.2%
+phase-incr-free   marine_ik.json               10.98 GB/s    10.96 GB/s   101.0%    99.8%
+phase-incr-new    mesh.json                    33.35 GB/s    33.50 GB/s    98.4%   100.5%
+phase-incr-read   mesh.json                     0.80 GB/s     0.82 GB/s   102.3%   102.4%
+phase-incr-free   mesh.json                    16.99 GB/s    16.83 GB/s   101.7%    99.1%
+phase-incr-new    numbers.json                 48.43 GB/s    48.43 GB/s   100.7%   100.0%
+phase-incr-read   numbers.json                  1.36 GB/s     1.44 GB/s   106.3%   105.8%
+phase-incr-free   numbers.json                750.62 GB/s   750.62 GB/s   100.8%   100.0%
+phase-incr-new    random.json                  45.99 GB/s    46.41 GB/s    99.7%   100.9%
+phase-incr-read   random.json                   0.94 GB/s     0.96 GB/s   102.8%   101.8%
+phase-incr-free   random.json                  19.86 GB/s    20.02 GB/s    99.7%   100.8%
+phase-incr-new    twitter.json                 47.84 GB/s    47.84 GB/s    99.7%   100.0%
+phase-incr-read   twitter.json                  1.53 GB/s     1.55 GB/s   101.0%   101.4%
+phase-incr-free   twitter.json                 25.06 GB/s    25.16 GB/s   100.6%   100.4%
+phase-incr-new    update-center.json           47.18 GB/s    47.18 GB/s   100.2%   100.0%
+phase-incr-read   update-center.json            1.15 GB/s     1.17 GB/s   100.9%   102.0%
+phase-incr-free   update-center.json           19.46 GB/s    19.46 GB/s    99.6%   100.0%
+phase-incr-free   geometric mean TJSON/yyjson speed: 100.0%  (min 99.1%, max 100.8%)
+phase-incr-new    geometric mean TJSON/yyjson speed: 100.3%  (min 99.4%, max 103.7%)
+phase-incr-read   geometric mean TJSON/yyjson speed: 100.8%  (min 78.7%, max 106.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-incr-whole  apache_builds.json            1.91 GB/s     1.98 GB/s   103.7%   103.7%
+reuse-incr-whole  canada.json                   1.18 GB/s     1.24 GB/s   102.8%   105.0%
+reuse-incr-whole  citm_catalog.json             1.97 GB/s     2.02 GB/s    95.7%   102.3%
+reuse-incr-whole  github_events.json            2.53 GB/s     2.56 GB/s   101.6%   101.2%
+reuse-incr-whole  gsoc-2018.json                2.03 GB/s     1.87 GB/s    82.3%    91.9%
+reuse-incr-whole  instruments.json              1.97 GB/s     2.06 GB/s   104.8%   104.6%
+reuse-incr-whole  marine_ik.json                1.06 GB/s     1.12 GB/s   100.1%   105.5%
+reuse-incr-whole  mesh.json                     1.18 GB/s     1.21 GB/s   101.9%   102.4%
+reuse-incr-whole  numbers.json                  1.37 GB/s     1.45 GB/s   106.8%   106.4%
+reuse-incr-whole  random.json                   1.43 GB/s     1.47 GB/s   103.1%   103.0%
+reuse-incr-whole  twitter.json                  2.14 GB/s     2.11 GB/s    99.0%    98.8%
+reuse-incr-whole  update-center.json            1.61 GB/s     1.58 GB/s   100.2%    98.4%
+reuse-incr-whole  geometric mean TJSON/yyjson speed: 101.9%  (min 91.9%, max 106.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+swap-incr-whole   apache_builds.json            1.90 GB/s     1.97 GB/s   103.4%   103.9%
+swap-incr-whole   canada.json                   0.72 GB/s     0.73 GB/s   103.3%   101.8%
+swap-incr-whole   citm_catalog.json             1.00 GB/s     0.99 GB/s    99.2%    98.8%
+swap-incr-whole   github_events.json            2.49 GB/s     2.55 GB/s   101.5%   102.7%
+swap-incr-whole   gsoc-2018.json                1.23 GB/s     1.15 GB/s    89.6%    93.6%
+swap-incr-whole   instruments.json              1.92 GB/s     2.04 GB/s   104.4%   106.2%
+swap-incr-whole   marine_ik.json                0.62 GB/s     0.64 GB/s   104.7%   103.7%
+swap-incr-whole   mesh.json                     0.74 GB/s     0.77 GB/s   102.9%   103.3%
+swap-incr-whole   numbers.json                  1.39 GB/s     1.49 GB/s   106.1%   107.1%
+swap-incr-whole   random.json                   0.90 GB/s     0.91 GB/s   100.5%   101.3%
+swap-incr-whole   twitter.json                  1.43 GB/s     1.44 GB/s   100.9%   100.4%
+swap-incr-whole   update-center.json            1.06 GB/s     1.08 GB/s   100.3%   101.8%
+swap-incr-whole   geometric mean TJSON/yyjson speed: 102.0%  (min 93.6%, max 107.1%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-incr-whole apache_builds.json            1.88 GB/s     1.87 GB/s    99.9%    99.7%
+control-incr-whole canada.json                   0.72 GB/s     0.72 GB/s   100.4%   100.3%
+control-incr-whole citm_catalog.json             1.00 GB/s     1.00 GB/s   100.3%   100.6%
+control-incr-whole github_events.json            2.48 GB/s     2.48 GB/s    99.9%   100.0%
+control-incr-whole gsoc-2018.json                1.21 GB/s     1.21 GB/s   100.0%   100.3%
+control-incr-whole instruments.json              1.91 GB/s     1.91 GB/s    99.4%    99.7%
+control-incr-whole marine_ik.json                0.63 GB/s     0.62 GB/s   100.5%    98.2%
+control-incr-whole mesh.json                     0.75 GB/s     0.75 GB/s    99.9%   100.3%
+control-incr-whole numbers.json                  1.38 GB/s     1.38 GB/s    99.8%    99.5%
+control-incr-whole random.json                   0.86 GB/s     0.87 GB/s    99.0%   101.2%
+control-incr-whole twitter.json                  1.39 GB/s     1.39 GB/s   100.1%   100.6%
+control-incr-whole update-center.json            1.05 GB/s     1.05 GB/s   100.5%   100.7%
+control-incr-whole geometric mean TJSON/yyjson speed: 100.1%  (min 98.2%, max 101.2%)

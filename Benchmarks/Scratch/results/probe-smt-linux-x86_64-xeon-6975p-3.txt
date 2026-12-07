@@ -1,0 +1,175 @@
+cpu: Intel(R) Xeon(R) 6975P-C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-smt main thread on processor 0, sibling 2, other core 1, processors 4
+probe-smt         gsoc quiet                    2.80 GB/s     2.80 GB/s   100.0%    99.9%
+probe-smt-median gsoc quiet: yyjson 1209 us, TJSON 1208 us, 100.1%
+probe-smt         gsoc sibling spin             1.65 GB/s     1.68 GB/s   101.2%   101.6%
+probe-smt-median gsoc sibling spin: yyjson 2033 us, TJSON 2004 us, 101.5%
+probe-smt         gsoc other spin               2.80 GB/s     2.80 GB/s   100.3%   100.2%
+probe-smt-median gsoc other spin: yyjson 1212 us, TJSON 1213 us, 100.0%
+probe-smt         gsoc sibling memory           1.87 GB/s     1.93 GB/s   104.3%   103.0%
+probe-smt-median gsoc sibling memory: yyjson 2086 us, TJSON 2002 us, 104.2%
+probe-smt         gsoc other memory             2.80 GB/s     2.80 GB/s   100.0%   100.1%
+probe-smt-median gsoc other memory: yyjson 1212 us, TJSON 1211 us, 100.1%
+probe-smt         gsoc sibling parse            1.47 GB/s     1.50 GB/s   101.7%   102.1%
+probe-smt-median gsoc sibling parse: yyjson 2317 us, TJSON 2280 us, 101.6%
+probe-smt         gsoc other parse              2.80 GB/s     2.80 GB/s    99.9%   100.2%
+probe-smt-median gsoc other parse: yyjson 1210 us, TJSON 1211 us, 99.9%
+probe-smt         gsoc quiet again              2.80 GB/s     2.81 GB/s   100.0%   100.1%
+probe-smt-median gsoc quiet again: yyjson 1208 us, TJSON 1208 us, 100.0%
+probe-smt         twitter quiet                 2.41 GB/s     2.49 GB/s   103.3%   103.3%
+probe-smt-median twitter quiet: yyjson 275 us, TJSON 266 us, 103.3%
+probe-smt         twitter sibling spin          1.50 GB/s     1.50 GB/s   104.2%   100.0%
+probe-smt-median twitter sibling spin: yyjson 457 us, TJSON 438 us, 104.5%
+probe-smt         twitter other spin            2.40 GB/s     2.48 GB/s   102.9%   103.2%
+probe-smt-median twitter other spin: yyjson 275 us, TJSON 268 us, 102.9%
+probe-smt         twitter sibling memory        1.69 GB/s     1.85 GB/s   116.8%   109.3%
+probe-smt-median twitter sibling memory: yyjson 509 us, TJSON 432 us, 117.7%
+probe-smt         twitter other memory          2.38 GB/s     2.48 GB/s   103.1%   104.1%
+probe-smt-median twitter other memory: yyjson 275 us, TJSON 267 us, 103.2%
+probe-smt         twitter sibling parse         1.38 GB/s     1.43 GB/s   104.5%   104.0%
+probe-smt-median twitter sibling parse: yyjson 524 us, TJSON 502 us, 104.5%
+probe-smt         twitter other parse           2.38 GB/s     2.48 GB/s   103.5%   103.9%
+probe-smt-median twitter other parse: yyjson 275 us, TJSON 266 us, 103.6%
+probe-smt         twitter quiet again           2.40 GB/s     2.47 GB/s   102.7%   103.1%
+probe-smt-median twitter quiet again: yyjson 275 us, TJSON 268 us, 102.7%
+probe-smt         geometric mean TJSON/yyjson speed: 102.4%  (min 99.9%, max 109.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-incr        doc gsoc-2018                 2.79 GB/s     2.80 GB/s   100.5%   100.4%
+probe-incr        doc twitter                   2.40 GB/s     2.49 GB/s   103.9%   103.5%
+probe-incr        doc update-center             1.79 GB/s     1.82 GB/s   100.6%   101.5%
+probe-incr        doc gsoc no escapes           3.08 GB/s     3.12 GB/s   101.3%   101.3%
+probe-incr        doc gsoc ascii                2.79 GB/s     2.80 GB/s   100.5%   100.2%
+probe-incr        doc gsoc neither              3.08 GB/s     3.11 GB/s   101.1%   101.0%
+probe-incr        order swapped                 2.79 GB/s     2.80 GB/s   100.5%   100.2%
+probe-incr        stack +16                     2.80 GB/s     2.80 GB/s   100.4%   100.1%
+probe-incr        stack +32                     2.79 GB/s     2.80 GB/s   100.4%   100.3%
+probe-incr        stack +48                     2.79 GB/s     2.80 GB/s   100.5%   100.2%
+probe-incr        stack +64                     2.80 GB/s     2.80 GB/s   100.4%   100.1%
+probe-incr        stack +128                    2.79 GB/s     2.80 GB/s   100.5%   100.3%
+probe-incr        stack +256                    2.79 GB/s     2.80 GB/s   100.5%   100.3%
+probe-incr        stack +512                    2.79 GB/s     2.81 GB/s   100.6%   100.6%
+probe-incr        stack +1008                   2.79 GB/s     2.81 GB/s   100.5%   100.4%
+probe-incr        buffer +1                     2.79 GB/s     2.81 GB/s   100.7%   100.5%
+probe-incr        buffer +8                     2.79 GB/s     2.80 GB/s   100.6%   100.2%
+probe-incr        buffer +16                    2.80 GB/s     2.80 GB/s   100.7%   100.2%
+probe-incr        buffer +32                    2.79 GB/s     2.80 GB/s   100.5%   100.5%
+probe-incr        buffer +48                    2.80 GB/s     2.80 GB/s   100.5%   100.2%
+probe-incr        buffer +64                    2.79 GB/s     2.80 GB/s   100.6%   100.3%
+probe-incr        buffer +1024                  2.79 GB/s     2.81 GB/s   100.5%   100.4%
+probe-incr        buffer +2048                  2.79 GB/s     2.80 GB/s   100.6%   100.4%
+probe-incr        buffer +4080                  2.79 GB/s     2.80 GB/s   100.6%   100.3%
+probe-incr        values +16                    2.79 GB/s     2.80 GB/s   100.6%   100.5%
+probe-incr        values +32                    2.79 GB/s     2.80 GB/s   100.5%   100.5%
+probe-incr        values +48                    2.80 GB/s     2.81 GB/s   100.6%   100.4%
+probe-incr        values +64                    2.79 GB/s     2.81 GB/s   100.6%   100.4%
+probe-incr        values +1024                  2.79 GB/s     2.80 GB/s   100.5%   100.3%
+probe-incr        values +2048                  2.79 GB/s     2.80 GB/s   100.6%   100.3%
+probe-incr        values +4080                  2.80 GB/s     2.81 GB/s   100.6%   100.3%
+probe-incr        doc gsoc-2018 again           2.80 GB/s     2.80 GB/s   100.6%   100.3%
+probe-addr stack 7ffe84493d10 buffer 55bfe3c6e100 values 7fba17aa9010 input 7fba1baaa030 yyjson_incr_read 55bfdf2c1860
+probe-dist yyjson passes 349 us at 0/10/25/50/75/90/100%: 1191 1197 1200 1205 1214 1227 1277
+probe-dist TJSON passes 349 us at 0/10/25/50/75/90/100%: 1185 1191 1193 1198 1207 1219 1245
+probe-incr        geometric mean TJSON/yyjson speed: 100.5%  (min 100.1%, max 103.5%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            2.00 GB/s     2.19 GB/s   108.3%   109.1%
+incr-whole        canada.json                   1.12 GB/s     1.32 GB/s   115.7%   117.3%
+incr-whole        citm_catalog.json             2.28 GB/s     2.35 GB/s   102.5%   102.9%
+incr-whole        github_events.json            2.64 GB/s     2.74 GB/s   103.3%   103.8%
+incr-whole        gsoc-2018.json                2.41 GB/s     2.42 GB/s   100.5%   100.4%
+incr-whole        instruments.json              2.06 GB/s     2.12 GB/s   102.6%   102.7%
+incr-whole        marine_ik.json                1.09 GB/s     1.21 GB/s   113.5%   111.9%
+incr-whole        mesh.json                     1.11 GB/s     1.30 GB/s   116.4%   117.1%
+incr-whole        numbers.json                  1.25 GB/s     1.57 GB/s   127.4%   126.0%
+incr-whole        random.json                   1.51 GB/s     1.59 GB/s   105.1%   105.4%
+incr-whole        twitter.json                  2.27 GB/s     2.33 GB/s   103.7%   102.9%
+incr-whole        update-center.json            1.72 GB/s     1.72 GB/s    99.5%   100.0%
+incr-whole        geometric mean TJSON/yyjson speed: 108.0%  (min 100.0%, max 126.0%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-smt main thread on processor 0, sibling 2, other core 1, processors 4
+probe-smt         gsoc quiet                    2.79 GB/s     2.80 GB/s   100.4%   100.4%
+probe-smt-median gsoc quiet: yyjson 1213 us, TJSON 1211 us, 100.1%
+probe-smt         gsoc sibling spin             1.65 GB/s     1.69 GB/s   101.6%   102.6%
+probe-smt-median gsoc sibling spin: yyjson 2057 us, TJSON 2020 us, 101.8%
+probe-smt         gsoc other spin               2.79 GB/s     2.80 GB/s   100.4%   100.3%
+probe-smt-median gsoc other spin: yyjson 1219 us, TJSON 1213 us, 100.4%
+probe-smt         gsoc sibling memory           1.88 GB/s     2.00 GB/s   104.3%   106.5%
+probe-smt-median gsoc sibling memory: yyjson 2096 us, TJSON 2010 us, 104.3%
+probe-smt         gsoc other memory             2.79 GB/s     2.80 GB/s   100.2%   100.2%
+probe-smt-median gsoc other memory: yyjson 1217 us, TJSON 1211 us, 100.5%
+probe-smt         gsoc sibling parse            1.46 GB/s     1.48 GB/s   101.7%   101.7%
+probe-smt-median gsoc sibling parse: yyjson 2340 us, TJSON 2300 us, 101.7%
+probe-smt         gsoc other parse              2.79 GB/s     2.79 GB/s   100.4%   100.1%
+probe-smt-median gsoc other parse: yyjson 1220 us, TJSON 1215 us, 100.5%
+probe-smt         gsoc quiet again              2.79 GB/s     2.80 GB/s   100.3%   100.4%
+probe-smt-median gsoc quiet again: yyjson 1217 us, TJSON 1214 us, 100.3%
+probe-smt         twitter quiet                 2.39 GB/s     2.49 GB/s   103.8%   104.2%
+probe-smt-median twitter quiet: yyjson 276 us, TJSON 266 us, 103.7%
+probe-smt         twitter sibling spin          1.43 GB/s     1.50 GB/s   104.9%   104.9%
+probe-smt-median twitter sibling spin: yyjson 457 us, TJSON 435 us, 105.0%
+probe-smt         twitter other spin            2.39 GB/s     2.48 GB/s   103.3%   104.0%
+probe-smt-median twitter other spin: yyjson 272 us, TJSON 264 us, 103.0%
+probe-smt         twitter sibling memory        1.74 GB/s     1.93 GB/s   115.2%   111.3%
+probe-smt-median twitter sibling memory: yyjson 503 us, TJSON 434 us, 115.9%
+probe-smt         twitter other memory          2.38 GB/s     2.48 GB/s   103.2%   103.9%
+probe-smt-median twitter other memory: yyjson 275 us, TJSON 266 us, 103.3%
+probe-smt         twitter sibling parse         1.33 GB/s     1.45 GB/s   104.8%   109.0%
+probe-smt-median twitter sibling parse: yyjson 522 us, TJSON 500 us, 104.4%
+probe-smt         twitter other parse           2.38 GB/s     2.48 GB/s   103.5%   104.1%
+probe-smt-median twitter other parse: yyjson 275 us, TJSON 266 us, 103.3%
+probe-smt         twitter quiet again           2.40 GB/s     2.49 GB/s   103.7%   103.8%
+probe-smt-median twitter quiet again: yyjson 273 us, TJSON 264 us, 103.5%
+probe-smt         geometric mean TJSON/yyjson speed: 103.5%  (min 100.1%, max 111.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-incr        doc gsoc-2018                 2.80 GB/s     2.80 GB/s   100.3%   100.0%
+probe-incr        doc twitter                   2.39 GB/s     2.49 GB/s   103.0%   104.2%
+probe-incr        doc update-center             1.81 GB/s     1.81 GB/s    99.6%   100.1%
+probe-incr        doc gsoc no escapes           3.08 GB/s     3.11 GB/s   101.1%   100.9%
+probe-incr        doc gsoc ascii                2.80 GB/s     2.80 GB/s   100.2%   100.2%
+probe-incr        doc gsoc neither              3.09 GB/s     3.11 GB/s   100.8%   100.8%
+probe-incr        order swapped                 2.80 GB/s     2.80 GB/s   100.3%   100.3%
+probe-incr        stack +16                     2.83 GB/s     2.81 GB/s   100.3%    99.1%
+probe-incr        stack +32                     2.80 GB/s     2.80 GB/s   100.2%   100.1%
+probe-incr        stack +48                     2.80 GB/s     2.80 GB/s   100.1%   100.1%
+probe-incr        stack +64                     2.79 GB/s     2.81 GB/s   100.3%   100.5%
+probe-incr        stack +128                    2.79 GB/s     2.80 GB/s   100.3%   100.4%
+probe-incr        stack +256                    2.79 GB/s     2.80 GB/s   100.4%   100.5%
+probe-incr        stack +512                    2.80 GB/s     2.80 GB/s   100.4%   100.2%
+probe-incr        stack +1008                   2.79 GB/s     2.80 GB/s   100.3%   100.2%
+probe-incr        buffer +1                     2.79 GB/s     2.80 GB/s   100.4%   100.2%
+probe-incr        buffer +8                     2.80 GB/s     2.80 GB/s   100.1%   100.3%
+probe-incr        buffer +16                    2.79 GB/s     2.80 GB/s   100.3%   100.4%
+probe-incr        buffer +32                    2.79 GB/s     2.81 GB/s   100.2%   100.4%
+probe-incr        buffer +48                    2.79 GB/s     2.80 GB/s   100.2%   100.3%
+probe-incr        buffer +64                    2.79 GB/s     2.80 GB/s   100.2%   100.3%
+probe-incr        buffer +1024                  2.79 GB/s     2.80 GB/s   100.3%   100.3%
+probe-incr        buffer +2048                  2.80 GB/s     2.80 GB/s   100.3%   100.1%
+probe-incr        buffer +4080                  2.80 GB/s     2.80 GB/s   100.4%   100.2%
+probe-incr        values +16                    2.79 GB/s     2.80 GB/s   100.3%   100.3%
+probe-incr        values +32                    2.79 GB/s     2.81 GB/s   100.1%   100.5%
+probe-incr        values +48                    2.79 GB/s     2.80 GB/s   100.2%   100.3%
+probe-incr        values +64                    2.79 GB/s     2.80 GB/s   100.2%   100.3%
+probe-incr        values +1024                  2.80 GB/s     2.80 GB/s   100.3%   100.3%
+probe-incr        values +2048                  2.79 GB/s     2.80 GB/s   100.2%   100.4%
+probe-incr        values +4080                  2.80 GB/s     2.80 GB/s   100.2%   100.3%
+probe-incr        doc gsoc-2018 again           2.80 GB/s     2.80 GB/s   100.3%   100.3%
+probe-addr stack 7ffe49383e30 buffer 55c15b781fc0 values 7f4b62da9010 input 7f4b66daa030 yyjson_incr_read 55c14963b860
+probe-dist yyjson passes 349 us at 0/10/25/50/75/90/100%: 1190 1195 1197 1209 1221 1229 1399
+probe-dist TJSON passes 349 us at 0/10/25/50/75/90/100%: 1186 1190 1195 1207 1217 1226 1250
+probe-incr        geometric mean TJSON/yyjson speed: 100.4%  (min 99.1%, max 104.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+incr-whole        apache_builds.json            2.01 GB/s     2.16 GB/s   106.9%   107.0%
+incr-whole        canada.json                   1.13 GB/s     1.31 GB/s   115.0%   115.9%
+incr-whole        citm_catalog.json             2.27 GB/s     2.32 GB/s   101.9%   102.4%
+incr-whole        github_events.json            2.63 GB/s     2.74 GB/s   103.5%   104.0%
+incr-whole        gsoc-2018.json                2.40 GB/s     2.42 GB/s   100.7%   100.7%
+incr-whole        instruments.json              2.06 GB/s     2.12 GB/s   102.4%   102.9%
+incr-whole        marine_ik.json                1.09 GB/s     1.22 GB/s   113.4%   111.5%
+incr-whole        mesh.json                     1.11 GB/s     1.30 GB/s   115.7%   116.6%
+incr-whole        numbers.json                  1.24 GB/s     1.58 GB/s   127.9%   126.7%
+incr-whole        random.json                   1.51 GB/s     1.59 GB/s   104.9%   105.3%
+incr-whole        twitter.json                  2.28 GB/s     2.33 GB/s   103.6%   102.3%
+incr-whole        update-center.json            1.72 GB/s     1.73 GB/s   100.0%   100.5%
+incr-whole        geometric mean TJSON/yyjson speed: 107.7%  (min 100.5%, max 126.7%)

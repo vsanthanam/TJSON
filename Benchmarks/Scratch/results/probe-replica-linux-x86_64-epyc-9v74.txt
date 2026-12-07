@@ -1,0 +1,155 @@
+cpu: AMD EPYC 9V74 80-Core Processor
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-replica one string: rbp 14 690 us (best 677), rbp 16 691 us (best 680), rbx 14 690 us (best 679), rbx 16 690 us (best 681)
+probe-replica strings of 4000: rbp 14 695 us (best 682), rbp 16 695 us (best 683), rbx 14 695 us (best 682), rbx 16 696 us (best 682)
+probe-replica strings of 1000: rbp 14 693 us (best 684), rbp 16 693 us (best 684), rbx 14 693 us (best 684), rbx 16 693 us (best 684)
+probe-replica strings of 250: rbp 14 701 us (best 692), rbp 16 701 us (best 693), rbx 14 701 us (best 693), rbx 16 701 us (best 693)
+probe-replica one string reread: rbp 14 689 us (best 677), rbp 16 690 us (best 680), rbx 14 688 us (best 678), rbx 16 689 us (best 680)
+probe-replica strings of 4000 reread: rbp 14 694 us (best 681), rbp 16 693 us (best 681), rbx 14 694 us (best 681), rbx 16 694 us (best 681)
+probe-replica strings of 1000 reread: rbp 14 692 us (best 683), rbp 16 692 us (best 683), rbx 14 692 us (best 683), rbx 16 691 us (best 683)
+probe-replica strings of 250 reread: rbp 14 700 us (best 692), rbp 16 700 us (best 692), rbx 14 700 us (best 692), rbx 16 700 us (best 692)
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-synth       one string                    4.64 GB/s     4.81 GB/s   104.1%   103.7%
+probe-synth-median one string: yyjson 690 us, TJSON 663 us, 104.1%
+probe-control     one string                    4.64 GB/s     4.62 GB/s    99.9%    99.6%
+probe-control-median one string: yyjson 690 us, its copy 690 us, 100.0%
+probe-synth       strings of 4000               4.62 GB/s     4.79 GB/s   103.4%   103.8%
+probe-synth-median strings of 4000: yyjson 693 us, TJSON 671 us, 103.3%
+probe-control     strings of 4000               4.59 GB/s     4.59 GB/s    99.8%   100.0%
+probe-control-median strings of 4000: yyjson 693 us, its copy 693 us, 100.0%
+probe-synth       strings of 1000               4.55 GB/s     4.75 GB/s   104.3%   104.4%
+probe-synth-median strings of 1000: yyjson 699 us, TJSON 670 us, 104.3%
+probe-control     strings of 1000               4.55 GB/s     4.55 GB/s   100.0%   100.0%
+probe-control-median strings of 1000: yyjson 699 us, its copy 699 us, 100.0%
+probe-synth       strings of 250                4.39 GB/s     4.60 GB/s   104.6%   104.7%
+probe-synth-median strings of 250: yyjson 724 us, TJSON 693 us, 104.6%
+probe-control     strings of 250                4.39 GB/s     4.39 GB/s    99.9%    99.9%
+probe-control-median strings of 250: yyjson 724 us, its copy 725 us, 99.9%
+probe-synth       strings of 60                 3.86 GB/s     4.07 GB/s   105.3%   105.3%
+probe-synth-median strings of 60: yyjson 823 us, TJSON 782 us, 105.2%
+probe-control     strings of 60                 3.86 GB/s     3.87 GB/s   100.4%   100.3%
+probe-control-median strings of 60: yyjson 823 us, its copy 821 us, 100.3%
+probe-synth       strings of 16                 2.91 GB/s     3.05 GB/s   104.9%   104.7%
+probe-synth-median strings of 16: yyjson 1081 us, TJSON 1032 us, 104.7%
+probe-control     strings of 16                 2.91 GB/s     2.89 GB/s    98.9%    99.2%
+probe-control-median strings of 16: yyjson 1081 us, its copy 1092 us, 99.1%
+probe-synth       gsoc no escapes               3.40 GB/s     3.63 GB/s   106.5%   106.9%
+probe-synth-median gsoc no escapes: yyjson 989 us, TJSON 928 us, 106.5%
+probe-control     gsoc no escapes               3.40 GB/s     3.57 GB/s   104.8%   105.0%
+probe-control-median gsoc no escapes: yyjson 988 us, its copy 943 us, 104.8%
+probe-synth       gsoc                          2.94 GB/s     3.14 GB/s   106.5%   106.9%
+probe-synth-median gsoc: yyjson 1141 us, TJSON 1073 us, 106.3%
+probe-control     gsoc                          2.96 GB/s     3.15 GB/s   106.7%   106.5%
+probe-control-median gsoc: yyjson 1137 us, its copy 1065 us, 106.7%
+probe-synth       one string reread             4.64 GB/s     4.82 GB/s   104.0%   103.7%
+probe-synth-median one string reread: yyjson 686 us, TJSON 661 us, 103.9%
+probe-control     one string reread             4.64 GB/s     4.63 GB/s    99.8%    99.7%
+probe-control-median one string reread: yyjson 686 us, its copy 688 us, 99.7%
+probe-synth       strings of 4000 reread        4.63 GB/s     4.80 GB/s   103.4%   103.9%
+probe-synth-median strings of 4000 reread: yyjson 691 us, TJSON 669 us, 103.3%
+probe-control     strings of 4000 reread        4.60 GB/s     4.60 GB/s   100.0%   100.0%
+probe-control-median strings of 4000 reread: yyjson 692 us, its copy 691 us, 100.1%
+probe-synth       strings of 1000 reread        4.56 GB/s     4.76 GB/s   104.3%   104.4%
+probe-synth-median strings of 1000 reread: yyjson 697 us, TJSON 668 us, 104.3%
+probe-control     strings of 1000 reread        4.56 GB/s     4.56 GB/s   100.0%   100.0%
+probe-control-median strings of 1000 reread: yyjson 697 us, its copy 697 us, 100.0%
+probe-synth       strings of 250 reread         4.40 GB/s     4.61 GB/s   104.7%   104.7%
+probe-synth-median strings of 250 reread: yyjson 723 us, TJSON 690 us, 104.7%
+probe-control     strings of 250 reread         4.40 GB/s     4.40 GB/s    99.9%    99.9%
+probe-control-median strings of 250 reread: yyjson 723 us, its copy 723 us, 99.9%
+probe-synth       strings of 60 reread          3.87 GB/s     4.07 GB/s   105.1%   105.3%
+probe-synth-median strings of 60 reread: yyjson 822 us, TJSON 781 us, 105.3%
+probe-control     strings of 60 reread          3.87 GB/s     3.88 GB/s   100.4%   100.3%
+probe-control-median strings of 60 reread: yyjson 822 us, its copy 819 us, 100.3%
+probe-synth       strings of 16 reread          2.92 GB/s     3.06 GB/s   104.9%   104.8%
+probe-synth-median strings of 16 reread: yyjson 1080 us, TJSON 1031 us, 104.8%
+probe-control     strings of 16 reread          2.92 GB/s     2.89 GB/s    99.3%    99.1%
+probe-control-median strings of 16 reread: yyjson 1080 us, its copy 1091 us, 99.1%
+probe-synth       gsoc no escapes reread        3.40 GB/s     3.63 GB/s   106.6%   106.7%
+probe-synth-median gsoc no escapes reread: yyjson 989 us, TJSON 928 us, 106.6%
+probe-control     gsoc no escapes reread        3.39 GB/s     3.57 GB/s   104.9%   105.5%
+probe-control-median gsoc no escapes reread: yyjson 989 us, its copy 942 us, 105.1%
+probe-synth       gsoc reread                   2.95 GB/s     3.15 GB/s   106.7%   106.7%
+probe-synth-median gsoc reread: yyjson 1137 us, TJSON 1067 us, 106.5%
+probe-control     gsoc reread                   2.97 GB/s     3.15 GB/s   106.9%   106.1%
+probe-control-median gsoc reread: yyjson 1136 us, its copy 1063 us, 106.8%
+probe-control     geometric mean TJSON/yyjson speed: 101.3%  (min 99.1%, max 106.5%)
+probe-synth       geometric mean TJSON/yyjson speed: 105.0%  (min 103.7%, max 106.9%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-replica one string: rbp 14 689 us (best 677), rbp 16 690 us (best 679), rbx 14 690 us (best 679), rbx 16 690 us (best 680)
+probe-replica strings of 4000: rbp 14 695 us (best 682), rbp 16 695 us (best 682), rbx 14 695 us (best 682), rbx 16 695 us (best 682)
+probe-replica strings of 1000: rbp 14 693 us (best 684), rbp 16 693 us (best 684), rbx 14 693 us (best 684), rbx 16 693 us (best 684)
+probe-replica strings of 250: rbp 14 701 us (best 692), rbp 16 701 us (best 692), rbx 14 701 us (best 692), rbx 16 701 us (best 692)
+probe-replica one string reread: rbp 14 688 us (best 677), rbp 16 689 us (best 678), rbx 14 689 us (best 678), rbx 16 689 us (best 679)
+probe-replica strings of 4000 reread: rbp 14 694 us (best 681), rbp 16 694 us (best 681), rbx 14 693 us (best 682), rbx 16 694 us (best 684)
+probe-replica strings of 1000 reread: rbp 14 691 us (best 683), rbp 16 691 us (best 683), rbx 14 691 us (best 683), rbx 16 691 us (best 683)
+probe-replica strings of 250 reread: rbp 14 700 us (best 692), rbp 16 700 us (best 692), rbx 14 700 us (best 692), rbx 16 700 us (best 691)
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-synth       one string                    4.64 GB/s     4.81 GB/s   104.1%   103.7%
+probe-synth-median one string: yyjson 689 us, TJSON 662 us, 104.1%
+probe-control     one string                    4.64 GB/s     4.63 GB/s   100.0%    99.7%
+probe-control-median one string: yyjson 690 us, its copy 689 us, 100.0%
+probe-synth       strings of 4000               4.59 GB/s     4.79 GB/s   103.5%   104.3%
+probe-synth-median strings of 4000: yyjson 693 us, TJSON 670 us, 103.5%
+probe-control     strings of 4000               4.61 GB/s     4.59 GB/s    99.7%    99.6%
+probe-control-median strings of 4000: yyjson 693 us, its copy 696 us, 99.6%
+probe-synth       strings of 1000               4.55 GB/s     4.76 GB/s   104.1%   104.7%
+probe-synth-median strings of 1000: yyjson 700 us, TJSON 670 us, 104.6%
+probe-control     strings of 1000               4.55 GB/s     4.56 GB/s   100.2%   100.2%
+probe-control-median strings of 1000: yyjson 700 us, its copy 699 us, 100.2%
+probe-synth       strings of 250                4.36 GB/s     4.60 GB/s   105.6%   105.6%
+probe-synth-median strings of 250: yyjson 730 us, TJSON 692 us, 105.5%
+probe-control     strings of 250                4.36 GB/s     4.39 GB/s   100.8%   100.7%
+probe-control-median strings of 250: yyjson 730 us, its copy 725 us, 100.8%
+probe-synth       strings of 60                 3.75 GB/s     4.07 GB/s   108.4%   108.4%
+probe-synth-median strings of 60: yyjson 847 us, TJSON 782 us, 108.3%
+probe-control     strings of 60                 3.75 GB/s     3.87 GB/s   103.3%   103.2%
+probe-control-median strings of 60: yyjson 847 us, its copy 821 us, 103.2%
+probe-synth       strings of 16                 2.82 GB/s     3.04 GB/s   108.0%   107.9%
+probe-synth-median strings of 16: yyjson 1117 us, TJSON 1036 us, 107.8%
+probe-control     strings of 16                 2.82 GB/s     2.88 GB/s   102.0%   102.1%
+probe-control-median strings of 16: yyjson 1117 us, its copy 1094 us, 102.1%
+probe-synth       gsoc no escapes               3.38 GB/s     3.62 GB/s   107.1%   107.3%
+probe-synth-median gsoc no escapes: yyjson 995 us, TJSON 928 us, 107.2%
+probe-control     gsoc no escapes               3.36 GB/s     3.57 GB/s   105.7%   106.4%
+probe-control-median gsoc no escapes: yyjson 996 us, its copy 942 us, 105.6%
+probe-synth       gsoc                          2.93 GB/s     3.12 GB/s   106.9%   106.6%
+probe-synth-median gsoc: yyjson 1155 us, TJSON 1079 us, 107.0%
+probe-control     gsoc                          2.95 GB/s     3.15 GB/s   107.2%   106.9%
+probe-control-median gsoc: yyjson 1148 us, its copy 1068 us, 107.5%
+probe-synth       one string reread             4.64 GB/s     4.82 GB/s   104.2%   103.7%
+probe-synth-median one string reread: yyjson 689 us, TJSON 661 us, 104.3%
+probe-control     one string reread             4.64 GB/s     4.63 GB/s   100.0%    99.8%
+probe-control-median one string reread: yyjson 689 us, its copy 688 us, 100.1%
+probe-synth       strings of 4000 reread        4.60 GB/s     4.81 GB/s   103.7%   104.5%
+probe-synth-median strings of 4000 reread: yyjson 693 us, TJSON 669 us, 103.6%
+probe-control     strings of 4000 reread        4.62 GB/s     4.60 GB/s    99.8%    99.6%
+probe-control-median strings of 4000 reread: yyjson 692 us, its copy 692 us, 100.0%
+probe-synth       strings of 1000 reread        4.55 GB/s     4.76 GB/s   104.7%   104.7%
+probe-synth-median strings of 1000 reread: yyjson 699 us, TJSON 668 us, 104.7%
+probe-control     strings of 1000 reread        4.55 GB/s     4.56 GB/s   100.4%   100.3%
+probe-control-median strings of 1000 reread: yyjson 699 us, its copy 697 us, 100.3%
+probe-synth       strings of 250 reread         4.36 GB/s     4.61 GB/s   105.6%   105.6%
+probe-synth-median strings of 250 reread: yyjson 729 us, TJSON 690 us, 105.6%
+probe-control     strings of 250 reread         4.36 GB/s     4.40 GB/s   100.7%   100.8%
+probe-control-median strings of 250 reread: yyjson 729 us, its copy 723 us, 100.8%
+probe-synth       strings of 60 reread          3.72 GB/s     4.07 GB/s   108.3%   109.3%
+probe-synth-median strings of 60 reread: yyjson 847 us, TJSON 781 us, 108.3%
+probe-control     strings of 60 reread          3.75 GB/s     3.87 GB/s   103.1%   103.2%
+probe-control-median strings of 60 reread: yyjson 846 us, its copy 820 us, 103.2%
+probe-synth       strings of 16 reread          2.82 GB/s     3.05 GB/s   107.8%   107.9%
+probe-synth-median strings of 16 reread: yyjson 1116 us, TJSON 1034 us, 107.9%
+probe-control     strings of 16 reread          2.82 GB/s     2.88 GB/s   102.0%   102.0%
+probe-control-median strings of 16 reread: yyjson 1116 us, its copy 1093 us, 102.1%
+probe-synth       gsoc no escapes reread        3.38 GB/s     3.63 GB/s   107.2%   107.2%
+probe-synth-median gsoc no escapes reread: yyjson 994 us, TJSON 928 us, 107.1%
+probe-control     gsoc no escapes reread        3.37 GB/s     3.57 GB/s   105.7%   105.9%
+probe-control-median gsoc no escapes reread: yyjson 994 us, its copy 941 us, 105.6%
+probe-synth       gsoc reread                   2.93 GB/s     3.14 GB/s   106.9%   107.1%
+probe-synth-median gsoc reread: yyjson 1151 us, TJSON 1076 us, 107.0%
+probe-control     gsoc reread                   2.95 GB/s     3.15 GB/s   107.1%   106.9%
+probe-control-median gsoc reread: yyjson 1144 us, its copy 1067 us, 107.2%
+probe-control     geometric mean TJSON/yyjson speed: 102.3%  (min 99.6%, max 106.9%)
+probe-synth       geometric mean TJSON/yyjson speed: 106.1%  (min 103.7%, max 109.3%)

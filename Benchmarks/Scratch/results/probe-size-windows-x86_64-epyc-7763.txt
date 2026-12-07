@@ -1,0 +1,73 @@
+cpu: AMD EPYC 7763 64-Core Processor
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-size        gsoc                          2.46 GB/s     2.47 GB/s    98.6%   100.2%
+probe-size-median gsoc: yyjson 1391 us, TJSON 1400 us, 99.4%
+probe-size        gsoc state fixed              2.45 GB/s     2.42 GB/s    99.6%    98.9%
+probe-size-median gsoc state fixed: yyjson 1395 us, TJSON 1400 us, 99.7%
+probe-size        gsoc buffer reread            2.43 GB/s     2.44 GB/s    99.3%   100.1%
+probe-size-median gsoc buffer reread: yyjson 1391 us, TJSON 1395 us, 99.7%
+probe-size        gsoc first 128K               2.54 GB/s     2.51 GB/s    99.2%    98.9%
+probe-size-median gsoc first 128K: yyjson 52 us, TJSON 53 us, 98.9%
+probe-size        gsoc first 256K               2.55 GB/s     2.52 GB/s    99.0%    98.9%
+probe-size-median gsoc first 256K: yyjson 104 us, TJSON 105 us, 98.7%
+probe-size        gsoc first 512K               2.51 GB/s     2.49 GB/s    98.9%    98.9%
+probe-size-median gsoc first 512K: yyjson 211 us, TJSON 214 us, 98.6%
+probe-size        gsoc first 1024K              2.49 GB/s     2.47 GB/s    99.5%    99.3%
+probe-size-median gsoc first 1024K: yyjson 439 us, TJSON 441 us, 99.6%
+probe-size        gsoc first 1536K              2.48 GB/s     2.45 GB/s    99.5%    98.8%
+probe-size-median gsoc first 1536K: yyjson 666 us, TJSON 670 us, 99.4%
+probe-size        gsoc first 2048K              2.46 GB/s     2.46 GB/s    99.9%   100.0%
+probe-size-median gsoc first 2048K: yyjson 887 us, TJSON 886 us, 100.1%
+probe-size        gsoc first 2560K              2.47 GB/s     2.45 GB/s    98.9%    99.2%
+probe-size-median gsoc first 2560K: yyjson 1105 us, TJSON 1114 us, 99.2%
+probe-size        twitter                       1.90 GB/s     1.92 GB/s   101.5%   101.2%
+probe-size-median twitter: yyjson 342 us, TJSON 338 us, 101.3%
+probe-size        twitter x5                    1.92 GB/s     1.94 GB/s   101.9%   100.9%
+probe-size-median twitter x5: yyjson 1743 us, TJSON 1712 us, 101.8%
+probe-size        update-center                 1.59 GB/s     1.56 GB/s    99.4%    97.9%
+probe-size-median update-center: yyjson 347 us, TJSON 353 us, 98.2%
+probe-size        update-center x6              1.59 GB/s     1.56 GB/s    98.4%    98.3%
+probe-size-median update-center x6: yyjson 2055 us, TJSON 2089 us, 98.4%
+probe-size        gsoc x2                       2.46 GB/s     2.43 GB/s    99.0%    99.1%
+probe-size-median gsoc x2: yyjson 2768 us, TJSON 2782 us, 99.5%
+probe-size        gsoc again                    2.47 GB/s     2.46 GB/s    96.4%    99.5%
+probe-size-median gsoc again: yyjson 1410 us, TJSON 1420 us, 99.3%
+probe-chunks gsoc passes 252, median us per 64K chunk, yyjson/TJSON: 33/32 30/30 28/28 27/27 29/29 28/28 27/27 27/27 26/26 27/27 28/28 29/29 27/27 27/27 28/28 27/27 28/28 27/27 27/27 27/27 27/27 28/28 28/28 28/27 27/27 27/27 27/27 29/28 26/26 26/26 27/26 27/27 28/28 26/26 28/28 27/26 27/27 26/26 27/27 27/27 27/27 27/27 27/27 26/26 27/27 27/27 26/26 26/26 26/26 27/27 21/21
+probe-chunks gsoc sum of medians: yyjson 1410 us, TJSON 1404 us
+probe-size        geometric mean TJSON/yyjson speed: 99.4%  (min 97.9%, max 101.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-smt main thread on processor 0, sibling 1, other core 2, processors 4
+probe-smt         gsoc quiet                    2.45 GB/s     2.44 GB/s   113.7%    99.5%
+probe-smt-median gsoc quiet: yyjson 1594 us, TJSON 1605 us, 99.3%
+probe-smt         gsoc sibling spin             1.73 GB/s     1.71 GB/s    98.1%    99.0%
+probe-smt-median gsoc sibling spin: yyjson 1984 us, TJSON 2001 us, 99.2%
+probe-smt         gsoc other spin               2.48 GB/s     2.46 GB/s   117.6%    99.1%
+probe-smt-median gsoc other spin: yyjson 1414 us, TJSON 1412 us, 100.2%
+probe-smt         gsoc sibling memory           1.58 GB/s     1.59 GB/s   101.6%   100.6%
+probe-smt-median gsoc sibling memory: yyjson 2215 us, TJSON 2199 us, 100.7%
+probe-smt         gsoc other memory             2.48 GB/s     2.46 GB/s    95.8%    99.4%
+probe-smt-median gsoc other memory: yyjson 1410 us, TJSON 1411 us, 99.9%
+probe-smt         gsoc sibling parse            1.58 GB/s     1.62 GB/s    96.8%   102.6%
+probe-smt-median gsoc sibling parse: yyjson 2274 us, TJSON 2247 us, 101.2%
+probe-smt         gsoc other parse              2.48 GB/s     2.47 GB/s   116.9%    99.6%
+probe-smt-median gsoc other parse: yyjson 1391 us, TJSON 1393 us, 99.9%
+probe-smt         gsoc quiet again              2.47 GB/s     2.47 GB/s    99.3%    99.7%
+probe-smt-median gsoc quiet again: yyjson 1385 us, TJSON 1388 us, 99.8%
+probe-smt         twitter quiet                 1.91 GB/s     1.93 GB/s   105.0%   101.5%
+probe-smt-median twitter quiet: yyjson 336 us, TJSON 331 us, 101.7%
+probe-smt         twitter sibling spin          1.09 GB/s     1.12 GB/s    95.8%   102.4%
+probe-smt-median twitter sibling spin: yyjson 583 us, TJSON 569 us, 102.6%
+probe-smt         twitter other spin            1.90 GB/s     1.94 GB/s   101.4%   101.7%
+probe-smt-median twitter other spin: yyjson 337 us, TJSON 332 us, 101.5%
+probe-smt         twitter sibling memory        1.04 GB/s     1.07 GB/s   104.0%   102.2%
+probe-smt-median twitter sibling memory: yyjson 656 us, TJSON 631 us, 104.0%
+probe-smt         twitter other memory          1.91 GB/s     1.94 GB/s   101.8%   101.7%
+probe-smt-median twitter other memory: yyjson 337 us, TJSON 332 us, 101.7%
+probe-smt         twitter sibling parse         1.10 GB/s     1.12 GB/s   103.8%   102.5%
+probe-smt-median twitter sibling parse: yyjson 655 us, TJSON 627 us, 104.4%
+probe-smt         twitter other parse           1.91 GB/s     1.93 GB/s   101.3%   101.0%
+probe-smt-median twitter other parse: yyjson 340 us, TJSON 335 us, 101.3%
+probe-smt         twitter quiet again           1.91 GB/s     1.94 GB/s   110.2%   101.3%
+probe-smt-median twitter quiet again: yyjson 337 us, TJSON 331 us, 101.8%
+probe-smt         geometric mean TJSON/yyjson speed: 100.8%  (min 99.0%, max 102.6%)
