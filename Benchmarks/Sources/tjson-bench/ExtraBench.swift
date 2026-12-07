@@ -126,6 +126,117 @@ private func probeAllocations(_ datasets: [(String, [UInt8])]) {
     }
 }
 
+private let reuseControl: UnsafeMutablePointer<yyjson_alc> = {
+    let alc = UnsafeMutablePointer<yyjson_alc>.allocate(capacity: 1)
+    alc.initialize(to: yyjson_alc(malloc: reuseMalloc, realloc: reuseRealloc, free: reuseFree, ctx: makeReuseContext()))
+    return alc
+}()
+
+private func numberRuns(_ bytes: [UInt8]) -> [Range<Int>] {
+    var runs: [Range<Int>] = []
+    var i = 0
+    var inString = false
+    while i < bytes.count {
+        let c = bytes[i]
+        if inString {
+            if c == 0x5C { i += 1 } else if c == 0x22 { inString = false }
+            i += 1
+        } else if c == 0x22 {
+            inString = true
+            i += 1
+        } else if c == 0x2D || (c >= 0x30 && c <= 0x39) {
+            var j = i + 1
+            while j < bytes.count, bytes[j] == 0x2B || bytes[j] == 0x2D || bytes[j] == 0x2E || bytes[j] == 0x45 || bytes[j] == 0x65 || (bytes[j] >= 0x30 && bytes[j] <= 0x39) { j += 1 }
+            runs.append(i ..< j)
+            i = j
+        } else {
+            i += 1
+        }
+    }
+    return runs
+}
+
+private func probePretty(_ datasets: [(String, [UInt8])], budget: Double) {
+    guard let canada = datasets.first(where: { $0.0 == "canada.json" })?.1 else { return }
+    let runs = numberRuns(canada)
+    var structure: [UInt8] = []
+    var last = 0
+    for run in runs {
+        structure += canada[last ..< run.lowerBound]
+        structure.append(0x31)
+        last = run.upperBound
+    }
+    structure += canada[last...]
+    var flat: [UInt8] = [0x5B]
+    for (n, run) in runs.enumerated() {
+        if n > 0 { flat.append(0x2C) }
+        flat += canada[run]
+    }
+    flat.append(0x5D)
+    var deep = [UInt8](repeating: 0x5B, count: 5)
+    for n in 0 ..< runs.count {
+        if n > 0 { deep.append(0x2C) }
+        deep.append(0x31)
+    }
+    deep += [UInt8](repeating: 0x5D, count: 5)
+    let documents = [("canada", canada), ("canada, every number 1", structure), ("canada's numbers in one array", flat), ("ones at depth 5", deep)]
+    let names = ["yyjson", "copy", "TJSON"]
+    for (label, plain) in documents {
+        let bytes = prettyWithC(plain)
+        let scratch = UnsafeMutableRawBufferPointer.allocate(byteCount: bytes.count + 4, alignment: 16)
+        defer { scratch.deallocate() }
+        let cptr = scratch.baseAddress!.assumingMemoryBound(to: CChar.self)
+        bytes.withUnsafeBytes { raw in
+            for mode in ["fresh copy", "buffer read first"] {
+                var times = [[UInt64]](repeating: [], count: names.count)
+                let deadline = now() + UInt64(budget * 1.5e9)
+                var first = 0
+                repeat {
+                    for step in 0 ..< names.count {
+                        let side = (first + step) % names.count
+                        memcpy(scratch.baseAddress!, raw.baseAddress!, raw.count)
+                        memset(scratch.baseAddress! + raw.count, 0, 4)
+                        if mode == "buffer read first" {
+                            let work = scratch.baseAddress!.assumingMemoryBound(to: UInt8.self)
+                            var sum = 0
+                            var i = 0
+                            while i < raw.count {
+                                sum &+= Int(work[i])
+                                i += 64
+                            }
+                            probeSink &+= sum
+                        }
+                        let t0 = now()
+                        switch side {
+                        case 0:
+                            let doc = yyjson_read_opts(cptr, raw.count, YYJSON_READ_INSITU, reuseYYJSON, nil)
+                            precondition(doc != nil)
+                            yyjson_doc_free(doc)
+                        case 1:
+                            let doc = control_yyjson_read_opts(cptr, raw.count, YYJSON_READ_INSITU, reuseControl, nil)
+                            precondition(doc != nil)
+                            yyjson_doc_free(doc?.assumingMemoryBound(to: yyjson_doc.self))
+                        default:
+                            let doc = try! UnsafeJSONDocument.read(inPlace: scratch, count: raw.count, allocator: reuseTJSON)
+                            doc.free()
+                        }
+                        times[side].append(now() - t0)
+                    }
+                    first += 1
+                } while now() < deadline || times[0].count < 5
+                var text = "probe-pretty \(label), \(raw.count) bytes, \(mode):"
+                for side in 0 ..< names.count {
+                    let sorted = times[side].sorted()
+                    text += " \(names[side]) \(sorted[sorted.count / 2] / 1000) us (best \(sorted[0] / 1000)),"
+                }
+                let y = times[0].sorted(), t = times[2].sorted()
+                text += " TJSON speed \(fmt(Double(y[y.count / 2]) / Double(t[t.count / 2]) * 100, 1))%"
+                print(text)
+            }
+        }
+    }
+}
+
 private func selected(_ group: String) -> Bool {
     !filter.isEmpty && enabled(group)
 }
@@ -1358,6 +1469,7 @@ func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
         }
     }
     if selected("probe-alloc") { probeAllocations(datasets) }
+    if selected("probe-pretty") { probePretty(datasets, budget: budget) }
     if selected("reuse-incr-64k") {
         for (name, bytes) in datasets {
             reuseIncremental(name, bytes, chunk: 64 * 1024, budget: budget, group: "reuse-incr-64k")
