@@ -211,7 +211,99 @@ private func controlIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, bu
     }
 }
 
+#if !os(Windows)
+private func minorFaults() -> Int {
+    var usage = rusage()
+    getrusage(RUSAGE_SELF.rawValue, &usage)
+    return usage.ru_minflt
+}
+
+private func faultProbe(_ name: String, _ bytes: [UInt8]) {
+    bytes.withUnsafeBytes { raw in
+        let len = raw.count
+        let sptr = UnsafeMutableRawPointer(mutating: raw.baseAddress!)
+        let cptr = sptr.assumingMemoryBound(to: CChar.self)
+        let rounds = 20
+        var before = minorFaults()
+        for _ in 0 ..< rounds { yyjsonIncremental(cptr, len, Int.max) }
+        let c = minorFaults() - before
+        before = minorFaults()
+        for _ in 0 ..< rounds {
+            let state = spiIncrNew(sptr, len, 0)
+            var err = SPIReadError()
+            let doc = spiIncrRead(state, len, &err)
+            doc!.free()
+            spiIncrFree(state)
+        }
+        let s = minorFaults() - before
+        before = minorFaults()
+        for _ in 0 ..< rounds {
+            let doc = yyjson_read_opts(cptr, len, 0, nil, nil)
+            yyjson_doc_free(doc)
+        }
+        let cr = minorFaults() - before
+        before = minorFaults()
+        for _ in 0 ..< rounds {
+            let doc = try! UnsafeJSONDocument.read(raw)
+            doc.free()
+        }
+        let sr = minorFaults() - before
+        print("faults-read \(name) bytes \(len) per read: incr yyjson \(c / rounds) TJSON \(s / rounds); read yyjson \(cr / rounds) TJSON \(sr / rounds)")
+    }
+}
+
+#endif
+
+private func phasedIncremental(_ name: String, _ bytes: [UInt8], budget: Double) {
+    bytes.withUnsafeBytes { raw in
+        let len = raw.count
+        let sptr = UnsafeMutableRawPointer(mutating: raw.baseAddress!)
+        let cptr = sptr.assumingMemoryBound(to: CChar.self)
+        var c = [Measurement(), Measurement(), Measurement()]
+        var s = [Measurement(), Measurement(), Measurement()]
+        let deadline = now() + UInt64(budget * 1e9)
+        repeat {
+            var t0 = now()
+            let cstate = yyjson_incr_new(cptr, len, 0, nil)
+            var t1 = now()
+            var cerr = yyjson_read_err()
+            let cdoc = yyjson_incr_read(cstate, len, &cerr)
+            var t2 = now()
+            precondition(cdoc != nil)
+            yyjson_doc_free(cdoc)
+            yyjson_incr_free(cstate)
+            var t3 = now()
+            c[0].add(t1 - t0)
+            c[1].add(t2 - t1)
+            c[2].add(t3 - t2)
+            t0 = now()
+            let sstate = spiIncrNew(sptr, len, 0)
+            t1 = now()
+            var serr = SPIReadError()
+            let sdoc = spiIncrRead(sstate, len, &serr)
+            t2 = now()
+            sdoc!.free()
+            spiIncrFree(sstate)
+            t3 = now()
+            s[0].add(t1 - t0)
+            s[1].add(t2 - t1)
+            s[2].add(t3 - t2)
+        } while now() < deadline || c[0].runs < 5
+        line("phase-incr-new", name, len, c[0], s[0])
+        line("phase-incr-read", name, len, c[1], s[1])
+        line("phase-incr-free", name, len, c[2], s[2])
+    }
+}
+
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
+    #if !os(Windows)
+    if selected("faults-read") {
+        for (name, bytes) in datasets { faultProbe(name, bytes) }
+    }
+    #endif
+    if selected("phase-incr") {
+        for (name, bytes) in datasets { phasedIncremental(name, bytes, budget: budget) }
+    }
     if selected("reuse-read") {
         for (name, bytes) in datasets {
             reuseRead(name, bytes, budget: budget, group: "reuse-read")
