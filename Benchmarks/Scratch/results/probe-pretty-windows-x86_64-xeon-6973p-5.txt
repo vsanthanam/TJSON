@@ -1,0 +1,153 @@
+cpu: Intel(R) Xeon(R) 6973P-C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-pretty canada, 8111373 bytes, fresh copy: yyjson 4731 us (best 4332), copy 4616 us (best 4288), TJSON 4774 us (best 3999), TJSON speed 99.1%
+probe-pretty canada, 8111373 bytes, buffer read first: yyjson 4446 us (best 3644), copy 4337 us (best 3039), TJSON 4273 us (best 3477), TJSON speed 104.0%
+probe-pretty canada, every number 1, 6355614 bytes, fresh copy: yyjson 3163 us (best 2758), copy 3140 us (best 2796), TJSON 3776 us (best 3298), TJSON speed 83.8%
+probe-pretty canada, every number 1, 6355614 bytes, buffer read first: yyjson 3435 us (best 2390), copy 3433 us (best 2439), TJSON 2957 us (best 2472), TJSON speed 116.2%
+probe-pretty canada's numbers in one array, 2533643 bytes, fresh copy: yyjson 1672 us (best 1387), copy 1630 us (best 1383), TJSON 1580 us (best 1304), TJSON speed 105.8%
+probe-pretty canada's numbers in one array, 2533643 bytes, buffer read first: yyjson 1531 us (best 1362), copy 1533 us (best 1358), TJSON 1461 us (best 1317), TJSON speed 104.8%
+probe-pretty ones at depth 5, 2555996 bytes, fresh copy: yyjson 1346 us (best 944), copy 1365 us (best 1215), TJSON 1600 us (best 1019), TJSON speed 84.1%
+probe-pretty ones at depth 5, 2555996 bytes, buffer read first: yyjson 683 us (best 586), copy 753 us (best 586), TJSON 740 us (best 565), TJSON speed 92.3%
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            3.42 GB/s     3.62 GB/s   105.8%   105.9%
+read-pretty       canada.json                   1.13 GB/s     1.16 GB/s   103.5%   102.4%
+read-pretty       citm_catalog.json             1.25 GB/s     1.33 GB/s   107.2%   106.7%
+read-pretty       github_events.json            3.83 GB/s     4.04 GB/s   105.7%   105.4%
+read-pretty       gsoc-2018.json                1.10 GB/s     1.14 GB/s   105.2%   103.7%
+read-pretty       instruments.json              3.63 GB/s     4.13 GB/s   109.3%   113.7%
+read-pretty       marine_ik.json                1.37 GB/s     1.42 GB/s   105.0%   103.7%
+read-pretty       mesh.json                     0.99 GB/s     1.02 GB/s   105.8%   103.0%
+read-pretty       numbers.json                  1.97 GB/s     2.08 GB/s   105.6%   105.4%
+read-pretty       random.json                   1.02 GB/s     1.03 GB/s   104.4%   100.2%
+read-pretty       twitter.json                  1.12 GB/s     1.18 GB/s   105.1%   105.4%
+read-pretty       update-center.json            2.63 GB/s     2.66 GB/s   102.2%   101.2%
+read-pretty       geometric mean TJSON/yyjson speed: 104.7%  (min 100.2%, max 113.7%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-read-pretty apache_builds.json            3.41 GB/s     3.59 GB/s   105.9%   105.1%
+reuse-read-pretty canada.json                   1.85 GB/s     1.86 GB/s    98.1%   100.3%
+reuse-read-pretty citm_catalog.json             2.63 GB/s     2.92 GB/s   103.8%   111.2%
+reuse-read-pretty github_events.json            3.61 GB/s     3.81 GB/s   106.2%   105.6%
+reuse-read-pretty gsoc-2018.json                2.01 GB/s     2.01 GB/s   106.8%   100.0%
+reuse-read-pretty instruments.json              3.56 GB/s     4.07 GB/s   116.9%   114.3%
+reuse-read-pretty marine_ik.json                2.40 GB/s     2.47 GB/s   103.1%   103.1%
+reuse-read-pretty mesh.json                     2.29 GB/s     2.47 GB/s   108.8%   107.8%
+reuse-read-pretty numbers.json                  2.02 GB/s     2.14 GB/s   105.7%   106.0%
+reuse-read-pretty random.json                   2.77 GB/s     3.03 GB/s   107.8%   109.4%
+reuse-read-pretty twitter.json                  3.52 GB/s     3.82 GB/s   108.8%   108.4%
+reuse-read-pretty update-center.json            2.51 GB/s     2.54 GB/s   101.7%   101.1%
+reuse-read-pretty geometric mean TJSON/yyjson speed: 105.9%  (min 100.0%, max 114.3%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-pretty canada, 8111373 bytes, fresh copy: yyjson 4275 us (best 3835), copy 4110 us (best 3733), TJSON 4668 us (best 4436), TJSON speed 91.6%
+probe-pretty canada, 8111373 bytes, buffer read first: yyjson 4194 us (best 3445), copy 4040 us (best 2703), TJSON 4393 us (best 3993), TJSON speed 95.5%
+probe-pretty canada, every number 1, 6355614 bytes, fresh copy: yyjson 2714 us (best 2335), copy 2668 us (best 2261), TJSON 3575 us (best 3312), TJSON speed 75.9%
+probe-pretty canada, every number 1, 6355614 bytes, buffer read first: yyjson 2826 us (best 2298), copy 2828 us (best 2184), TJSON 3095 us (best 2682), TJSON speed 91.3%
+probe-pretty canada's numbers in one array, 2533643 bytes, fresh copy: yyjson 1668 us (best 1504), copy 1645 us (best 1485), TJSON 1689 us (best 1423), TJSON speed 98.7%
+probe-pretty canada's numbers in one array, 2533643 bytes, buffer read first: yyjson 1537 us (best 1438), copy 1535 us (best 1428), TJSON 1473 us (best 1351), TJSON speed 104.4%
+probe-pretty ones at depth 5, 2555996 bytes, fresh copy: yyjson 1159 us (best 934), copy 1150 us (best 861), TJSON 1394 us (best 1064), TJSON speed 83.1%
+probe-pretty ones at depth 5, 2555996 bytes, buffer read first: yyjson 753 us (best 635), copy 755 us (best 631), TJSON 766 us (best 568), TJSON speed 98.3%
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            3.38 GB/s     3.61 GB/s   105.3%   106.6%
+read-pretty       canada.json                   1.10 GB/s     1.13 GB/s   101.3%   102.4%
+read-pretty       citm_catalog.json             1.22 GB/s     1.32 GB/s   107.4%   108.4%
+read-pretty       github_events.json            3.76 GB/s     3.95 GB/s   105.7%   105.3%
+read-pretty       gsoc-2018.json                1.18 GB/s     1.22 GB/s   110.4%   102.9%
+read-pretty       instruments.json              3.57 GB/s     4.08 GB/s   108.4%   114.4%
+read-pretty       marine_ik.json                1.29 GB/s     1.37 GB/s   105.5%   106.1%
+read-pretty       mesh.json                     0.93 GB/s     0.99 GB/s   107.5%   106.1%
+read-pretty       numbers.json                  1.96 GB/s     2.07 GB/s   105.7%   105.8%
+read-pretty       random.json                   0.94 GB/s     1.00 GB/s   106.3%   105.7%
+read-pretty       twitter.json                  1.10 GB/s     1.15 GB/s   105.8%   104.2%
+read-pretty       update-center.json            2.50 GB/s     2.58 GB/s   102.2%   103.4%
+read-pretty       geometric mean TJSON/yyjson speed: 105.9%  (min 102.4%, max 114.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-read-pretty apache_builds.json            3.25 GB/s     3.51 GB/s   106.4%   108.1%
+reuse-read-pretty canada.json                   1.59 GB/s     1.71 GB/s   108.8%   107.1%
+reuse-read-pretty citm_catalog.json             2.59 GB/s     2.84 GB/s   112.2%   109.4%
+reuse-read-pretty github_events.json            3.77 GB/s     3.98 GB/s   105.9%   105.3%
+reuse-read-pretty gsoc-2018.json                1.88 GB/s     2.17 GB/s   111.4%   115.5%
+reuse-read-pretty instruments.json              3.56 GB/s     4.09 GB/s   117.5%   114.9%
+reuse-read-pretty marine_ik.json                2.31 GB/s     2.42 GB/s   108.0%   104.7%
+reuse-read-pretty mesh.json                     2.21 GB/s     2.44 GB/s   108.4%   110.6%
+reuse-read-pretty numbers.json                  1.89 GB/s     1.99 GB/s   105.3%   105.4%
+reuse-read-pretty random.json                   2.71 GB/s     2.97 GB/s   106.1%   109.6%
+reuse-read-pretty twitter.json                  3.56 GB/s     3.85 GB/s   108.8%   108.1%
+reuse-read-pretty update-center.json            2.49 GB/s     2.53 GB/s   101.6%   101.3%
+reuse-read-pretty geometric mean TJSON/yyjson speed: 108.3%  (min 101.3%, max 115.5%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-pretty canada, 8111373 bytes, fresh copy: yyjson 4971 us (best 4502), copy 4821 us (best 4385), TJSON 4904 us (best 4617), TJSON speed 101.4%
+probe-pretty canada, 8111373 bytes, buffer read first: yyjson 4743 us (best 3969), copy 4632 us (best 3877), TJSON 4573 us (best 4049), TJSON speed 103.7%
+probe-pretty canada, every number 1, 6355614 bytes, fresh copy: yyjson 3977 us (best 3613), copy 4041 us (best 3422), TJSON 3424 us (best 3155), TJSON speed 116.1%
+probe-pretty canada, every number 1, 6355614 bytes, buffer read first: yyjson 4072 us (best 3520), copy 4072 us (best 3457), TJSON 3054 us (best 2807), TJSON speed 133.3%
+probe-pretty canada's numbers in one array, 2533643 bytes, fresh copy: yyjson 1677 us (best 1429), copy 1676 us (best 1407), TJSON 1573 us (best 1335), TJSON speed 106.6%
+probe-pretty canada's numbers in one array, 2533643 bytes, buffer read first: yyjson 1566 us (best 1359), copy 1555 us (best 1387), TJSON 1460 us (best 1331), TJSON speed 107.3%
+probe-pretty ones at depth 5, 2555996 bytes, fresh copy: yyjson 1517 us (best 1302), copy 1507 us (best 1180), TJSON 1271 us (best 972), TJSON speed 119.3%
+probe-pretty ones at depth 5, 2555996 bytes, buffer read first: yyjson 756 us (best 591), copy 773 us (best 595), TJSON 663 us (best 534), TJSON speed 114.1%
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            3.44 GB/s     3.61 GB/s   105.8%   104.9%
+read-pretty       canada.json                   1.24 GB/s     1.08 GB/s    90.2%    87.5%
+read-pretty       citm_catalog.json             1.28 GB/s     1.33 GB/s   101.3%   104.0%
+read-pretty       github_events.json            3.85 GB/s     4.09 GB/s   106.1%   106.0%
+read-pretty       gsoc-2018.json                1.12 GB/s     1.10 GB/s   101.0%    98.1%
+read-pretty       instruments.json              3.65 GB/s     4.14 GB/s   109.1%   113.6%
+read-pretty       marine_ik.json                1.45 GB/s     1.41 GB/s    99.8%    97.0%
+read-pretty       mesh.json                     0.99 GB/s     1.01 GB/s   101.8%   102.7%
+read-pretty       numbers.json                  2.03 GB/s     2.14 GB/s   105.4%   105.4%
+read-pretty       random.json                   1.01 GB/s     1.05 GB/s   104.3%   104.2%
+read-pretty       twitter.json                  1.14 GB/s     1.19 GB/s   104.1%   104.4%
+read-pretty       update-center.json            2.63 GB/s     2.66 GB/s   102.0%   101.1%
+read-pretty       geometric mean TJSON/yyjson speed: 102.2%  (min 87.5%, max 113.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-read-pretty apache_builds.json            3.43 GB/s     3.71 GB/s   106.0%   108.3%
+reuse-read-pretty canada.json                   1.61 GB/s     1.62 GB/s    99.1%   100.4%
+reuse-read-pretty citm_catalog.json             2.63 GB/s     2.71 GB/s   109.6%   103.0%
+reuse-read-pretty github_events.json            3.77 GB/s     4.00 GB/s   106.3%   105.9%
+reuse-read-pretty gsoc-2018.json                1.73 GB/s     1.94 GB/s   104.5%   112.0%
+reuse-read-pretty instruments.json              3.57 GB/s     4.03 GB/s   117.4%   112.9%
+reuse-read-pretty marine_ik.json                2.44 GB/s     2.33 GB/s   102.2%    95.8%
+reuse-read-pretty mesh.json                     2.27 GB/s     2.46 GB/s   108.4%   108.0%
+reuse-read-pretty numbers.json                  1.99 GB/s     2.09 GB/s   105.2%   105.3%
+reuse-read-pretty random.json                   2.69 GB/s     2.86 GB/s   106.4%   106.3%
+reuse-read-pretty twitter.json                  3.59 GB/s     3.86 GB/s   108.1%   107.7%
+reuse-read-pretty update-center.json            2.65 GB/s     2.71 GB/s   101.8%   102.2%
+reuse-read-pretty geometric mean TJSON/yyjson speed: 105.6%  (min 95.8%, max 112.9%)
+== round 4
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-pretty canada, 8111373 bytes, fresh copy: yyjson 4745 us (best 4049), copy 4632 us (best 4170), TJSON 4722 us (best 4276), TJSON speed 100.5%
+probe-pretty canada, 8111373 bytes, buffer read first: yyjson 4671 us (best 4059), copy 4560 us (best 3811), TJSON 4487 us (best 3683), TJSON speed 104.1%
+probe-pretty canada, every number 1, 6355614 bytes, fresh copy: yyjson 4013 us (best 3136), copy 4040 us (best 3502), TJSON 3597 us (best 3183), TJSON speed 111.6%
+probe-pretty canada, every number 1, 6355614 bytes, buffer read first: yyjson 3986 us (best 3442), copy 4071 us (best 3405), TJSON 3171 us (best 2743), TJSON speed 125.7%
+probe-pretty canada's numbers in one array, 2533643 bytes, fresh copy: yyjson 1692 us (best 1480), copy 1679 us (best 1483), TJSON 1654 us (best 1455), TJSON speed 102.3%
+probe-pretty canada's numbers in one array, 2533643 bytes, buffer read first: yyjson 1597 us (best 1414), copy 1590 us (best 1397), TJSON 1510 us (best 1339), TJSON speed 105.7%
+probe-pretty ones at depth 5, 2555996 bytes, fresh copy: yyjson 1313 us (best 1066), copy 1317 us (best 1163), TJSON 1647 us (best 1385), TJSON speed 79.7%
+probe-pretty ones at depth 5, 2555996 bytes, buffer read first: yyjson 714 us (best 597), copy 741 us (best 605), TJSON 768 us (best 618), TJSON speed 93.0%
+benchmark         dataset                          yyjson         TJSON     mean     best
+read-pretty       apache_builds.json            3.40 GB/s     3.61 GB/s   106.2%   106.1%
+read-pretty       canada.json                   1.15 GB/s     1.04 GB/s    92.7%    90.5%
+read-pretty       citm_catalog.json             1.23 GB/s     1.29 GB/s   105.4%   104.9%
+read-pretty       github_events.json            3.81 GB/s     4.04 GB/s   106.0%   106.0%
+read-pretty       gsoc-2018.json                1.17 GB/s     1.09 GB/s    99.4%    93.8%
+read-pretty       instruments.json              3.56 GB/s     4.06 GB/s   110.0%   114.3%
+read-pretty       marine_ik.json                1.30 GB/s     1.33 GB/s   101.8%   101.7%
+read-pretty       mesh.json                     0.94 GB/s     0.99 GB/s   103.7%   105.7%
+read-pretty       numbers.json                  1.98 GB/s     2.08 GB/s   105.3%   105.3%
+read-pretty       random.json                   0.98 GB/s     1.02 GB/s   103.8%   104.7%
+read-pretty       twitter.json                  1.12 GB/s     1.15 GB/s   104.2%   103.3%
+read-pretty       update-center.json            2.62 GB/s     2.66 GB/s   102.1%   101.6%
+read-pretty       geometric mean TJSON/yyjson speed: 103.0%  (min 90.5%, max 114.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+reuse-read-pretty apache_builds.json            3.43 GB/s     3.65 GB/s   106.2%   106.4%
+reuse-read-pretty canada.json                   1.68 GB/s     1.62 GB/s    99.2%    96.4%
+reuse-read-pretty citm_catalog.json             2.56 GB/s     2.85 GB/s   111.9%   111.3%
+reuse-read-pretty github_events.json            3.89 GB/s     4.11 GB/s   105.5%   105.5%
+reuse-read-pretty gsoc-2018.json                1.99 GB/s     2.09 GB/s   107.8%   105.2%
+reuse-read-pretty instruments.json              3.65 GB/s     4.17 GB/s   117.5%   114.3%
+reuse-read-pretty marine_ik.json                2.37 GB/s     2.46 GB/s   103.3%   103.7%
+reuse-read-pretty mesh.json                     2.33 GB/s     2.54 GB/s   109.0%   109.3%
+reuse-read-pretty numbers.json                  2.03 GB/s     2.14 GB/s   105.5%   105.9%
+reuse-read-pretty random.json                   2.89 GB/s     3.05 GB/s   107.4%   105.8%
+reuse-read-pretty twitter.json                  3.67 GB/s     4.00 GB/s   110.3%   109.0%
+reuse-read-pretty update-center.json            2.66 GB/s     2.71 GB/s   101.3%   102.0%
+reuse-read-pretty geometric mean TJSON/yyjson speed: 106.1%  (min 96.4%, max 114.3%)

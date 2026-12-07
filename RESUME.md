@@ -2,7 +2,7 @@
 
 This file is a handoff. It records the goal, the rules, how parity is measured, what has been
 verified, what is still open, and the tools used along the way, so that another agent can continue
-from the point where work stopped on 2026-12-06.
+from the point where work stopped on 2026-12-07.
 
 All paths are relative to the repository root unless they start with `/`.
 
@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head (section 5, "Latest numbers") on thirty-nine machines of twelve kinds, four builds of the same sources on each: no group of the default build is under 99.2% of C. A row is held against parity when it is under 100% in every round of every build on some machine. In the head run no row of the library is, on any machine; two rows of the benchmark's own loops are, each on one machine, each with a measured cause: `build object add 200k strn/uint` on one of six EPYC 7763 (99.8% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary) and `build prepend+remove_first 200k` on the one Xeon 8370C under Linux (99.5%; the same instructions on both sides, and yyjson against its own copy reads 92–108% there). Of the processors that did not come up in that run, the Xeon 6973P-C under Windows has the one row of the library, `incr-whole gsoc-2018.json` at 87–98%: on that processor a load through `rbp` behaves unlike a load through any other register when the input is not in the cache, clang keeps yyjson's string pointer in `rbp` on Windows, and with yyjson built to keep it elsewhere the row reads 98.6–103.2% on the same three machines while yyjson itself loses 9 to 15%. |
+| Performance | At the head (section 5, "Latest numbers") on fifty-two machines of seventeen kinds, four builds of the same sources on each: no group of the default build is under 99.2% of C. A row is held against parity when it is under 100% in every round of every build on some machine. On sixteen of the seventeen kinds no row of the library is. Three rows of the benchmark's own loops are, each with a measurement behind it: `build object add 200k strn/uint` on one of six EPYC 7763 (99.8% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary), `build prepend+remove_first 200k` on the one Xeon 8370C under Linux (99.5%; the same instructions on both sides, and yyjson against its own copy reads 92–108% there), and `obj-iter mut_obj_iter 8 keys` on the two Xeon 8573C (98.6–99.2%; the same instructions, at C's time as functions of their own, and copies of the C loop differ from each other by as much). The seventeenth kind is the Xeon 6973P-C under Windows, with seven rows of the library on one to three of three machines. Six are rows of `gsoc-2018.json`. `incr-whole` and `incr-64k` (85.7–97.4%): on that processor a load through `rbp` behaves unlike a load through any other register when the input is not in the cache, clang keeps yyjson's string pointer in `rbp` on Windows, and with yyjson built to keep it elsewhere the rows read 98.6–107.6% while yyjson itself loses 9 to 15%. `read`, `read-minified`, `read-pretty` and `read-in-place` (88.0–107.5%): yyjson's second copy, the same 17,212 instructions, reads 90.4–99.7% of yyjson beside them, and in another build of the same library the copy reads 104.5–111.9% and each row 101.0% or more in a round on each machine that ran it. The seventh, `read-pretty canada.json` (86.7–101.5%, a median of 93 to 96% on twenty-one more machines), is **not explained**: it is located in the stepping over indentation on input that is not in the cache, where TJSON executes fewer instructions than yyjson, and the same executables read it at 103–115% on the four other x86-64 processors under Windows. |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -337,14 +337,27 @@ flag the benchmark's code is what it was without the file (`tools/samecode.py` o
 executables). The groups run only when the filter selects them, like the controls, and each
 answers one question about a row of the reading groups:
 
-- `reuse-read`, `reuse-incr-64k`, `reuse-incr-whole`: the same reads with an allocator that
-  hands the large blocks of one read to the next, so that no read waits for fresh pages. On
+- `reuse-read`, `reuse-read-pretty`, `reuse-incr-64k`, `reuse-incr-whole`: the same reads
+  with an allocator that hands the large blocks of one read to the next, so that no read
+  waits for fresh pages. On
   Windows a block of a megabyte or more comes from the system and goes back to it on every
   read: on the Xeon 6973P-C `incr-whole gsoc-2018.json` reads at 1.2–1.3 GB/s on both sides
   and `reuse-incr-whole` at 2.0–2.1.
-- `swap-read`, `swap-incr-whole`: TJSON runs first in the race and yyjson second. A row
-  that turns over with the order is a property of the race on that machine and not of
-  either library.
+- `swap-read`, `swap-read-minified`, `swap-read-pretty`, `swap-read-in-place`,
+  `swap-incr-whole`: TJSON runs first in the race and yyjson second. A row that turns over
+  with the order is a property of the race on that machine and not of either library.
+- `probe-alloc`: prints, for `canada.json` and `gsoc-2018.json` as they are and indented,
+  every call of a megabyte-sized block that one read makes on each side, in order
+  (`malloc 8111377 -> #1, malloc 8111488 -> #2, free #1, free #2`). The two sides make the
+  same calls with the same sizes.
+- `probe-read`: the same two documents, as they are and indented, through three readers,
+  yyjson, its second copy and TJSON, in rotation, in three modes: in place on a buffer just
+  filled by `memcpy`, in place on such a buffer after every line of it was read once, and
+  the ordinary read that allocates and copies. It prints the median and best pass of each.
+- `probe-pretty`: indented `canada.json` taken apart, each part read in place with reused
+  blocks by the same three readers, on a fresh copy and on a buffer read once first:
+  the document, the document with every number replaced by `1`, its numbers in one array,
+  and as many ones in one array at depth 5.
 - `control-incr-whole`: yyjson's incremental reader against its second copy.
 - `phase-incr`: three rows per document, `phase-incr-new`, `phase-incr-read` and
   `phase-incr-free`, which time the copy of the input, the parse and the frees of the
@@ -378,6 +391,21 @@ pass and the typical pass can tell different stories ("Latest numbers", the Xeon
   `tools/replica.py`): the string pointer in `rbp` or in `rbx`, an element of 14 or 16
   bytes. It prints the median and best pass of each on the inputs of `probe-synth`.
 
+Two groups are about `obj-iter` ("Latest numbers", the Xeon 8573C):
+
+- `probe-objiter`: yyjson's loop over an object's keys and TJSON's, each in a function of
+  its own that is not inlined, over yyjson's object and over TJSON's, for 8 and 64 keys and
+  four pairs of objects, in rotation; it prints the median and best pass of the four
+  combinations.
+- `probe-order`: the closures of the row `mut_obj_iter 8 keys` raced in four orders, yyjson
+  then TJSON, TJSON then yyjson, TJSON then TJSON and yyjson then yyjson, each pair its own
+  closure literals. The percentage on a line is the first closure's time over the second's.
+- `TJSON_BENCH_OBJECTS` in the environment (the `placements` input takes `NAME=value`
+  entries and runs the benchmark once for each) changes which object the two closures of
+  the `obj-iter` rows walk in a build with the flag: `swap` gives each side the other's,
+  `c` gives both yyjson's and `swift` both TJSON's. A `probe-objects` line prints the
+  addresses for 8 keys.
+
 Two settings go with them. Under Linux
 `GLIBC_TUNABLES=glibc.cpu.x86_non_temporal_threshold=0x10000` (the `environment` input) makes
 glibc copy anything over 64 KB with non-temporal stores, which is what the Windows `memcpy`
@@ -405,7 +433,7 @@ gh api -X POST repos/<owner>/<repo>/actions/workflows/bench.yml/dispatches -f re
 | `build_flags` | extra arguments for `swift build`, for example `-Xswiftc -Xllvm -Xswiftc -align-all-blocks=4` to move every block of the Swift code without changing an instruction |
 | `synthetic` | `1` adds the datasets of `Benchmarks/Scratch/tools/synth.py` (strings of one fixed length each, mixed lengths, integers, objects) to `Benchmarks/Data` |
 | `environment` | space-separated `NAME=value` pairs for the benchmark process: `TJSON_BENCH_ADDR=1` prints the addresses of the documents and output buffers of the write groups; `TJSON_BENCH_SOURCE=c` or `swift` makes both sides of `mut-mut-copy` copy that side's document |
-| `placements` | space-separated values of `TJSON_BENCH_PLACE`, each benchmarked in turn with the default build: `4096` (the default) puts every document the timed code walks on a page boundary on both sides, `4096+16` sixteen bytes after one, `malloc` leaves it to malloc |
+| `placements` | space-separated values of `TJSON_BENCH_PLACE`, each benchmarked in turn with the default build: `4096` (the default) puts every document the timed code walks on a page boundary on both sides, `4096+16` sixteen bytes after one, `malloc` leaves it to malloc. An entry of the form `NAME=value` sets that variable instead (`TJSON_BENCH_OBJECTS=swap`, with a build that has `TJSON_BENCH_EXTRA`) |
 | `variants` | sets of extra `swift build` arguments separated by `;`. Each set is built in its own scratch directory and benchmarked after the default build, on the same machine; the log marks each with `==== variant ...` |
 | `hand_build` | variants for `Benchmarks/Scratch/tools/hand-build.sh`: `plain`, or `pad-swift`, `pad-c`, `swap-base`, `table-base`, `phaseN`, `benchphaseN`, `shiftN`, `baseN` and `defineNAME` joined by `+` (x86_64 Linux and macOS). Replaces the SwiftPM build with one that goes through assembly and LLVM 18's assembler, so that a script can edit the assembly between compiler and assembler. The plain variant has the same instructions at the same addresses as the SwiftPM build (section 9). Every variant of one dispatch runs on the same machine, which is what makes them comparable. With it, the filter `all` stands for every group, and `environment` reaches the script too |
 | `require_cpu` | an extended regular expression for the processor's name, for example `EPYC 9V45`. A job whose `Environment` step does not match it builds and measures nothing and ends green within a minute, so a hundred jobs can be dispatched to find the few that land on a scarce processor |
@@ -454,8 +482,8 @@ tools stand in:
   for each matching function, the compares of memory with an immediate that sit before a
   conditional jump, and how many of them carry a displacement or have r13 or rbp as their base
   (section 10, fusion on AMD). A job `dump <name> ...` prints the disassembly of the matching
-  functions from the same object files and from the benchmark's own, which is where the loops
-  of the `build` and `obj-iter` groups are. A job `object <file>` prints the whole
+  functions from the same object files, from those of yyjson's second copy and from the
+  benchmark's own, which is where the loops of the `build` and `obj-iter` groups are. A job `object <file>` prints the whole
   disassembly of the object file of that name with its relocations; on Windows the
   benchmark's private functions have no symbols and whole-module compilation puts their
   code in `Placement.o`, so its loops are found by the calls they make. All three work on
@@ -479,10 +507,15 @@ row that is under 100% in the default build on some machine, with the best other
 the control beside it): the SwiftPM build and three more builds of the same sources
 (`-align-all-functions=5`, `=6` and `-align-all-nofallthru-blocks=5` through the `variants`
 input; the last does not compile on Windows arm64), each with two rounds of one second per
-case, 238 rows and their controls, on thirty-nine machines of twelve kinds. The commits after
-764386d add benchmark groups behind flags and nothing else: without the flags the benchmark
-of the head is the one that was measured, instruction for instruction (`tools/samecode.py`,
-1,355 functions).
+case, 238 rows and their controls, on fifty-two machines of seventeen kinds: thirty-nine of
+twelve kinds at 764386d, and the five kinds that run did not get (the last five lines of the
+table) at b2e3300 through runs gated on the processor's name, the Xeon machines under Windows
+with a fifth build, `-Xcc -fno-omit-frame-pointer`, that the table does not count. The
+commits after 764386d add benchmark groups behind flags and nothing else: without the flags
+the benchmark of the head is the one that was measured (`tools/samecode.py`: of 1,355
+functions 1,353 are the same instructions and two, `benchPatch` and `benchDeepPointer`,
+differ in one immediate each, the source line a trap would report, since lines were added
+above them in `MutableBench.swift`).
 
 | System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
 | --- | --- | --- | --- | --- |
@@ -498,11 +531,19 @@ of the head is the one that was measured, instruction for instruction (`tools/sa
 | Windows x86_64 | EPYC 9V74, Zen 4 (1) | `obj-iter` 100.7% | 0 | 0 |
 | Windows x86_64 | EPYC 9V45, Zen 5 (2) | `obj-iter` 100.5%, `write-float` 102.8% | 1, 0 | 0 |
 | Windows arm64 | Cobalt 100, Neoverse-N2 (3) | `obj-iter` 100.2–100.7% | 0, 1, 0 | 0 |
+| Linux x86_64 | Xeon 8573C (2) | `obj-iter` 99.7%, 99.8% | 9, 6 | 1, 1 |
+| Linux arm64 | Neoverse-V3 (3) | `obj-iter` 100.1%, 99.9%, 100.1% | 2, 1, 2 | 0 |
+| Windows x86_64 | Xeon 8370C (4) | `obj-iter` 100.0–100.2% | 0, 1, 0, 1 | 0 |
+| Windows x86_64 | Xeon 6973P-C (3) | `obj-iter` 99.8–100.2% | 11, 13, 14 | 4, 7, 4 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (1) | `obj-iter` 100.4% | 0 | 0 |
 
-No group is under 99% on any machine, and no row of the library is under 100% in every build
-on any machine of this run. Two rows of the benchmark's own loops are (section 5, the control
-groups: yyjson's inline functions and TJSON's inlinable ones, compiled into the benchmark),
-each on one machine:
+No group is under 99% on any machine. On every kind but one, no row of the library is under
+100% in every build on any machine; the exception is the Xeon 6973P-C under Windows, where
+seven rows are, on one to three of the three machines, and they have their own account
+below. Three rows of the benchmark's own loops are under 100% in every build somewhere
+(section 5, the control groups: yyjson's inline functions and TJSON's inlinable ones,
+compiled into the benchmark): the two of this list, each on one machine, and `obj-iter
+mut_obj_iter 8 keys` on the two Xeon 8573C, which follows it.
 
 - **`build object add 200k strn/uint`** on Zen 3 under Linux: 91.7–92.5% in both rounds of
   the default build on all six machines; another build of the same sources reads
@@ -543,22 +584,70 @@ each on one machine:
   96.4–96.9% and 103.8–103.9%, on the EPYC 7763 98.9–100.0% and 100.0–101.1%, on the Xeon
   6975P-C 99.9–100.0% and 100.0–100.1%.
 
-**The processors that did not come up in this run** are in the run at 2f84692 (forty-three
-machines of sixteen kinds, the same four builds and two rounds; `bench-2f84692-*.txt`). The
-library of the head differs from that commit in the two marks of `readRootPretty` and in
-nothing else (section 6). There the Neoverse-V3 under Linux, the Cobalt 200 and the Xeon
-8370C under Windows (one machine each) have no row under 100% in every build. The one Xeon
-8573C under Linux has `obj-iter mut_obj_iter 8 keys` at 99.2% in the default build and in the
-best other, its control at 100.3%; the two closures are the same instructions with the same
-registers and the C one has a stack protector around them (`obj-iter-linux-x86_64.txt` has
-both listings), and with 64 and 1024 keys the row is at 100% or more in some build there. The
-one Xeon 6973P-C under Windows has the row of the next paragraph.
+**`obj-iter mut_obj_iter 8 keys` on the Xeon 8573C under Linux** reads 98.6–99.2% in all
+sixteen rounds of the four builds on the two machines of the head run, and its control,
+yyjson's loop against the copy of yyjson's loop, 99.9–100.4%. One pass over a key takes 0.93
+ns there, so the row is about a hundredth of a nanosecond a key. With 64 and 1024 keys it is
+at 100% or more in some build on both machines. What was measured on machines of that kind,
+in order:
 
-**`incr-whole gsoc-2018.json` on the Xeon 6973P-C under Windows** is the one row of the
-library that has been under 100% in every build on a machine: 88.6% in the default build and
-97.0% in the best other on the one machine of the run at 2f84692, and 87.0–98.7% over twenty
-rounds of five builds on two more (`probe-align-*`); `incr-64k gsoc-2018.json` is beside it
-at 87.8–98.2%. What is unusual on that processor is yyjson's code as clang compiles it for
+- **The two closures are the same instructions** with the same registers
+  (`obj-iter-linux-x86_64.txt` has both listings at the head). The C one has a stack
+  protector around the loop and one `.p2align 4` before the block its taken jump lands on.
+- **As functions of their own the two loops take the same time.** `probe-objiter`
+  (`TJSON_BENCH_EXTRA`) times yyjson's loop and TJSON's loop, each in a function that is not
+  inlined, over yyjson's object and over TJSON's, four pairs of objects, in rotation. On
+  three machines, three rounds each, the median time of the C loop is 99.87–100.01% of the
+  Swift loop's, and the four combinations of loop and object agree to 0.01% in most pairs
+  and to 0.51% in the worst (`probe-objiter-*`).
+- **It is not the objects.** `TJSON_BENCH_OBJECTS` makes the row's two closures walk each
+  other's object (`swap`), both walk yyjson's (`c`) or both TJSON's (`swift`): 98.4–98.9%
+  as built, 98.4–98.8%, 98.6–98.8% and 98.6–98.9%, on two machines with three rounds each,
+  the control at 99.3–100.0% (`objiter-objects-*`).
+- **It is not where the closures start.** With the Swift closure assembled to start 0, 16,
+  32 and 48 bytes after a 64-byte boundary (`benchphaseN`) the row reads 99.0–99.1%,
+  99.0–99.1%, 98.6% and 99.0–99.3% beside 99.1–99.2% as built, on one machine
+  (`objiter-phase-swift-*`); with the C closure moved instead, 99.0–99.5%, 99.1–99.7%,
+  99.0–99.7% and 98.7–99.4% on three machines, beside 98.7–102.4% as built, where one round
+  of nine read 102.4% (`objiter-phase-c-*`).
+- **It is not the alignment directive.** `benchalign` gives the Swift closure the directive
+  the C one has and `benchunalign` takes it from the C one (section 9): 98.6–98.9% and
+  99.0–99.4%, with both 99.0–99.4%, beside 99.3–99.6% as built, on one machine
+  (`objiter-align-*`).
+- **Two copies of the C loop differ by as much.** In the build with `TJSON_BENCH_EXTRA` at
+  d55618f the control row itself read 99.2–99.4% in all nine rounds on three machines, with
+  the row at 96.8–99.0% beside it. `probe-order` races the row's own closures in every
+  order, as four pairs of closure literals in one function: yyjson's time over TJSON's is
+  99.5–99.7% with yyjson first and 99.1–100.2% with TJSON first, 100.0% or more in four of
+  those eight rounds; TJSON against a second TJSON closure reads 99.6–100.1% and yyjson
+  against a second yyjson closure 99.9–100.1%; and the eight copies take between 0.9283 and
+  0.9407 ns a key on one machine, the four C ones 0.9283–0.9394 and the four Swift ones
+  0.9343–0.9407 (`probe-order-*`, two machines, four rounds each).
+
+So on this processor copies of one short loop differ from each other by up to 1%, C against
+C as well, and the row is inside that. What makes one copy slower than
+another there is not known: it is not the data, the 64-byte phase of the closure or the
+alignment of the block. The Xeon 6975P-C, which is the next generation of the same line,
+reads the row at 100.2–100.4% in some build on each of its seven machines.
+
+The Neoverse-V3 under Linux, the Cobalt 200 and the Xeon 8370C under Windows have no row
+under 100% in every build on any of their eight machines. On the two Xeon 8573C `build
+object add 200k strn/uint` reads 93.1% and 123.0% in the two rounds of the default build on
+one machine and 128.8% on the other; it moved between 70% and 141% from one round to the
+next there at d2618a5 as well.
+
+**The Xeon 6973P-C under Windows** is the one kind of machine on which rows of the library
+are under 100% in every build. On the three machines of the head run they are seven, six of
+them rows of `gsoc-2018.json`: `incr-whole`, `incr-64k`, `read` and `read-pretty` on all
+three machines, `read-minified` and `read-in-place` on one, and `read-pretty canada.json`
+on one. The two incremental rows come first, then the other rows of that document, then
+`canada.json`.
+
+**`incr-whole gsoc-2018.json`** read 88.6% in the default build and
+97.0% in the best other on the one machine of the run at 2f84692, 87.0–98.7% over twenty
+rounds of five builds on two more (`probe-align-*`), and 85.7–97.4% over the twenty-four
+rounds of the head run; `incr-64k gsoc-2018.json` is beside it
+at 87.3–98.2%. What is unusual on that processor is yyjson's code as clang compiles it for
 Windows, not TJSON's, and that was shown by changing yyjson's code and nothing else. Ten
 machines of that kind were measured for it, with the groups of `TJSON_BENCH_EXTRA` (above).
 In order:
@@ -666,6 +755,105 @@ and is not explained: with glibc forced to copy as Windows does, by the variable
 neither library's pointer is in `rbp` and `probe-synth gsoc` still reads 95.4–98.2% on four
 Xeon 6975P-C (`probe-nt-*`; the strings of one length read 99.6–102.6% there and one long
 string 92.0–108.7%). No row of the benchmark runs in that configuration.
+
+**The other rows of `gsoc-2018.json` on that processor** are `read`, `read-minified`,
+`read-pretty` and `read-in-place`. They go through the readers of the whole document, whose
+loops on Windows hold the string pointer in `rcx` and `rax` in yyjson, so the account above
+does not cover them. What covers them is the control beside them: on this document, on this
+processor, yyjson and its own second copy differ by as much as yyjson and TJSON do, and in
+whichever direction the build happens to give.
+
+- **In the four builds of the head run** (three machines, twenty-four rounds) the rows read
+  90.7–99.6% (`read`), 91.5–103.9% (`read-minified`), 88.0–99.7% (`read-pretty`) and
+  90.3–107.5% (`read-in-place`). The controls beside them, yyjson against its copy, read
+  91.5–99.5% (`control-read`, under 100% in all twenty-four rounds), 90.7–99.7%
+  (`control-read-minified`) and 90.4–98.1% (`control-read-pretty`). The same holds in the
+  files of the runs at 2f84692 and fc89772, where the control reads 91–100.5%.
+- **The copy is the same instructions.** A `dump` job of `yyjson_read_opts` on that runner
+  image lists the function and `control_yyjson_read_opts` as the same 17,212 instructions
+  at the same offsets from their starts.
+- **In the build with `TJSON_BENCH_EXTRA`**, which is the same library with more groups in
+  the benchmark around it, the control turns over, and the rows with it. On two more
+  machines, three rounds each (`swap-read-*`): `control-read` 105.5–111.9%,
+  `control-read-minified` 104.5–109.6%, `control-read-pretty` 105.2–109.8%; `read`
+  94.3–113.5% with 110.0% and 113.5% in a round on the two machines, `read-minified`
+  97.8–107.3% with 105.1% and 107.3%, `read-pretty` 93.4–105.7% with 105.7% and 102.1%,
+  `read-in-place` 94.8–104.9% with 104.9% and 101.0%. With TJSON first in the race the
+  four rows read 96.2–118.4%, 95.7–106.9%, 100.4–106.0% and 96.9–109.3%. On four more
+  machines of later runs with that build (`probe-read-*`, `reuse-pretty-*`) `read-pretty`
+  reads 96.3–116.5% with 101.3% or more in a round on each, and its control 102.2–112.5%.
+- **It is not the fresh pages.** With the blocks of one read handed to the next
+  (`reuse-read`, `reuse-read-pretty`) both sides run at 1.7–2.2 GB/s in place of 1.1–1.2,
+  and the rows spread wider still, 81.3–113.0% and 89.9–117.3% over six rounds on two
+  machines.
+
+So each of these four rows is at 100% or more in another build of the same library on
+every machine that ran that build, and where it is under 100%, a second copy of yyjson's
+own instructions is under 100% of yyjson by the same amount. What it is about this document
+on this processor that makes two copies of one function differ by 5 to 10% is not known. On
+the four Xeon 8370C under Windows, with the same executables, the four rows read 101.1% or
+more in every round of the four builds but one (98.7%), and the controls 97.4–100.9%.
+
+**`read-pretty canada.json` on that processor** is the one row of the library that is under
+100% without a full cause. In the head run it reads 86.7–101.5% over the twenty-four rounds
+of the four builds, with 100.5% and 101.5% in a round on two of the three machines and 97.0%
+at most on the third, and its control 93.7–104.8%. On twenty-one more machines of that kind
+in the runs below it reads 87.5–106.1%, with a median between 92.7% and 96.2% in each run. The same executables read the row
+at 103.2–107.3% on the four Xeon 8370C under Windows and at 105.6–114.8% on the EPYC
+machines under Windows; under Linux the Xeon 6975P-C, the same core, reads it at
+98.5–100.2% in the default build and 103.3–105.2% in another. `read canada.json` and
+`read-minified canada.json` are at 99.3–105.6% on the same machines. What was measured, in
+order:
+
+- **Not the order, the fresh pages, the allocator or the copy.** With TJSON first the row
+  reads 92.8–98.5% (`swap-read-*`). Both sides make the same two allocations of the same
+  sizes and free them in the same order (`probe-alloc`: 8,111,377 bytes for the copy,
+  8,111,488 for the values). With the blocks of one read handed to the next
+  (`reuse-read-pretty`) both sides run at 1.6–1.9 GB/s in place of 1.1–1.2, and the row
+  reads 82.4–107.1% with a median of 94.6% over thirty-two rounds on eight machines, beside
+  87.5–106.1% and 92.7% for the row itself in the same processes (`probe-pretty-*`,
+  `reuse-pretty-*`). With TJSON's copy of the input made in pieces of 32 KB or 256 KB, in
+  case the pieces stayed in the cache, the row's median is 93.1% and 89.8% beside 96.2% as
+  built, on four machines, and TJSON's speed is 1.10 GB/s in all three (`copy-ab-*`; the
+  flags are gone from the sources).
+- **Not `rbp`.** The Windows compiler gives TJSON's indented reader `rbp` as a general
+  register, the value pointer in most of it and the cursor in one number path (a `dump`
+  job). Built with `-Xswiftc -Xcc -Xswiftc -fno-omit-frame-pointer`, which makes it the
+  frame pointer (a second `dump`), the row reads 89.3–103.2% with a median of 96.5%, beside
+  88.4–97.0% and 94.1% as built, and with yyjson built that way as well 86.7–96.0%, on
+  three machines with three rounds each (`swiftfp-*`).
+- **It is the indentation and the brackets, on input that is not in the cache.**
+  `probe-pretty` reads four indented documents in place, with reused blocks, on a buffer
+  just filled by `memcpy` and on one that was read once first. TJSON's speed as a
+  percentage of yyjson's by the median pass, thirty-two rounds on eight machines
+  (`probe-pretty-*`), with the number of rounds at 100% or more:
+
+  | indented document | fresh copy | median | rounds | buffer read first | median | rounds |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | `canada.json` | 85.1–105.3% | 96.6% | 8 | 89.6–108.0% | 102.6% | 25 |
+  | the same with every number replaced by `1` | 69.1–116.2% | 82.9% | 3 | 78.6–133.3% | 95.2% | 13 |
+  | its numbers in one array | 98.8–107.8% | 103.1% | 30 | 103.8–107.3% | 104.7% | 32 |
+  | as many ones in one array at depth 5 | 77.8–139.9% | 87.1% | 12 | 89.8–118.2% | 103.4% | 21 |
+
+  yyjson's second copy reads 97.0–106.8% of yyjson throughout. The numbers are read faster
+  than yyjson reads them whether the buffer is in the cache or not. What is slower is the
+  stepping over indentation and brackets, and mostly on a fresh copy. It also changes from
+  one launch of the same executable to the next: the array of ones on a fresh copy reads
+  100.4–139.9% in twelve rounds and 77.8–90.8% in the other twenty, with yyjson at
+  1,159–1,540 µs in all of them and TJSON at 1,025–1,369 µs in the twelve and 1,297–1,672 µs
+  in the twenty.
+- **The instructions are fewer on TJSON's side.** In the Windows listings TJSON steps over
+  two spaces with three instructions, a load, a compare and a jump, and over one byte of
+  other white space with four. yyjson takes five for each, because clang keeps its cursor
+  in memory there and stores it at every step.
+
+So the row is bounded and located, and not explained: on this processor under Windows,
+TJSON's shorter loops over indentation are slower than yyjson's when the bytes come from
+memory and not from the cache, in most launches and not in all, and with the buffer in the
+cache indented `canada.json` reads at 100% or more in twenty-five rounds of thirty-two. No
+form of the source was found that changes it; skipping four spaces at a time in place of
+two was tried on the Xeon of the development machine and lost on `mesh.json`,
+`numbers.json` and `canada.json`, and was not kept.
 
 **Rows under 100% in the default build that another build of the same sources lifts**, for
 the record of what the default build's placement costs at the head (`bench-under-100.txt` has
@@ -1433,7 +1621,20 @@ Harness, benchmark and CI:
 
 Nothing is known to be broken. In order of value:
 
-1. **The loads through `rbp` on Intel's Golden Cove family** (section 5, the Xeon 6973P-C;
+1. **`read-pretty canada.json` on the Xeon 6973P-C under Windows** (section 5, "Latest
+   numbers"). The one row of the library that is under 100% without a cause: located in the
+   indentation path on input outside the cache, bounded at a median of 93 to 96%, at 100%
+   or more with the buffer in the cache. What has not been tried: a listing of the whole
+   path of an array of two numbers side by side for the two libraries on Windows, forms of
+   `skipSpacePairs` and of the byte loop behind a flag on that processor, and the same
+   probe under Linux on the Xeon 6975P-C with glibc copying with non-temporal stores, which
+   would say whether it is the processor or the Windows compiler's code. A machine of that
+   kind comes up on about three `windows-2025` jobs in a hundred.
+2. **Why two copies of one function differ on the Xeon 6973P-C and the Xeon 8573C.** The
+   rows of `gsoc-2018.json` on the first and `obj-iter mut_obj_iter 8 keys` on the second
+   rest on it: yyjson's second copy differs from yyjson by as much as TJSON does. What
+   distinguishes a slow copy from a fast one is not known in either case.
+3. **The loads through `rbp` on Intel's Golden Cove family** (section 5, the Xeon 6973P-C;
    section 10). The effect is measured and reproduced with hand-written loops on Granite
    Rapids and Emerald Rapids, under Windows and Linux, and its mechanism inside the core is
    not known. It decides `incr-whole gsoc-2018.json` on the Xeon 6973P-C under Windows in
@@ -1442,7 +1643,7 @@ Nothing is known to be broken. In order of value:
    was made; the loop would lose 4 to 10% on input that is in the cache), and the 2 to 5%
    that `probe-synth gsoc` still shows on the Xeon 6975P-C under Linux when glibc is made to
    copy with non-temporal stores and neither pointer is in `rbp`.
-2. **What the marks in the indented reader cost.** `read-pretty marine_ik.json` on the Xeon
+4. **What the marks in the indented reader cost.** `read-pretty marine_ik.json` on the Xeon
    6975P-C reads 96.9–98.3% in the default build and 107.2–108.4% in another build of the
    same sources (section 6, the last entry on `Core/Reader.swift`). A layout in which the
    `",\n"` match falls through and the rest of the state stays where it is would give both;
@@ -1451,12 +1652,12 @@ Nothing is known to be broken. In order of value:
    between the two numbers than yyjson's loops do; every row of them is at 100% or above
    since 8947cc7 and 2f84692, and a float writer inlined into the main loop for the default
    format only, which is what the number loops do, has not been tried.
-3. **Controls for the remaining groups.** The control groups cover reading, writing, the
+5. **Controls for the remaining groups.** The control groups cover reading, writing, the
    mutable writers, the two copies into a mutable document, the two merge patches, `build` and
    `obj-iter`. The pointer, patch and `obj-get` groups have none.
-4. **Optional unit tests** for the predicates, in-place setters and file writing that
+6. **Optional unit tests** for the predicates, in-place setters and file writing that
    `AccessorChecks.swift` covers differentially.
-5. **A machine with hardware counters.** Every remaining question about a single row would be
+7. **A machine with hardware counters.** Every remaining question about a single row would be
    settled faster with instructions retired, cycles and branch mispredictions than with samples.
 
 Style checks to rerun after any change: `python3 Benchmarks/Scratch/tools/doccheck.py Sources`
@@ -1499,7 +1700,7 @@ Lessons about the measurement itself, each of which produced a false result at l
   string that many bytes long, `synth-strmix15`, `synth-strmix40`, `synth-strcycle`, `synth-uint`,
   `synth-obj`), about 200 KB each. A row that is slow with every string the same length is not slow
   because of branch prediction.
-- `hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [shiftN] [baseN] [defineNAME]`: builds
+- `hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME]`: builds
   `tjson-bench` by hand through assembly (`swiftc -emit-assembly`, `clang -S`, then the assembler
   named by `MC`, `llvm-mc` by default). It passes what SwiftPM passes for a release build: `-g`,
   `-Xcc -fno-omit-frame-pointer` (which is what gives Swift functions a frame pointer),
@@ -1513,7 +1714,10 @@ Lessons about the measurement itself, each of which produced a false result at l
   AMD); `phase0` to `phase48` start the functions named in `PHASE_FUNCTIONS` at that offset from a
   64-byte boundary; `benchphase0` to `benchphase48` do the same for the functions of the
   benchmark itself named in `BENCH_PHASE_FUNCTIONS` (a closure of one row, say), and compile
-  the benchmark through assembly for it; `shift16`, `shift32` and `shift48` put that many bytes before all of TJSON's
+  the benchmark through assembly for it; `benchalign` puts a `.p2align 4` before one block of
+  one function of the benchmark, named in `BENCH_ALIGN_BLOCK` as the prefix of a mangled
+  name, a colon and the block's number, and `benchunalign` removes the one before the block
+  named in `BENCH_UNALIGN_BLOCK`; `shift16`, `shift32` and `shift48` put that many bytes before all of TJSON's
   code and leave yyjson and the benchmark where they are; `base1024`, `base2048` and so on put
   that many bytes before yyjson's code, which moves both libraries together and leaves only the
   benchmark in place; `defineNAME` compiles TJSON with `-D NAME`, for a source that keeps two
@@ -1654,7 +1858,21 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
   `probe-align-*`: `probe-synth`, `probe-control` and `incr-whole` in five builds of the same
   sources on two machines. `probe-replica-*`: `probe-replica` and `probe-synth` on ten
   machines of five other kinds. `probe-fp-*`: yyjson as built and with a frame pointer, on
-  three machines.
+  three machines. `swap-read-*`: the four reading groups with their controls and their
+  `swap-` groups, in the build with `TJSON_BENCH_EXTRA`, on two more. `probe-read-*`:
+  `probe-read`, `read-pretty` and its control on two more. `reuse-pretty-*`: `probe-alloc`
+  and the reading groups beside `reuse-read` and `reuse-read-pretty`, on two more.
+  `swiftfp-*`: the reading groups as built, with TJSON given a frame pointer, and with both
+  libraries given one, on three more. `probe-pretty-*`: `probe-pretty`, `read-pretty` and
+  `reuse-read-pretty` on eight more. `copy-ab-*`: the reading groups with TJSON's copy of
+  the input made in one call, in pieces of 32 KB and in pieces of 256 KB, on four more.
+- `probe-objiter-*`, `probe-order-*`, `objiter-*`: the Xeon 8573C under Linux and the row
+  `obj-iter mut_obj_iter 8 keys` (section 5, "Latest numbers"). `probe-objiter-*`: the
+  group on three machines. `objiter-phase-swift-*` and `objiter-phase-c-*`: `obj-iter` and
+  its control with the Swift closure, or the C one, at four offsets from a 64-byte
+  boundary. `objiter-objects-*`: the four settings of `TJSON_BENCH_OBJECTS`.
+  `objiter-align-*`: `benchalign` and `benchunalign`. `probe-order-*`: `probe-order` on two
+  machines.
 
 `rounds.py`, `placements.py`, `variants.py` and `ab.py` read these files as they read a job log.
 `results.py` keeps the benchmark's rows and every line that starts with `probe-`.

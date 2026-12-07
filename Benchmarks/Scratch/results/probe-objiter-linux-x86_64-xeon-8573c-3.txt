@@ -1,0 +1,85 @@
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-objiter 8 keys, objects 0: yyjson loop, yyjson object 254912 ns (best 245433), yyjson loop, TJSON object 256206 ns (best 245605), TJSON loop, yyjson object 254911 ns (best 245862), TJSON loop, TJSON object 256187 ns (best 245967)
+probe-objiter 8 keys, objects 0, yyjson object at 55bf8d3cd4b8, keys and values at 55bf8d3cd4d0 55bf8d3cd4e8 55bf8d3cd500 55bf8d3cd518 55bf8d3cd530 55bf8d3cd548 55bf8d3cd560 55bf8d3cd578 55bf8d3cd590 55bf8d3cd5a8 55bf8d3cd5c0 55bf8d3cd5d8 55bf8d3cd5f0 55bf8d3cd608 55bf8d84e0b8 55bf8d84e0d0
+probe-objiter 8 keys, objects 0, TJSON object at 55bf8d84df28, keys and values at 55bf8d84df40 55bf8d84df58 55bf8d84df70 55bf8d84df88 55bf8d84dfa0 55bf8d84dfb8 55bf8d84dfd0 55bf8d84dfe8 55bf8d84e000 55bf8d84e018 55bf8d84e030 55bf8d84e048 55bf8d84e060 55bf8d84e078 55bf8d84e3c8 55bf8d84e3e0
+probe-objiter 8 keys, objects 1: yyjson loop, yyjson object 256220 ns (best 247161), yyjson loop, TJSON object 254944 ns (best 245897), TJSON loop, yyjson object 256189 ns (best 246101), TJSON loop, TJSON object 254920 ns (best 245888)
+probe-objiter 8 keys, objects 1, yyjson object at 55bf8d84df28, keys and values at 55bf8d84df40 55bf8d84df58 55bf8d84df70 55bf8d84df88 55bf8d84dfa0 55bf8d84dfb8 55bf8d84dfd0 55bf8d84dfe8 55bf8d84e000 55bf8d84e018 55bf8d84e030 55bf8d84e048 55bf8d84e060 55bf8d84e078 55bf8d84e3c8 55bf8d84e3e0
+probe-objiter 8 keys, objects 1, TJSON object at 55bf8d3cd4b8, keys and values at 55bf8d3cd4d0 55bf8d3cd4e8 55bf8d3cd500 55bf8d3cd518 55bf8d3cd530 55bf8d3cd548 55bf8d3cd560 55bf8d3cd578 55bf8d3cd590 55bf8d3cd5a8 55bf8d3cd5c0 55bf8d3cd5d8 55bf8d3cd5f0 55bf8d3cd608 55bf8d84e0b8 55bf8d84e0d0
+probe-objiter 8 keys, objects 2: yyjson loop, yyjson object 254925 ns (best 245584), yyjson loop, TJSON object 256193 ns (best 246727), TJSON loop, yyjson object 254913 ns (best 244846), TJSON loop, TJSON object 256182 ns (best 245962)
+probe-objiter 8 keys, objects 2, yyjson object at 55bf8d3cd4b8, keys and values at 55bf8d3cd4d0 55bf8d3cd4e8 55bf8d3cd500 55bf8d3cd518 55bf8d3cd530 55bf8d3cd548 55bf8d3cd560 55bf8d3cd578 55bf8d3cd590 55bf8d3cd5a8 55bf8d3cd5c0 55bf8d3cd5d8 55bf8d3cd5f0 55bf8d3cd608 55bf8d84e0b8 55bf8d84e0d0
+probe-objiter 8 keys, objects 2, TJSON object at 55bf8d84df28, keys and values at 55bf8d84df40 55bf8d84df58 55bf8d84df70 55bf8d84df88 55bf8d84dfa0 55bf8d84dfb8 55bf8d84dfd0 55bf8d84dfe8 55bf8d84e000 55bf8d84e018 55bf8d84e030 55bf8d84e048 55bf8d84e060 55bf8d84e078 55bf8d84e3c8 55bf8d84e3e0
+probe-objiter 8 keys, objects 3: yyjson loop, yyjson object 256183 ns (best 246131), yyjson loop, TJSON object 254907 ns (best 245461), TJSON loop, yyjson object 256173 ns (best 246595), TJSON loop, TJSON object 254899 ns (best 245897)
+probe-objiter 8 keys, objects 3, yyjson object at 55bf8d84df28, keys and values at 55bf8d84df40 55bf8d84df58 55bf8d84df70 55bf8d84df88 55bf8d84dfa0 55bf8d84dfb8 55bf8d84dfd0 55bf8d84dfe8 55bf8d84e000 55bf8d84e018 55bf8d84e030 55bf8d84e048 55bf8d84e060 55bf8d84e078 55bf8d84e3c8 55bf8d84e3e0
+probe-objiter 8 keys, objects 3, TJSON object at 55bf8d3cd4b8, keys and values at 55bf8d3cd4d0 55bf8d3cd4e8 55bf8d3cd500 55bf8d3cd518 55bf8d3cd530 55bf8d3cd548 55bf8d3cd560 55bf8d3cd578 55bf8d3cd590 55bf8d3cd5a8 55bf8d3cd5c0 55bf8d3cd5d8 55bf8d3cd5f0 55bf8d3cd608 55bf8d84e0b8 55bf8d84e0d0
+probe-objiter 64 keys, objects 0: yyjson loop, yyjson object 140652 ns (best 135654), yyjson loop, TJSON object 140655 ns (best 135733), TJSON loop, yyjson object 140647 ns (best 135718), TJSON loop, TJSON object 140639 ns (best 135732)
+probe-objiter 64 keys, objects 1: yyjson loop, yyjson object 140658 ns (best 135682), yyjson loop, TJSON object 140675 ns (best 135731), TJSON loop, yyjson object 140642 ns (best 135594), TJSON loop, TJSON object 140646 ns (best 135637)
+probe-objiter 64 keys, objects 2: yyjson loop, yyjson object 140655 ns (best 135736), yyjson loop, TJSON object 140641 ns (best 135633), TJSON loop, yyjson object 140641 ns (best 135647), TJSON loop, TJSON object 140630 ns (best 135636)
+probe-objiter 64 keys, objects 3: yyjson loop, yyjson object 140661 ns (best 135675), yyjson loop, TJSON object 140662 ns (best 135766), TJSON loop, yyjson object 140642 ns (best 135745), TJSON loop, TJSON object 140649 ns (best 135582)
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.94 ns/op    0.95 ns/op    97.2%    98.9%
+obj-iter          mut_obj_iter 64 keys          2.34 ns/op    2.34 ns/op   100.0%    99.9%
+obj-iter          mut_obj_iter 1024 keys        3.27 ns/op    3.26 ns/op   100.1%   100.3%
+obj-iter          geometric mean TJSON/yyjson speed: 99.7%  (min 98.9%, max 100.3%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.94 ns/op    0.94 ns/op    99.4%    99.4%
+control-obj-iter  mut_obj_iter 64 keys          2.35 ns/op    2.34 ns/op   100.2%   100.1%
+control-obj-iter  mut_obj_iter 1024 keys        3.28 ns/op    3.26 ns/op   100.4%   100.8%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.1%  (min 99.4%, max 100.8%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-objiter 8 keys, objects 0: yyjson loop, yyjson object 254878 ns (best 245355), yyjson loop, TJSON object 254871 ns (best 244935), TJSON loop, yyjson object 254869 ns (best 244800), TJSON loop, TJSON object 254866 ns (best 245392)
+probe-objiter 8 keys, objects 0, yyjson object at 55bb021793d8, keys and values at 55bb021793f0 55bb02179408 55bb02179420 55bb02179438 55bb02179450 55bb02179468 55bb02179480 55bb02179498 55bb021794b0 55bb021794c8 55bb021794e0 55bb021794f8 55bb02179510 55bb02179528 55bb021796f8 55bb02179710
+probe-objiter 8 keys, objects 0, TJSON object at 55bb02179568, keys and values at 55bb02179580 55bb02179598 55bb021795b0 55bb021795c8 55bb021795e0 55bb021795f8 55bb02179610 55bb02179628 55bb02179640 55bb02179658 55bb02179670 55bb02179688 55bb021796a0 55bb021796b8 55bb02179a08 55bb02179a20
+probe-objiter 8 keys, objects 1: yyjson loop, yyjson object 254886 ns (best 245436), yyjson loop, TJSON object 254886 ns (best 245452), TJSON loop, yyjson object 254876 ns (best 245454), TJSON loop, TJSON object 254885 ns (best 244691)
+probe-objiter 8 keys, objects 1, yyjson object at 55bb02179568, keys and values at 55bb02179580 55bb02179598 55bb021795b0 55bb021795c8 55bb021795e0 55bb021795f8 55bb02179610 55bb02179628 55bb02179640 55bb02179658 55bb02179670 55bb02179688 55bb021796a0 55bb021796b8 55bb02179a08 55bb02179a20
+probe-objiter 8 keys, objects 1, TJSON object at 55bb021793d8, keys and values at 55bb021793f0 55bb02179408 55bb02179420 55bb02179438 55bb02179450 55bb02179468 55bb02179480 55bb02179498 55bb021794b0 55bb021794c8 55bb021794e0 55bb021794f8 55bb02179510 55bb02179528 55bb021796f8 55bb02179710
+probe-objiter 8 keys, objects 2: yyjson loop, yyjson object 254896 ns (best 245542), yyjson loop, TJSON object 254888 ns (best 245711), TJSON loop, yyjson object 254893 ns (best 245437), TJSON loop, TJSON object 254886 ns (best 245518)
+probe-objiter 8 keys, objects 2, yyjson object at 55bb021793d8, keys and values at 55bb021793f0 55bb02179408 55bb02179420 55bb02179438 55bb02179450 55bb02179468 55bb02179480 55bb02179498 55bb021794b0 55bb021794c8 55bb021794e0 55bb021794f8 55bb02179510 55bb02179528 55bb021796f8 55bb02179710
+probe-objiter 8 keys, objects 2, TJSON object at 55bb02179568, keys and values at 55bb02179580 55bb02179598 55bb021795b0 55bb021795c8 55bb021795e0 55bb021795f8 55bb02179610 55bb02179628 55bb02179640 55bb02179658 55bb02179670 55bb02179688 55bb021796a0 55bb021796b8 55bb02179a08 55bb02179a20
+probe-objiter 8 keys, objects 3: yyjson loop, yyjson object 254905 ns (best 244818), yyjson loop, TJSON object 254901 ns (best 245545), TJSON loop, yyjson object 254891 ns (best 245877), TJSON loop, TJSON object 254889 ns (best 244781)
+probe-objiter 8 keys, objects 3, yyjson object at 55bb02179568, keys and values at 55bb02179580 55bb02179598 55bb021795b0 55bb021795c8 55bb021795e0 55bb021795f8 55bb02179610 55bb02179628 55bb02179640 55bb02179658 55bb02179670 55bb02179688 55bb021796a0 55bb021796b8 55bb02179a08 55bb02179a20
+probe-objiter 8 keys, objects 3, TJSON object at 55bb021793d8, keys and values at 55bb021793f0 55bb02179408 55bb02179420 55bb02179438 55bb02179450 55bb02179468 55bb02179480 55bb02179498 55bb021794b0 55bb021794c8 55bb021794e0 55bb021794f8 55bb02179510 55bb02179528 55bb021796f8 55bb02179710
+probe-objiter 64 keys, objects 0: yyjson loop, yyjson object 140640 ns (best 135668), yyjson loop, TJSON object 140630 ns (best 135619), TJSON loop, yyjson object 140633 ns (best 135663), TJSON loop, TJSON object 140631 ns (best 135583)
+probe-objiter 64 keys, objects 1: yyjson loop, yyjson object 140634 ns (best 135614), yyjson loop, TJSON object 140622 ns (best 135638), TJSON loop, yyjson object 140617 ns (best 135585), TJSON loop, TJSON object 140616 ns (best 135584)
+probe-objiter 64 keys, objects 2: yyjson loop, yyjson object 140646 ns (best 135628), yyjson loop, TJSON object 140648 ns (best 135644), TJSON loop, yyjson object 140641 ns (best 135722), TJSON loop, TJSON object 140637 ns (best 135671)
+probe-objiter 64 keys, objects 3: yyjson loop, yyjson object 140633 ns (best 135656), yyjson loop, TJSON object 140649 ns (best 135651), TJSON loop, yyjson object 140633 ns (best 135682), TJSON loop, TJSON object 140635 ns (best 135697)
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.94 ns/op    0.95 ns/op    96.7%    98.8%
+obj-iter          mut_obj_iter 64 keys          2.34 ns/op    2.34 ns/op   100.0%   100.1%
+obj-iter          mut_obj_iter 1024 keys        3.27 ns/op    3.26 ns/op    99.9%   100.2%
+obj-iter          geometric mean TJSON/yyjson speed: 99.7%  (min 98.8%, max 100.2%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.94 ns/op    0.94 ns/op    99.3%    99.4%
+control-obj-iter  mut_obj_iter 64 keys          2.34 ns/op    2.34 ns/op   100.1%   100.1%
+control-obj-iter  mut_obj_iter 1024 keys        3.27 ns/op    3.25 ns/op   100.7%   100.5%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.0%  (min 99.4%, max 100.5%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-objiter 8 keys, objects 0: yyjson loop, yyjson object 256188 ns (best 246602), yyjson loop, TJSON object 255920 ns (best 245905), TJSON loop, yyjson object 256172 ns (best 246665), TJSON loop, TJSON object 255901 ns (best 246838)
+probe-objiter 8 keys, objects 0, yyjson object at 562c13692f28, keys and values at 562c13692f40 562c13692f58 562c13692f70 562c13692f88 562c13692fa0 562c13692fb8 562c13692fd0 562c13692fe8 562c13693000 562c13693018 562c13693030 562c13693048 562c13693060 562c13693078 562c13b11738 562c13b11750
+probe-objiter 8 keys, objects 0, TJSON object at 562c134afec8, keys and values at 562c134afee0 562c134afef8 562c134aff10 562c134aff28 562c134aff40 562c134aff58 562c134aff70 562c134aff88 562c134affa0 562c134affb8 562c134affd0 562c134affe8 562c134b0000 562c134b0018 562c13b11a48 562c13b11a60
+probe-objiter 8 keys, objects 1: yyjson loop, yyjson object 255900 ns (best 246259), yyjson loop, TJSON object 256176 ns (best 246216), TJSON loop, yyjson object 255891 ns (best 246223), TJSON loop, TJSON object 256164 ns (best 245455)
+probe-objiter 8 keys, objects 1, yyjson object at 562c134afec8, keys and values at 562c134afee0 562c134afef8 562c134aff10 562c134aff28 562c134aff40 562c134aff58 562c134aff70 562c134aff88 562c134affa0 562c134affb8 562c134affd0 562c134affe8 562c134b0000 562c134b0018 562c13b11a48 562c13b11a60
+probe-objiter 8 keys, objects 1, TJSON object at 562c13692f28, keys and values at 562c13692f40 562c13692f58 562c13692f70 562c13692f88 562c13692fa0 562c13692fb8 562c13692fd0 562c13692fe8 562c13693000 562c13693018 562c13693030 562c13693048 562c13693060 562c13693078 562c13b11738 562c13b11750
+probe-objiter 8 keys, objects 2: yyjson loop, yyjson object 256173 ns (best 246646), yyjson loop, TJSON object 255893 ns (best 246463), TJSON loop, yyjson object 256162 ns (best 246636), TJSON loop, TJSON object 255886 ns (best 245815)
+probe-objiter 8 keys, objects 2, yyjson object at 562c13692f28, keys and values at 562c13692f40 562c13692f58 562c13692f70 562c13692f88 562c13692fa0 562c13692fb8 562c13692fd0 562c13692fe8 562c13693000 562c13693018 562c13693030 562c13693048 562c13693060 562c13693078 562c13b11738 562c13b11750
+probe-objiter 8 keys, objects 2, TJSON object at 562c134afec8, keys and values at 562c134afee0 562c134afef8 562c134aff10 562c134aff28 562c134aff40 562c134aff58 562c134aff70 562c134aff88 562c134affa0 562c134affb8 562c134affd0 562c134affe8 562c134b0000 562c134b0018 562c13b11a48 562c13b11a60
+probe-objiter 8 keys, objects 3: yyjson loop, yyjson object 255895 ns (best 245617), yyjson loop, TJSON object 256153 ns (best 246112), TJSON loop, yyjson object 255888 ns (best 246235), TJSON loop, TJSON object 256152 ns (best 246080)
+probe-objiter 8 keys, objects 3, yyjson object at 562c134afec8, keys and values at 562c134afee0 562c134afef8 562c134aff10 562c134aff28 562c134aff40 562c134aff58 562c134aff70 562c134aff88 562c134affa0 562c134affb8 562c134affd0 562c134affe8 562c134b0000 562c134b0018 562c13b11a48 562c13b11a60
+probe-objiter 8 keys, objects 3, TJSON object at 562c13692f28, keys and values at 562c13692f40 562c13692f58 562c13692f70 562c13692f88 562c13692fa0 562c13692fb8 562c13692fd0 562c13692fe8 562c13693000 562c13693018 562c13693030 562c13693048 562c13693060 562c13693078 562c13b11738 562c13b11750
+probe-objiter 64 keys, objects 0: yyjson loop, yyjson object 140623 ns (best 135306), yyjson loop, TJSON object 140633 ns (best 135348), TJSON loop, yyjson object 140616 ns (best 135161), TJSON loop, TJSON object 140599 ns (best 135179)
+probe-objiter 64 keys, objects 1: yyjson loop, yyjson object 140652 ns (best 135577), yyjson loop, TJSON object 140652 ns (best 135627), TJSON loop, yyjson object 140639 ns (best 135624), TJSON loop, TJSON object 140634 ns (best 135648)
+probe-objiter 64 keys, objects 2: yyjson loop, yyjson object 140645 ns (best 135677), yyjson loop, TJSON object 140651 ns (best 135644), TJSON loop, yyjson object 140636 ns (best 135589), TJSON loop, TJSON object 140642 ns (best 135557)
+probe-objiter 64 keys, objects 3: yyjson loop, yyjson object 140611 ns (best 135574), yyjson loop, TJSON object 140608 ns (best 135527), TJSON loop, yyjson object 140609 ns (best 135576), TJSON loop, TJSON object 140606 ns (best 135603)
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.94 ns/op    0.95 ns/op    97.2%    98.2%
+obj-iter          mut_obj_iter 64 keys          2.34 ns/op    2.34 ns/op   100.0%   100.0%
+obj-iter          mut_obj_iter 1024 keys        3.27 ns/op    3.28 ns/op    99.7%    99.8%
+obj-iter          geometric mean TJSON/yyjson speed: 99.3%  (min 98.2%, max 100.0%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.94 ns/op    0.94 ns/op    99.6%    99.4%
+control-obj-iter  mut_obj_iter 64 keys          2.34 ns/op    2.34 ns/op   100.1%   100.1%
+control-obj-iter  mut_obj_iter 1024 keys        3.27 ns/op    3.25 ns/op    99.9%   100.6%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.0%  (min 99.4%, max 100.6%)

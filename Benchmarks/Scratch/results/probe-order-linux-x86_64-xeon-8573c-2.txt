@@ -1,0 +1,65 @@
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+== round 1
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-order yyjson then TJSON: first 0.8112 ns, second 0.8152 ns, first/second 99.5% best 99.4% mean
+probe-order TJSON then yyjson: first 0.8315 ns, second 0.8238 ns, first/second 100.9% best 99.9% mean
+probe-order TJSON then TJSON: first 0.8361 ns, second 0.8365 ns, first/second 99.9% best 99.9% mean
+probe-order yyjson then yyjson: first 0.8305 ns, second 0.8311 ns, first/second 99.9% best 100.3% mean
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.83 ns/op    0.84 ns/op   100.0%    99.4%
+obj-iter          mut_obj_iter 64 keys          2.08 ns/op    2.08 ns/op    99.9%    99.9%
+obj-iter          mut_obj_iter 1024 keys        2.91 ns/op    2.90 ns/op   100.4%   100.4%
+obj-iter          geometric mean TJSON/yyjson speed: 99.9%  (min 99.4%, max 100.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.83 ns/op    0.83 ns/op   100.2%   100.2%
+control-obj-iter  mut_obj_iter 64 keys          2.07 ns/op    2.08 ns/op    99.9%    99.9%
+control-obj-iter  mut_obj_iter 1024 keys        2.90 ns/op    2.90 ns/op   100.6%   100.2%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.1%  (min 99.9%, max 100.2%)
+== round 2
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-order yyjson then TJSON: first 0.8293 ns, second 0.8331 ns, first/second 99.5% best 99.9% mean
+probe-order TJSON then yyjson: first 0.8342 ns, second 0.8361 ns, first/second 99.8% best 99.6% mean
+probe-order TJSON then TJSON: first 0.8341 ns, second 0.8344 ns, first/second 100.0% best 100.1% mean
+probe-order yyjson then yyjson: first 0.8308 ns, second 0.8306 ns, first/second 100.0% best 100.5% mean
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.83 ns/op    0.84 ns/op   100.0%    99.6%
+obj-iter          mut_obj_iter 64 keys          2.07 ns/op    2.08 ns/op   100.0%    99.9%
+obj-iter          mut_obj_iter 1024 keys        2.89 ns/op    2.90 ns/op    99.8%    99.8%
+obj-iter          geometric mean TJSON/yyjson speed: 99.8%  (min 99.6%, max 99.9%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.83 ns/op    0.83 ns/op   100.1%    99.8%
+control-obj-iter  mut_obj_iter 64 keys          2.08 ns/op    2.08 ns/op    99.9%   100.0%
+control-obj-iter  mut_obj_iter 1024 keys        2.90 ns/op    2.90 ns/op    99.9%   100.1%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.0%  (min 99.8%, max 100.1%)
+== round 3
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-order yyjson then TJSON: first 0.8078 ns, second 0.8105 ns, first/second 99.7% best 99.8% mean
+probe-order TJSON then yyjson: first 0.8104 ns, second 0.8115 ns, first/second 99.9% best 99.6% mean
+probe-order TJSON then TJSON: first 0.8103 ns, second 0.8099 ns, first/second 100.0% best 100.1% mean
+probe-order yyjson then yyjson: first 0.8080 ns, second 0.8079 ns, first/second 100.0% best 100.4% mean
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.81 ns/op    0.81 ns/op    99.6%    99.3%
+obj-iter          mut_obj_iter 64 keys          2.02 ns/op    2.02 ns/op    99.9%    99.9%
+obj-iter          mut_obj_iter 1024 keys        2.90 ns/op    2.89 ns/op   100.7%   100.4%
+obj-iter          geometric mean TJSON/yyjson speed: 99.9%  (min 99.3%, max 100.4%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.81 ns/op    0.81 ns/op   100.3%   100.0%
+control-obj-iter  mut_obj_iter 64 keys          2.02 ns/op    2.02 ns/op    99.8%    99.8%
+control-obj-iter  mut_obj_iter 1024 keys        2.81 ns/op    2.82 ns/op    99.4%    99.5%
+control-obj-iter  geometric mean TJSON/yyjson speed: 99.8%  (min 99.5%, max 100.0%)
+== round 4
+benchmark         dataset                          yyjson         TJSON     mean     best
+probe-order yyjson then TJSON: first 0.8098 ns, second 0.8122 ns, first/second 99.7% best 99.6% mean
+probe-order TJSON then yyjson: first 0.8337 ns, second 0.8341 ns, first/second 100.0% best 99.7% mean
+probe-order TJSON then TJSON: first 0.8121 ns, second 0.8112 ns, first/second 100.1% best 99.8% mean
+probe-order yyjson then yyjson: first 0.8307 ns, second 0.8296 ns, first/second 100.1% best 100.3% mean
+benchmark         dataset                          yyjson         TJSON     mean     best
+obj-iter          mut_obj_iter 8 keys           0.83 ns/op    0.84 ns/op    99.9%    99.2%
+obj-iter          mut_obj_iter 64 keys          2.04 ns/op    2.03 ns/op    99.9%   100.6%
+obj-iter          mut_obj_iter 1024 keys        2.83 ns/op    2.82 ns/op   100.2%   100.3%
+obj-iter          geometric mean TJSON/yyjson speed: 100.0%  (min 99.2%, max 100.6%)
+benchmark         dataset                          yyjson         TJSON     mean     best
+control-obj-iter  mut_obj_iter 8 keys           0.81 ns/op    0.81 ns/op   100.3%   100.2%
+control-obj-iter  mut_obj_iter 64 keys          2.02 ns/op    2.02 ns/op   100.0%    99.9%
+control-obj-iter  mut_obj_iter 1024 keys        2.81 ns/op    2.82 ns/op    99.8%    99.7%
+control-obj-iter  geometric mean TJSON/yyjson speed: 100.0%  (min 99.7%, max 100.2%)
