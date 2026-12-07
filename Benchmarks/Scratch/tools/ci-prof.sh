@@ -61,7 +61,7 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     fi
     if [ "${job#fuse }" != "$job" ] || [ "${job#dump }" != "$job" ]; then
         if [ ! -f "$tmp/objects.s" ]; then
-            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug | while read -r object; do
+            find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|CYYJSONControl|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug | while read -r object; do
                 $objdump -d --no-show-raw-insn $syntax "$object" 2> /dev/null
             done > "$tmp/objects.s"
         fi
@@ -73,7 +73,7 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
                 cat "$tmp/dump.s"
                 if [ ! -s "$tmp/dump.s" ]; then
                     echo "no function matches $name; $(grep -c '>:' "$tmp/objects.s") functions in:"
-                    find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug
+                    find Benchmarks/.build -name '*.o' | grep -E '/(TJSON|CYYJSON|CYYJSONControl|tjson[-_]bench)(-[tp])?\.build/' | grep -iv debug
                     grep '>:' "$tmp/objects.s" | grep -i build | head -n 40
                 fi
             done
