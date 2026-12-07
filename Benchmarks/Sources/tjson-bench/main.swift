@@ -233,8 +233,6 @@ guard args.count >= 2 else {
     print("The control-* groups run only when the prefix selects them. They race yyjson against a")
     print("second copy of yyjson compiled from the same source, which shows how far two builds of")
     print("identical code drift apart on this machine.")
-    print("The reuse-* groups run only when the prefix selects them. They read with an allocator that")
-    print("hands the large blocks of one read to the next, so that no read waits for fresh pages.")
     print("Documents that the timed code walks are allocated on a page boundary on both sides, so that")
     print("neither side's document sits better in the cache than the other's. TJSON_BENCH_PLACE=4096+16")
     print("moves both by 16 bytes, TJSON_BENCH_PLACE=malloc leaves the placement to malloc, and")
@@ -326,7 +324,9 @@ if enabled("incr-whole") {
 }
 runMutableBenchmarks(dataDir: dir, budget: budget)
 runControlBenchmarks(datasets, budget: budget)
+#if TJSON_BENCH_REUSE
 runReuseBenchmarks(datasets, budget: budget)
+#endif
 
 print("")
 for group in ratios.keys.sorted() {

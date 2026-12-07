@@ -2,10 +2,7 @@ import CYYJSON
 import Foundation
 @_spi(Testing) import TJSON
 
-func benchIncremental(
-    _ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String,
-    allocatorC: UnsafePointer<yyjson_alc>? = nil, allocator: JSONAllocator? = nil
-) {
+func benchIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let len = raw.count
         let sptr = UnsafeMutableRawPointer(mutating: raw.baseAddress!)
@@ -13,7 +10,7 @@ func benchIncremental(
         let (c, s) = race(
             budget: budget,
             {
-                let state = yyjson_incr_new(cptr, len, 0, allocatorC)
+                let state = yyjson_incr_new(cptr, len, 0, nil)
                 var err = yyjson_read_err()
                 var readLen = 0
                 var doc: UnsafeMutablePointer<yyjson_doc>?
@@ -26,7 +23,7 @@ func benchIncremental(
                 yyjson_incr_free(state)
             },
             {
-                let state = spiIncrNew(sptr, len, 0, allocator)
+                let state = spiIncrNew(sptr, len, 0)
                 var err = SPIReadError()
                 var readLen = 0
                 var doc: UnsafeJSONDocument?

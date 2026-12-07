@@ -1,6 +1,7 @@
+#if TJSON_BENCH_REUSE
 import CYYJSON
 import Foundation
-import TJSON
+@_spi(Testing) import TJSON
 
 private struct ReuseSlot {
     var pointer: UnsafeMutableRawPointer?
@@ -87,6 +88,44 @@ private func reuseRead(_ name: String, _ bytes: [UInt8], budget: Double, group: 
     }
 }
 
+private func reuseIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String) {
+    bytes.withUnsafeBytes { raw in
+        let len = raw.count
+        let sptr = UnsafeMutableRawPointer(mutating: raw.baseAddress!)
+        let cptr = sptr.assumingMemoryBound(to: CChar.self)
+        let (c, s) = race(
+            budget: budget,
+            {
+                let state = yyjson_incr_new(cptr, len, 0, reuseYYJSON)
+                var err = yyjson_read_err()
+                var readLen = 0
+                var doc: UnsafeMutablePointer<yyjson_doc>?
+                repeat {
+                    readLen = chunk >= len - readLen ? len : readLen + chunk
+                    doc = yyjson_incr_read(state, readLen, &err)
+                } while doc == nil && err.code == YYJSON_READ_ERROR_MORE
+                precondition(doc != nil)
+                yyjson_doc_free(doc)
+                yyjson_incr_free(state)
+            },
+            {
+                let state = spiIncrNew(sptr, len, 0, reuseTJSON)
+                var err = SPIReadError()
+                var readLen = 0
+                var doc: UnsafeJSONDocument?
+                repeat {
+                    readLen = chunk >= len - readLen ? len : readLen + chunk
+                    doc = spiIncrRead(state, readLen, &err)
+                } while doc == nil && err.code == 14
+                precondition(doc != nil)
+                doc!.free()
+                spiIncrFree(state)
+            }
+        )
+        line(group, name, len, c, s)
+    }
+}
+
 func runReuseBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("reuse-read") {
         for (name, bytes) in datasets {
@@ -95,12 +134,13 @@ func runReuseBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     }
     if selected("reuse-incr-64k") {
         for (name, bytes) in datasets {
-            benchIncremental(name, bytes, chunk: 64 * 1024, budget: budget, group: "reuse-incr-64k", allocatorC: reuseYYJSON, allocator: reuseTJSON)
+            reuseIncremental(name, bytes, chunk: 64 * 1024, budget: budget, group: "reuse-incr-64k")
         }
     }
     if selected("reuse-incr-whole") {
         for (name, bytes) in datasets {
-            benchIncremental(name, bytes, chunk: Int.max, budget: budget, group: "reuse-incr-whole", allocatorC: reuseYYJSON, allocator: reuseTJSON)
+            reuseIncremental(name, bytes, chunk: Int.max, budget: budget, group: "reuse-incr-whole")
         }
     }
 }
+#endif
