@@ -755,7 +755,64 @@ private func probeNeighbours(_ datasets: [(String, [UInt8])], budget: Double) {
 }
 #endif
 
+private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
+    let group = "probe-synth"
+    guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
+    let total = 3 << 20
+    func strings(_ length: Int) -> [UInt8] {
+        var out: [UInt8] = [0x5B]
+        var letter: UInt8 = 0
+        while out.count < total {
+            if out.count > 1 { out.append(0x2C) }
+            out.append(0x22)
+            for _ in 0 ..< length {
+                out.append(0x61 + letter % 26)
+                letter &+= 1
+            }
+            out.append(0x22)
+        }
+        out.append(0x5D)
+        return out
+    }
+    func run(_ label: String, _ bytes: [UInt8], reread: Bool = false) {
+        let block = malloc(bytes.count + 8192)!
+        memset(block, 0, bytes.count + 8192)
+        probeReread = reread
+        var times: ([UInt64], [UInt64]) = ([], [])
+        bytes.withUnsafeBytes { raw in
+            let (c, s) = probeLoop(raw, block, budget: budget, swiftFirst: false, times: &times)
+            line(group, label, raw.count, c, s)
+        }
+        let cm = times.0.sorted()[times.0.count / 2]
+        let sm = times.1.sorted()[times.1.count / 2]
+        print("probe-synth-median \(label): yyjson \(cm / 1000) us, TJSON \(sm / 1000) us, \(fmt(Double(cm) / Double(sm) * 100, 1))%")
+        probeReread = false
+        free(block)
+    }
+    var plain = gsoc
+    var index = 0
+    while index < plain.count - 1 {
+        if plain[index] == 0x5C {
+            plain[index] = 0x20
+            plain[index + 1] = 0x20
+            index += 2
+        } else {
+            index += 1
+        }
+    }
+    for reread in [false, true] {
+        let suffix = reread ? " reread" : ""
+        run("one string" + suffix, strings(total), reread: reread)
+        for length in [4000, 1000, 250, 60, 16] {
+            run("strings of \(length)" + suffix, strings(length), reread: reread)
+        }
+        run("gsoc no escapes" + suffix, plain, reread: reread)
+        run("gsoc" + suffix, gsoc, reread: reread)
+    }
+}
+
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
+    if selected("probe-synth") { probeSynthetic(datasets, budget: budget) }
     #if os(Linux) || os(Windows)
     if selected("probe-smt") { probeNeighbours(datasets, budget: budget) }
     #endif
