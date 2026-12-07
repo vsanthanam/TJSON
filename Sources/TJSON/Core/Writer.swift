@@ -225,7 +225,7 @@ private func writeRootSingle(
 }
 
 @inline(__always)
-private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, deep: Bool = false, _ t: Tables, _ start: BytePtr, _ ctx: UnsafeMutableRawPointer, _ first: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     // The numbers an array starts with are written here, in a loop of its own, where yyjson
     // writes every number from its main loop. Without a floating-point format in the flags the
     // code that writes a floating-point number is inside the loop; with one (`formatted`) the
@@ -240,7 +240,7 @@ private func writeNumbers(pretty: Bool, mutable: Bool, formatted: Bool = false, 
     var val = first
     var left = len
     while true {
-        if pretty { cur = writeIndentWide(cur, indent, spaces, tabs) }
+        if pretty { cur = deep ? writeIndentExact(cur, indent &* spaces) : writeIndent(cur, indent, spaces, tabs) }
         guard let next = writeNum(inline: !formatted, t, cur, val, flg) else { return (nil, val, left) }
         cur = next
         if pretty {
@@ -300,6 +300,23 @@ private func mutWriteFormattedNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: 
     writeNumbers(pretty: true, mutable: true, formatted: true, t, cur, ctx, val, len, flg, indent)
 }
 
+#if IV9
+@inline(never)
+private func writeDeepNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: true, mutable: false, deep: true, t, cur, ctx, val, len, flg, indent)
+}
+
+@inline(never)
+private func mutWriteDeepNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
+    writeNumbers(pretty: true, mutable: true, deep: true, t, cur, ctx, val, len, flg, indent)
+}
+
+@inline(__always)
+private func indentIsDeep(_ flg: UInt32, _ indent: Int) -> Bool {
+    flg & wfPrettyTabs == 0 && indent &* (flg & wfPrettyTwoSpaces != 0 ? 2 : 4) >= 16
+}
+#endif
+
 @inline(never)
 private func writeLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersMinify(t, cur, ctx, val, len, flg) }
@@ -309,6 +326,9 @@ private func writeLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: Unsaf
 @inline(never)
 private func writeLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return writeFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    #if IV9
+    if indentIsDeep(flg, indent) { return writeDeepNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    #endif
     return writeNumbersPretty(t, cur, ctx, val, len, flg, indent)
 }
 
@@ -321,6 +341,9 @@ private func mutWriteLeadingNumbersMinify(_ t: Tables, _ cur: BytePtr, _ ctx: Un
 @inline(never)
 private func mutWriteLeadingNumbersPretty(_ t: Tables, _ cur: BytePtr, _ ctx: UnsafeMutableRawPointer, _ val: ValPtr, _ len: Int, _ flg: UInt32, _ indent: Int) -> (cur: BytePtr?, val: ValPtr, left: Int) {
     if _slowPath(flg >> (32 - writeFPFlagBits) != 0) { return mutWriteFormattedNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    #if IV9
+    if indentIsDeep(flg, indent) { return mutWriteDeepNumbersPretty(t, cur, ctx, val, len, flg, indent) }
+    #endif
     return mutWriteNumbersPretty(t, cur, ctx, val, len, flg, indent)
 }
 
@@ -484,7 +507,17 @@ private func writeRootContainer(
                     end = grown.end
                     ctx = grown.ctx
                 }
-                if pretty { cur = writeIndentWide(cur, indent, spaces, tabs) }
+                #if IV9
+                if pretty {
+                    if _slowPath(indent >= 4) && !tabs && indent &* spaces >= 16 {
+                        cur = writeIndentExact(cur, indent &* spaces)
+                    } else {
+                        cur = writeIndent(cur, indent, spaces, tabs)
+                    }
+                }
+                #else
+                if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                #endif
                 #if arch(x86_64) && (os(Linux) || canImport(Darwin))
                 // On x86-64 Linux and macOS the escaping minifying writer hands the value
                 // pointer to the float writer and takes it back from it, and on Linux the

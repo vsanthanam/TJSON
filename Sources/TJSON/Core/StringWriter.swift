@@ -374,25 +374,15 @@ func writeIndent(_ cur: BytePtr, _ level: Int, _ spaces: Int, _ tabs: Bool) -> B
 }
 
 @inline(__always)
-func writeIndentWide(_ cur: BytePtr, _ level: Int, _ spaces: Int, _ tabs: Bool) -> BytePtr {
-    #if IV7
-    if _slowPath(level >= 4) {
-        if _fastPath(!tabs) {
-            let n = level &* spaces
-            if n >= 16 {
-                let end = cur + n
-                var p = cur
-                repeat {
-                    store64(p, 0x2020_2020_2020_2020)
-                    store64(p + 8, 0x2020_2020_2020_2020)
-                    p += 16
-                } while p + 16 <= end
-                store64(end - 16, 0x2020_2020_2020_2020)
-                store64(end - 8, 0x2020_2020_2020_2020)
-                return end
-            }
-        }
-    }
-    #endif
-    return writeIndent(cur, level, spaces, tabs)
+func writeIndentExact(_ cur: BytePtr, _ len: Int) -> BytePtr {
+    let end = cur + len
+    var p = cur
+    repeat {
+        store64(p, 0x2020_2020_2020_2020)
+        store64(p + 8, 0x2020_2020_2020_2020)
+        p += 16
+    } while p + 16 <= end
+    store64(end - 16, 0x2020_2020_2020_2020)
+    store64(end - 8, 0x2020_2020_2020_2020)
+    return end
 }
