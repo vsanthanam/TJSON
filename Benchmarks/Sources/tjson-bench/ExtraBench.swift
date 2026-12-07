@@ -302,6 +302,9 @@ private struct ProbeArena {
     var base: UnsafeMutableRawPointer
     var capacity: Int
     var offset: Int
+    var small: UnsafeMutableRawPointer
+    var smallFixed = false
+    var smallLive = false
 }
 
 private let probeArena: UnsafeMutablePointer<ProbeArena> = {
@@ -309,13 +312,22 @@ private let probeArena: UnsafeMutablePointer<ProbeArena> = {
     let capacity = 64 << 20
     let base = malloc(capacity)!
     memset(base, 0, capacity)
-    arena.initialize(to: ProbeArena(base: base, capacity: capacity, offset: 0))
+    let small = malloc(4096)!
+    memset(small, 0, 4096)
+    arena.initialize(to: ProbeArena(base: base, capacity: capacity, offset: 0, small: small))
     return arena
 }()
 
 private let probeMalloc: JSONAllocator.Malloc = { context, size in
-    guard size >= reuseThreshold, let context else { return malloc(size) }
+    guard let context else { return malloc(size) }
     let arena = context.assumingMemoryBound(to: ProbeArena.self)
+    if size < reuseThreshold {
+        if arena.pointee.smallFixed, !arena.pointee.smallLive, size <= 2048 {
+            arena.pointee.smallLive = true
+            return arena.pointee.small
+        }
+        return malloc(size)
+    }
     precondition(size + arena.pointee.offset <= arena.pointee.capacity)
     return arena.pointee.base + arena.pointee.offset
 }
@@ -325,6 +337,10 @@ private let probeFree: JSONAllocator.Free = { context, pointer in
     if let context {
         let arena = context.assumingMemoryBound(to: ProbeArena.self)
         if pointer == arena.pointee.base + arena.pointee.offset { return }
+        if pointer == arena.pointee.small {
+            arena.pointee.smallLive = false
+            return
+        }
     }
     free(pointer)
 }
@@ -349,6 +365,10 @@ private let probeYYJSON: UnsafeMutablePointer<yyjson_alc> = {
 
 private let probeTJSON = JSONAllocator(malloc: probeMalloc, realloc: probeRealloc, free: probeFree, context: UnsafeMutableRawPointer(probeArena))
 
+private nonisolated(unsafe) var probeFeed = Int.max
+private nonisolated(unsafe) var probeReread = false
+private nonisolated(unsafe) var probeSink = 0
+
 @inline(never)
 private func probePass(
     _ raw: UnsafeRawBufferPointer,
@@ -356,26 +376,154 @@ private func probePass(
     swift: Bool
 ) -> UInt64 {
     let len = raw.count
+    let feed = min(len, probeFeed)
     memcpy(work, raw.baseAddress!, len)
+    if probeReread {
+        let bytes = work.assumingMemoryBound(to: UInt8.self)
+        var sum = 0
+        var i = 0
+        while i < len {
+            sum &+= Int(bytes[i])
+            i += 64
+        }
+        probeSink &+= sum
+    }
     if swift {
         let state = spiIncrNew(work, len, 1, probeTJSON)
         var err = SPIReadError()
         let t0 = now()
-        let doc = spiIncrRead(state, len, &err)
+        let doc = spiIncrRead(state, feed, &err)
         let t1 = now()
-        doc!.free()
+        precondition(doc != nil || feed < len)
+        doc?.free()
         spiIncrFree(state)
         return t1 - t0
     }
     let state = yyjson_incr_new(work.assumingMemoryBound(to: CChar.self), len, 1, probeYYJSON)
     var err = yyjson_read_err()
     let t0 = now()
-    let doc = yyjson_incr_read(state, len, &err)
+    let doc = yyjson_incr_read(state, feed, &err)
     let t1 = now()
-    precondition(doc != nil)
+    precondition(doc != nil || feed < len)
     yyjson_doc_free(doc)
     yyjson_incr_free(state)
     return t1 - t0
+}
+
+@inline(never)
+private func probeChunkPass(
+    _ raw: UnsafeRawBufferPointer,
+    _ work: UnsafeMutableRawPointer,
+    chunk: Int,
+    swift: Bool,
+    into times: inout [[UInt64]]
+) {
+    let len = raw.count
+    memcpy(work, raw.baseAddress!, len)
+    var readLen = 0
+    var index = 0
+    if swift {
+        let state = spiIncrNew(work, len, 1, probeTJSON)
+        var err = SPIReadError()
+        var doc: UnsafeJSONDocument?
+        repeat {
+            readLen = chunk >= len - readLen ? len : readLen + chunk
+            let t0 = now()
+            doc = spiIncrRead(state, readLen, &err)
+            times[index].append(now() - t0)
+            index += 1
+        } while doc == nil && err.code == 14
+        doc!.free()
+        spiIncrFree(state)
+        return
+    }
+    let state = yyjson_incr_new(work.assumingMemoryBound(to: CChar.self), len, 1, probeYYJSON)
+    var err = yyjson_read_err()
+    var doc: UnsafeMutablePointer<yyjson_doc>?
+    repeat {
+        readLen = chunk >= len - readLen ? len : readLen + chunk
+        let t0 = now()
+        doc = yyjson_incr_read(state, readLen, &err)
+        times[index].append(now() - t0)
+        index += 1
+    } while doc == nil && err.code == YYJSON_READ_ERROR_MORE
+    precondition(doc != nil)
+    yyjson_doc_free(doc)
+    yyjson_incr_free(state)
+}
+
+private func probeSizes(_ datasets: [(String, [UInt8])], budget: Double) {
+    let group = "probe-size"
+    guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1,
+          let twitter = datasets.first(where: { $0.0 == "twitter.json" })?.1,
+          let center = datasets.first(where: { $0.0 == "update-center.json" })?.1
+    else { return }
+    func repeated(_ bytes: [UInt8], _ count: Int) -> [UInt8] {
+        var out: [UInt8] = [0x5B]
+        for i in 0 ..< count {
+            if i > 0 { out.append(0x2C) }
+            out.append(contentsOf: bytes)
+        }
+        out.append(0x5D)
+        return out
+    }
+    func run(_ label: String, _ bytes: [UInt8], feed: Int = Int.max, reread: Bool = false, fixed: Bool = false) {
+        let block = malloc(bytes.count + 8192)!
+        memset(block, 0, bytes.count + 8192)
+        probeFeed = feed
+        probeReread = reread
+        probeArena.pointee.smallFixed = fixed
+        var times: ([UInt64], [UInt64]) = ([], [])
+        bytes.withUnsafeBytes { raw in
+            let (c, s) = probeLoop(raw, block, budget: budget, swiftFirst: false, times: &times)
+            line(group, label, min(raw.count, feed), c, s)
+        }
+        let cm = times.0.sorted()[times.0.count / 2]
+        let sm = times.1.sorted()[times.1.count / 2]
+        print("probe-size-median \(label): yyjson \(cm / 1000) us, TJSON \(sm / 1000) us, \(fmt(Double(cm) / Double(sm) * 100, 1))%")
+        probeFeed = Int.max
+        probeReread = false
+        probeArena.pointee.smallFixed = false
+        free(block)
+    }
+    run("gsoc", gsoc)
+    run("gsoc state fixed", gsoc, fixed: true)
+    run("gsoc buffer reread", gsoc, reread: true)
+    for kilobytes in [128, 256, 512, 1024, 1536, 2048, 2560] {
+        run("gsoc first \(kilobytes)K", gsoc, feed: kilobytes << 10)
+    }
+    run("twitter", twitter)
+    run("twitter x5", repeated(twitter, 5))
+    run("update-center", center)
+    run("update-center x6", repeated(center, 6))
+    run("gsoc x2", repeated(gsoc, 2))
+    run("gsoc again", gsoc)
+
+    let chunk = 64 << 10
+    let count = (gsoc.count + chunk - 1) / chunk
+    var c = [[UInt64]](repeating: [], count: count)
+    var w = [[UInt64]](repeating: [], count: count)
+    let block = malloc(gsoc.count + 8192)!
+    memset(block, 0, gsoc.count + 8192)
+    gsoc.withUnsafeBytes { raw in
+        let deadline = now() + UInt64(budget * 1e9)
+        repeat {
+            probeChunkPass(raw, block, chunk: chunk, swift: false, into: &c)
+            probeChunkPass(raw, block, chunk: chunk, swift: true, into: &w)
+        } while now() < deadline || c[0].count < 5
+    }
+    free(block)
+    func medians(_ times: [[UInt64]]) -> [UInt64] {
+        times.map { $0.sorted()[$0.count / 2] }
+    }
+    let cm = medians(c)
+    let wm = medians(w)
+    var text = "probe-chunks gsoc passes \(c[0].count), median us per 64K chunk, yyjson/TJSON:"
+    for i in 0 ..< count {
+        text += " \(cm[i] / 1000)/\(wm[i] / 1000)"
+    }
+    print(text)
+    print("probe-chunks gsoc sum of medians: yyjson \(cm.reduce(0, +) / 1000) us, TJSON \(wm.reduce(0, +) / 1000) us")
 }
 
 @inline(never)
@@ -612,6 +760,7 @@ func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("probe-smt") { probeNeighbours(datasets, budget: budget) }
     #endif
     if selected("probe-incr") { probeIncremental(datasets, budget: budget) }
+    if selected("probe-size") { probeSizes(datasets, budget: budget) }
     #if !os(Windows)
     if selected("faults-read") {
         for (name, bytes) in datasets { faultProbe(name, bytes) }
