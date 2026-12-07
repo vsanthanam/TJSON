@@ -225,6 +225,24 @@ func charIsAsciiSkip(_ t: some CharacterTables, _ c: UInt8) -> Bool {
 }
 
 @inline(__always)
+func wordAsciiStops(_ word: UInt64) -> UInt64 {
+    let ones: UInt64 = 0x0101_0101_0101_0101
+    #if _endian(little)
+    let bytes = word
+    #else
+    let bytes = word.byteSwapped
+    #endif
+    let quoteOrControl = (bytes ^ (ones &* 0x02)) &- (ones &* 0x21)
+    let backslash = (bytes ^ (ones &* 0x5C)) &- ones
+    return (bytes | quoteOrControl | backslash) & (ones &* 0x80)
+}
+
+@inline(__always)
+func firstStop(_ stops: UInt64) -> Int {
+    stops.trailingZeroBitCount >> 3
+}
+
+@inline(__always)
 func charIsAsciiSkipSQ(_ t: some CharacterTables, _ c: UInt8) -> Bool {
     t.type1(c) & charTypeAsciiSQ != 0
 }

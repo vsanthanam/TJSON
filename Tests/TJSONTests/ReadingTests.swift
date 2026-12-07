@@ -335,4 +335,31 @@ struct ReadingTests {
             #expect(try JSONDocument(reading: object).jsonString() == "{\"a\":{\"b\":1},\"c\":{},\"d\":[true]}")
         }
     }
+
+    @Test
+    func plainRunsOfEveryLengthInStrings() throws {
+        let plain = (0x20...0x7F).filter { $0 != 0x22 && $0 != 0x5C }.map { Character(Unicode.Scalar(UInt8($0))) }
+        let stops: [(source: String, written: String)] = [
+            ("", ""), ("\\n", "\\n"), ("\\\"", "\\\""), ("\\\\", "\\\\"), ("\\u00e9", "é"), ("é", "é"), ("€", "€"), ("😀", "😀"),
+        ]
+        for length in 0...45 {
+            let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
+            for stop in stops {
+                for tail in [0, 1, 7, 8, 9, 30] {
+                    let rest = String((0..<tail).map { plain[($0 * 11 + length + 3) % plain.count] })
+                    let source = "\"" + run + stop.source + rest + "\""
+                    let written = "\"" + run + stop.written + rest + "\""
+                    #expect(try JSONDocument(reading: source).jsonString() == written)
+                    #expect(try JSONDocument(reading: "[" + source + ",1]").jsonString() == "[" + written + ",1]")
+                    #expect(try JSONDocument(reading: "[\"\\t" + run + stop.source + rest + "\"]").jsonString() == "[\"\\t" + run + stop.written + rest + "\"]")
+                }
+            }
+            for control in ["\u{01}", "\n", "\u{1F}"] {
+                #expect(throws: (any Error).self) { try JSONDocument(reading: "\"" + run + control + "\"") }
+                #expect(throws: (any Error).self) { try JSONDocument(reading: "\"\\t" + run + control + "x\"") }
+            }
+            #expect(throws: (any Error).self) { try JSONDocument(reading: "\"" + run) }
+            #expect(throws: (any Error).self) { try JSONDocument(reading: "\"\\t" + run) }
+        }
+    }
 }

@@ -79,6 +79,41 @@ func readUniEsc(_ t: Tables, _ srcPtr: inout BytePtr, _ dstPtr: inout BytePtr, _
     return true
 }
 
+@inline(never)
+func skipPlainWords(_ ptr: BytePtr, _ eof: BytePtr) -> BytePtr {
+    var src = ptr
+    while src + 8 <= eof {
+        let stops = wordAsciiStops(load64(src))
+        if stops != 0 { return src + firstStop(stops) }
+        src += 8
+    }
+    return src
+}
+
+@inline(never)
+func copyPlainWords(_ dst: BytePtr, _ src: BytePtr, _ eof: BytePtr) -> Int {
+    var count = 0
+    while src + count + 8 <= eof {
+        let word = load64(src + count)
+        let stops = wordAsciiStops(word)
+        if stops != 0 {
+            let end = count + firstStop(stops)
+            // yyjson moves the bytes before a stop two at a time, so after an odd
+            // number of them the stop itself is moved too. An in-place read leaves
+            // that byte in the caller's buffer, and it is left there here as well.
+            let moved = end + (end & 1)
+            while count < moved {
+                dst[count] = src[count]
+                count += 1
+            }
+            return end
+        }
+        store64(dst + count, word)
+        count += 8
+    }
+    return count
+}
+
 @_transparent
 func readStrOpt(
     _ t: some CharacterTables,
@@ -125,7 +160,11 @@ func readStrOpt(
                 if _slowPath(!charIsAsciiSkip(t, src[13])) { src += 13; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[14])) { src += 14; st = .skipAsciiEnd; continue }
                 if _slowPath(!charIsAsciiSkip(t, src[15])) { src += 15; st = .skipAsciiEnd; continue }
-                src += 16
+                // yyjson goes on sixteen bytes at a time, one test a byte. After sixteen
+                // plain bytes this reader tests eight at once, out of line, up to the
+                // first byte that is not plain or to the end of the input, and the
+                // tests above take over from there.
+                src = skipPlainWords(src + 16, eof)
                 st = .skipAscii
                 continue
             } else {
@@ -341,6 +380,9 @@ func readStrOpt(
                 copy16(dst, src)
                 dst += 16
                 src += 16
+                let plain = copyPlainWords(dst, src, eof)
+                dst += plain
+                src += plain
                 st = .copyAscii
                 continue
             } else {
