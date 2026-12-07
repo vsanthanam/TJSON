@@ -801,25 +801,77 @@ private func probeControlLoop(
     return (c, s)
 }
 
+private func probeStrings(_ length: Int, total: Int) -> [UInt8] {
+    var out: [UInt8] = [0x5B]
+    var letter: UInt8 = 0
+    while out.count < total {
+        if out.count > 1 { out.append(0x2C) }
+        out.append(0x22)
+        for _ in 0 ..< length {
+            out.append(0x61 + letter % 26)
+            letter &+= 1
+        }
+        out.append(0x22)
+    }
+    out.append(0x5D)
+    return out
+}
+
+#if TJSON_BENCH_REPLICA && arch(x86_64)
+private func probeReplica(budget: Double) {
+    let total = 3 << 20
+    let names = ["rbp 14", "rbp 16", "rbx 14", "rbx 16"]
+    let capacity = 1 << 20
+    let vals = UnsafeMutablePointer<UInt64>.allocate(capacity: capacity)
+    vals.initialize(repeating: 0, count: capacity)
+    for reread in [false, true] {
+        for length in [total, 4000, 1000, 250] {
+            let bytes = probeStrings(length, total: total)
+            let work = malloc(bytes.count + 8192)!
+            memset(work, 0, bytes.count + 8192)
+            var times = [[UInt64]](repeating: [], count: names.count)
+            bytes.withUnsafeBytes { raw in
+                let deadline = now() + UInt64(budget * 4e9)
+                repeat {
+                    for variant in 0 ..< names.count {
+                        memcpy(work, raw.baseAddress!, raw.count)
+                        if reread {
+                            let bytes = work.assumingMemoryBound(to: UInt8.self)
+                            var sum = 0
+                            var i = 0
+                            while i < raw.count {
+                                sum &+= Int(bytes[i])
+                                i += 64
+                            }
+                            probeSink &+= sum
+                        }
+                        let t0 = now()
+                        let count = tjson_replica_parse(Int32(variant), work.assumingMemoryBound(to: UInt8.self), vals)
+                        let t1 = now()
+                        probeSink &+= count
+                        times[variant].append(t1 - t0)
+                    }
+                } while now() < deadline || times[0].count < 5
+            }
+            var text = "probe-replica " + (length == total ? "one string" : "strings of \(length)") + (reread ? " reread" : "") + ":"
+            for variant in 0 ..< names.count {
+                let sorted = times[variant].sorted()
+                text += " \(names[variant]) \(sorted[sorted.count / 2] / 1000) us (best \(sorted[0] / 1000)),"
+            }
+            text.removeLast()
+            print(text)
+            free(work)
+        }
+    }
+    vals.deallocate()
+}
+#endif
+
 private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
     let group = "probe-synth"
     guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
     let total = 3 << 20
-    func strings(_ length: Int) -> [UInt8] {
-        var out: [UInt8] = [0x5B]
-        var letter: UInt8 = 0
-        while out.count < total {
-            if out.count > 1 { out.append(0x2C) }
-            out.append(0x22)
-            for _ in 0 ..< length {
-                out.append(0x61 + letter % 26)
-                letter &+= 1
-            }
-            out.append(0x22)
-        }
-        out.append(0x5D)
-        return out
-    }
+    func strings(_ length: Int) -> [UInt8] { probeStrings(length, total: total) }
     func run(_ label: String, _ bytes: [UInt8], reread: Bool = false) {
         let block = malloc(bytes.count + 8192)!
         memset(block, 0, bytes.count + 8192)
@@ -878,6 +930,9 @@ private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
 
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("probe-synth") { probeSynthetic(datasets, budget: budget) }
+    #if TJSON_BENCH_REPLICA && arch(x86_64)
+    if selected("probe-replica") { probeReplica(budget: budget) }
+    #endif
     #if os(Linux) || os(Windows)
     if selected("probe-smt") { probeNeighbours(datasets, budget: budget) }
     #endif
