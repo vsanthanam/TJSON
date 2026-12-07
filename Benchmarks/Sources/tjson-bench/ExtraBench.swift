@@ -755,6 +755,52 @@ private func probeNeighbours(_ datasets: [(String, [UInt8])], budget: Double) {
 }
 #endif
 
+@inline(never)
+private func probeControlPass(_ raw: UnsafeRawBufferPointer, _ work: UnsafeMutableRawPointer) -> UInt64 {
+    let len = raw.count
+    memcpy(work, raw.baseAddress!, len)
+    if probeReread {
+        let bytes = work.assumingMemoryBound(to: UInt8.self)
+        var sum = 0
+        var i = 0
+        while i < len {
+            sum &+= Int(bytes[i])
+            i += 64
+        }
+        probeSink &+= sum
+    }
+    let state = control_yyjson_incr_new(work.assumingMemoryBound(to: CChar.self), len, 1, probeYYJSON)
+    var err = yyjson_read_err()
+    let t0 = now()
+    let doc = control_yyjson_incr_read(state, len, &err)
+    let t1 = now()
+    precondition(doc != nil)
+    yyjson_doc_free(doc?.assumingMemoryBound(to: yyjson_doc.self))
+    control_yyjson_incr_free(state)
+    return t1 - t0
+}
+
+@inline(never)
+private func probeControlLoop(
+    _ raw: UnsafeRawBufferPointer,
+    _ work: UnsafeMutableRawPointer,
+    budget: Double,
+    times: UnsafeMutablePointer<([UInt64], [UInt64])>
+) -> (Measurement, Measurement) {
+    var c = Measurement()
+    var s = Measurement()
+    let deadline = now() + UInt64(budget * 1e9)
+    repeat {
+        let first = probePass(raw, work, swift: false)
+        let second = probeControlPass(raw, work)
+        c.add(first)
+        s.add(second)
+        times.pointee.0.append(first)
+        times.pointee.1.append(second)
+    } while now() < deadline || c.runs < 5
+    return (c, s)
+}
+
 private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
     let group = "probe-synth"
     guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
@@ -789,6 +835,21 @@ private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
         probeReread = false
         free(block)
     }
+    func control(_ label: String, _ bytes: [UInt8], reread: Bool = false) {
+        let block = malloc(bytes.count + 8192)!
+        memset(block, 0, bytes.count + 8192)
+        probeReread = reread
+        var times: ([UInt64], [UInt64]) = ([], [])
+        bytes.withUnsafeBytes { raw in
+            let (c, s) = probeControlLoop(raw, block, budget: budget, times: &times)
+            line("probe-control", label, raw.count, c, s)
+        }
+        let cm = times.0.sorted()[times.0.count / 2]
+        let sm = times.1.sorted()[times.1.count / 2]
+        print("probe-control-median \(label): yyjson \(cm / 1000) us, its copy \(sm / 1000) us, \(fmt(Double(cm) / Double(sm) * 100, 1))%")
+        probeReread = false
+        free(block)
+    }
     var plain = gsoc
     var index = 0
     while index < plain.count - 1 {
@@ -803,11 +864,15 @@ private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
     for reread in [false, true] {
         let suffix = reread ? " reread" : ""
         run("one string" + suffix, strings(total), reread: reread)
+        control("one string" + suffix, strings(total), reread: reread)
         for length in [4000, 1000, 250, 60, 16] {
             run("strings of \(length)" + suffix, strings(length), reread: reread)
+            control("strings of \(length)" + suffix, strings(length), reread: reread)
         }
         run("gsoc no escapes" + suffix, plain, reread: reread)
+        control("gsoc no escapes" + suffix, plain, reread: reread)
         run("gsoc" + suffix, gsoc, reread: reread)
+        control("gsoc" + suffix, gsoc, reread: reread)
     }
 }
 
