@@ -69,6 +69,63 @@ private let reuseYYJSON: UnsafeMutablePointer<yyjson_alc> = {
 
 private let reuseTJSON = JSONAllocator(malloc: reuseMalloc, realloc: reuseRealloc, free: reuseFree, context: makeReuseContext())
 
+private nonisolated(unsafe) var allocationLog: [String] = []
+private nonisolated(unsafe) var allocationBlocks: [UnsafeMutableRawPointer] = []
+
+private func allocationName(_ pointer: UnsafeMutableRawPointer?) -> String {
+    guard let pointer, let index = allocationBlocks.firstIndex(of: pointer) else { return "small" }
+    return "#\(index + 1)"
+}
+
+private let loggedMalloc: JSONAllocator.Malloc = { _, size in
+    let pointer = malloc(size)
+    if size >= reuseThreshold, let pointer {
+        allocationBlocks.append(pointer)
+        allocationLog.append("malloc \(size) -> #\(allocationBlocks.count)")
+    }
+    return pointer
+}
+
+private let loggedRealloc: JSONAllocator.Realloc = { _, pointer, _, size in
+    let old = allocationName(pointer)
+    let result = realloc(pointer, size)
+    if size >= reuseThreshold || old != "small", let result {
+        allocationBlocks.append(result)
+        allocationLog.append("realloc \(old) to \(size) -> #\(allocationBlocks.count)")
+    }
+    return result
+}
+
+private let loggedFree: JSONAllocator.Free = { _, pointer in
+    let name = allocationName(pointer)
+    if name != "small" { allocationLog.append("free \(name)") }
+    free(pointer)
+}
+
+private func probeAllocations(_ datasets: [(String, [UInt8])]) {
+    var calls = yyjson_alc(malloc: loggedMalloc, realloc: loggedRealloc, free: loggedFree, ctx: nil)
+    let allocator = JSONAllocator(malloc: loggedMalloc, realloc: loggedRealloc, free: loggedFree, context: nil)
+    func report(_ label: String) {
+        print("probe-alloc \(label): \(allocationLog.joined(separator: ", "))")
+        allocationLog = []
+        allocationBlocks = []
+    }
+    for (name, original) in datasets where name.hasPrefix("canada") || name.hasPrefix("gsoc") {
+        for (form, bytes) in [("", original), (" indented", prettyWithC(original))] {
+            bytes.withUnsafeBytes { raw in
+                let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+                let doc = yyjson_read_opts(cptr, raw.count, 0, &calls, nil)
+                precondition(doc != nil)
+                yyjson_doc_free(doc)
+                report("\(name)\(form), \(raw.count) bytes, yyjson")
+                let sdoc = try! UnsafeJSONDocument.read(raw, allocator: allocator)
+                sdoc.free()
+                report("\(name)\(form), \(raw.count) bytes, TJSON")
+            }
+        }
+    }
+}
+
 private func selected(_ group: String) -> Bool {
     !filter.isEmpty && enabled(group)
 }
@@ -1295,6 +1352,12 @@ func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
             reuseRead(name, bytes, budget: budget, group: "reuse-read")
         }
     }
+    if selected("reuse-read-pretty") {
+        for (name, bytes) in datasets {
+            reuseRead(name, prettyWithC(bytes), budget: budget, group: "reuse-read-pretty")
+        }
+    }
+    if selected("probe-alloc") { probeAllocations(datasets) }
     if selected("reuse-incr-64k") {
         for (name, bytes) in datasets {
             reuseIncremental(name, bytes, chunk: 64 * 1024, budget: budget, group: "reuse-incr-64k")
