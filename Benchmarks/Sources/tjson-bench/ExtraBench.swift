@@ -3,6 +3,9 @@ import CYYJSON
 import CYYJSONControl
 import Foundation
 @_spi(Testing) import TJSON
+#if os(Windows)
+import WinSDK
+#endif
 
 private struct ReuseSlot {
     var pointer: UnsafeMutableRawPointer?
@@ -478,7 +481,136 @@ private func probeIncremental(_ datasets: [(String, [UInt8])], budget: Double) {
     free(block)
 }
 
+#if os(Linux)
+@_silgen_name("sched_setaffinity")
+private func schedSetAffinity(_ pid: Int32, _ size: Int, _ mask: UnsafeRawPointer) -> Int32
+#endif
+
+#if os(Linux) || os(Windows)
+private func pinCurrentThread(_ cpu: Int) {
+    #if os(Windows)
+    SetThreadAffinityMask(GetCurrentThread(), DWORD_PTR(1) << DWORD_PTR(cpu))
+    #else
+    var set = [UInt8](repeating: 0, count: 128)
+    set[cpu / 8] |= UInt8(1) << UInt8(cpu % 8)
+    _ = set.withUnsafeBytes { schedSetAffinity(0, $0.count, $0.baseAddress!) }
+    #endif
+}
+
+private func siblingOfFirstProcessor() -> Int {
+    #if os(Linux)
+    if let text = try? String(contentsOfFile: "/sys/devices/system/cpu/cpu0/topology/thread_siblings_list", encoding: .utf8) {
+        let ids = text.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+        if let other = ids.first(where: { $0 != 0 }) { return other }
+    }
+    #endif
+    return 1
+}
+
+@inline(never)
+@_optimize(none)
+private func probeStopped(_ flag: UnsafeMutablePointer<Int>) -> Bool {
+    flag.pointee != 0
+}
+
+private enum ProbeNeighbour: String {
+    case spin
+    case memory
+    case parse
+}
+
+private func startNeighbour(_ kind: ProbeNeighbour, cpu: Int, document: [UInt8], flags: UnsafeMutablePointer<Int>) -> Thread {
+    let address = UInt(bitPattern: flags)
+    let thread = Thread {
+        let flags = UnsafeMutablePointer<Int>(bitPattern: address)!
+        pinCurrentThread(cpu)
+        flags[1] = 1
+        switch kind {
+        case .spin:
+            var x: UInt64 = 88172645463325252
+            while !probeStopped(flags) {
+                for _ in 0 ..< 100_000 {
+                    x ^= x << 13
+                    x ^= x >> 7
+                    x ^= x << 17
+                }
+                flags[2] = Int(truncatingIfNeeded: x)
+            }
+            flags[2] = Int(truncatingIfNeeded: x)
+        case .memory:
+            let size = 32 << 20
+            let block = malloc(size)!.assumingMemoryBound(to: UInt8.self)
+            memset(block, 1, size)
+            var sum = 0
+            while !probeStopped(flags) {
+                var i = 0
+                while i < size {
+                    block[i] &+= 1
+                    sum &+= Int(block[i])
+                    i += 64
+                }
+            }
+            flags[2] = sum
+            free(block)
+        case .parse:
+            document.withUnsafeBytes { raw in
+                let cptr = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+                while !probeStopped(flags) {
+                    yyjson_doc_free(yyjson_read_opts(cptr, raw.count, 0, nil, nil))
+                }
+            }
+        }
+        flags[1] = 2
+    }
+    thread.start()
+    while flags[1] == 0 { Thread.sleep(forTimeInterval: 0.001) }
+    return thread
+}
+
+private func probeNeighbours(_ datasets: [(String, [UInt8])], budget: Double) {
+    let group = "probe-smt"
+    guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1,
+          let twitter = datasets.first(where: { $0.0 == "twitter.json" })?.1,
+          let citm = datasets.first(where: { $0.0 == "citm_catalog.json" })?.1
+    else { return }
+    let sibling = siblingOfFirstProcessor()
+    let other = sibling == 1 ? 2 : 1
+    print("probe-smt main thread on processor 0, sibling \(sibling), other core \(other), processors \(ProcessInfo.processInfo.activeProcessorCount)")
+    pinCurrentThread(0)
+    func run(_ label: String, _ bytes: [UInt8], _ kind: ProbeNeighbour?, _ cpu: Int) {
+        let flags = UnsafeMutablePointer<Int>.allocate(capacity: 3)
+        flags.initialize(repeating: 0, count: 3)
+        if let kind { _ = startNeighbour(kind, cpu: cpu, document: citm, flags: flags) }
+        let block = malloc(bytes.count + 8192)!
+        memset(block, 0, bytes.count + 8192)
+        var times: ([UInt64], [UInt64]) = ([], [])
+        bytes.withUnsafeBytes { raw in
+            let (c, s) = probeLoop(raw, block, budget: budget, swiftFirst: false, times: &times)
+            line(group, label, raw.count, c, s)
+        }
+        let cm = times.0.sorted()[times.0.count / 2]
+        let sm = times.1.sorted()[times.1.count / 2]
+        print("probe-smt-median \(label): yyjson \(cm / 1000) us, TJSON \(sm / 1000) us, \(fmt(Double(cm) / Double(sm) * 100, 1))%")
+        free(block)
+        flags[0] = 1
+        if kind != nil { while flags[1] != 2 { Thread.sleep(forTimeInterval: 0.001) } }
+        flags.deallocate()
+    }
+    for (name, bytes) in [("gsoc", gsoc), ("twitter", twitter)] {
+        run("\(name) quiet", bytes, nil, 0)
+        for kind in [ProbeNeighbour.spin, .memory, .parse] {
+            run("\(name) sibling \(kind.rawValue)", bytes, kind, sibling)
+            run("\(name) other \(kind.rawValue)", bytes, kind, other)
+        }
+        run("\(name) quiet again", bytes, nil, 0)
+    }
+}
+#endif
+
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
+    #if os(Linux) || os(Windows)
+    if selected("probe-smt") { probeNeighbours(datasets, budget: budget) }
+    #endif
     if selected("probe-incr") { probeIncremental(datasets, budget: budget) }
     #if !os(Windows)
     if selected("faults-read") {
