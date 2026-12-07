@@ -1146,6 +1146,68 @@ private func probeOrder(budget: Double) {
     spiMutDocFree(sdoc)
 }
 
+private func probeRead(_ datasets: [(String, [UInt8])], budget: Double) {
+    let names = ["yyjson", "copy", "TJSON"]
+    for (name, original) in datasets where name.hasPrefix("canada") || name.hasPrefix("gsoc") {
+        for (form, bytes) in [("", original), (" indented", prettyWithC(original))] {
+            let scratch = UnsafeMutableRawBufferPointer.allocate(byteCount: bytes.count + 4, alignment: 16)
+            defer { scratch.deallocate() }
+            let cptr = scratch.baseAddress!.assumingMemoryBound(to: CChar.self)
+            bytes.withUnsafeBytes { raw in
+                let source = UnsafeMutablePointer(mutating: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
+                for mode in ["fresh copy", "buffer read first", "whole read"] {
+                    var times = [[UInt64]](repeating: [], count: names.count)
+                    let deadline = now() + UInt64(budget * 1.5e9)
+                    var first = 0
+                    repeat {
+                        for step in 0 ..< names.count {
+                            let side = (first + step) % names.count
+                            if mode != "whole read" {
+                                memcpy(scratch.baseAddress!, raw.baseAddress!, raw.count)
+                                memset(scratch.baseAddress! + raw.count, 0, 4)
+                            }
+                            if mode == "buffer read first" {
+                                let work = scratch.baseAddress!.assumingMemoryBound(to: UInt8.self)
+                                var sum = 0
+                                var i = 0
+                                while i < raw.count {
+                                    sum &+= Int(work[i])
+                                    i += 64
+                                }
+                                probeSink &+= sum
+                            }
+                            let inPlace = mode != "whole read"
+                            let t0 = now()
+                            switch side {
+                            case 0:
+                                let doc = inPlace ? yyjson_read_opts(cptr, raw.count, YYJSON_READ_INSITU, nil, nil) : yyjson_read_opts(source, raw.count, 0, nil, nil)
+                                precondition(doc != nil)
+                                yyjson_doc_free(doc)
+                            case 1:
+                                let doc = inPlace ? control_yyjson_read_opts(cptr, raw.count, YYJSON_READ_INSITU, nil, nil) : control_yyjson_read_opts(source, raw.count, 0, nil, nil)
+                                precondition(doc != nil)
+                                yyjson_doc_free(doc?.assumingMemoryBound(to: yyjson_doc.self))
+                            default:
+                                let doc = inPlace ? try! UnsafeJSONDocument.read(inPlace: scratch, count: raw.count) : try! UnsafeJSONDocument.read(raw)
+                                doc.free()
+                            }
+                            times[side].append(now() - t0)
+                        }
+                        first += 1
+                    } while now() < deadline || times[0].count < 5
+                    var text = "probe-read \(name)\(form), \(mode):"
+                    for side in 0 ..< names.count {
+                        let sorted = times[side].sorted()
+                        text += " \(names[side]) \(sorted[sorted.count / 2] / 1000) us (best \(sorted[0] / 1000)),"
+                    }
+                    text.removeLast()
+                    print(text)
+                }
+            }
+        }
+    }
+}
+
 private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
     let group = "probe-synth"
     guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
@@ -1211,6 +1273,7 @@ func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("probe-synth") { probeSynthetic(datasets, budget: budget) }
     if selected("probe-objiter") { probeObjectIteration(budget: budget) }
     if selected("probe-order") { probeOrder(budget: budget) }
+    if selected("probe-read") { probeRead(datasets, budget: budget) }
     #if TJSON_BENCH_REPLICA && arch(x86_64)
     if selected("probe-replica") { probeReplica(budget: budget) }
     #endif
