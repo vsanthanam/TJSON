@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head (section 5, "Latest numbers") on sixty-seven machines of seventeen kinds, four builds of the same sources on each: no group of the default build is under 98.7% of C, and none but `build` on the EPYC 7763 under 99.5%. A row is held against parity when it is under 100% in every round of every build on some machine. On sixteen of the seventeen kinds no row of the library is. Three rows of the benchmark's own loops are, each with a measurement behind it: `build object add 200k strn/uint` on one of six EPYC 7763 under Linux (99.8% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary); `build prepend+remove_first 200k` on both Xeon 8370C under Linux (96.6–99.7% in the best build; the same instructions on both sides, and yyjson against its own copy reads 91–107% there), on one of six EPYC 7763 and on two of thirteen Xeon 6975P-C (99.9% at most; the control at 94–106% and at 99.8–100.4%); and `obj-iter mut_obj_iter 8 keys` on the four Xeon 8573C under Linux (98.6–99.4%; the same instructions, at C's time as functions of their own, and copies of the C loop differ from each other by as much) and on one of five Cobalt 100 (97.8–99.9%, with C against C at 98.9–101.3% on that kind). The seventeenth kind is the Xeon 6973P-C under Windows, with six rows of the library, all of `gsoc-2018.json`, on one to six of seven machines. `incr-whole` and `incr-64k` (84.9–103.8%): on that processor a load through `rbp` behaves unlike a load through any other register when the input is not in the cache, clang keeps yyjson's string pointer in `rbp` on Windows, and with yyjson built to keep it elsewhere the rows read 98.6–107.6% while yyjson itself loses 9 to 15%. `read`, `read-minified`, `read-pretty` and `read-in-place` (87.0–118.6%, each at 100.9% or more in a round on five or six of the seven machines): yyjson's second copy, the same 17,212 instructions, reads 86.1–103.6% of yyjson beside them, under 100% in 163 rounds of 168, and in another build of the same library the copy reads 104.5–111.9% and each row 101.0% or more in a round on each machine that ran it. `read-pretty canada.json`, the seventh row at the commit before and the one without a cause, reads 107.9–126.5% in every round there since 86279de, which steps over the indentation before a closing bracket two spaces at a time (section 6); why TJSON's byte loop was slower than yyjson's there was not found (section 7). No Cobalt 200 ran at the head; at the commit before, the one that did had no row under 100% in every build. |
+| Performance | At the head (section 5, "Latest numbers") on sixty-nine machines of eighteen kinds, four builds of the same sources on each: no group of the default build is under 98.7% of C, and none but `build` on the EPYC 7763 and on one Cobalt 200 under 99.5%. A row is held against parity when it is under 100% in every round of every build on some machine. On seventeen of the eighteen kinds no row of the library is. Four rows of the benchmark's own loops are, each with a measurement behind it: `build object add 200k strn/uint` on one of six EPYC 7763 under Linux (99.8% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary); `build prepend+remove_first 200k` on both Xeon 8370C under Linux (96.6–99.7% in the best build; the same instructions on both sides, and yyjson against its own copy reads 91–107% there), on one of six EPYC 7763 and on two of thirteen Xeon 6975P-C (99.9% at most; the control at 94–106% and at 99.8–100.4%); and `obj-iter mut_obj_iter 8 keys` on the four Xeon 8573C under Linux (98.6–99.4%; the same instructions, at C's time as functions of their own, and copies of the C loop differ from each other by as much) and on one of five Cobalt 100 (97.8–99.9%, with C against C at 98.9–101.3% on that kind); and `build array append 1M uint` on one of two Cobalt 200 (97.9–99.8%, with C against C at 97.1–97.7% in the default build of that machine). The eighteenth kind is the Xeon 6973P-C under Windows, with six rows of the library, all of `gsoc-2018.json`, on one to six of seven machines. `incr-whole` and `incr-64k` (84.9–103.8%): on that processor a load through `rbp` behaves unlike a load through any other register when the input is not in the cache, clang keeps yyjson's string pointer in `rbp` on Windows, and with yyjson built to keep it elsewhere the rows read 98.6–107.6% while yyjson itself loses 9 to 15%. `read`, `read-minified`, `read-pretty` and `read-in-place` (87.0–118.6%, each at 100.9% or more in a round on five or six of the seven machines): yyjson's second copy, the same 17,212 instructions, reads 86.1–103.6% of yyjson beside them, under 100% in 163 rounds of 168, and in another build of the same library the copy reads 104.5–111.9% and each row 101.0% or more in a round on each machine that ran it. `read-pretty canada.json`, the seventh row at the commit before and the one without a cause, reads 107.9–126.5% in every round there since 86279de, which steps over the indentation before a closing bracket two spaces at a time (section 6); why TJSON's byte loop was slower than yyjson's there was not found (section 7). |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -187,10 +187,11 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47815211881 on commit 86279de (2026-12-07, dispatched on the development
-branch), all nine jobs passed; 86279de is the last commit that changes the library or its
-tests, and the commits after it add results and this file only. Run 47813784747 on `main` at
-7f1bfea passed all nine before it, and so did 47743773624 on 764386d, 47724302673 on 2f84692
+Latest result: run 47852697062 on `main` at f8d9f9e (2026-12-07), all nine jobs passed; the
+commit after it adds results and this file only. 86279de is the last commit that changes the
+library or its tests, and run 47815211881 on it, dispatched on the development branch,
+passed all nine as well (the lines in `ci-*.txt` are from that run). Run 47813784747 on
+`main` at 7f1bfea passed all nine before it, and so did 47743773624 on 764386d, 47724302673 on 2f84692
 and 47707329145 on fc89772. The
 seven jobs that run the unit tests each report `Test run with 91 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
@@ -508,15 +509,16 @@ row that is under 100% in the default build on some machine, with the best other
 the control beside it): the SwiftPM build and three more builds of the same sources
 (`-align-all-functions=5`, `=6` and `-align-all-nofallthru-blocks=5` through the `variants`
 input; the last does not compile on Windows arm64), each with two rounds of one second per
-case, 238 rows and their controls, on sixty-seven machines of seventeen kinds: forty-eight
+case, 238 rows and their controls, on sixty-nine machines of eighteen kinds: forty-eight
 from one run on every runner label, twelve more under Linux from a run gated on the names
-of the EPYC 9V45, the Xeon 8573C and the Xeon 8370C, and the seven Xeon 6973P-C from two
-runs of a hundred and twenty `windows-2025` jobs each, gated on that name. 86279de is the
+of the EPYC 9V45, the Xeon 8573C and the Xeon 8370C, the seven Xeon 6973P-C from two
+runs of a hundred and twenty `windows-2025` jobs each, gated on that name, and two Cobalt
+200 from a run of twenty-four `windows-11-arm` jobs gated on theirs (at f8d9f9e, which adds
+results and this file to 86279de). 86279de is the
 last commit that changes the library, and it changes one function: between the SwiftPM
 builds before and after it under Linux, `tools/samecode.py` finds 1,354 of the benchmark's
 1,355 functions the same instructions and the indented reader, `readRootPretty`, 182
-instructions longer. No Cobalt 200 came up in these runs; the one of the run before had no
-row under 100% in every build ("Earlier runs", the run at 764386d).
+instructions longer.
 
 | System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
 | --- | --- | --- | --- | --- |
@@ -537,18 +539,19 @@ row under 100% in every build ("Earlier runs", the run at 764386d).
 | Windows x86_64 | Xeon 8370C (1) | `obj-iter` 100.0% | 0 | 0 |
 | Windows x86_64 | Xeon 6973P-C (7) | `obj-iter` 100.0–100.5% | 3 to 10 | 1 to 5 |
 | Windows arm64 | Cobalt 100, Neoverse-N2 (5) | `build` 100.1–100.7%, `obj-iter` 100.2–100.7% | 0 to 2 | 1 on one, 0 on four |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (2) | `build` 99.0%, `obj-iter` 99.8% | 4, 3 | 1, 0 |
 
 The lowest group of any machine is `build` on the EPYC 7763 under Linux, 98.7–99.6%, which
 is the first row of the list below; after it comes `obj-iter` on the Xeon 8573C under Linux
-at 99.5–99.8%, and every other group on every machine is at 99.8% or more. Eleven of the
-seventeen kinds have no row under 100% in every build on any machine: the two EPYC 9V under
+at 99.5–99.8% and `build` on one Cobalt 200 at 99.0%, and every other group on every
+machine is at 99.8% or more. Eleven of the eighteen kinds have no row under 100% in every build on any machine: the two EPYC 9V under
 Linux, the Neoverse-N2 and the Neoverse-V3 under Linux, the two Macs, and the EPYC 7763,
-EPYC 9V74, EPYC 9V45, Xeon 8573C and Xeon 8370C under Windows. On sixteen kinds no row of
-the library is under 100% in every build on any machine. The seventeenth is the Xeon
+EPYC 9V74, EPYC 9V45, Xeon 8573C and Xeon 8370C under Windows. On seventeen kinds no row of
+the library is under 100% in every build on any machine. The eighteenth is the Xeon
 6973P-C under Windows, where six rows of one document, `gsoc-2018.json`, are, and they have
-their own account below. Three rows of the benchmark's own loops are under 100% in every
+their own account below. Four rows of the benchmark's own loops are under 100% in every
 build somewhere (section 5, the control groups: yyjson's inline functions and TJSON's
-inlinable ones, compiled into the benchmark): the two of this list, and `obj-iter
+inlinable ones, compiled into the benchmark): the three of this list, and `obj-iter
 mut_obj_iter 8 keys`, which follows it.
 
 - **`build object add 200k strn/uint`** on Zen 3 under Linux: 89.5–92.4% in both rounds of
@@ -596,6 +599,14 @@ mut_obj_iter 8 keys`, which follows it.
   99.3–100.2% over a hundred and four rounds and its control 99.8–100.4%; eleven machines
   have 100.0% or more in a round and two have 99.9%. On the Intel Macs the row reads
   96.3–97.5% in the default build and 103.8–104.6% in another.
+- **`build array append 1M uint`** on one of the two Cobalt 200: 97.9–99.8% in the six
+  rounds of its three builds, and its control, yyjson's loop against the copy of yyjson's
+  loop, 97.1–97.7% in the default build and 100.1–101.5% in the other two on that machine.
+  The other Cobalt 200 reads the row at 101.4% and 100.1% in the default build. The
+  closures are the same instructions with the blocks in a different order (above, the
+  control groups; 210,001,748 instructions in the C closure and 210,001,062 in the Swift
+  one on x86-64), and on the five Cobalt 100 the row reads 98.5–100.9% over thirty rounds
+  with the control at 93.3–101.3%.
 
 **`obj-iter mut_obj_iter 8 keys` on the Xeon 8573C under Linux** reads 98.6–99.4% in all
 thirty-two rounds of the four builds on the four machines of the head run, and its control,
@@ -651,7 +662,8 @@ machines the row reads 97.8–102.7% and the control, C against C, 98.9–101.3%
 rounds under 100%: on that runner two rounds of one executable differ by up to two points
 (99.9% and 97.9% in the default build of the machine in question), which is more than the
 row is short by. None of the three Cobalt 100 of the run at 764386d had a row under 100% in
-every build.
+every build. On the two Cobalt 200 of the head run the row reads 100.0–102.0% in
+all twelve rounds.
 
 **The Xeon 6973P-C under Windows** is the one kind of machine on which rows of the library
 are under 100% in every build. On the seven machines of the head run they are six, all of
@@ -1916,7 +1928,7 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
 - `bench-*.txt`: every group and the controls in the SwiftPM build and the alignment builds
   beside it, two rounds each, at 86279de (section 5, "Latest numbers"; one file per kind of
   machine and seven for the Xeon 6973P-C under Windows, and `bench-under-100.txt` is
-  `evidence.py -v` over all sixty-seven logs); `bench-764386d-*` the same at the commit
+  `evidence.py -v` over all sixty-nine logs); `bench-764386d-*` the same at the commit
   before, one file per kind, with five kinds measured at b2e3300 (section 5, "Earlier
   runs"); `bench-2f84692-*`, `bench-fc89772-*` and `bench-d2618a5-*` the same at those commits, the
   first two with their `-under-100.txt`; `hand-fc89772-*` the five hand builds on two EPYC
