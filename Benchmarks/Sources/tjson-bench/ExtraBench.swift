@@ -163,6 +163,30 @@ private func swappedRead(_ name: String, _ bytes: [UInt8], budget: Double, group
     }
 }
 
+private func swappedReadInPlace(_ name: String, _ bytes: [UInt8], budget: Double, group: String) {
+    let scratch = UnsafeMutableRawBufferPointer.allocate(byteCount: bytes.count + 4, alignment: 16)
+    defer { scratch.deallocate() }
+    bytes.withUnsafeBytes { raw in
+        let cptr = scratch.baseAddress!.assumingMemoryBound(to: CChar.self)
+        let (s, c) = race(
+            budget: budget,
+            {
+                memcpy(scratch.baseAddress!, raw.baseAddress!, raw.count)
+                let doc = try! UnsafeJSONDocument.read(inPlace: scratch, count: raw.count)
+                doc.free()
+            },
+            {
+                memcpy(scratch.baseAddress!, raw.baseAddress!, raw.count)
+                memset(scratch.baseAddress! + raw.count, 0, 4)
+                let doc = yyjson_read_opts(cptr, raw.count, YYJSON_READ_INSITU, nil, nil)
+                precondition(doc != nil)
+                yyjson_doc_free(doc)
+            }
+        )
+        line(group, name, raw.count, c, s)
+    }
+}
+
 private func swappedIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, budget: Double, group: String) {
     bytes.withUnsafeBytes { raw in
         let len = raw.count
@@ -1221,6 +1245,21 @@ func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("swap-read") {
         for (name, bytes) in datasets {
             swappedRead(name, bytes, budget: budget, group: "swap-read")
+        }
+    }
+    if selected("swap-read-minified") {
+        for (name, bytes) in datasets {
+            swappedRead(name, minifyWithC(bytes), budget: budget, group: "swap-read-minified")
+        }
+    }
+    if selected("swap-read-pretty") {
+        for (name, bytes) in datasets {
+            swappedRead(name, prettyWithC(bytes), budget: budget, group: "swap-read-pretty")
+        }
+    }
+    if selected("swap-read-in-place") {
+        for (name, bytes) in datasets {
+            swappedReadInPlace(name, bytes, budget: budget, group: "swap-read-in-place")
         }
     }
     if selected("swap-incr-whole") {
