@@ -867,6 +867,103 @@ private func probeReplica(budget: Double) {
 }
 #endif
 
+@inline(never)
+private func probeIterateC(_ obj: UnsafeMutablePointer<yyjson_mut_val>?, _ passes: Int) -> UInt64 {
+    var sum: UInt64 = 0
+    for _ in 0 ..< passes {
+        var iter = yyjson_mut_obj_iter()
+        yyjson_mut_obj_iter_init(obj, &iter)
+        while let key = yyjson_mut_obj_iter_next(&iter) {
+            sum &+= yyjson_mut_obj_iter_get_val(key).pointee.uni.u64
+        }
+    }
+    return sum
+}
+
+@inline(never)
+private func probeIterateSwift(_ obj: UnsafeMutableRawPointer?, _ passes: Int) -> UInt64 {
+    var sum: UInt64 = 0
+    for _ in 0 ..< passes {
+        var iter = yyjson_mut_obj_iter()
+        _ = spiMutObjIterInit(obj, &iter)
+        while let key = spiMutObjIterNext(&iter) {
+            sum &+= spiMutObjIterGetVal(key)!.assumingMemoryBound(to: yyjson_mut_val.self).pointee.uni.u64
+        }
+    }
+    return sum
+}
+
+private func probeObjectIteration(budget: Double) {
+    let keyLength = 9
+    let names = ["yyjson loop, yyjson object", "yyjson loop, TJSON object", "TJSON loop, yyjson object", "TJSON loop, TJSON object"]
+    for size in [8, 64] {
+        let keys = UnsafeMutablePointer<UInt8>.allocate(capacity: size * (keyLength + 1))
+        defer { keys.deallocate() }
+        for i in 0 ..< size {
+            let text = Array(String(format: "k%08d", i).utf8)
+            for j in 0 ..< keyLength { keys[i * (keyLength + 1) + j] = text[j] }
+            keys[i * (keyLength + 1) + keyLength] = 0
+        }
+        let ckeys = UnsafeMutableRawPointer(keys).assumingMemoryBound(to: CChar.self)
+        let passes = max(1, 65536 / (size * size / 8 + size)) * 8
+        let expected = UInt64(size * (size - 1) / 2 * passes)
+        for trial in 0 ..< 4 {
+            let shift = malloc(trial * 40 + 1)
+            let cdoc = yyjson_mut_doc_new(nil)
+            let sdoc = spiMutDocNew(nil)
+            let cobj = yyjson_mut_obj(cdoc)
+            let sobj = spiMutObj(sdoc)
+            for i in 0 ..< size {
+                yyjson_mut_obj_add(cobj, yyjson_mut_strn(cdoc, ckeys + i * (keyLength + 1), keyLength), yyjson_mut_uint(cdoc, UInt64(i)))
+                _ = spiMutObjAdd(sobj, spiMutStrn(sdoc, keys + i * (keyLength + 1), keyLength), spiMutUInt(sdoc, UInt64(i)))
+            }
+            let cdata = UnsafeMutableRawPointer(cobj)
+            let sdata = sobj!.assumingMemoryBound(to: yyjson_mut_val.self)
+            var times = [[UInt64]](repeating: [], count: names.count)
+            let deadline = now() + UInt64(budget * 2e9)
+            var first = 0
+            repeat {
+                for step in 0 ..< names.count {
+                    let variant = (first + step) % names.count
+                    let t0 = now()
+                    let sum: UInt64
+                    switch variant {
+                    case 0: sum = probeIterateC(cobj, passes)
+                    case 1: sum = probeIterateC(sdata, passes)
+                    case 2: sum = probeIterateSwift(cdata, passes)
+                    default: sum = probeIterateSwift(sobj, passes)
+                    }
+                    let t1 = now()
+                    precondition(sum == expected)
+                    times[variant].append(t1 - t0)
+                }
+                first += 1
+            } while now() < deadline || times[0].count < 5
+            var text = "probe-objiter \(size) keys, objects \(trial):"
+            for variant in 0 ..< names.count {
+                let sorted = times[variant].sorted()
+                text += " \(names[variant]) \(sorted[sorted.count / 2]) ns (best \(sorted[0])),"
+            }
+            text.removeLast()
+            print(text)
+            if size == 8 {
+                for (label, object) in [("yyjson", cobj), ("TJSON", sdata)] {
+                    var places = "probe-objiter \(size) keys, objects \(trial), \(label) object at \(String(UInt(bitPattern: object), radix: 16)), keys and values at"
+                    var iter = yyjson_mut_obj_iter()
+                    yyjson_mut_obj_iter_init(object, &iter)
+                    while let key = yyjson_mut_obj_iter_next(&iter) {
+                        places += " " + String(UInt(bitPattern: key), radix: 16) + " " + String(UInt(bitPattern: yyjson_mut_obj_iter_get_val(key)), radix: 16)
+                    }
+                    print(places)
+                }
+            }
+            yyjson_mut_doc_free(cdoc)
+            spiMutDocFree(sdoc)
+            free(shift)
+        }
+    }
+}
+
 private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
     let group = "probe-synth"
     guard let gsoc = datasets.first(where: { $0.0 == "gsoc-2018.json" })?.1 else { return }
@@ -930,6 +1027,7 @@ private func probeSynthetic(_ datasets: [(String, [UInt8])], budget: Double) {
 
 func runExtraBenchmarks(_ datasets: [(String, [UInt8])], budget: Double) {
     if selected("probe-synth") { probeSynthetic(datasets, budget: budget) }
+    if selected("probe-objiter") { probeObjectIteration(budget: budget) }
     #if TJSON_BENCH_REPLICA && arch(x86_64)
     if selected("probe-replica") { probeReplica(budget: budget) }
     #endif
