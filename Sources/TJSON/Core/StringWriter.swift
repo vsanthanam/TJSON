@@ -116,37 +116,6 @@ func writeStr(
             // that way here, every `src + k` stays live on the hot path and AArch64 turns the
             // sixteen byte loads into write-back loads. The exits record the offset instead and
             // the pointers advance once after the scan.
-            #if WRITE_STR_BOTTOM_TEST
-            if end - src >= 16 { repeat {
-                var stop = 0
-                scan: do {
-                    if _slowPath(enc[Int(src[0])] != 0) { break scan }
-                    if _slowPath(enc[Int(src[1])] != 0) { cur.pointee = src.pointee; stop = 1; break scan }
-                    if _slowPath(enc[Int(src[2])] != 0) { copy2(cur, src); stop = 2; break scan }
-                    if _slowPath(enc[Int(src[3])] != 0) { copy2(cur, src); cur[2] = src[2]; stop = 3; break scan }
-                    if _slowPath(enc[Int(src[4])] != 0) { copy4(cur, src); stop = 4; break scan }
-                    if _slowPath(enc[Int(src[5])] != 0) { copy4(cur, src); cur[4] = src[4]; stop = 5; break scan }
-                    if _slowPath(enc[Int(src[6])] != 0) { copy4(cur, src); copy2(cur + 4, src + 4); stop = 6; break scan }
-                    if _slowPath(enc[Int(src[7])] != 0) { copy4(cur, src); copy4(cur + 3, src + 3); stop = 7; break scan }
-                    if _slowPath(enc[Int(src[8])] != 0) { copy8(cur, src); stop = 8; break scan }
-                    if _slowPath(enc[Int(src[9])] != 0) { copy8(cur, src); cur[8] = src[8]; stop = 9; break scan }
-                    if _slowPath(enc[Int(src[10])] != 0) { copy8(cur, src); copy2(cur + 8, src + 8); stop = 10; break scan }
-                    if _slowPath(enc[Int(src[11])] != 0) { copy8(cur, src); copy4(cur + 7, src + 7); stop = 11; break scan }
-                    if _slowPath(enc[Int(src[12])] != 0) { copy8(cur, src); copy4(cur + 8, src + 8); stop = 12; break scan }
-                    if _slowPath(enc[Int(src[13])] != 0) { copy8(cur, src); copy8(cur + 5, src + 5); stop = 13; break scan }
-                    if _slowPath(enc[Int(src[14])] != 0) { copy8(cur, src); copy8(cur + 6, src + 6); stop = 14; break scan }
-                    if _slowPath(enc[Int(src[15])] != 0) { copy8(cur, src); copy8(cur + 7, src + 7); stop = 15; break scan }
-                    copy16(cur, src)
-                    cur += 16
-                    src += 16
-                    continue
-                }
-                cur += stop
-                src += stop
-                st = .copyUTF8
-                continue fsm
-            } while end - src >= 16 }
-            #else
             while end - src >= 16 {
                 var stop = 0
                 scan: do {
@@ -176,7 +145,6 @@ func writeStr(
                 st = .copyUTF8
                 continue fsm
             }
-            #endif
             // Two forms of yyjson's four-byte scan. AArch64 gets one 32-bit load with the bytes
             // taken from the register, because with four byte loads the compiler indexes the loop
             // and spends two extra adds per pass there. On x86-64 the byte loads are what
