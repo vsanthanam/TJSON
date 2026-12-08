@@ -67,6 +67,41 @@ struct WritingTests {
         #expect(try JSONDocument(reading: try write("\"\(long.replacingOccurrences(of: "\n", with: "\\n"))\"")).root.string == long)
     }
 
+    @Test(arguments: [[], .escapeSlashes, .escapeUnicode, [.escapeSlashes, .escapeUnicode]] as [JSONWriteOptions])
+    func longStrings(options: JSONWriteOptions) throws {
+        func quoted(_ text: String, slashes: Bool, unicode: Bool) -> String {
+            var out = "\""
+            for scalar in text.unicodeScalars {
+                switch scalar {
+                case "\"": out += "\\\""
+                case "\\": out += "\\\\"
+                case "\n": out += "\\n"
+                case "/" where slashes: out += "\\/"
+                case _ where scalar.value < 0x20 || (unicode && scalar.value >= 0x80):
+                    out += "\\u" + String(repeating: "0", count: 4 - String(scalar.value, radix: 16).count) + String(scalar.value, radix: 16, uppercase: true)
+                default: out.unicodeScalars.append(scalar)
+                }
+            }
+            return out + "\""
+        }
+        let plain = String(repeating: "The quick brown fox jumps over the lazy dog, 0123456789 times. ", count: 6)
+        let slashes = options.contains(.escapeSlashes)
+        let unicode = options.contains(.escapeUnicode)
+        for special in ["\"", "\\", "/", "\n", "\u{1}", "\u{7F}", "é", "中"] {
+            for offset in 0 ..< 200 {
+                var text = plain
+                text.insert(contentsOf: special, at: text.index(text.startIndex, offsetBy: offset))
+                let input = quoted(text, slashes: false, unicode: false)
+                let output = quoted(text, slashes: slashes, unicode: unicode)
+                #expect(try JSONDocument(reading: input).jsonString(options: options) == output)
+                #expect(try JSONDocument(reading: "[\(input)]").jsonString(options: options) == "[\(output)]")
+            }
+        }
+        let input = quoted(plain, slashes: false, unicode: false)
+        #expect(try JSONDocument(reading: input).jsonString(options: options) == input)
+        #expect(try JSONDocument(reading: "{\(input):\(input)}").jsonString(options: options) == "{\(input):\(input)}")
+    }
+
     @Test
     func invalidUnicode() throws {
         let bytes: [UInt8] = [0x22, 0x61, 0xFF, 0x62, 0x22]

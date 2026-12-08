@@ -121,6 +121,41 @@ func writeStr(
     _ hex: UnsafePointer<UInt8>,
     _ single: UnsafePointer<UInt8>
 ) -> BytePtr? {
+    #if PLAIN_RUN
+    writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, true)
+    #else
+    writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, false)
+    #endif
+}
+
+let longStrLen = 256
+
+@inline(never)
+func writeLongStr(
+    _ cur: BytePtr,
+    _ esc: Bool,
+    _ inv: Bool,
+    _ str: UnsafePointer<UInt8>,
+    _ strLen: Int,
+    _ enc: UnsafePointer<UInt8>,
+    _ hex: UnsafePointer<UInt8>,
+    _ single: UnsafePointer<UInt8>
+) -> BytePtr? {
+    writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, true)
+}
+
+@_transparent
+func writeStrBody(
+    _ cur: BytePtr,
+    _ esc: Bool,
+    _ inv: Bool,
+    _ str: UnsafePointer<UInt8>,
+    _ strLen: Int,
+    _ enc: UnsafePointer<UInt8>,
+    _ hex: UnsafePointer<UInt8>,
+    _ single: UnsafePointer<UInt8>,
+    _ plainRuns: Bool
+) -> BytePtr? {
     let pre = pat32(0x5C, 0x75, 0x30, 0x30)
     let pre2 = pat16(0x5C, 0x75)
     var cur = cur
@@ -159,13 +194,11 @@ func writeStr(
                     copy16(cur, src)
                     cur += 16
                     src += 16
-                    #if PLAIN_RUN
-                    if _slowPath(end - src >= 64) {
+                    if plainRuns, _slowPath(end - src >= 64) {
                         let plain = copyPlainRun(cur, src, end - src, enc)
                         cur += plain
                         src += plain
                     }
-                    #endif
                     continue
                 }
                 cur += stop

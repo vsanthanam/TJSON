@@ -180,9 +180,15 @@ private func writeRootSingle(
         if _fastPath(cpy) && val.subtypeBits != 0 {
             cur = writeStrNoEsc(hdr, strPtr, strLen)
         } else {
+            #if LONG_STR
+            guard let end = writeLongStr(hdr, esc, inv, strPtr, strLen, encTable, hexTable, t.escSingleChar) else {
+                return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
+            }
+            #else
             guard let end = writeStr(hdr, esc, inv, strPtr, strLen, encTable, hexTable, t.escSingleChar) else {
                 return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
             }
+            #endif
             cur = end
         }
     case typeNum:
@@ -485,10 +491,24 @@ private func writeRootContainer(
                 if _fastPath(cpy) && val.subtypeBits != 0 {
                     cur = writeStrNoEsc(cur, strPtr, strLen)
                 } else {
+                    #if LONG_STR
+                    if _slowPath(strLen >= longStrLen) {
+                        guard let next = writeLongStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
+                            return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
+                        }
+                        cur = next
+                    } else {
+                        guard let next = writeStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
+                            return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
+                        }
+                        cur = next
+                    }
+                    #else
                     guard let next = writeStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
                         return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
                     }
                     cur = next
+                    #endif
                 }
                 if pretty {
                     store16(cur, isKey ? pat16(0x3A, 0x20) : pat16(0x2C, 0x0A))
