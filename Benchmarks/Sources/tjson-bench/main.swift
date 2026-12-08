@@ -329,6 +329,7 @@ if enabled("incr-whole") {
 }
 runMutableBenchmarks(dataDir: dir, budget: budget)
 runControlBenchmarks(datasets, budget: budget)
+runPhaseBenchmarks(budget: budget)
 #if TJSON_BENCH_EXTRA
 runExtraBenchmarks(datasets, budget: budget)
 #endif
