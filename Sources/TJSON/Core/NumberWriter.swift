@@ -532,7 +532,6 @@ private func maxPtr(_ a: BytePtr, _ b: BytePtr) -> BytePtr {
 @inline(never)
 func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -> BytePtr? {
     var buf = buf
-    let d = t.digit
     let raw = Float(Double(bitPattern: rawF64)).bitPattern
 
     let sign = (raw >> UInt32(f32Bits - 1)) != 0
@@ -557,7 +556,7 @@ func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -
 
         if (0 &- f32SigBits <= expBin && expBin <= 0) && (sigBin.trailingZeroBitCount >= 0 &- expBin) {
             let sigDec = sigBin &>> UInt32(truncatingIfNeeded: 0 &- expBin)
-            buf = writeU32Len1To8(d, sigDec, buf)
+            buf = writeU32Len1To8(t.digit, sigDec, buf)
             store16(buf, pat16(0x2E, 0x30))
             return buf + 2
         }
@@ -588,7 +587,7 @@ func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -
             expDec &+= sigLen &- 1
             buf[0] = buf[1]
             buf[1] = 0x2E
-            return writeF32Exp(d, expDec, end)
+            return writeF32Exp(t.digit, expDec, end)
         }
     } else {
         let sigBin = sigRaw
@@ -596,7 +595,7 @@ func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -
         let dec = f32BinToDec(t, sigRaw, expRaw, sigBin, expBin)
         let sigDec = dec.sig
         var expDec = dec.exp
-        var end = writeU32Len1To8(d, sigDec, buf + 1)
+        var end = writeU32Len1To8(t.digit, sigDec, buf + 1)
         buf[0] = buf[1]
         buf[1] = 0x2E
         expDec &+= (end - buf) &- 2
@@ -604,7 +603,7 @@ func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -
         end -= (end - 1).pointee == 0x30 ? 1 : 0
         while (end - 1).pointee == 0x30 { end -= 1 }
         end -= (end - 1).pointee == 0x2E ? 1 : 0
-        return writeF32Exp(d, expDec, end)
+        return writeF32Exp(t.digit, expDec, end)
     }
 }
 
