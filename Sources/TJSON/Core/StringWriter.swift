@@ -121,27 +121,24 @@ func writeStr(
     _ hex: UnsafePointer<UInt8>,
     _ single: UnsafePointer<UInt8>
 ) -> BytePtr? {
-    #if PLAIN_RUN
-    writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, true)
-    #else
     writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, false)
-    #endif
 }
 
 let longStrLen = 256
 
 @inline(never)
-func writeLongStr(
-    _ cur: BytePtr,
-    _ esc: Bool,
-    _ inv: Bool,
-    _ str: UnsafePointer<UInt8>,
-    _ strLen: Int,
-    _ enc: UnsafePointer<UInt8>,
-    _ hex: UnsafePointer<UInt8>,
-    _ single: UnsafePointer<UInt8>
-) -> BytePtr? {
-    writeStrBody(cur, esc, inv, str, strLen, enc, hex, single, true)
+func writeLongStr(_ cur: BytePtr, _ val: ValPtr, _ t: Tables, _ flg: UInt32) -> BytePtr? {
+    writeStrBody(
+        cur,
+        flg & wfEscapeUnicode != 0,
+        flg & wfAllowInvalidUnicode != 0,
+        val.str.unsafelyUnwrapped,
+        val.len,
+        encTableWithFlag(t, flg),
+        hexTableWithFlag(t, flg),
+        t.escSingleChar,
+        true
+    )
 }
 
 @_transparent

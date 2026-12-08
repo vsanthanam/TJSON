@@ -181,7 +181,7 @@ private func writeRootSingle(
             cur = writeStrNoEsc(hdr, strPtr, strLen)
         } else {
             #if LONG_STR
-            guard let end = writeLongStr(hdr, esc, inv, strPtr, strLen, encTable, hexTable, t.escSingleChar) else {
+            guard let end = writeLongStr(hdr, val, t, flg) else {
                 return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
             }
             #else
@@ -467,9 +467,7 @@ private func writeRootContainer(
             if valType == typeStr {
                 let isKey = ctnObj && (ctnLen & 1) == 0
                 let strLen = val.len
-                #if !STR_LATE
                 let strPtr = val.str.unsafelyUnwrapped
-                #endif
                 if strLenOverflows(strLen) { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
                 if MemoryLayout<Int>.size < 8, pretty, noIndent == 0,
                    UInt(bitPattern: level) > (UInt.max &- 16 &- UInt(bitPattern: strLen) &* 6) / 4 {
@@ -485,15 +483,12 @@ private func writeRootContainer(
                     ctx = grown.ctx
                 }
                 if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
-                #if STR_LATE
-                let strPtr = val.str.unsafelyUnwrapped
-                #endif
                 if _fastPath(cpy) && val.subtypeBits != 0 {
                     cur = writeStrNoEsc(cur, strPtr, strLen)
                 } else {
                     #if LONG_STR
                     if _slowPath(strLen >= longStrLen) {
-                        guard let next = writeLongStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
+                        guard let next = writeLongStr(cur, val, t, flg) else {
                             return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
                         }
                         cur = next
