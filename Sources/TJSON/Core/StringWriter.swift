@@ -81,6 +81,27 @@ func writeStrNoEsc(_ cur: BytePtr, _ str: UnsafePointer<UInt8>, _ strLen: Int) -
     return cur + 1
 }
 
+@inline(never)
+func copyPlainRun(_ cur: BytePtr, _ src: UnsafePointer<UInt8>, _ count: Int, _ enc: UnsafePointer<UInt8>) -> Int {
+    let ones: UInt64 = 0x0101_0101_0101_0101
+    let solidus: UInt64 = enc[0x2F] != 0 ? 0x2F2F_2F2F_2F2F_2F2F : 0x2222_2222_2222_2222
+    var done = 0
+    while count &- done >= 8 {
+        let word = load64(src + done)
+        store64(cur + done, word)
+        let control = word &- 0x2020_2020_2020_2020
+        let quote = (word ^ 0x2222_2222_2222_2222) &- ones
+        let backslash = (word ^ 0x5C5C_5C5C_5C5C_5C5C) &- ones
+        let slash = (word ^ solidus) &- ones
+        let escaped = (control | quote | backslash | slash | word) & 0x8080_8080_8080_8080
+        if escaped != 0 {
+            return done &+ UInt64(littleEndian: escaped).trailingZeroBitCount >> 3
+        }
+        done &+= 8
+    }
+    return done
+}
+
 private enum WriteStrState {
     case copyAscii
     case copyUTF8
@@ -138,6 +159,13 @@ func writeStr(
                     copy16(cur, src)
                     cur += 16
                     src += 16
+                    #if PLAIN_RUN
+                    if _slowPath(end - src >= 64) {
+                        let plain = copyPlainRun(cur, src, end - src, enc)
+                        cur += plain
+                        src += plain
+                    }
+                    #endif
                     continue
                 }
                 cur += stop
