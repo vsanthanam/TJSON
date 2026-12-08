@@ -116,6 +116,58 @@ private func racePhases(_ prefix: String, _ count: Int, budget: Double, _ calc: 
     operationLine(filter, prefix + "whole", count, c[3], s[3])
 }
 
+#if TJSON_BENCH_EXTRA
+    @inline(never)
+    private func phasesOfCAgain(_ count: Int, _ out: UnsafeMutablePointer<Measurement>, _ alc: UnsafePointer<yyjson_alc>?) {
+        let t0 = now()
+        let doc = yyjson_mut_doc_new(alc)
+        let arr = yyjson_mut_arr(doc)
+        let t1 = now()
+        var i: UInt64 = 0
+        while i < UInt64(count) {
+            yyjson_mut_arr_append(arr, yyjson_mut_uint(doc, i))
+            i &+= 1
+        }
+        let t2 = now()
+        precondition(yyjson_mut_arr_size(arr) == count)
+        yyjson_mut_doc_free(doc)
+        let t3 = now()
+        out[3].add(t3 - t0)
+        out[2].add(t3 - t2)
+        out[1].add(t2 - t1)
+        out[0].add(t1 - t0)
+    }
+
+    private func raceControlPhases(_ prefix: String, _ count: Int, budget: Double, _ first: UnsafePointer<yyjson_alc>?, _ second: UnsafePointer<yyjson_alc>?) {
+        let c = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
+        let s = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
+        let scratch = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
+        c.initialize(repeating: Measurement(), count: 4)
+        s.initialize(repeating: Measurement(), count: 4)
+        scratch.initialize(repeating: Measurement(), count: 4)
+        defer {
+            c.deallocate()
+            s.deallocate()
+            scratch.deallocate()
+        }
+        phasesOfC(count, scratch, first)
+        phasesOfCAgain(count, scratch, second)
+        let deadline = now() + UInt64(budget * 1e9)
+        var flip = false
+        repeat {
+            if flip {
+                phasesOfCAgain(count, s, second)
+                phasesOfC(count, c, first)
+            } else {
+                phasesOfC(count, c, first)
+                phasesOfCAgain(count, s, second)
+            }
+            flip.toggle()
+        } while now() < deadline || c[0].runs < 5
+        operationLine(filter, prefix + "append 1M uint", count, c[1], s[1])
+    }
+#endif
+
 func runPhaseBenchmarks(budget: Double) {
     guard filter == "phases" || filter == "phases-swift-first" else { return }
     let count = runtimeValue(1_000_000)
@@ -136,5 +188,13 @@ func runPhaseBenchmarks(budget: Double) {
             bytes += blocks[i].size
         }
         print("probe-phases shared blocks \(held) bytes \(bytes)")
+        var firstKept = yyjson_alc(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, ctx: makeKeptBlocks())
+        var secondKept = yyjson_alc(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, ctx: makeKeptBlocks())
+        withUnsafePointer(to: &firstKept) { first in
+            withUnsafePointer(to: &secondKept) { second in
+                raceControlPhases("control kept ", count, budget: budget, first, second)
+                raceControlPhases("control shared ", count, budget: budget, first, first)
+            }
+        }
     #endif
 }
