@@ -638,7 +638,7 @@ func runPatchChecks(_ args: [String]) {
             runner.fail("document did not parse")
             continue
         }
-        totalBytes += bytes.count
+        totalBytes += Int64(bytes.count)
         for i in 0 ..< iterations {
             if let text = runner.generatePatch(src) {
                 runner.name = "\(fileName) patch#\(i) \(String(decoding: text.prefix(300), as: UTF8.self))"

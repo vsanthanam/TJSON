@@ -1484,7 +1484,7 @@ func runMutChecks(_ args: [String]) {
         for flags in flagSets {
             guard let source = parseBoth(bytes, flags) else { continue }
             parsed += 1
-            totalBytes += bytes.count
+            totalBytes += Int64(bytes.count)
             let session = MutSession(name: "\(name) flags=\(hex(UInt64(flags)))", seed: seeds.next(), source: source)
             session.run(iterations)
             source.free()

@@ -29,7 +29,7 @@ func checkWriteOnce(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ 
             report(name, flags, "write: C failed (\(cerr.code) \(String(cString: cerr.msg))) but Swift succeeded")
             return
         }
-        totalBytes += clen
+        totalBytes += Int64(clen)
         if clen != sout.count {
             report(name, flags, "write: length \(clen) != \(sout.count)")
             return

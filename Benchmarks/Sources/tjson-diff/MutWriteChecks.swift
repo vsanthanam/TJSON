@@ -19,7 +19,7 @@ func compareWritten(
             report(name, flags, "\(label): C failed (\(cerr.code) \(String(cString: cerr.msg))) but Swift succeeded")
             return
         }
-        totalBytes += clen
+        totalBytes += Int64(clen)
         if clen != sout.count {
             report(name, flags, "\(label): length \(clen) != \(sout.count)")
             return

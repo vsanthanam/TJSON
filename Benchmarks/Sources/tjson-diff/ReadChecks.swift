@@ -16,7 +16,7 @@ func checkReadOnce(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UIn
     let cdoc = bytes.count == 0
         ? yyjson_read_opts(&dummy, 0, flags, nil, &cerr)
         : yyjson_read_opts(UnsafeMutablePointer(mutating: bytes.baseAddress!.assumingMemoryBound(to: CChar.self)), bytes.count, flags, nil, &cerr)
-    totalBytes += bytes.count
+    totalBytes += Int64(bytes.count)
     defer { yyjson_doc_free(cdoc) }
 
     do {

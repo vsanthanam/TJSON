@@ -60,7 +60,7 @@ func compareValues(_ c: UnsafeMutablePointer<yyjson_val>, _ s: UnsafeJSONValue) 
 }
 
 var checks = 0
-var totalBytes = 0
+var totalBytes: Int64 = 0
 var failures = 0
 
 func report(_ name: String, _ flags: UInt32, _ what: String) {

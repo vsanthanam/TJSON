@@ -157,7 +157,7 @@ func checkIncrAlloc(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UI
 func checkIncrAllocOnce(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32, _ lens: [Int], _ failAt: Int) -> Int {
     checks += 1
     let len = bytes.count
-    totalBytes += len
+    totalBytes += Int64(len)
     let cap = len + 4 + incrGuard
     let cbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
     let sbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
@@ -317,7 +317,7 @@ func checkIncrOnce(
 ) {
     checks += 1
     let len = bytes.count
-    totalBytes += len
+    totalBytes += Int64(len)
     let cap = len + 4 + incrGuard
     let cbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)
     let sbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: cap)

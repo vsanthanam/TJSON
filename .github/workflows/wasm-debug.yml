@@ -27,7 +27,5 @@ jobs:
           wasm="$(find .build-wasm -name tjson-diff.wasm | grep -v Intermediates | head -1)"
           json="$PWD/Upstream/yyjson/test/data/json"
           wasmkit run --stack-size 1073741824 --dir "$PWD" --dir /tmp "$wasm" mutwrite "$json" > /tmp/out.txt 2>&1 || echo "exit $?"
-          wc -l /tmp/out.txt
-          head -5 /tmp/out.txt
-          echo ...
-          tail -60 /tmp/out.txt
+          tail -12 /tmp/out.txt
+          grep -q "failures: 0$" /tmp/out.txt
