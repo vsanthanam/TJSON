@@ -294,7 +294,15 @@ func mutIsLikelyObj(_ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutValOne(_ doc: MutDocPtr?, _ set: (MutValPtr) -> Void) -> MutValPtr? {
-    #if TJSON_HINT_ALL_OLD
+    // Two forms of one check. The second keeps its hints down to the branches (see `isSome`),
+    // and a loop that creates values then has the paths for `nil` outside it, as yyjson's has.
+    // Under Linux on x86-64 the loops that build an array or an object measured slower with
+    // that order of blocks than with the first form's: by 2 to 4% on every Zen 5 machine
+    // tried, by about 5% on every Zen 3 one and by more on Ice Lake. Elsewhere the second form
+    // measured level with yyjson or faster, so only Linux on x86-64 gets the first.
+    // `mutValOneStr` and the functions that add to an array or an object, or remove an
+    // array's first value, are split the same way.
+    #if arch(x86_64) && os(Linux)
         guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
         set(val)
         return val
@@ -313,7 +321,7 @@ func mutValOneStr(
     _ str: UnsafePointer<UInt8>?,
     _ set: (MutDocPtr, MutValPtr, UnsafePointer<UInt8>) -> Bool
 ) -> MutValPtr? {
-    #if TJSON_HINT_ALL_OLD || TJSON_HINT_STR_OLD
+    #if arch(x86_64) && os(Linux)
         guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
         guard set(doc, val, str) else { return nil }
         return val

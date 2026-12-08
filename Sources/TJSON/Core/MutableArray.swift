@@ -381,45 +381,65 @@ func mutArrInsert(_ arr: MutValPtr?, _ val: MutValPtr?, _ idx: Int) -> Bool {
 }
 
 @inlinable @inline(__always)
+func unsafeMutArrAppend(_ arr: MutValPtr, _ val: MutValPtr) {
+    let len = arr.len
+    arr.setLen(len &+ 1)
+    if len == 0 {
+        val.pointee.next = val
+    } else {
+        let prev = arr.child.unsafelyUnwrapped
+        let next = prev.pointee.next
+        prev.pointee.next = val
+        val.pointee.next = next
+    }
+    arr.child = val
+}
+
+@inlinable @inline(__always)
 @discardableResult
 func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
-        let arr = arr.unsafelyUnwrapped
-        let val = val.unsafelyUnwrapped
-        let len = arr.len
-        arr.setLen(len &+ 1)
-        if len == 0 {
-            val.pointee.next = val
-        } else {
-            let prev = arr.child.unsafelyUnwrapped
-            let next = prev.pointee.next
-            prev.pointee.next = val
-            val.pointee.next = next
+    #if arch(x86_64) && os(Linux)
+        if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
+            unsafeMutArrAppend(arr, val)
+            return true
         }
-        arr.child = val
-        return true
-    }
+    #else
+        if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
+            unsafeMutArrAppend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
+            return true
+        }
+    #endif
     return false
 }
 
 @inlinable @inline(__always)
-func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
-        let arr = arr.unsafelyUnwrapped
-        let val = val.unsafelyUnwrapped
-        let len = arr.len
-        arr.setLen(len &+ 1)
-        if len == 0 {
-            val.pointee.next = val
-            arr.child = val
-        } else {
-            let prev = arr.child.unsafelyUnwrapped
-            let next = prev.pointee.next
-            prev.pointee.next = val
-            val.pointee.next = next
-        }
-        return true
+func unsafeMutArrPrepend(_ arr: MutValPtr, _ val: MutValPtr) {
+    let len = arr.len
+    arr.setLen(len &+ 1)
+    if len == 0 {
+        val.pointee.next = val
+        arr.child = val
+    } else {
+        let prev = arr.child.unsafelyUnwrapped
+        let next = prev.pointee.next
+        prev.pointee.next = val
+        val.pointee.next = next
     }
+}
+
+@inlinable @inline(__always)
+func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
+    #if arch(x86_64) && os(Linux)
+        if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
+            unsafeMutArrPrepend(arr, val)
+            return true
+        }
+    #else
+        if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
+            unsafeMutArrPrepend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
+            return true
+        }
+    #endif
     return false
 }
 
@@ -482,34 +502,45 @@ func mutArrRemove(_ arr: MutValPtr?, _ idx: Int) -> MutValPtr? {
 }
 
 @inlinable @inline(__always)
-func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
-    if mutIsLikelyArr(arr) {
-        let arr = arr.unsafelyUnwrapped
-        let len = arr.len
-        if UInt(bitPattern: len) > 1 {
-            let prev = arr.child.unsafelyUnwrapped
-            let next = prev.next
-            prev.pointee.next = next.pointee.next
-            #if arch(arm64) && !canImport(Darwin)
-            // The low byte of the tag is read back from memory here, after the store above,
-            // although nothing can have changed it. yyjson's loop does the same wherever its
-            // compiler does not assume strict aliasing, which is clang's default for Windows,
-            // and a loop of prepends and removals measured 1.5% faster with the load than
-            // without it on a Neoverse-N2, under Windows and under Linux. The same load made
-            // that loop 9 to 39% slower on five kinds of x86-64 processor and 1% slower on an
-            // Apple M1, so it is compiled for neither.
-            let kept = UnsafeRawPointer(arr).load(as: UInt64.self) & 0xFF
-            arr.pointee.tag = kept | (UInt64(truncatingIfNeeded: len &- 1) << 8)
-            #else
-            arr.setLen(len &- 1)
-            #endif
-            return next
-        } else if len == 1 {
-            let prev = arr.child
-            arr.setLen(0)
-            return prev
-        }
+func unsafeMutArrRemoveFirst(_ arr: MutValPtr) -> MutValPtr? {
+    let len = arr.len
+    if UInt(bitPattern: len) > 1 {
+        let prev = arr.child.unsafelyUnwrapped
+        let next = prev.next
+        prev.pointee.next = next.pointee.next
+        #if arch(arm64) && !canImport(Darwin)
+        // The low byte of the tag is read back from memory here, after the store above,
+        // although nothing can have changed it. yyjson's loop does the same wherever its
+        // compiler does not assume strict aliasing, which is clang's default for Windows,
+        // and a loop of prepends and removals measured 1.5% faster with the load than
+        // without it on a Neoverse-N2, under Windows and under Linux. The same load made
+        // that loop 9 to 39% slower on five kinds of x86-64 processor and 1% slower on an
+        // Apple M1, so it is compiled for neither.
+        let kept = UnsafeRawPointer(arr).load(as: UInt64.self) & 0xFF
+        arr.pointee.tag = kept | (UInt64(truncatingIfNeeded: len &- 1) << 8)
+        #else
+        arr.setLen(len &- 1)
+        #endif
+        return next
+    } else if len == 1 {
+        let prev = arr.child
+        arr.setLen(0)
+        return prev
     }
+    return nil
+}
+
+@inlinable @inline(__always)
+func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
+    #if arch(x86_64) && os(Linux)
+        if _fastPath(mutIsArr(arr)), let arr {
+            return unsafeMutArrRemoveFirst(arr)
+        }
+    #else
+        if mutIsLikelyArr(arr) {
+            return unsafeMutArrRemoveFirst(arr.unsafelyUnwrapped)
+        }
+    #endif
     return nil
 }
 
