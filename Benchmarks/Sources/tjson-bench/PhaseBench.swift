@@ -2,10 +2,50 @@ import CYYJSON
 import Foundation
 @_spi(Testing) import TJSON
 
+private struct KeptBlock {
+    var pointer: UnsafeMutableRawPointer?
+    var size = 0
+    var live = false
+}
+
+private let keptBlocks = 32
+
+private func makeKeptBlocks() -> UnsafeMutableRawPointer {
+    let blocks = UnsafeMutablePointer<KeptBlock>.allocate(capacity: keptBlocks)
+    blocks.initialize(repeating: KeptBlock(), count: keptBlocks)
+    return UnsafeMutableRawPointer(blocks)
+}
+
+private let keepingMalloc: JSONAllocator.Malloc = { context, size in
+    let blocks = context.unsafelyUnwrapped.assumingMemoryBound(to: KeptBlock.self)
+    for i in 0 ..< keptBlocks where !blocks[i].live && blocks[i].size == size {
+        blocks[i].live = true
+        return blocks[i].pointer
+    }
+    guard let pointer = malloc(size) else { return nil }
+    for i in 0 ..< keptBlocks where blocks[i].pointer == nil {
+        blocks[i] = KeptBlock(pointer: pointer, size: size, live: true)
+        return pointer
+    }
+    fatalError("more blocks than the phase benchmark keeps")
+}
+
+private let keepingFree: JSONAllocator.Free = { context, pointer in
+    let blocks = context.unsafelyUnwrapped.assumingMemoryBound(to: KeptBlock.self)
+    for i in 0 ..< keptBlocks where blocks[i].pointer == pointer {
+        blocks[i].live = false
+        return
+    }
+}
+
+private let keepingRealloc: JSONAllocator.Realloc = { _, _, _, _ in
+    fatalError("the phase benchmark does not reallocate")
+}
+
 @inline(never)
-private func phasesOfC(_ count: Int, _ out: UnsafeMutablePointer<Measurement>) {
+private func phasesOfC(_ count: Int, _ out: UnsafeMutablePointer<Measurement>, _ alc: UnsafePointer<yyjson_alc>?) {
     let t0 = now()
-    let doc = yyjson_mut_doc_new(nil)
+    let doc = yyjson_mut_doc_new(alc)
     let arr = yyjson_mut_arr(doc)
     let t1 = now()
     var i: UInt64 = 0
@@ -24,9 +64,9 @@ private func phasesOfC(_ count: Int, _ out: UnsafeMutablePointer<Measurement>) {
 }
 
 @inline(never)
-private func phasesOfSwift(_ count: Int, _ out: UnsafeMutablePointer<Measurement>) {
+private func phasesOfSwift(_ count: Int, _ out: UnsafeMutablePointer<Measurement>, _ alc: JSONAllocator?) {
     let t0 = now()
-    let doc = spiMutDocNew(nil)
+    let doc = spiMutDocNew(alc)
     let arr = spiMutArr(doc)
     let t1 = now()
     var i: UInt64 = 0
@@ -44,36 +84,43 @@ private func phasesOfSwift(_ count: Int, _ out: UnsafeMutablePointer<Measurement
     out[3].add(t3 - t0)
 }
 
-func runPhaseBenchmarks(budget: Double) {
-    guard filter == "phases" || filter == "phases-swift-first" else { return }
-    let count = runtimeValue(1_000_000)
+private func racePhases(_ prefix: String, _ count: Int, budget: Double, _ calc: UnsafePointer<yyjson_alc>?, _ salc: JSONAllocator?) {
     let c = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
     let s = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
+    let scratch = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
     c.initialize(repeating: Measurement(), count: 4)
     s.initialize(repeating: Measurement(), count: 4)
+    scratch.initialize(repeating: Measurement(), count: 4)
     defer {
         c.deallocate()
         s.deallocate()
+        scratch.deallocate()
     }
-    let scratch = UnsafeMutablePointer<Measurement>.allocate(capacity: 4)
-    scratch.initialize(repeating: Measurement(), count: 4)
-    defer { scratch.deallocate() }
-    phasesOfC(count, scratch)
-    phasesOfSwift(count, scratch)
+    phasesOfC(count, scratch, calc)
+    phasesOfSwift(count, scratch, salc)
     let deadline = now() + UInt64(budget * 1e9)
     var flip = filter == "phases-swift-first"
     repeat {
         if flip {
-            phasesOfSwift(count, s)
-            phasesOfC(count, c)
+            phasesOfSwift(count, s, salc)
+            phasesOfC(count, c, calc)
         } else {
-            phasesOfC(count, c)
-            phasesOfSwift(count, s)
+            phasesOfC(count, c, calc)
+            phasesOfSwift(count, s, salc)
         }
         if filter == "phases" { flip.toggle() }
     } while now() < deadline || c[0].runs < 5
-    operationLine(filter, "create", 1, c[0], s[0])
-    operationLine(filter, "append 1M uint", count, c[1], s[1])
-    operationLine(filter, "free", 1, c[2], s[2])
-    operationLine(filter, "whole", count, c[3], s[3])
+    operationLine(filter, prefix + "create", 1, c[0], s[0])
+    operationLine(filter, prefix + "append 1M uint", count, c[1], s[1])
+    operationLine(filter, prefix + "free", 1, c[2], s[2])
+    operationLine(filter, prefix + "whole", count, c[3], s[3])
+}
+
+func runPhaseBenchmarks(budget: Double) {
+    guard filter == "phases" || filter == "phases-swift-first" else { return }
+    let count = runtimeValue(1_000_000)
+    racePhases("", count, budget: budget, nil, nil)
+    var kept = yyjson_alc(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, ctx: makeKeptBlocks())
+    let keeping = JSONAllocator(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, context: makeKeptBlocks())
+    withUnsafePointer(to: &kept) { racePhases("kept ", count, budget: budget, $0, keeping) }
 }
