@@ -221,6 +221,15 @@ Things that were learned getting CI green:
   data paths. Before that fix the file-driven suites ran on zero files and still printed
   `failures: 0`; that is why `tjson-diff` now refuses to run on an empty directory and the job
   prints the `files:` lines. The suites are interpreted and the job takes about 40 minutes.
+  The suites' counters are another place where 32 bits show: since 5586d0d `write` and
+  `mutwrite` send every document through both sets of writers, `mutwrite` writes 5.9 GB
+  in all, and the byte counter, an `Int`, overflowed and trapped under wasm32 in the
+  harness's own `compareWritten` (run 48164885568 at f95f3c2, the first run of CI after
+  the sixteen commits that followed 4f3ed7b; the eight other jobs and the eight other
+  suites of this one passed). The counter is an `Int64` since cffe7ac. The job hides a
+  suite's output but for its last line, so a trap shows as a line of a backtrace where
+  the counts should be; to see the message, run the one suite under `wasmkit` and print
+  the tail of its output.
 - macOS: the job uses the newest Xcode that has Swift 6.4 and falls back to the swift.org
   toolchain. `macos-15-intel` runners are scarce; a job can wait 10 to 40 minutes for one.
 
