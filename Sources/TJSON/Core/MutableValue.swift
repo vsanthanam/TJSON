@@ -294,11 +294,17 @@ func mutIsLikelyObj(_ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutValOne(_ doc: MutDocPtr?, _ set: (MutValPtr) -> Void) -> MutValPtr? {
-    guard _fastPath(isSome(doc)) else { return nil }
-    let val = mutVal(doc.unsafelyUnwrapped, 1)
-    guard _fastPath(isSome(val)) else { return nil }
-    set(val.unsafelyUnwrapped)
-    return val
+    #if TJSON_HINT_ALL_OLD
+        guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
+        set(val)
+        return val
+    #else
+        guard _fastPath(isSome(doc)) else { return nil }
+        let val = mutVal(doc.unsafelyUnwrapped, 1)
+        guard _fastPath(isSome(val)) else { return nil }
+        set(val.unsafelyUnwrapped)
+        return val
+    #endif
 }
 
 @inlinable @inline(__always)
@@ -307,11 +313,17 @@ func mutValOneStr(
     _ str: UnsafePointer<UInt8>?,
     _ set: (MutDocPtr, MutValPtr, UnsafePointer<UInt8>) -> Bool
 ) -> MutValPtr? {
-    guard _fastPath(isSome(doc)), _fastPath(isSome(str)) else { return nil }
-    let val = mutVal(doc.unsafelyUnwrapped, 1)
-    guard _fastPath(isSome(val)) else { return nil }
-    guard set(doc.unsafelyUnwrapped, val.unsafelyUnwrapped, str.unsafelyUnwrapped) else { return nil }
-    return val
+    #if TJSON_HINT_ALL_OLD || TJSON_HINT_STR_OLD
+        guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
+        guard set(doc, val, str) else { return nil }
+        return val
+    #else
+        guard _fastPath(isSome(doc)), _fastPath(isSome(str)) else { return nil }
+        let val = mutVal(doc.unsafelyUnwrapped, 1)
+        guard _fastPath(isSome(val)) else { return nil }
+        guard set(doc.unsafelyUnwrapped, val.unsafelyUnwrapped, str.unsafelyUnwrapped) else { return nil }
+        return val
+    #endif
 }
 
 @inlinable @inline(__always)

@@ -1,0 +1,113 @@
+The loops of the phase diagnostic (phasesOfC and phasesOfSwift in PhaseBench.swift) under Windows x86_64 at 5586d0d,
+from the job object Placement of the Bench workflow's profile input on a windows-2025 runner. The functions have no
+names in a COFF object; they are found by the calls they make.
+
+yyjson (the loop is 0xa0-0x120: it enters at 0xb4, and 0x120 jumps to 0xa0):
+      8a:      	lea	r12, [r14 + 0x50]
+      8e:      	lea	rdx, [r14 + 0x8]
+      92:      	xor	r13d, r13d
+      95:      	jmp	0xb4 <.text+0xb4>
+      97:      	nop	word ptr [rax + rax]
+      a0:      	mov	qword ptr [rax + 0x10], r8
+      a4:      	mov	qword ptr [rbp + 0x8], rax
+      a8:      	inc	r13
+      ab:      	cmp	r13, rbx
+      ae:      	jae	0x157 <.text+0x157>
+      b4:      	test	r14, r14
+      b7:      	je	0x125 <.text+0x125>
+      b9:      	mov	rax, qword ptr [r14 + 0x50]
+      bd:      	cmp	qword ptr [r14 + 0x58], rax
+      c1:      	je	0x129 <.text+0x129>
+      c3:      	lea	rcx, [rax + 0x18]
+      c7:      	mov	qword ptr [r12], rcx
+      cb:      	test	rax, rax
+      ce:      	je	0x125 <.text+0x125>
+      d0:      	mov	qword ptr [rax], 0x4
+      d7:      	mov	qword ptr [rax + 0x8], r13
+      db:      	test	rbp, rbp
+      de:      	je	0xa8 <.text+0xa8>
+      e0:      	test	rax, rax
+      e3:      	je	0xa8 <.text+0xa8>
+      e5:      	mov	rcx, qword ptr [rbp]
+      e9:      	mov	r8d, ecx
+      ec:      	and	r8d, 0x7
+      f0:      	cmp	r8d, 0x6
+      f4:      	jne	0xa8 <.text+0xa8>
+      f6:      	mov	r8, rcx
+      f9:      	and	r8, -0x2
+      fd:      	add	r8, 0x100
+     104:      	mov	qword ptr [rbp], r8
+     108:      	mov	r8, rax
+     10b:      	cmp	rcx, 0x100
+     112:      	jb	0xa0 <.text+0xa0>
+     114:      	mov	rcx, qword ptr [rbp + 0x8]
+     118:      	mov	r8, qword ptr [rcx + 0x10]
+     11c:      	mov	qword ptr [rcx + 0x10], rax
+     120:      	jmp	0xa0 <.text+0xa0>
+     125:      	xor	eax, eax
+     127:      	jmp	0xdb <.text+0xdb>
+     129:      	mov	r8d, 0x1
+     12f:      	mov	rcx, r12
+     132:      	mov	qword ptr [rsp + 0x20], rdx
+     137:      	call	0x13c <.text+0x13c>
+		0000000000000138:  IMAGE_REL_AMD64_REL32	unsafe_yyjson_val_pool_grow
+     13c:      	test	al, al
+     13e:      	je	0x14e <.text+0x14e>
+     140:      	mov	rax, qword ptr [r12]
+     144:      	mov	rdx, qword ptr [rsp + 0x20]
+     149:      	jmp	0xc3 <.text+0xc3>
+     14e:      	xor	eax, eax
+     150:      	mov	rdx, qword ptr [rsp + 0x20]
+     155:      	jmp	0xdb <.text+0xdb>
+
+TJSON (the loop is 0xb0-0x12b):
+      a2:      	xor	r12d, r12d
+      a5:      	nop	word ptr cs:[rax + rax]
+      b0:      	test	r14, r14
+      b3:      	je	0x149 <.text+0x149>
+      b9:      	mov	rax, qword ptr [r14 + 0x50]
+      bd:      	cmp	qword ptr [r14 + 0x58], rax
+      c1:      	je	0x12f <.text+0x12f>
+      c3:      	lea	rcx, [rax + 0x18]
+      c7:      	mov	qword ptr [r14 + 0x50], rcx
+      cb:      	test	rax, rax
+      ce:      	je	0x149 <.text+0x149>
+      d0:      	mov	qword ptr [rax], 0x4
+      d7:      	mov	qword ptr [rax + 0x8], r12
+      db:      	test	r13, r13
+      de:      	je	0x125 <.text+0x125>
+      e0:      	test	rax, rax
+      e3:      	je	0x125 <.text+0x125>
+      e5:      	mov	rcx, qword ptr [r13]
+      e9:      	mov	edx, ecx
+      eb:      	and	edx, 0x7
+      ee:      	cmp	edx, 0x6
+      f1:      	jne	0x125 <.text+0x125>
+      f3:      	mov	rdx, rcx
+      f6:      	and	rdx, -0x2
+      fa:      	add	rdx, 0x100
+     101:      	mov	qword ptr [r13], rdx
+     105:      	mov	rdx, rax
+     108:      	cmp	rcx, 0x100
+     10f:      	jb	0x11d <.text+0x11d>
+     111:      	mov	rcx, qword ptr [r13 + 0x8]
+     115:      	mov	rdx, qword ptr [rcx + 0x10]
+     119:      	mov	qword ptr [rcx + 0x10], rax
+     11d:      	mov	qword ptr [rax + 0x10], rdx
+     121:      	mov	qword ptr [r13 + 0x8], rax
+     125:      	inc	r12
+     128:      	cmp	r12, rbx
+     12b:      	jb	0xb0 <.text+0xb0>
+     12d:      	jmp	0x152 <.text+0x152>
+     12f:      	mov	edx, 0x1
+     134:      	mov	rcx, r14
+     137:      	call	0x13c <.text+0x13c>
+		0000000000000138:  IMAGE_REL_AMD64_REL32	$s5TJSON11valPoolGrowySbSpyAA18RawMutableDocumentVG_SitF
+     13c:      	test	al, 0x1
+     13e:      	je	0x149 <.text+0x149>
+     140:      	mov	rax, qword ptr [r14 + 0x50]
+     144:      	jmp	0xc3 <.text+0xc3>
+     149:      	xor	eax, eax
+     14b:      	test	r13, r13
+     14e:      	jne	0xe0 <.text+0xe0>
+     150:      	jmp	0x125 <.text+0x125>

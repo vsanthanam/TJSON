@@ -1,0 +1,26 @@
+Phase diagnostic with shared blocks (filter phases, build with TJSON_BENCH_EXTRA, five rounds) at e2c90a4, run 48049094215,
+windows-2025 jobs gated on the Xeon 8573C and the EPYC 9V45. phstat.py over the logs.
+## EPYC 9V45 Windows machines 18
+   phases create                        rounds 90 median  100.0 min   50.0 max  200.0 >=100: 77 | C median     200.00  Swift median     200.00
+   phases append 1M uint                rounds 90 median  100.0 min   97.0 max  105.5 >=100: 48 | C median       4.90  Swift median       4.90
+   phases free                          rounds 90 median  100.1 min   97.2 max  103.4 >=100: 55 | C median  605700.00  Swift median  606250.00
+   phases whole                         rounds 90 median  100.2 min   96.8 max  106.3 >=100: 55 | C median       5.53  Swift median       5.54
+   phases kept append 1M uint           rounds 90 median   98.7 min   95.3 max  114.8 >=100: 12 | C median       0.96  Swift median       0.97
+   phases kept whole                    rounds 90 median   98.7 min   95.2 max  114.8 >=100: 12 | C median       0.96  Swift median       0.97
+   phases shared append 1M uint         rounds 90 median   98.0 min   86.3 max  101.7 >=100:  7 | C median       0.92  Swift median       0.94
+   phases shared whole                  rounds 90 median   98.0 min   86.2 max  101.7 >=100:  7 | C median       0.92  Swift median       0.94
+   phases shared free                   rounds 33 median  100.0 min    0.0 max  100.0 >=100: 21 | C median     100.00  Swift median     100.00
+   phases kept free                     rounds 40 median    0.0 min    0.0 max  100.0 >=100: 19 | C median       0.00  Swift median     100.00
+## PLATINUM 8573C Windows machines 11
+   phases create                        rounds 55 median  122.2 min  100.0 max  166.7 >=100: 55 | C median    1000.00  Swift median     800.00
+   phases append 1M uint                rounds 55 median  100.4 min   99.1 max  101.7 >=100: 49 | C median       8.69  Swift median       8.63
+   phases free                          rounds 55 median   99.8 min   97.5 max  101.2 >=100: 24 | C median 1102400.00  Swift median 1103800.00
+   phases whole                         rounds 55 median  100.4 min   99.1 max  101.4 >=100: 47 | C median       9.85  Swift median       9.81
+   phases kept create                   rounds 44 median  100.0 min    0.0 max  200.0 >=100: 35 | C median     100.00  Swift median     100.00
+   phases kept append 1M uint           rounds 55 median   98.8 min   91.3 max  105.1 >=100: 14 | C median       3.22  Swift median       3.29
+   phases kept free                     rounds 55 median  100.0 min   71.4 max  127.3 >=100: 34 | C median    1200.00  Swift median    1300.00
+   phases kept whole                    rounds 55 median   98.8 min   91.3 max  105.1 >=100: 14 | C median       3.22  Swift median       3.29
+   phases shared append 1M uint         rounds 55 median   99.3 min   87.5 max  103.7 >=100: 14 | C median       2.77  Swift median       2.80
+   phases shared free                   rounds 55 median  100.0 min   90.0 max  111.1 >=100: 32 | C median    1200.00  Swift median    1200.00
+   phases shared whole                  rounds 55 median   99.3 min   87.5 max  103.7 >=100: 14 | C median       2.77  Swift median       2.80
+   phases shared create                 rounds 34 median  100.0 min    0.0 max  100.0 >=100: 20 | C median     100.00  Swift median     100.00

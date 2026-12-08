@@ -6,7 +6,7 @@ for f in sys.argv[1:]:
     m=re.search(r'(EPYC \w+|PLATINUM \w+|Platinum \w+|Xeon\(R\) \d\w+)',txt); cpu=(m.group(1) if m else '?')+(' Windows' if 'windows' in f.split('/')[-1] else ' Linux')
     n[cpu]+=1
     for l in txt.split('\n'):
-        m=re.match(r'^(phases\S*|build|control-build)\s+((?:kept |shared )?(?:create|append 1M uint|free|whole)|array append 1M uint)\s+([\d.]+) ns/op\s+([\d.]+) ns/op\s+([\d.]+)%\s+([\d.]+)%',l)
+        m=re.match(r'^(phases\S*|build|control-build)\s+((?:control kept |control shared |kept |shared )?(?:create|append 1M uint|free|whole)|array append 1M uint)\s+([\d.]+) ns/op\s+([\d.]+) ns/op\s+([\d.]+)%\s+([\d.]+)%',l)
         if m:
             k=m.group(1)+' '+m.group(2); d[cpu][k].append(float(m.group(6))); t[cpu][k].append((float(m.group(3)),float(m.group(4))))
 for cpu in sorted(d):

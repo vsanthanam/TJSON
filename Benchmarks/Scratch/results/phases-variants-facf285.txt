@@ -1,0 +1,71 @@
+Phase diagnostic in five builds of the same sources (filter phases, three rounds, every build with TJSON_BENCH_EXTRA) at
+facf285, run 48054860369, windows-2025 jobs gated on the Xeon 8573C and the EPYC 9V45. phvar.py over the logs. In the
+control rows the column TJSON is the second copy of yyjson's loop.
+## 9V45 machines 9
+   default
+      append 1M uint                 best round per machine: median 101.1 min  99.7 max 104.8, machines at 100 or more: 8 of 9
+      kept append 1M uint            best round per machine: median  99.7 min  98.8 max 101.5, machines at 100 or more: 4 of 9
+      shared append 1M uint          best round per machine: median  99.6 min  98.5 max 100.8, machines at 100 or more: 3 of 9
+      control kept append 1M uint    best round per machine: median 100.7 min  99.6 max 102.5, machines at 100 or more: 8 of 9
+      control shared append 1M uint  best round per machine: median 100.7 min 100.1 max 103.0, machines at 100 or more: 9 of 9
+   -align-all-functions=6
+      append 1M uint                 best round per machine: median 100.3 min  99.7 max 103.9, machines at 100 or more: 7 of 9
+      kept append 1M uint            best round per machine: median  99.1 min  97.4 max  99.8, machines at 100 or more: 0 of 9
+      shared append 1M uint          best round per machine: median  99.5 min  96.8 max 100.8, machines at 100 or more: 2 of 9
+      control kept append 1M uint    best round per machine: median 100.6 min  99.7 max 101.6, machines at 100 or more: 7 of 9
+      control shared append 1M uint  best round per machine: median 101.0 min  99.9 max 102.0, machines at 100 or more: 7 of 9
+   -align-all-nofallthru-blocks=5
+      append 1M uint                 best round per machine: median 100.3 min  99.6 max 103.2, machines at 100 or more: 6 of 9
+      kept append 1M uint            best round per machine: median  99.9 min  99.3 max 101.2, machines at 100 or more: 4 of 9
+      shared append 1M uint          best round per machine: median  99.5 min  98.6 max 101.1, machines at 100 or more: 2 of 9
+      control kept append 1M uint    best round per machine: median 100.5 min 100.1 max 100.8, machines at 100 or more: 9 of 9
+      control shared append 1M uint  best round per machine: median 100.1 min  99.7 max 100.6, machines at 100 or more: 8 of 9
+   -align-all-nofallthru-blocks=6
+      append 1M uint                 best round per machine: median 100.9 min  99.4 max 102.9, machines at 100 or more: 8 of 9
+      kept append 1M uint            best round per machine: median  98.7 min  96.6 max 101.5, machines at 100 or more: 3 of 9
+      shared append 1M uint          best round per machine: median  99.3 min  97.8 max 101.4, machines at 100 or more: 3 of 9
+      control kept append 1M uint    best round per machine: median 100.8 min 100.2 max 102.3, machines at 100 or more: 9 of 9
+      control shared append 1M uint  best round per machine: median 100.5 min  99.3 max 101.7, machines at 100 or more: 8 of 9
+   -align-all-blocks=4
+      append 1M uint                 best round per machine: median 103.5 min 103.2 max 105.8, machines at 100 or more: 9 of 9
+      kept append 1M uint            best round per machine: median 114.9 min 114.6 max 115.5, machines at 100 or more: 9 of 9
+      shared append 1M uint          best round per machine: median 115.4 min 115.1 max 115.6, machines at 100 or more: 9 of 9
+      control kept append 1M uint    best round per machine: median 100.2 min 100.0 max 100.7, machines at 100 or more: 9 of 9
+      control shared append 1M uint  best round per machine: median 100.1 min 100.0 max 100.6, machines at 100 or more: 9 of 9
+   append 1M uint: machines with 100 or more in some build: 9 of 9
+   kept append 1M uint: machines with 100 or more in some build: 9 of 9
+   shared append 1M uint: machines with 100 or more in some build: 9 of 9
+## 8573C machines 8
+   default
+      append 1M uint                 best round per machine: median 100.2 min  99.7 max 100.7, machines at 100 or more: 6 of 8
+      kept append 1M uint            best round per machine: median  98.8 min  96.8 max 115.1, machines at 100 or more: 2 of 8
+      shared append 1M uint          best round per machine: median  99.2 min  98.4 max 116.4, machines at 100 or more: 2 of 8
+      control kept append 1M uint    best round per machine: median 101.8 min  98.8 max 110.7, machines at 100 or more: 7 of 8
+      control shared append 1M uint  best round per machine: median 102.2 min 100.0 max 118.7, machines at 100 or more: 8 of 8
+   -align-all-functions=6
+      append 1M uint                 best round per machine: median 100.2 min  99.8 max 101.3, machines at 100 or more: 7 of 8
+      kept append 1M uint            best round per machine: median  99.4 min  97.3 max 103.0, machines at 100 or more: 4 of 8
+      shared append 1M uint          best round per machine: median 100.0 min  99.6 max 106.2, machines at 100 or more: 4 of 8
+      control kept append 1M uint    best round per machine: median 100.5 min  99.2 max 103.2, machines at 100 or more: 6 of 8
+      control shared append 1M uint  best round per machine: median 100.3 min  99.9 max 119.4, machines at 100 or more: 6 of 8
+   -align-all-nofallthru-blocks=5
+      append 1M uint                 best round per machine: median  99.7 min  99.3 max 100.9, machines at 100 or more: 3 of 8
+      kept append 1M uint            best round per machine: median  97.6 min  95.7 max 103.0, machines at 100 or more: 1 of 8
+      shared append 1M uint          best round per machine: median  97.5 min  96.5 max  97.7, machines at 100 or more: 0 of 8
+      control kept append 1M uint    best round per machine: median 100.9 min 100.0 max 102.3, machines at 100 or more: 8 of 8
+      control shared append 1M uint  best round per machine: median 100.2 min 100.0 max 100.6, machines at 100 or more: 8 of 8
+   -align-all-nofallthru-blocks=6
+      append 1M uint                 best round per machine: median 100.5 min 100.3 max 101.4, machines at 100 or more: 8 of 8
+      kept append 1M uint            best round per machine: median  99.4 min  96.7 max 104.0, machines at 100 or more: 1 of 8
+      shared append 1M uint          best round per machine: median  99.6 min  99.4 max 100.8, machines at 100 or more: 1 of 8
+      control kept append 1M uint    best round per machine: median 101.6 min  99.3 max 102.0, machines at 100 or more: 7 of 8
+      control shared append 1M uint  best round per machine: median 100.3 min  99.9 max 102.8, machines at 100 or more: 7 of 8
+   -align-all-blocks=4
+      append 1M uint                 best round per machine: median 100.8 min 100.4 max 101.8, machines at 100 or more: 8 of 8
+      kept append 1M uint            best round per machine: median 101.9 min  98.9 max 119.7, machines at 100 or more: 6 of 8
+      shared append 1M uint          best round per machine: median  99.7 min  98.4 max 100.5, machines at 100 or more: 2 of 8
+      control kept append 1M uint    best round per machine: median 100.7 min 100.0 max 102.4, machines at 100 or more: 8 of 8
+      control shared append 1M uint  best round per machine: median 100.3 min 100.0 max 101.5, machines at 100 or more: 8 of 8
+   append 1M uint: machines with 100 or more in some build: 8 of 8
+   kept append 1M uint: machines with 100 or more in some build: 8 of 8
+   shared append 1M uint: machines with 100 or more in some build: 6 of 8

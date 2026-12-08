@@ -1,0 +1,31 @@
+Phase diagnostic with shared blocks and the control, yyjson's loop against a second copy of it (filter phases, build with
+TJSON_BENCH_EXTRA, five rounds) at facf285, run 48051540998, windows-2025 jobs gated on the Xeon 8573C and the EPYC 9V45.
+phstat.py over the logs. In the control rows the column TJSON is the second copy of yyjson's loop.
+## EPYC 9V45 Windows machines 27
+   phases create                        rounds 135 median  100.0 min   50.0 max  250.0 >=100: 122 | C median     300.00  Swift median     200.00
+   phases append 1M uint                rounds 135 median   99.8 min   97.1 max  104.4 >=100: 59 | C median       4.93  Swift median       4.93
+   phases free                          rounds 135 median  100.0 min   96.0 max  105.6 >=100: 75 | C median  611000.00  Swift median  611800.00
+   phases whole                         rounds 135 median  100.0 min   97.3 max  105.9 >=100: 70 | C median       5.58  Swift median       5.58
+   phases kept append 1M uint           rounds 135 median   98.1 min   85.0 max  101.6 >=100: 15 | C median       0.96  Swift median       0.98
+   phases kept free                     rounds 57 median  100.0 min    0.0 max  100.0 >=100: 36 | C median     100.00  Swift median     100.00
+   phases kept whole                    rounds 135 median   98.1 min   84.9 max  101.6 >=100: 15 | C median       0.96  Swift median       0.98
+   phases shared append 1M uint         rounds 135 median   97.4 min   86.0 max  102.0 >=100:  8 | C median       0.92  Swift median       0.96
+   phases shared free                   rounds 45 median  100.0 min    0.0 max  100.0 >=100: 30 | C median     100.00  Swift median     100.00
+   phases shared whole                  rounds 135 median   97.4 min   86.0 max  102.1 >=100:  8 | C median       0.92  Swift median       0.96
+   phases control kept append 1M uint   rounds 135 median  100.1 min   95.8 max  102.7 >=100: 68 | C median       0.96  Swift median       0.96
+   phases control shared append 1M uint rounds 135 median  100.0 min   95.7 max  103.4 >=100: 68 | C median       0.93  Swift median       0.93
+## PLATINUM 8573C Windows machines 7
+   phases create                        rounds 35 median  116.7 min   90.0 max  142.9 >=100: 34 | C median     900.00  Swift median     800.00
+   phases append 1M uint                rounds 35 median   99.8 min   99.2 max  100.3 >=100:  8 | C median       8.52  Swift median       8.53
+   phases free                          rounds 35 median   99.8 min   98.2 max  101.6 >=100: 14 | C median 1084700.00  Swift median 1085900.00
+   phases whole                         rounds 35 median   99.7 min   99.0 max  100.7 >=100:  8 | C median       9.62  Swift median       9.67
+   phases kept append 1M uint           rounds 35 median   96.5 min   92.9 max  101.8 >=100:  4 | C median       3.06  Swift median       3.23
+   phases kept free                     rounds 35 median  100.0 min   80.0 max  144.4 >=100: 27 | C median    1200.00  Swift median    1200.00
+   phases kept whole                    rounds 35 median   96.5 min   92.9 max  101.8 >=100:  4 | C median       3.07  Swift median       3.23
+   phases shared append 1M uint         rounds 35 median   98.4 min   94.7 max  105.6 >=100:  1 | C median       2.73  Swift median       2.78
+   phases shared free                   rounds 35 median  100.0 min   91.7 max  112.5 >=100: 33 | C median    1200.00  Swift median    1200.00
+   phases shared whole                  rounds 35 median   98.4 min   94.7 max  105.6 >=100:  1 | C median       2.73  Swift median       2.78
+   phases control kept append 1M uint   rounds 35 median  100.0 min   89.8 max  103.5 >=100: 18 | C median       3.18  Swift median       3.12
+   phases control shared append 1M uint rounds 35 median  100.1 min   91.2 max  111.1 >=100: 24 | C median       2.72  Swift median       2.72
+   phases kept create                   rounds 14 median  100.0 min    0.0 max  200.0 >=100: 13 | C median     100.00  Swift median     100.00
+   phases shared create                 rounds  2 median   50.0 min    0.0 max  100.0 >=100:  1 | C median      50.00  Swift median     100.00
