@@ -2146,6 +2146,129 @@ Harness, benchmark and CI:
   count of instructions in that loop is not what the row on that processor waits for
   (section 5, "Latest numbers", has what is), and the loop stays as it was.
   `tools/flagcmp.py` makes the comparison from the logs.
+- `Core/MutableValue.swift`, `Core/MutableArray.swift`, `Core/MutableObject.swift`, the
+  likelihood hints on the checks for nil (46b32d1). `guard _fastPath(doc != nil), let doc`
+  compiles to a branch with no weight: the comparison with nil is a switch over the
+  optional, the optimizer merges it with the unwrapping that follows, and the hint is lost
+  in the merge (a hinted comparison followed by `let` comes out with even weights).
+  yyjson's `yyjson_likely` on the same checks does reach the branch, so LLVM laid the
+  paths for nil out inside the caller's loop for TJSON and outside it for yyjson, and
+  `build array append 1M uint` took one more taken jump per value in the Swift closure.
+  The functions that create a value and the ones that insert into or remove from an array
+  or an object now compare the pointer's bits under the hint
+  (`_fastPath(unsafeBitCast(p, to: UInt.self) != 0)`) and unwrap with `unsafelyUnwrapped`,
+  each condition under its own hint. This is also the listing that section 7 said was
+  missing: `object Placement` on a `windows-2025` runner prints the benchmark's closures,
+  which have no names in a COFF object and are found by the calls they make
+  (`build-append-windows-loops.txt`). Since the commit the two loops are 35 instructions
+  each under Windows x86_64 with one taken jump per value, the same instructions but for
+  the registers, the place of the loop test, and the address the pool's cursor is stored
+  through (`[rax + 0x50]`, the address it is loaded from, in the Swift closure; a register
+  that holds that address in the C closure). Under Linux x86_64 they are the same in the
+  same way.
+- `tjson-bench`, a diagnostic for that row (e13016f, 2de5e1e): `PhaseBench.swift` times the
+  creation of the document, the million appends and the free separately and together, and
+  the same again with an allocator that keeps the blocks it is handed back and gives them
+  out again, so that the appends run on memory that is already committed (rows `kept …`).
+  It runs only under the filters `phases` and `phases-swift-first`, which differ in which
+  side goes first. What it showed is in section 5 ("Latest numbers"): under Windows
+  x86_64 the row is mostly the kernel's time, not the loop's.
+- `Core/Writer.swift` and `Core/StringWriter.swift`, attempts at the row of long strings
+  that were tried and not kept (9c5a895, cb876c1, d977d5d, 0eb754d, and three more that
+  were only measured locally). They were for `write-escape
+  gsoc-2018.json` on the Xeon 8573C under Windows, the one row of the library that was
+  under 100% in every build on some machine at 47f332c. yyjson and TJSON both write a
+  string sixteen bytes at a time with a table lookup per byte; `gsoc-2018.json` is 3.3 MB
+  of strings averaging 72 bytes, and a loop that copies eight bytes and tests the word
+  (`copyPlainRun`, the reader's test with the solidus added when it is escaped) writes it
+  a third faster. The first attempt was at the register and not at the loop; every way
+  of reaching the loop from inside the eight writers then cost the documents that never
+  take it:
+  - **The string's pointer read after the buffer has grown** (`STR_LATE`, 9c5a895), so
+    that it is not alive across the call that grows the buffer and need not sit in `rbp`
+    under Windows. The rows of `gsoc-2018.json` went under 100% in every round on both
+    EPYC 9V45 and on the one Xeon 8573C drawn under Windows, and the median of
+    `write-escape` fell by 0.8 to 3.2 points.
+  - **A call to `copyPlainRun` from inside the scan** (`PLAIN_RUN`, cb876c1) once sixteen
+    plain bytes are behind and sixty-four ahead. The rows of `gsoc-2018.json` rose by 12
+    to 55 points under Linux and macOS and by 3 to 7.5 under Windows x86_64 (the Xeon
+    8573C from 101.8% to 109.1%), and rows that are not under 100% without it went under
+    100% in every round of both builds with it: `write-escape apache_builds.json` on two
+    of five Xeon 6975P-C (99.6% and 99.4% for 104.6%), `mut-write-pretty
+    instruments.json` on both Apple M1 (99.8% and 99.7% for 110%) and `write-escape
+    canada.json` on both Intel Macs; the indenting writers lost 2 to 6 points in the
+    median on x86-64 under Linux and `write-escape` 0.5 to 4.4 under Windows.
+  - **A writer of its own for strings of 256 bytes or more, called at the start of a
+    string** (`LONG_STR`, with eight arguments at d977d5d and with four at 0eb754d;
+    `long-string-writer-*.txt`, thirty-seven machines of sixteen kinds each time, the
+    default build and the build aligned to 64 with and without the flag). The rows of
+    `gsoc-2018.json` rose by 15 to 53 points on x86-64 under Linux, 15 to 43 on arm64,
+    10 on the Intel Macs and 3 to 8 under Windows x86_64. With four arguments the median of `mut-write-pretty` fell by 7.1 points on
+    four Xeon 8573C under Windows and by 4.5 on the Xeon 6973P-C, `write-minify` and
+    `write-pretty` by 5.3 and 5.2 on the Apple M1, and `write-escape` by 5.3 on two EPYC
+    9V74 under Linux and by 3.0 on three under Windows, with single rows down by as much
+    as 22 points.
+  - **A call from the escape path only, the long strings sent off where the buffer
+    grows, and the whole string case out of line** were measured under callgrind alone.
+  `long-string-writers-callgrind.txt` has the count for each: instructions executed and
+  bytes moved to and from the frame by the eight writers, per document. On the ten
+  documents that have no long strings the out-of-line writer changes the instructions of
+  a group by −6.8% to +3.8% with eight arguments and −6.2% to +4.2% with four, and the
+  bytes moved through the frame by −71% to +186%: the compiler allocates the registers of
+  a writer over the whole function, and one more call or one more value alive across a
+  branch moves a different part of its state to the frame. The loop itself is fine; no
+  place inside these functions takes it for nothing.
+- `Core/Writer.swift`, `Core/WriterLongStrings.swift`, a second set of writers for
+  documents of long strings (5586d0d). The eight writers are eight instances of one
+  function inlined with literal flags; it takes one more flag, and eight more instances
+  (`…LongStrings`) have it on. In them `writeStr`, after a clean block of sixteen bytes,
+  hands the string to `copyPlainRun` when sixty-four bytes or more are left, and takes
+  the scan up again where that loop stops. `writeValue` and `mutWriteValue` choose once
+  per document: one of more than 1,024 values whose first 128 hold at least sixteen
+  strings averaging 48 bytes or more goes to the second set (`valuesStartWithLongStrings`
+  reads the values in the order they are stored, `mutValuesStartWithLongStrings` follows
+  the lists). Of the twelve benchmark documents the test takes `gsoc-2018.json` (115
+  strings averaging 72.5 bytes in its first 128 values) and none of the others (16.9
+  bytes for `apache_builds.json`, 17.7 for `github_events.json`, 20.9 for `twitter.json`,
+  16.2 for `update-center.json`, under 13 for the rest). This is the arrangement of the
+  readers (9acce1e, 47f332c) for the same reason.
+  **What it leaves alone.** The first set is instruction for instruction what it was at
+  4f3ed7b and at the same addresses under Linux x86_64 (`tools/samecode.py`: 1,364 of
+  1,370 functions identical; the six are `writeRootSingle`, where the address of one
+  table moved, and five callers that have the choice inlined). That
+  took an order of the source: with `copyPlainRun` in `StringWriter.swift`, ahead of the
+  writers, all eight started 16 bytes later and `mut-write-minify apache_builds.json`
+  read 120% for 150% locally with no instruction changed, so the loop and the two tests
+  are in a file that sorts after `Writer.swift` and the second set follows the first
+  inside it. Under callgrind the ten documents without long strings execute 0.0% to
+  0.1% more instructions (the test) and move the same bytes through the frame, and
+  `gsoc-2018.json` executes 8.5% to 11.1% fewer.
+  **What it gives.** Locally (Sapphire Rapids, Linux) the five rows of `gsoc-2018.json`
+  read 137–152% where they read 104–114%. Sent through the second set by force, the other
+  documents lose up to 16 points in some rows and gain up to 15 in others
+  (`TJSON_BENCH_LONG_STRINGS=1` on a build with `TJSON_BENCH_EXTRA` now switches the
+  writers as well as the readers), which is the reason for choosing by document. The
+  numbers of every kind of machine are in section 5.
+  **What tests it.** The `write` and `mutwrite` suites run every case twice, the second
+  time with the testing switch `spiWritesWithLongStringWriters`, which sends every
+  document to the second set, and both have twenty-two generated documents more: arrays
+  of 1,100 strings and objects of 570 pairs, each string 200 plain bytes with one of
+  eleven sequences at each of 190 offsets (the escapes for a quote, a backslash, a line
+  feed and U+0001, a solidus, 0x7F, sequences of two, three and four bytes, and the
+  invalid bytes 0xFF and 0x80), read with no flags and with all of them (949,064 and
+  1,401,400 checks for 471,812 and 689,820). `documentsOfLongStrings` in
+  `WritingTests.swift` writes arrays and objects of 1,200 such strings, immutable and
+  mutable, minified and indented, under the four combinations of the two escaping
+  options, so that they reach the second set by the test and not by the switch. With the
+  backslash term, the quote term, the control term or the solidus term taken out of the
+  word test, or the solidus constant inverted, the suites report 128 to 3,264 failures
+  each, and the unit test, tried on the first and the fourth, 34 and 16 issues; the count
+  of bytes before the first flagged one off by one was caught by the upstream files alone
+  (516 and 1,740 failures). Two mutants pass and are equivalent: the term
+  for bytes of 0x80 and above (the quote and backslash terms between them flag every
+  such byte already) and a loop that runs on with fewer than eight bytes left (a string
+  in a document is followed by a zero byte, which stops it; the bound is kept because a
+  string made with a length need not be).
 
 ## 7. Remaining work
 

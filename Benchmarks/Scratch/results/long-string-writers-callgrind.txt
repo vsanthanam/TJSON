@@ -1,0 +1,376 @@
+Instructions executed and bytes moved to and from the frame by the eight writers (callgrind, tools/stacktraffic.py),
+each form of a long-string path against the build without one (4f3ed7b), Linux x86_64, per group:
+the row of gsoc-2018.json, and the lowest and highest change over the other ten documents.
+
+== out-of-line writer for strings of 256 bytes or more, eight arguments (d977d5d, LONG_STR)
+write-minify      gsoc ins  -11.1% frame  +37.4% | others ins min  -2.4% max  +0.7%  frame min  -71.2% max   +5.0%
+     apache_builds.json     ins   -2.4% frame  -65.9%
+     canada.json            ins   -0.0% frame   +5.0%
+     citm_catalog.json      ins   -0.7% frame  -26.0%
+     github_events.json     ins   -1.6% frame  -56.0%
+     gsoc-2018.json         ins  -11.1% frame  +37.4%
+     instruments.json       ins   +0.5% frame  -52.5%
+     marine_ik.json         ins   -0.3% frame  -23.6%
+     mesh.json              ins   +0.7% frame  -12.6%
+     random.json            ins   -1.6% frame  -65.0%
+     twitter.json           ins   -1.0% frame  -47.3%
+     update-center.json     ins   -2.4% frame  -71.2%
+write-pretty      gsoc ins   -9.3% frame +109.6% | others ins min  -0.1% max  +3.8%  frame min  +20.9% max +175.7%
+     apache_builds.json     ins   +3.8% frame +155.6%
+     canada.json            ins   +1.7% frame  +20.9%
+     citm_catalog.json      ins   +2.1% frame  +93.7%
+     github_events.json     ins   +2.5% frame +154.0%
+     gsoc-2018.json         ins   -9.3% frame +109.6%
+     instruments.json       ins   +3.8% frame +148.1%
+     marine_ik.json         ins   -0.1% frame  +37.9%
+     mesh.json              ins   +2.5% frame  +29.5%
+     random.json            ins   +3.7% frame +164.0%
+     twitter.json           ins   +1.5% frame +117.5%
+     update-center.json     ins   +3.5% frame +175.7%
+write-escape      gsoc ins   -8.0% frame  +37.6% | others ins min  -6.8% max  +1.8%  frame min  -16.1% max  +59.8%
+     apache_builds.json     ins   +0.1% frame   +2.7%
+     canada.json            ins   -3.8% frame  +37.4%
+     citm_catalog.json      ins   +0.3% frame  +17.8%
+     github_events.json     ins   -0.7% frame  -16.1%
+     gsoc-2018.json         ins   -8.0% frame  +37.6%
+     instruments.json       ins   -1.0% frame  +18.9%
+     marine_ik.json         ins   -2.9% frame  +20.5%
+     mesh.json              ins   -6.8% frame   +7.2%
+     random.json            ins   +1.8% frame  +25.8%
+     twitter.json           ins   +0.5% frame   -4.6%
+     update-center.json     ins   +1.7% frame  +59.8%
+mut-write-minify  gsoc ins  -11.5% frame +119.2% | others ins min  -2.3% max  +0.3%  frame min   +0.0% max +186.0%
+     apache_builds.json     ins   +0.0% frame +130.7%
+     canada.json            ins   -0.6% frame   +0.0%
+     citm_catalog.json      ins   +0.1% frame  +29.1%
+     github_events.json     ins   -0.9% frame +132.5%
+     gsoc-2018.json         ins  -11.5% frame +119.2%
+     instruments.json       ins   +0.3% frame  +54.0%
+     marine_ik.json         ins   +0.2% frame  +13.9%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame +111.8%
+     twitter.json           ins   -2.3% frame +159.1%
+     update-center.json     ins   -0.3% frame +186.0%
+mut-write-pretty  gsoc ins   -9.1% frame  +78.8% | others ins min  +0.7% max  +3.8%  frame min  +18.6% max  +84.0%
+     apache_builds.json     ins   +2.0% frame  +56.7%
+     canada.json            ins   +1.1% frame  +18.6%
+     citm_catalog.json      ins   +2.0% frame  +49.9%
+     github_events.json     ins   +1.8% frame  +59.8%
+     gsoc-2018.json         ins   -9.1% frame  +78.8%
+     instruments.json       ins   +3.8% frame  +62.1%
+     marine_ik.json         ins   +0.7% frame  +26.9%
+     mesh.json              ins   +2.2% frame  +30.0%
+     random.json            ins   +2.6% frame  +58.3%
+     twitter.json           ins   +2.9% frame  +84.0%
+     update-center.json     ins   +2.0% frame  +57.0%
+
+== the same with four arguments (0eb754d, LONG_STR)
+write-minify      gsoc ins  -11.4% frame   +7.5% | others ins min  -2.0% max  -0.4%  frame min  -71.7% max   -5.5%
+     apache_builds.json     ins   -0.9% frame  -66.0%
+     canada.json            ins   -1.4% frame   -5.5%
+     citm_catalog.json      ins   -0.4% frame  -34.4%
+     github_events.json     ins   -1.1% frame  -58.8%
+     gsoc-2018.json         ins  -11.4% frame   +7.5%
+     instruments.json       ins   -0.7% frame  -52.5%
+     marine_ik.json         ins   -1.7% frame  -29.5%
+     mesh.json              ins   -2.0% frame  -18.8%
+     random.json            ins   -0.9% frame  -65.0%
+     twitter.json           ins   -0.5% frame  -59.2%
+     update-center.json     ins   -1.1% frame  -71.7%
+write-pretty      gsoc ins  -10.0% frame  +96.6% | others ins min  -0.3% max  +3.3%  frame min  +20.9% max +175.5%
+     apache_builds.json     ins   +3.3% frame +155.5%
+     canada.json            ins   +1.7% frame  +20.9%
+     citm_catalog.json      ins   +1.8% frame  +93.7%
+     github_events.json     ins   +1.8% frame +152.7%
+     gsoc-2018.json         ins  -10.0% frame  +96.6%
+     instruments.json       ins   +3.2% frame +148.1%
+     marine_ik.json         ins   -0.3% frame  +37.9%
+     mesh.json              ins   +2.5% frame  +29.5%
+     random.json            ins   +3.2% frame +164.0%
+     twitter.json           ins   +1.0% frame +117.1%
+     update-center.json     ins   +3.0% frame +175.5%
+write-escape      gsoc ins   -8.8% frame  +32.1% | others ins min  -6.2% max  +1.2%  frame min  -18.8% max  +88.8%
+     apache_builds.json     ins   -0.7% frame   +8.3%
+     canada.json            ins   -3.8% frame  +37.4%
+     citm_catalog.json      ins   -0.8% frame  +37.3%
+     github_events.json     ins   -1.8% frame  -18.8%
+     gsoc-2018.json         ins   -8.8% frame  +32.1%
+     instruments.json       ins   -1.2% frame  +52.3%
+     marine_ik.json         ins   -2.6% frame  +28.3%
+     mesh.json              ins   -6.2% frame   +7.2%
+     random.json            ins   +1.2% frame  +44.0%
+     twitter.json           ins   -0.0% frame   +4.5%
+     update-center.json     ins   +0.9% frame  +88.8%
+mut-write-minify  gsoc ins  -12.1% frame  +93.6% | others ins min  -4.1% max  +0.0%  frame min   +0.0% max +184.5%
+     apache_builds.json     ins   +0.0% frame +130.5%
+     canada.json            ins   -1.8% frame   +0.0%
+     citm_catalog.json      ins   -0.9% frame  +29.1%
+     github_events.json     ins   -1.5% frame +129.7%
+     gsoc-2018.json         ins  -12.1% frame  +93.6%
+     instruments.json       ins   -1.7% frame  +54.0%
+     marine_ik.json         ins   -1.4% frame  +13.9%
+     mesh.json              ins   -2.4% frame   +0.0%
+     random.json            ins   -0.5% frame +111.8%
+     twitter.json           ins   -4.1% frame +168.7%
+     update-center.json     ins   -0.3% frame +184.5%
+mut-write-pretty  gsoc ins   -9.8% frame  +69.2% | others ins min  +1.5% max  +4.2%  frame min  +26.0% max  +87.1%
+     apache_builds.json     ins   +1.8% frame  +56.6%
+     canada.json            ins   +2.5% frame  +26.0%
+     citm_catalog.json      ins   +2.3% frame  +60.6%
+     github_events.json     ins   +1.5% frame  +61.4%
+     gsoc-2018.json         ins   -9.8% frame  +69.2%
+     instruments.json       ins   +4.2% frame  +87.1%
+     marine_ik.json         ins   +2.0% frame  +38.1%
+     mesh.json              ins   +3.4% frame  +45.0%
+     random.json            ins   +2.6% frame  +65.6%
+     twitter.json           ins   +2.7% frame  +82.3%
+     update-center.json     ins   +1.8% frame  +58.3%
+
+== call to the word loop from the escape path only
+write-minify      gsoc ins   -4.6% frame  +82.0% | others ins min  -2.0% max  +2.1%  frame min  -71.9% max   -5.5%
+     apache_builds.json     ins   -0.7% frame  -64.8%
+     canada.json            ins   -1.4% frame   -5.5%
+     citm_catalog.json      ins   -0.4% frame  -34.4%
+     github_events.json     ins   +2.1% frame  -35.1%
+     gsoc-2018.json         ins   -4.6% frame  +82.0%
+     instruments.json       ins   -0.7% frame  -52.5%
+     marine_ik.json         ins   -1.8% frame  -29.5%
+     mesh.json              ins   -2.0% frame  -18.8%
+     random.json            ins   -0.9% frame  -65.0%
+     twitter.json           ins   +1.8% frame  -46.3%
+     update-center.json     ins   -0.8% frame  -71.9%
+write-pretty      gsoc ins   -4.1% frame +109.8% | others ins min  -0.7% max  +2.9%  frame min  +56.2% max +145.1%
+     apache_builds.json     ins   +1.8% frame +114.0%
+     canada.json            ins   +1.7% frame  +58.3%
+     citm_catalog.json      ins   +1.6% frame  +85.1%
+     github_events.json     ins   +2.9% frame +120.1%
+     gsoc-2018.json         ins   -4.1% frame +109.8%
+     instruments.json       ins   +2.2% frame +145.1%
+     marine_ik.json         ins   -0.7% frame  +56.2%
+     mesh.json              ins   +1.9% frame  +76.4%
+     random.json            ins   +1.9% frame +125.4%
+     twitter.json           ins   +2.5% frame +100.5%
+     update-center.json     ins   +1.8% frame +119.2%
+write-escape      gsoc ins   -1.4% frame  +81.4% | others ins min  -2.2% max +10.0%  frame min  -47.3% max  +34.9%
+     apache_builds.json     ins   +0.1% frame   +1.6%
+     canada.json            ins   +1.3% frame  +12.5%
+     citm_catalog.json      ins   -1.2% frame  -20.4%
+     github_events.json     ins  +10.0% frame  +34.9%
+     gsoc-2018.json         ins   -1.4% frame  +81.4%
+     instruments.json       ins   -2.2% frame  -47.3%
+     marine_ik.json         ins   -1.6% frame  -10.2%
+     mesh.json              ins   -1.2% frame   -7.1%
+     random.json            ins   -1.0% frame   -7.6%
+     twitter.json           ins   +1.7% frame   +7.5%
+     update-center.json     ins   +1.5% frame  +19.3%
+mut-write-minify  gsoc ins   -5.0% frame  +94.2% | others ins min  -2.1% max  +1.8%  frame min  -38.7% max  +38.4%
+     apache_builds.json     ins   +0.2% frame   +1.6%
+     canada.json            ins   -0.0% frame   -0.0%
+     citm_catalog.json      ins   -1.1% frame  -15.4%
+     github_events.json     ins   +1.8% frame  +19.5%
+     gsoc-2018.json         ins   -5.0% frame  +94.2%
+     instruments.json       ins   -2.1% frame  -38.7%
+     marine_ik.json         ins   -1.4% frame  -11.2%
+     mesh.json              ins   -1.8% frame  -10.5%
+     random.json            ins   -0.6% frame  -16.9%
+     twitter.json           ins   +0.8% frame  +38.4%
+     update-center.json     ins   +0.0% frame   +1.7%
+mut-write-pretty  gsoc ins   -3.3% frame +104.6% | others ins min  +1.8% max  +4.3%  frame min  +40.1% max  +84.7%
+     apache_builds.json     ins   +3.1% frame  +57.2%
+     canada.json            ins   +3.0% frame  +48.1%
+     citm_catalog.json      ins   +3.3% frame  +59.5%
+     github_events.json     ins   +4.3% frame  +71.6%
+     gsoc-2018.json         ins   -3.3% frame +104.6%
+     instruments.json       ins   +4.1% frame  +62.1%
+     marine_ik.json         ins   +1.8% frame  +40.1%
+     mesh.json              ins   +3.7% frame  +49.9%
+     random.json            ins   +3.3% frame  +58.3%
+     twitter.json           ins   +4.3% frame  +84.7%
+     update-center.json     ins   +2.9% frame  +56.9%
+
+== long strings sent off at the place the buffer grows
+write-minify      gsoc ins  -11.1% frame   +7.5% | others ins min  -0.7% max  +1.3%  frame min  -71.6% max  +36.4%
+     apache_builds.json     ins   +0.6% frame  -66.0%
+     canada.json            ins   +1.3% frame  +36.4%
+     citm_catalog.json      ins   +0.3% frame  -34.4%
+     github_events.json     ins   +0.2% frame  -58.8%
+     gsoc-2018.json         ins  -11.1% frame   +7.5%
+     instruments.json       ins   +0.3% frame  -52.5%
+     marine_ik.json         ins   -0.3% frame   -9.0%
+     mesh.json              ins   -0.7% frame   +6.1%
+     random.json            ins   +0.6% frame  -65.0%
+     twitter.json           ins   +0.4% frame  -58.1%
+     update-center.json     ins   +0.4% frame  -71.6%
+write-pretty      gsoc ins   -7.9% frame  +84.2% | others ins min  +3.4% max  +9.8%  frame min  +33.4% max +186.5%
+     apache_builds.json     ins   +9.6% frame +141.4%
+     canada.json            ins   +4.4% frame  +33.4%
+     citm_catalog.json      ins   +6.3% frame +121.3%
+     github_events.json     ins   +7.8% frame +137.5%
+     gsoc-2018.json         ins   -7.9% frame  +84.2%
+     instruments.json       ins   +9.8% frame +186.5%
+     marine_ik.json         ins   +3.4% frame  +49.9%
+     mesh.json              ins   +5.9% frame  +64.7%
+     random.json            ins   +9.7% frame +158.7%
+     twitter.json           ins   +6.2% frame +139.6%
+     update-center.json     ins   +9.3% frame +152.2%
+write-escape      gsoc ins   -8.7% frame   -5.0% | others ins min  -6.2% max  +1.2%  frame min  -47.7% max  +37.4%
+     apache_builds.json     ins   +0.7% frame   -3.8%
+     canada.json            ins   -3.8% frame  +37.4%
+     citm_catalog.json      ins   -1.3% frame  -21.0%
+     github_events.json     ins   +0.0% frame  -12.6%
+     gsoc-2018.json         ins   -8.7% frame   -5.0%
+     instruments.json       ins   -1.9% frame  -47.7%
+     marine_ik.json         ins   -3.1% frame   +4.8%
+     mesh.json              ins   -6.2% frame   +7.1%
+     random.json            ins   +1.2% frame  -10.6%
+     twitter.json           ins   +0.3% frame  -28.2%
+     update-center.json     ins   +1.1% frame   +0.1%
+mut-write-minify  gsoc ins  -11.8% frame  +93.8% | others ins min  -2.4% max  +1.4%  frame min  -10.5% max +185.1%
+     apache_builds.json     ins   +1.4% frame +130.5%
+     canada.json            ins   -1.8% frame   -0.0%
+     citm_catalog.json      ins   -0.6% frame  +13.7%
+     github_events.json     ins   -0.5% frame +122.9%
+     gsoc-2018.json         ins  -11.8% frame  +93.8%
+     instruments.json       ins   -1.2% frame  +15.3%
+     marine_ik.json         ins   -1.0% frame   +2.6%
+     mesh.json              ins   -2.4% frame  -10.5%
+     random.json            ins   +0.5% frame  +94.9%
+     twitter.json           ins   -1.5% frame +155.9%
+     update-center.json     ins   +0.7% frame +185.1%
+mut-write-pretty  gsoc ins   -8.6% frame  +68.3% | others ins min  +2.5% max  +6.4%  frame min  +26.0% max  +87.1%
+     apache_builds.json     ins   +5.3% frame  +56.6%
+     canada.json            ins   +2.5% frame  +26.0%
+     citm_catalog.json      ins   +3.6% frame  +60.6%
+     github_events.json     ins   +4.5% frame  +61.4%
+     gsoc-2018.json         ins   -8.6% frame  +68.3%
+     instruments.json       ins   +6.4% frame  +87.1%
+     marine_ik.json         ins   +2.8% frame  +38.1%
+     mesh.json              ins   +3.4% frame  +45.0%
+     random.json            ins   +5.7% frame  +65.6%
+     twitter.json           ins   +4.5% frame  +81.9%
+     update-center.json     ins   +5.3% frame  +58.1%
+
+== the whole string case out of line
+write-minify      gsoc ins  -10.1% frame  +58.1% | others ins min  +0.0% max  +4.5%  frame min   +0.0% max   +8.0%
+     apache_builds.json     ins   +4.5% frame   +0.4%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +2.4% frame   +0.0%
+     github_events.json     ins   +3.0% frame   +8.0%
+     gsoc-2018.json         ins  -10.1% frame  +58.1%
+     instruments.json       ins   +3.1% frame   +0.0%
+     marine_ik.json         ins   +1.5% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +4.3% frame   +0.0%
+     twitter.json           ins   +2.7% frame   +0.1%
+     update-center.json     ins   +4.2% frame   +0.2%
+write-pretty      gsoc ins   -9.6% frame  +25.0% | others ins min  -2.0% max  +3.1%  frame min  +31.3% max  +61.3%
+     apache_builds.json     ins   +3.1% frame  +51.7%
+     canada.json            ins   -0.8% frame  +45.8%
+     citm_catalog.json      ins   +0.9% frame  +53.4%
+     github_events.json     ins   +1.8% frame  +41.9%
+     gsoc-2018.json         ins   -9.6% frame  +25.0%
+     instruments.json       ins   +1.7% frame  +61.3%
+     marine_ik.json         ins   -2.0% frame  +31.3%
+     mesh.json              ins   -0.9% frame  +52.9%
+     random.json            ins   +2.7% frame  +54.4%
+     twitter.json           ins   +0.6% frame  +52.3%
+     update-center.json     ins   +3.0% frame  +51.7%
+write-escape      gsoc ins   -9.0% frame   +6.5% | others ins min  -3.7% max  -0.3%  frame min  -24.1% max  +44.0%
+     apache_builds.json     ins   -1.7% frame   -3.7%
+     canada.json            ins   -1.9% frame  +44.0%
+     citm_catalog.json      ins   -1.1% frame  +38.2%
+     github_events.json     ins   -2.5% frame  -24.1%
+     gsoc-2018.json         ins   -9.0% frame   +6.5%
+     instruments.json       ins   -1.7% frame  +10.0%
+     marine_ik.json         ins   -1.5% frame  +42.4%
+     mesh.json              ins   -3.7% frame  +28.7%
+     random.json            ins   -0.3% frame  +16.7%
+     twitter.json           ins   -0.9% frame  -20.1%
+     update-center.json     ins   -0.3% frame  +38.8%
+mut-write-minify  gsoc ins   -9.6% frame  +85.6% | others ins min  +3.0% max +10.5%  frame min  +10.6% max +183.1%
+     apache_builds.json     ins  +10.1% frame +130.5%
+     canada.json            ins   +3.0% frame  +18.1%
+     citm_catalog.json      ins   +5.9% frame  +29.2%
+     github_events.json     ins   +7.2% frame +128.9%
+     gsoc-2018.json         ins   -9.6% frame  +85.6%
+     instruments.json       ins   +9.6% frame  +54.0%
+     marine_ik.json         ins   +6.1% frame  +24.5%
+     mesh.json              ins   +3.6% frame  +10.6%
+     random.json            ins  +10.5% frame +111.8%
+     twitter.json           ins   +4.7% frame +119.2%
+     update-center.json     ins   +9.9% frame +183.1%
+mut-write-pretty  gsoc ins   -8.2% frame  +30.2% | others ins min  +2.5% max  +5.7%  frame min  +14.2% max  +39.9%
+     apache_builds.json     ins   +5.7% frame  +16.8%
+     canada.json            ins   +2.5% frame  +33.4%
+     citm_catalog.json      ins   +3.7% frame  +31.7%
+     github_events.json     ins   +4.6% frame  +16.1%
+     gsoc-2018.json         ins   -8.2% frame  +30.2%
+     instruments.json       ins   +5.6% frame  +28.7%
+     marine_ik.json         ins   +2.8% frame  +25.8%
+     mesh.json              ins   +3.1% frame  +39.9%
+     random.json            ins   +5.7% frame  +19.0%
+     twitter.json           ins   +4.1% frame  +22.3%
+     update-center.json     ins   +5.6% frame  +14.2%
+
+== second set of writers chosen per document (5586d0d)
+write-minify      gsoc ins  -10.9% frame  +62.1% | others ins min  +0.0% max  +0.1%  frame min   +0.0% max   +0.3%
+     apache_builds.json     ins   +0.0% frame   +0.1%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +0.0% frame   +0.0%
+     github_events.json     ins   +0.1% frame   +0.3%
+     gsoc-2018.json         ins  -10.9% frame  +62.1%
+     instruments.json       ins   +0.0% frame   +0.1%
+     marine_ik.json         ins   +0.0% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame   +0.0%
+     twitter.json           ins   +0.0% frame   +0.0%
+     update-center.json     ins   +0.0% frame   +0.0%
+write-pretty      gsoc ins   -9.5% frame  +94.9% | others ins min  +0.0% max  +0.0%  frame min   +0.0% max   +0.2%
+     apache_builds.json     ins   +0.0% frame   +0.1%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +0.0% frame   +0.0%
+     github_events.json     ins   +0.0% frame   +0.2%
+     gsoc-2018.json         ins   -9.5% frame  +94.9%
+     instruments.json       ins   +0.0% frame   +0.0%
+     marine_ik.json         ins   +0.0% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame   +0.0%
+     twitter.json           ins   +0.0% frame   +0.0%
+     update-center.json     ins   +0.0% frame   +0.0%
+write-escape      gsoc ins   -8.5% frame  +79.7% | others ins min  +0.0% max  +0.0%  frame min   +0.0% max   +0.1%
+     apache_builds.json     ins   +0.0% frame   +0.0%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +0.0% frame   +0.0%
+     github_events.json     ins   +0.0% frame   +0.1%
+     gsoc-2018.json         ins   -8.5% frame  +79.7%
+     instruments.json       ins   +0.0% frame   +0.1%
+     marine_ik.json         ins   +0.0% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame   +0.0%
+     twitter.json           ins   +0.0% frame   +0.0%
+     update-center.json     ins   +0.0% frame   +0.0%
+mut-write-minify  gsoc ins  -11.1% frame  +90.4% | others ins min  +0.0% max  +0.1%  frame min   +0.0% max   +0.4%
+     apache_builds.json     ins   +0.0% frame   +0.2%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +0.0% frame   +0.0%
+     github_events.json     ins   +0.1% frame   +0.4%
+     gsoc-2018.json         ins  -11.1% frame  +90.4%
+     instruments.json       ins   +0.0% frame   +0.0%
+     marine_ik.json         ins   +0.0% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame   +0.0%
+     twitter.json           ins   +0.0% frame   +0.0%
+     update-center.json     ins   +0.0% frame   +0.0%
+mut-write-pretty  gsoc ins   -8.5% frame +110.0% | others ins min  +0.0% max  +0.0%  frame min   +0.0% max   +0.1%
+     apache_builds.json     ins   +0.0% frame   +0.0%
+     canada.json            ins   +0.0% frame   +0.0%
+     citm_catalog.json      ins   +0.0% frame   +0.0%
+     github_events.json     ins   +0.0% frame   +0.1%
+     gsoc-2018.json         ins   -8.5% frame +110.0%
+     instruments.json       ins   +0.0% frame   +0.0%
+     marine_ik.json         ins   +0.0% frame   +0.0%
+     mesh.json              ins   +0.0% frame   +0.0%
+     random.json            ins   +0.0% frame   +0.0%
+     twitter.json           ins   +0.0% frame   +0.0%
+     update-center.json     ins   +0.0% frame   +0.0%
+

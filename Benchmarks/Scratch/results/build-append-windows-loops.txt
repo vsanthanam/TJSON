@@ -1,0 +1,77 @@
+The two loops of build array append 1M uint under Windows x86_64 at 46b32d1, from Placement.o of a windows-2025 build
+(the job object Placement of the Bench workflow's profile input). The benchmark's closures have no names in a COFF
+object; the loops are found by the call each makes when the pool is used up.
+
+TJSON (calls valPoolGrow outside the loop):
+     4c0:      	mov	rcx, qword ptr [rax + 0x50]
+     4c4:      	cmp	qword ptr [rax + 0x58], rcx
+     4c8:      	je	0x55c <.text+0x55c>
+     4ce:      	lea	rdx, [rcx + 0x18]
+     4d2:      	mov	qword ptr [rax + 0x50], rdx
+     4d6:      	test	rcx, rcx
+     4d9:      	je	0x54a <.text+0x54a>
+     4db:      	mov	qword ptr [rcx], 0x4
+     4e2:      	mov	qword ptr [rcx + 0x8], rdi
+     4e6:      	test	rbx, rbx
+     4e9:      	je	0x54e <.text+0x54e>
+     4eb:      	test	rcx, rcx
+     4ee:      	je	0x531 <.text+0x531>
+     4f0:      	mov	rdx, qword ptr [rbx]
+     4f3:      	mov	r8d, edx
+     4f6:      	and	r8d, 0x7
+     4fa:      	cmp	r8d, 0x6
+     4fe:      	jne	0x531 <.text+0x531>
+     500:      	mov	r8, rdx
+     503:      	and	r8, -0x2
+     507:      	add	r8, 0x100
+     50e:      	mov	qword ptr [rbx], r8
+     511:      	mov	r8, rcx
+     514:      	cmp	rdx, 0x100
+     51b:      	jb	0x529 <.text+0x529>
+     51d:      	mov	rdx, qword ptr [rbx + 0x8]
+     521:      	mov	r8, qword ptr [rdx + 0x10]
+     525:      	mov	qword ptr [rdx + 0x10], rcx
+     529:      	mov	qword ptr [rcx + 0x10], r8
+     52d:      	mov	qword ptr [rbx + 0x8], rcx
+     531:      	cmp	rdi, 0xf423e
+     538:      	ja	0x6d0 <.text+0x6d0>
+     53e:      	inc	rdi
+     541:      	test	rax, rax
+     544:      	jne	0x4c0 <.text+0x4c0>
+
+yyjson (calls unsafe_yyjson_val_pool_grow outside the loop):
+     5fd:      	inc	rdi
+     600:      	test	rax, rax
+     603:      	je	0x681 <.text+0x681>
+     605:      	mov	rcx, qword ptr [rax + 0x50]
+     609:      	cmp	qword ptr [rax + 0x58], rcx
+     60d:      	je	0x685 <.text+0x685>
+     60f:      	lea	r8, [rcx + 0x18]
+     613:      	mov	qword ptr [rbx], r8
+     616:      	test	rcx, rcx
+     619:      	je	0x681 <.text+0x681>
+     61b:      	mov	qword ptr [rcx], 0x4
+     622:      	mov	qword ptr [rcx + 0x8], rdi
+     626:      	test	r13, r13
+     629:      	je	0x5f0 <.text+0x5f0>
+     62b:      	test	rcx, rcx
+     62e:      	je	0x673 <.text+0x673>
+     630:      	mov	r9, qword ptr [r13]
+     634:      	mov	r8d, r9d
+     637:      	and	r8d, 0x7
+     63b:      	cmp	r8d, 0x6
+     63f:      	jne	0x673 <.text+0x673>
+     641:      	mov	r8, r9
+     644:      	and	r8, -0x2
+     648:      	add	r8, 0x100
+     64f:      	mov	qword ptr [r13], r8
+     653:      	mov	r8, rcx
+     656:      	cmp	r9, 0x100
+     65d:      	jb	0x66b <.text+0x66b>
+     65f:      	mov	r9, qword ptr [r13 + 0x8]
+     663:      	mov	r8, qword ptr [r9 + 0x10]
+     667:      	mov	qword ptr [r9 + 0x10], rcx
+     66b:      	mov	qword ptr [rcx + 0x10], r8
+     66f:      	mov	qword ptr [r13 + 0x8], rcx
+     673:      	cmp	rdi, 0xf423e
+     67a:      	jbe	0x5fd <.text+0x5fd>
