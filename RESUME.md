@@ -342,6 +342,15 @@ What follows from this:
 - The rule from section 1 still stands for anything outside the control spread: find the cause.
   Every such row found in this stretch had one (section 6).
 
+**The phase diagnostic.** The filters `phases` and `phases-swift-first` (no other filter
+runs it) time the parts of `build array append 1M uint` apart on both sides: the creation
+of the document, the million appends, the free, and the three together. A second set of
+rows, `kept …`, does the same with an allocator that keeps the blocks freed to it and
+hands them out again, so that the appends write to memory the process already holds. It
+is how the time of the loop is told from the time of the kernel on a system where fresh
+memory is dear (section 5, "Latest numbers", the row under Windows). The two filters
+differ in which side is timed first.
+
 ### The groups behind `TJSON_BENCH_EXTRA`
 
 `ExtraBench.swift` is compiled only with `-Xswiftc -DTJSON_BENCH_EXTRA` (the `build_flags`

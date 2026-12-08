@@ -123,4 +123,18 @@ func runPhaseBenchmarks(budget: Double) {
     var kept = yyjson_alc(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, ctx: makeKeptBlocks())
     let keeping = JSONAllocator(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, context: makeKeptBlocks())
     withUnsafePointer(to: &kept) { racePhases("kept ", count, budget: budget, $0, keeping) }
+    #if TJSON_BENCH_EXTRA
+        let both = makeKeptBlocks()
+        var shared = yyjson_alc(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, ctx: both)
+        let sharing = JSONAllocator(malloc: keepingMalloc, realloc: keepingRealloc, free: keepingFree, context: both)
+        withUnsafePointer(to: &shared) { racePhases("shared ", count, budget: budget, $0, sharing) }
+        let blocks = both.assumingMemoryBound(to: KeptBlock.self)
+        var held = 0
+        var bytes = 0
+        for i in 0 ..< keptBlocks where blocks[i].pointer != nil {
+            held += 1
+            bytes += blocks[i].size
+        }
+        print("probe-phases shared blocks \(held) bytes \(bytes)")
+    #endif
 }

@@ -28,7 +28,7 @@ for key in sorted(machines):
     for order, t in machines[key]:
         first = order[0]; groups = collections.defaultdict(list); u = 0; n = 0; rows = 0
         for k, r in t.items():
-            if k[0].startswith('control-') or first not in r: continue
+            if k[0].startswith('control-') or k[0].startswith('phases') or first not in r: continue
             rows += 1
             best = max(r[first]); groups[k[0]].append(best)
             if best < 100:

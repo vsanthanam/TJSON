@@ -1,7 +1,8 @@
 import re, sys, collections, os
 # usage: evidence.py [-t threshold] [-v] <log>... : groups the logs by processor and system and, for every row that is under the
 # threshold (default 100) in the first build on some machine, prints per machine the best ratio of the first build, the
-# best of any other build of that job, and the row's control (yyjson against yyjson) in the first build.
+# best of any other build of that job, and the row's control (yyjson against yyjson) in the first build. The rows of the
+# phases diagnostic are left out (phstat.py reads them): its create and free rows time one call at the clock's resolution.
 args = sys.argv[1:]; thr = 100.0; verbose = False
 while args and args[0].startswith('-'):
     if args[0] == '-t': thr = float(args[1]); args = args[2:]
@@ -39,7 +40,7 @@ for key in sorted(machines):
     for name, order, t in logs:
         first = order[0]
         for k, r in t.items():
-            if k[0].startswith('control-') or first not in r: continue
+            if k[0].startswith('control-') or k[0].startswith('phases') or first not in r: continue
             rows.setdefault(k, [])
             best = max(r[first]); others = [max(r[v]) for v in order[1:] if v in r]
             c = t.get(('control-' + k[0], k[1]))
