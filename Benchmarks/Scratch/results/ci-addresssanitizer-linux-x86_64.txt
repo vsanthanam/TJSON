@@ -1,14 +1,14 @@
 == read Upstream/yyjson/test/data/json 40
 checks: 407138, bytes: 157270504, failures: 0
 == write Upstream/yyjson/test/data/json 150
-checks: 380012, bytes: 175349884, failures: 0
+checks: 765464, bytes: 1516459464, failures: 0
 == mutwrite Upstream/yyjson/test/data/json
-checks: 689820, bytes: 644929716, failures: 0
+checks: 1401400, bytes: 5924696224, failures: 0
 == numbers Upstream/yyjson/test/data/num 20000
-checks: 16839417, bytes: 1454109290, failures: 0
+checks: 21788761, bytes: 1518780448, failures: 0
 == incr Upstream/yyjson/test/data/json
 checks: 2435356, bytes: 1282598504, failures: 0
-== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.bQU5RDd5Ok
+== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.MNgoitcr71
 checks: 5636528, bytes: 0, failures: 0
 == mut Upstream/yyjson/test/data/json
 checks: 539167, bytes: 182649, failures: 0

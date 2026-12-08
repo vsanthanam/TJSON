@@ -1,12 +1,12 @@
-✔ Test run with 94 tests in 7 suites passed after 51.029 seconds.
+✔ Test run with 96 tests in 7 suites passed after 82.767 seconds.
 == read /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 3
 checks: 311706, bytes: 125896616, failures: 0
 == write /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json 15
-checks: 370832, bytes: 145220195, failures: 0
+checks: 747104, bytes: 1456200086, failures: 0
 == mutwrite /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
-checks: 689820, bytes: 644929716, failures: 0
+checks: 1401400, bytes: 5924696224, failures: 0
 == numbers /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/num 2000
-checks: 9721935, bytes: 686005148, failures: 0
+checks: 12449137, bytes: 719792260, failures: 0
 == incr /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json
 checks: 2435404, bytes: 1283136440, failures: 0
 == misc /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/json /__w/TJSON/TJSON/Benchmarks/Upstream/yyjson/test/data/num /tmp/wasm-misc

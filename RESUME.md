@@ -199,20 +199,25 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47990140442 on `main` at 8cb1e95 (2026-12-08), all nine jobs passed
-(the lines in `ci-*.txt` are from that run). 47f332c is the last commit that changes the
-library or its tests: the two after it put a loop behind a flag and take it out again,
-and leave every source file as it was; run 47956969000 at 47f332c, dispatched on the
-development branch, passed all nine as well. Before it, run
+Latest result: run 48179637565 on `main` at 6ccf61c (2026-12-08), all nine jobs passed
+(the lines in `ci-*.txt` are from that run). d237e14 is the last commit that changes the
+library and cffe7ac the last that changes the differential harness; the commits after
+them are results and this file. The run before it, 48164885568 at f95f3c2, was the first
+after the sixteen commits that followed 4f3ed7b, among them the second writers, the hints
+and their two forms: eight jobs passed, and wasm32 passed its unit tests and eight
+suites and trapped in the ninth, in the harness's byte counter (the list below). Before
+those, runs 47997657886 at 4f3ed7b and 47990140442 at 8cb1e95 passed all nine on `main`,
+and run 47956969000 at 47f332c, dispatched on the development branch. Before it, run
 47932919961 at 9acce1e passed all nine with 93 tests, run 47852697062 on `main` at f8d9f9e
 passed all nine, and so did 47815211881 on 86279de, 47813784747 on 7f1bfea, 47743773624 on
 764386d, 47724302673 on 2f84692 and 47707329145 on fc89772. The
-seven jobs that run the unit tests each report `Test run with 94 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
+seven jobs that run the unit tests each report `Test run with 96 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
 counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`
 (`tools/ci_results.sh <run> <dir>` writes them).
-The wasm32 job takes 33 minutes to an hour with the same counts: it runs in an interpreter and
-its speed is the runner's.
+The wasm32 job takes an hour to an hour and three quarters with the same counts (33 minutes to
+an hour before the suites wrote every document twice): it runs in an interpreter and its speed is
+the runner's.
 
 Things that were learned getting CI green:
 

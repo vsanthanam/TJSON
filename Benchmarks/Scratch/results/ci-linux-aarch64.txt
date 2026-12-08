@@ -1,15 +1,15 @@
-✔ Test run with 94 tests in 7 suites passed after 0.350 seconds.
+✔ Test run with 96 tests in 7 suites passed after 0.694 seconds.
 == read Upstream/yyjson/test/data/json 300
 checks: 1077934, bytes: 377737548, failures: 0
 == write Upstream/yyjson/test/data/json 1500
-checks: 471812, bytes: 476211540, failures: 0
+checks: 949064, bytes: 2118182776, failures: 0
 == mutwrite Upstream/yyjson/test/data/json
-checks: 689820, bytes: 644929716, failures: 0
+checks: 1401400, bytes: 5924696224, failures: 0
 == numbers Upstream/yyjson/test/data/num 200000
-checks: 88016030, bytes: 9137424676, failures: 0
+checks: 115186986, bytes: 9510733244, failures: 0
 == incr Upstream/yyjson/test/data/json
 checks: 2435356, bytes: 1282598504, failures: 0
-== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.jphIC65U9n
+== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.w05khVuxQD
 checks: 5636528, bytes: 0, failures: 0
 == mut Upstream/yyjson/test/data/json
 checks: 539167, bytes: 182649, failures: 0
