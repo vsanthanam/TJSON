@@ -3,7 +3,7 @@ import sys,re,collections,statistics
 d=collections.defaultdict(lambda: collections.defaultdict(list)); t=collections.defaultdict(lambda: collections.defaultdict(list)); n=collections.Counter()
 for f in sys.argv[1:]:
     txt=open(f,errors='replace').read()
-    m=re.search(r'(EPYC \w+|PLATINUM \w+|Platinum \w+|Xeon\(R\) \d\w+)',txt); cpu=(m.group(1) if m else '?')+(' Windows' if 'windows' in f.split('/')[-1] else ' Linux')
+    pl=re.search(r'^(?:Model name:|AMD EPYC|Intel\(R\) Xeon|INTEL\(R\)).*$',txt,re.M); m=re.search(r'(EPYC \w+|PLATINUM \w+|Platinum \w+|Xeon\(R\) \d\w+)',pl.group(0) if pl else txt); cpu=(m.group(1) if m else '?')+(' Windows' if 'windows' in f.split('/')[-1] else ' Linux')
     n[cpu]+=1
     for l in txt.split('\n'):
         m=re.match(r'^(phases\S*|build|control-build)\s+((?:control kept |control shared |kept |shared )?(?:create|append 1M uint|free|whole)|array append 1M uint)\s+([\d.]+) ns/op\s+([\d.]+) ns/op\s+([\d.]+)%\s+([\d.]+)%',l)

@@ -4,7 +4,7 @@ grp=sys.argv[1]; sub=sys.argv[2]
 d=collections.defaultdict(list); c=collections.defaultdict(list); mach=collections.defaultdict(set)
 for f in sys.argv[3:]:
     txt=open(f,errors='replace').read()
-    m=re.search(r'(EPYC \w+|PLATINUM \w+|Platinum \w+|Xeon\(R\) \d\w+|Neoverse-\w+|Cobalt \d+|Apple M\d|i7-\w+)',txt); cpu=m.group(1) if m else '?'
+    pl=re.search(r'^(?:Model name:|AMD EPYC|Intel\(R\) Xeon|INTEL\(R\)).*$',txt,re.M); m=re.search(r'(EPYC \w+|PLATINUM \w+|Platinum \w+|Xeon\(R\) \d\w+|Neoverse-\w+|Cobalt \d+|Apple M\d|i7-\w+)',pl.group(0) if pl else txt); cpu=m.group(1) if m else '?'
     osn='win' if 'windows' in f.split('/')[-1] else ('mac' if 'macos' in f.split('/')[-1] else 'linux')
     for l in txt.split('\n'):
         m=re.match(r'^(\S+)\s+(.*?)\s+[\d.]+ \S+\s+[\d.]+ \S+\s+([\d.]+)%\s+([\d.]+)%',l)

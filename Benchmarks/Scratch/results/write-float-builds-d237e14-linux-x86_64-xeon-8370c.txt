@@ -1,0 +1,68 @@
+`write-float` on three Xeon Platinum 8370C under Linux, sources of d237e14 (run 48147446873,
+dispatched at 00e1de4, which adds only results and notes; a hundred and fifty ubuntu-24.04 jobs
+gated on that processor), groups `write-float` and `control-write-float`, three rounds in each of
+nine builds of the same sources. `write-float canada.json` was under 100% in every build of the
+head run on four machines of five there (98.1-99.8% in thirty-nine rounds of forty, default,
+-align-all-functions=5, =6 and -align-all-nofallthru-blocks=5), where the run at 47f332c had read
+it at 99.9-101.1% in twenty-three rounds of twenty-four of three of those four builds and at
+99.2-99.7% in the fourth; d237e14 is the commit that changed the function
+between the two, and it executes two instructions fewer for each number of this document than it
+did (185.9 for 187.9; yyjson's executes 186.9). This run looks for a build of the head's sources
+that reads 100%. Each number is the `best` column of one round; left of the bar TJSON against
+yyjson, right of it yyjson's second copy against yyjson.
+
+canada.json
+build                              row on each machine | yyjson's copy against yyjson
+default                            99.4/99.3/99.3  99.5/99.3/99.5  99.3/99.0/99.2 | 100.4/100.2/100.3  100.3/100.3/100.3  100.5/100.3/107.5
+-align-all-blocks=4                100.8/92.4/100.8  100.6/100.6/100.7  100.8/100.9/100.9 | 99.9/99.9/99.8  100.0/100.0/99.9  100.0/100.1/100.1
+-align-all-blocks=5                100.8/100.9/100.8  100.7/100.8/100.8  100.8/100.8/100.8 | 100.0/99.7/99.7  99.7/99.7/99.7  100.0/99.8/99.7
+-align-all-nofallthru-blocks=4     99.8/99.6/99.6  99.7/99.8/99.7  99.8/99.7/99.7 | 99.9/100.0/100.0  99.9/100.1/100.1  100.1/100.0/100.1
+-align-all-nofallthru-blocks=6     99.0/98.9/99.1  98.7/98.8/98.8  99.3/99.1/99.0 | 99.9/99.9/99.9  99.9/99.8/100.4  99.7/100.0/100.0
+-align-all-functions=4             99.1/99.0/99.5  99.4/99.3/99.4  99.2/99.2/98.8 | 100.3/100.2/108.9  100.1/100.5/100.5  100.4/100.2/100.2
+-align-all-functions=7             98.7/99.2/99.1  98.9/99.0/98.8  99.2/98.7/98.8 | 100.4/100.3/100.4  100.2/100.3/100.3  100.2/100.2/100.1
+-align-all-functions=8             98.9/105.7/98.7  99.0/98.4/98.7  98.8/98.7/99.0 | 100.1/100.3/100.5  100.3/100.2/100.3  100.3/100.1/100.1
+-align-loops=32                    99.2/99.3/99.3  99.2/99.4/99.3  99.2/98.6/99.1 | 100.2/100.4/100.1  100.2/100.3/100.4  100.2/100.2/100.8
+
+numbers.json
+build                              row on each machine | yyjson's copy against yyjson
+default                            102.1/101.8/98.0  100.6/98.2/100.0  102.1/98.0/102.0 | 100.1/99.1/99.3  99.5/101.1/99.0  98.5/99.7/99.7
+-align-all-blocks=4                97.7/98.1/97.2  97.7/97.2/96.6  97.7/98.2/98.0 | 99.8/99.7/98.1  98.9/99.7/99.5  99.1/98.9/99.3
+-align-all-blocks=5                97.9/97.5/97.3  97.7/97.7/97.7  96.6/97.5/97.1 | 99.8/98.2/100.0  99.7/98.2/98.5  99.6/90.3/99.3
+-align-all-nofallthru-blocks=4     102.6/102.3/101.4  102.2/101.2/102.3  102.3/102.8/102.7 | 98.2/99.5/99.4  99.4/99.5/100.0  99.6/99.3/99.6
+-align-all-nofallthru-blocks=6     103.5/103.9/102.6  103.4/102.4/102.3  103.8/103.5/103.4 | 90.6/99.2/99.7  99.8/99.7/99.5  99.7/98.8/98.5
+-align-all-functions=4             101.3/101.6/102.7  98.8/101.5/102.1  100.2/101.5/101.8 | 99.0/99.5/99.0  99.3/100.7/99.1  99.4/99.1/99.2
+-align-all-functions=7             102.4/102.5/102.9  102.4/101.4/102.7  101.5/101.5/102.5 | 99.3/99.2/98.5  99.0/99.6/99.4  99.0/99.2/99.3
+-align-all-functions=8             102.7/102.7/102.4  98.7/101.2/100.0  97.0/102.2/98.2 | 99.3/99.4/99.2  99.0/98.8/90.1  99.5/98.4/98.9
+-align-loops=32                    99.8/100.8/101.5  101.7/97.3/97.7  99.7/98.5/100.1 | 99.3/98.1/98.6  99.5/98.9/99.4  99.5/99.5/100.7
+
+mesh.json
+build                              row on each machine | yyjson's copy against yyjson
+default                            100.2/99.0/104.4  97.7/97.3/104.9  98.4/105.2/97.6 | 100.2/99.9/99.9  101.0/100.3/100.0  101.3/100.5/100.1
+-align-all-blocks=4                99.7/99.4/99.2  98.8/98.0/99.6  98.7/99.6/99.4 | 100.1/98.8/97.6  99.5/99.7/98.5  98.9/97.7/99.7
+-align-all-blocks=5                97.8/97.7/97.5  97.8/97.9/97.0  98.2/97.7/97.8 | 97.1/97.4/99.0  98.1/97.6/99.8  98.3/91.9/97.8
+-align-all-nofallthru-blocks=4     103.1/103.4/103.8  103.3/103.6/103.8  103.6/103.8/103.2 | 98.6/99.2/100.7  98.0/99.9/98.7  99.7/99.3/100.0
+-align-all-nofallthru-blocks=6     104.3/104.3/104.1  104.4/104.0/103.3  104.3/104.7/104.3 | 91.6/97.4/96.8  98.0/96.6/95.9  97.5/97.6/98.9
+-align-all-functions=4             103.7/99.5/99.7  101.5/104.1/98.2  97.8/96.5/97.8 | 100.0/100.1/100.7  100.4/100.5/99.8  100.2/100.0/100.0
+-align-all-functions=7             96.9/101.2/104.1  102.9/104.0/99.7  106.3/104.2/103.5 | 100.2/99.8/100.0  101.5/100.6/100.6  100.4/100.3/100.2
+-align-all-functions=8             104.3/99.6/105.2  102.0/104.2/104.8  99.4/105.3/104.6 | 100.3/100.1/101.1  100.9/100.1/94.5  102.4/100.6/100.3
+-align-loops=32                    98.7/104.9/98.9  104.0/103.1/101.8  100.6/102.2/98.1 | 100.8/100.6/100.3  100.6/100.2/100.4  99.7/99.8/100.2
+
+marine_ik.json
+build                              row on each machine | yyjson's copy against yyjson
+default                            103.2/102.6/101.9  103.0/102.5/101.9  103.4/101.9/103.1 | 100.5/100.9/100.3  100.1/100.7/100.4  100.8/100.7/100.6
+-align-all-blocks=4                102.4/102.4/102.1  101.7/102.3/102.1  101.9/101.8/102.0 | 99.7/99.5/98.6  99.5/99.0/99.8  99.2/99.0/99.5
+-align-all-blocks=5                97.6/97.1/97.5  97.7/97.3/97.5  97.4/98.0/97.9 | 97.7/98.6/98.2  98.6/98.1/97.9  98.2/93.2/98.2
+-align-all-nofallthru-blocks=4     103.9/103.8/103.6  104.2/103.6/103.9  104.2/104.0/104.3 | 99.2/99.8/100.0  99.4/100.0/99.5  99.2/99.0/99.1
+-align-all-nofallthru-blocks=6     103.8/103.7/103.8  103.3/103.7/103.5  103.7/103.9/103.7 | 93.2/98.3/98.1  98.0/98.2/98.0  98.6/98.2/98.2
+-align-all-functions=4             102.4/101.9/103.3  101.4/101.8/101.8  101.6/102.5/102.0 | 101.2/100.7/100.4  99.9/100.9/101.1  100.6/100.8/100.7
+-align-all-functions=7             103.4/102.9/102.9  102.1/102.7/102.9  105.6/102.3/102.8 | 100.0/100.4/100.5  100.8/100.7/100.4  100.7/100.8/100.9
+-align-all-functions=8             103.4/102.7/103.0  102.6/103.5/102.2  103.6/103.4/102.9 | 101.0/100.9/100.6  98.9/100.4/95.3  100.6/100.8/101.2
+-align-loops=32                    102.1/102.9/102.8  102.3/101.8/100.8  103.1/102.4/102.5 | 100.8/100.7/100.5  101.4/101.2/100.3  100.8/100.6/100.8
+
+`canada.json` reads 100.7-100.9% in nine rounds of nine with -align-all-blocks=5 and 100.6-100.9%
+in eight of nine with -align-all-blocks=4, so the instructions of the head run at yyjson's speed or
+above on this processor and the row answers to where they sit. The same two builds take
+`numbers.json` and `mesh.json` under 100%, which read above it in the builds that take
+`canada.json` under: no build of the nine has all four rows at 100% in every round, and
+-align-all-nofallthru-blocks=4 comes closest (99.6-99.8%, 101.2-102.8%, 103.1-103.8% and
+103.6-104.3%).

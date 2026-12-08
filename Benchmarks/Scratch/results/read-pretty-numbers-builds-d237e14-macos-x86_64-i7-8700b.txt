@@ -1,0 +1,21 @@
+`read-pretty numbers.json` on three Core i7-8700B under macOS, sources of d237e14 (run 48134808012,
+dispatched at 00e1de4, which adds only results and notes), groups `read-pretty` and
+`control-read-pretty`, two rounds in each of seven builds of the same sources. The row was under
+100% in every round of the four builds of the head run on five machines of five (default 98.4-99.5%,
+-align-all-functions=5 97.5-98.0%, =6 97.2-98.1%, -align-all-nofallthru-blocks=5 98.8-99.2%);
+this run looks for a build of the same sources that is not. Each number is the `best` column of one
+round; left of the bar TJSON against yyjson, right of it yyjson's second copy against yyjson.
+
+build                              row on each machine (two rounds) | yyjson's copy against yyjson
+default                            99.6/99.6  99.2/99.3  99.2/99.2 | 99.3/99.2  99.5/99.1  99.2/99.2
+-align-all-blocks=4                99.8/100.0  99.7/99.9  99.7/99.8 | 103.1/103.0  103.0/103.2  103.2/103.1
+-align-all-blocks=5                99.8/99.8  99.6/99.8  99.8/99.7 | 101.2/101.2  101.3/101.1  101.1/101.2
+-align-all-nofallthru-blocks=4     107.5/107.4  107.6/107.5  107.8/107.4 | 103.0/103.2  103.2/103.1  103.1/103.1
+-align-all-nofallthru-blocks=6     101.6/101.5  101.6/101.6  101.6/101.8 | 96.5/96.7  97.0/96.6  96.6/96.5
+-align-all-functions=7             97.7/97.7  97.9/97.9  98.0/97.8 | 101.3/101.0  101.2/101.1  101.2/101.2
+-align-all-functions=8             98.0/97.9  97.7/97.9  98.0/97.9 | 100.8/101.2  101.0/101.2  101.1/101.1
+
+Two builds read the row at 100% or more in every round on every machine (107.4-107.8% and
+101.5-101.8%), so these instructions run at yyjson's speed or above on this processor, and what the
+default build loses it loses to where they sit. yyjson's own second copy moves between 96.5% and
+103.2% of yyjson over the same builds.
