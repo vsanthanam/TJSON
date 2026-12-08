@@ -2,7 +2,7 @@
 
 This file is a handoff. It records the goal, the rules, how parity is measured, what has been
 verified, what is still open, and the tools used along the way, so that another agent can continue
-from the point where work stopped on 2026-12-07.
+from the point where work stopped on 2026-12-08.
 
 All paths are relative to the repository root unless they start with `/`.
 
@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head (section 5, "Latest numbers") on sixty-nine machines of eighteen kinds, four builds of the same sources on each: no group of the default build is under 98.7% of C, and none but `build` on the EPYC 7763 and on one Cobalt 200 under 99.5%. A row is held against parity when it is under 100% in every round of every build on some machine. On seventeen of the eighteen kinds no row of the library is. Four rows of the benchmark's own loops are, each with a measurement behind it: `build object add 200k strn/uint` on one of six EPYC 7763 under Linux (99.8% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary); `build prepend+remove_first 200k` on both Xeon 8370C under Linux (96.6–99.7% in the best build; the same instructions on both sides, and yyjson against its own copy reads 91–107% there), on one of six EPYC 7763 and on two of thirteen Xeon 6975P-C (99.9% at most; the control at 94–106% and at 99.8–100.4%); and `obj-iter mut_obj_iter 8 keys` on the four Xeon 8573C under Linux (98.6–99.4%; the same instructions, at C's time as functions of their own, and copies of the C loop differ from each other by as much) and on one of five Cobalt 100 (97.8–99.9%, with C against C at 98.9–101.3% on that kind); and `build array append 1M uint` on one of two Cobalt 200 (97.9–99.8%, with C against C at 97.1–97.7% in the default build of that machine). The eighteenth kind is the Xeon 6973P-C under Windows, with six rows of the library, all of `gsoc-2018.json`, on one to six of seven machines. `incr-whole` and `incr-64k` (84.9–103.8%): on that processor a load through `rbp` behaves unlike a load through any other register when the input is not in the cache, clang keeps yyjson's string pointer in `rbp` on Windows, and with yyjson built to keep it elsewhere the rows read 98.6–107.6% while yyjson itself loses 9 to 15%. `read`, `read-minified`, `read-pretty` and `read-in-place` (87.0–118.6%, each at 100.9% or more in a round on five or six of the seven machines): yyjson's second copy, the same 17,212 instructions, reads 86.1–103.6% of yyjson beside them, under 100% in 163 rounds of 168, and in another build of the same library the copy reads 104.5–111.9% and each row 101.0% or more in a round on each machine that ran it. `read-pretty canada.json`, the seventh row at the commit before and the one without a cause, reads 107.9–126.5% in every round there since 86279de, which steps over the indentation before a closing bracket two spaces at a time (section 6); why TJSON's byte loop was slower than yyjson's there was not found (section 7). |
+| Performance | At the head (section 5, "Latest numbers") on eighty-seven machines of sixteen kinds, four builds of the same sources on each: no group of the default build is under 98.7% of C, and none but `build` on one of nine Xeon 8573C and on the EPYC 7763 under Linux under 99.6%. A row is held against parity when it is under 100% in every round of every build on some machine. One row of the library is: `write-escape gsoc-2018.json` on two of fifteen Xeon 8573C under Windows (99.7% and 97.9% at most there; 96.0–101.4% with a median of 99.2% over the fifteen). It has a cause: under Windows the compiler keeps the string pointer of three minifying writers in `rbp`, loads through `rbp` are slow on that processor and on the Xeon 6973P-C, and with `rbp` kept as the frame pointer the row reads 100% or more in 30 of 32 rounds on eight such machines where it reads so in 9 of 32 as built. It is not removed, because nothing in the source decides the register and the flag costs other rows more than it gives this one. Four rows of the benchmark's own loops are under 100% in every build somewhere: `build object add 200k strn/uint` on the one EPYC 7763 under Linux (99.1% in the best other build; the closure reaches C's time when it starts 16 or 32 bytes off a 64-byte boundary); `build prepend+remove_first 200k` on two of four Xeon 8370C under Linux (98.3% and 99.9% in the best build; the same instructions on both sides, and yyjson against its own copy reads 94.5% and 95.0% there); `obj-iter mut_obj_iter 8 keys` on the nine Xeon 8573C under Linux (99.1–99.5%; the same instructions, at C's time as functions of their own, and copies of the C loop differ from each other by as much); and `build array append 1M uint` on five of twenty-nine machines under Windows x86_64 (99.8% and 99.9% at most there; a median of 99.2–99.6% on three kinds with the control at 100.0%), where the closures are the same instructions in a different block order under Linux and no listing could be had under Windows. The six rows of `gsoc-2018.json` that were under 100% on the Xeon 6973P-C under Windows at 86279de read 113.7–139.9% in every round there, and at 102.2% or more in every round of every build on every machine, since the second pair of readers (9acce1e) and the second incremental reader (47f332c) read documents of long strings eight bytes at a time. |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -64,7 +64,7 @@ Sources/TJSON/
   Managed/                    managed classes (JSONDocument, JSONValue, ...)
   Pointers/ Patching/         JSON Pointer, JSON Patch, JSON Merge Patch
   YYJSONVersion.swift
-Tests/TJSONTests/             Swift Testing, 7 suites, 91 tests
+Tests/TJSONTests/             Swift Testing, 7 suites, 94 tests
 .github/workflows/ci.yml      correctness and a benchmark on every platform (section 4)
 .github/workflows/bench.yml   benchmarks and profiles on chosen runners (section 5)
 Benchmarks/                   nested package "TJSONBenchmarks" (Swift 5 language mode)
@@ -105,11 +105,11 @@ cd Benchmarks && ./verify.sh
 
 | Suite | Arguments | Checks, 0 failures |
 | --- | --- | --- |
-| `read` | `<json-dir> 300` | 538,967 |
+| `read` | `<json-dir> 300` | 1,077,934 |
 | `write` | `<json-dir> 1500` | 471,812 |
 | `mutwrite` | `<json-dir>` | 689,820 |
-| `numbers` | `<num-dir> 200000` | 59,953,082 |
-| `incr` | `<json-dir>` | 1,217,683 |
+| `numbers` | `<num-dir> 200000` | 88,016,030 |
+| `incr` | `<json-dir>` | 2,435,356 |
 | `misc` | `<json-dir> <num-dir> <tmp-dir>` | 5,636,528 (5,633,504 on Windows) |
 | `mut` | `<json-dir>` | 539,167 |
 | `ptr` | `<json-dir>` | 323,045 |
@@ -120,6 +120,13 @@ cd Benchmarks && ./verify.sh
 `checks: N, bytes: N, failures: N`; the first 40 mismatches are printed as `MISMATCH ...` lines.
 `misc` prints a line per section (`section name: N checks`). A run that finds no input files
 prints `no files under <dir>` and exits with status 2.
+
+Every read of a whole document in `read`, and the ones `numbers` makes, is checked twice: once as
+the library would read it, and once with `spiReadsWithLongStringReaders` set, which sends the
+document to the second pair of readers whatever its size and strings (section 6, the entry on
+documents of long strings). That is why the two counts are about twice what they were before
+9acce1e (538,967 and 59,953,082). Every case of `incr` is read twice in the same way since
+47f332c, the second time by `incrReadLongStrings` (1,217,683 checks before).
 
 ### How the harness compares
 
@@ -156,7 +163,7 @@ was added to `TreeWalk`.
 ### Unit tests
 
 ```sh
-swift test          # 91 tests in 7 suites
+swift test          # 94 tests in 7 suites
 ```
 
 Swift Testing notes: a closure whose only `try` sits inside `#expect(...)` needs an explicit
@@ -187,13 +194,14 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47852697062 on `main` at f8d9f9e (2026-12-07), all nine jobs passed; the
-commit after it adds results and this file only. 86279de is the last commit that changes the
-library or its tests, and run 47815211881 on it, dispatched on the development branch,
-passed all nine as well (the lines in `ci-*.txt` are from that run). Run 47813784747 on
-`main` at 7f1bfea passed all nine before it, and so did 47743773624 on 764386d, 47724302673 on 2f84692
-and 47707329145 on fc89772. The
-seven jobs that run the unit tests each report `Test run with 91 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
+Latest result: run 47956969000 at 47f332c (2026-12-08), dispatched on the development
+branch, all nine jobs passed (the lines in `ci-*.txt` are from that run). 47f332c is the
+last commit that changes the library or its tests: the two after it put a loop behind a
+flag and take it out again, and leave every source file as it was. Before it, run
+47932919961 at 9acce1e passed all nine with 93 tests, run 47852697062 on `main` at f8d9f9e
+passed all nine, and so did 47815211881 on 86279de, 47813784747 on 7f1bfea, 47743773624 on
+764386d, 47724302673 on 2f84692 and 47707329145 on fc89772. The
+seven jobs that run the unit tests each report `Test run with 94 tests in 7 suites passed`, and those seven and the sanitizer job each print nine `failures: 0`
 lines with the check counts of the table above (wasm32 and the sanitizer run with smaller
 counts). The sanitizer job printed no report. The lines are in `Benchmarks/Scratch/results/ci-*.txt`
 (`tools/ci_results.sh <run> <dir>` writes them).
@@ -372,7 +380,8 @@ The `probe-` groups time the parse of the incremental readers alone: every pass 
 document into one working buffer with `memcpy`, creates the reader in place on it and times
 `incr_read` and nothing else, with both sides' large blocks at one fixed address. Each row is
 followed by a line with the median pass of each side, because on a shared machine the best
-pass and the typical pass can tell different stories ("Latest numbers", the Xeon 6973P-C).
+pass and the typical pass can tell different stories (section 5, the full run at 86279de,
+the Xeon 6973P-C).
 
 - `probe-incr`: three documents, `gsoc-2018.json` without its escapes or its non-ASCII
   bytes, the two sides in the other order, and the stack, the buffer and the values moved by
@@ -393,7 +402,7 @@ pass and the typical pass can tell different stories ("Latest numbers", the Xeon
   `tools/replica.py`): the string pointer in `rbp` or in `rbx`, an element of 14 or 16
   bytes. It prints the median and best pass of each on the inputs of `probe-synth`.
 
-Two groups are about `obj-iter` ("Latest numbers", the Xeon 8573C):
+Two groups are about `obj-iter` (the full run at 86279de, the Xeon 8573C):
 
 - `probe-objiter`: yyjson's loop over an object's keys and TJSON's, each in a function of
   its own that is not inlined, over yyjson's object and over TJSON's, for 8 and 64 keys and
@@ -407,6 +416,13 @@ Two groups are about `obj-iter` ("Latest numbers", the Xeon 8573C):
   the `obj-iter` rows walk in a build with the flag: `swap` gives each side the other's,
   `c` gives both yyjson's and `swift` both TJSON's. A `probe-objects` line prints the
   addresses for 8 keys.
+- `TJSON_BENCH_LONG_STRINGS` in the environment makes a build with the flag read every
+  document with the second pair of readers and, since 47f332c, with the second
+  incremental reader (section 6, the entries on documents of long strings), so the
+  reading rows of the other documents show what those do on them.
+  A build without the flag ignores it, and its code is the same with and without the
+  switch in the source (`tools/samecode.py`: 1,358 functions, 241,389 instructions, none
+  different).
 
 Two settings go with them. Under Linux
 `GLIBC_TUNABLES=glibc.cpu.x86_non_temporal_threshold=0x10000` (the `environment` input) makes
@@ -504,9 +520,248 @@ instructions run at C's speed there and that what the default build lost it lost
 they sit; the same instructions on both sides; or a cause. `tools/evidence.py` applies the
 first test to a set of job logs and lists what is left.
 
-**Every group on every runner**, at 86279de (`bench-*.txt`; `bench-under-100.txt` lists every
+**The head run at 47f332c** (`bench-47f332c-*.txt`, one file per kind of machine, and
+`bench-47f332c-under-100.txt`, which is `evidence.py -v` over all the logs): the same four
+builds and two rounds on eighty-seven machines of sixteen kinds, all at 47f332c. Forty-eight
+are from one run on every runner label; twenty-one under Windows from a run of a hundred
+and twenty `windows-2025` jobs gated on the Xeon 6973P-C, the Xeon 8573C and the Xeon
+8370C (three, thirteen and five); nine under Linux from a run of a hundred jobs gated on
+the last two; seven Neoverse-V3 and two Cobalt 200 from runs of twenty-four jobs gated on
+those names. No EPYC 7763 and no EPYC 9V45 was drawn under Windows. The commits after
+47f332c leave the sources as they are: two of them try a loop behind a flag and take it
+out again (section 6), and the rest are results and this file.
+
+| System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
+| --- | --- | --- | --- | --- |
+| Linux x86_64 | EPYC 7763, Zen 3 (1) | `build` 99.4% | 6 | 1 |
+| Linux x86_64 | EPYC 9V74, Zen 4 (4) | `obj-iter` 99.9–100.7% | 4 to 7 | 0 |
+| Linux x86_64 | EPYC 9V45, Zen 5 (4) | `obj-iter` 99.7–100.2% | 4 to 7 | 0 |
+| Linux x86_64 | Xeon 6975P-C (11) | `obj-iter` 99.9–100.2% | 2 to 5 | 0 |
+| Linux x86_64 | Xeon 8573C (9) | `obj-iter` 99.6–100.0% on eight, `build` 98.7% | 4 to 6 | 1 on each |
+| Linux x86_64 | Xeon 8370C (4) | `obj-iter` 99.9–100.2% | 1 to 2 | 1 on two, 0 on two |
+| Linux arm64 | Neoverse-N2 (7) | `obj-iter` 99.6–100.8%, `build` 100.7–101.1% | 0 to 3 | 0 |
+| Linux arm64 | Neoverse-V3 (8) | `obj-iter` 99.9–100.1% | 1 to 2 | 0 |
+| macOS arm64 | Apple M1 (1) | `obj-iter` 104.0% | 0 | 0 |
+| macOS x86_64 | i7-8700B (2) | `obj-iter` 100.6%, 100.6% | 3, 1 | 0 |
+| Windows x86_64 | EPYC 9V74, Zen 4 (6) | `obj-iter` 100.1–100.6% on five, `write-float` 104.7% | 1 to 2 | 1 on two, 0 on four |
+| Windows x86_64 | Xeon 8573C (15) | `obj-iter` 99.8–101.2% | 4 to 7 | 1 on five, 0 on ten |
+| Windows x86_64 | Xeon 8370C (5) | `obj-iter` 99.9–100.2% | 0 to 3 | 0 |
+| Windows x86_64 | Xeon 6973P-C (3) | `obj-iter` 99.8–100.3% | 3 to 4 | 0 |
+| Windows arm64 | Cobalt 100, Neoverse-N2 (2) | `obj-iter` 100.0%, `build` 100.6% | 2, 0 | 0 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (5) | `build` 99.6–99.8% on two, `obj-iter` 100.0–100.2% | 0 to 2 | 0 |
+
+What the second incremental reader did to `incr-whole` and `incr-64k gsoc-2018.json`,
+lowest and highest round of any build on any machine, with the number of rounds at 100% or
+more. The column before is the run at 9acce1e below:
+
+| System | CPU | at 9acce1e | at 47f332c |
+| --- | --- | --- | --- |
+| Linux x86_64 | EPYC 7763 | 99.6–104.9% (100 of 112) | 132.7–140.6% (16 of 16) |
+| Linux x86_64 | EPYC 9V74 | 99.2–106.0% (47 of 64) | 140.4–148.4% (64 of 64) |
+| Linux x86_64 | EPYC 9V45 | 90.9–107.8% (29 of 48) | 124.1–136.9% (64 of 64) |
+| Linux x86_64 | Xeon 6975P-C | 100.6–101.9% (144 of 144) | 140.1–147.0% (176 of 176) |
+| Linux x86_64 | Xeon 8573C | 97.2–102.2% (68 of 80) | 140.0–145.9% (144 of 144) |
+| Linux x86_64 | Xeon 8370C | 100.2–103.1% (64 of 64) | 138.2–145.0% (64 of 64) |
+| Linux arm64 | Neoverse-N2 | 103.5–105.3% (128 of 128) | 139.2–142.7% (112 of 112) |
+| Linux arm64 | Neoverse-V3 | not drawn | 143.8–153.2% (128 of 128) |
+| macOS arm64 | Apple M1 | 100.5–102.7% (16 of 16) | 141.5–145.2% (16 of 16) |
+| macOS x86_64 | i7-8700B | 99.4–107.2% (31 of 32) | 117.6–130.7% (32 of 32) |
+| Windows x86_64 | EPYC 9V74 | 100.5–106.8% (32 of 32) | 111.5–128.9% (96 of 96) |
+| Windows x86_64 | Xeon 8573C | 98.9–104.5% (93 of 96) | 118.6–125.3% (240 of 240) |
+| Windows x86_64 | Xeon 8370C | 99.9–102.5% (47 of 48) | 114.6–122.9% (80 of 80) |
+| Windows x86_64 | Xeon 6973P-C | 85.5–98.8% (0 of 32) | 113.7–120.8% (48 of 48) |
+| Windows arm64 | Cobalt 100 | 102.1–106.4% (60 of 60) | 134.1–136.9% (24 of 24) |
+| Windows arm64 | Cobalt 200 | not drawn | 138.8–144.5% (60 of 60) |
+
+So the two rows that were under 100% in every build on both Xeon 6973P-C under Windows
+are at 113.7% or more in every round on the three drawn here, and with the four rows that
+read a whole document (122.2–139.9% there, 102.2–177.5% over the 2,728 rounds of all
+eighty-seven machines) no row of `gsoc-2018.json` that reads is under 100% in any round of
+any build on any machine. The other twenty-two rows of the two incremental groups are where they
+were: in the median of the default build none fell by more than 2.0 points on any of the
+fourteen kinds that both runs drew and none rose by more than 3.9, and the median over
+the rows is within 0.3 on every kind. Of the other forty-four reading rows none fell by
+more than 2.2 points on nine of the fourteen. On the other five, single rows are 4 to 11
+points lower and others 4 to 17 higher than in the run before: `marine_ik.json` on the
+three EPYC under Linux (down on two, up on the third), `mesh.json` on the Cobalt 100,
+`numbers.json` and `instruments.json` on the EPYC 9V74 under Windows, and half the rows
+of the two Intel Macs in both directions. Those are rows that read at one of two levels
+from machine to machine and from round to round in both runs. Three reading rows have a
+median under 100% in the default build, as they had at 9acce1e: `read` and
+`read-in-place random.json` on the EPYC 9V45 under Linux (98.4% and 99.0%; 99.5% and
+99.9% before) and `read-pretty mesh.json` on the Intel Macs (99.8%; 98.7% before); each
+reaches 100% in another build on every machine.
+
+**What moved in the default build without a change to its instructions.** Everything
+after the incremental reader starts 26,896 bytes later than at 9acce1e (under Linux
+x86_64 `writeRootMinify` went from 48 bytes past a 64-byte boundary to 0), and rows far
+above 100% moved with it in both directions in the default build and stayed where they
+were in the builds that align every function. On the eleven Xeon 6975P-C `write-minify
+apache_builds.json` reads 115.7–119.2% in the default build where it read 142.8–146.0%,
+with TJSON at 5.6 GB/s for 6.7 and yyjson at 4.7 for 4.6, and 147.7–155.7% for
+149.8–156.6% with `-align-all-functions=6`; on the same machines `mut-imut-copy apache_builds.json`
+went from 162.8% to 182.6% and `merge-patch instruments.json` from 140.4% to 158.8%. The
+functions are the same instructions (section 6: 1,356 of 1,358). No row went under 100%
+in every build through it.
+
+**Rows under 100% in every build on some machine in this run.** One is a row of the
+library and has a cause; four are rows of the benchmark's own loops (section 5, the
+control groups), and three of the four have their account in the full run at 86279de
+below.
+
+- **`write-escape gsoc-2018.json`** on two of the fifteen Xeon 8573C under Windows: 99.7%
+  and 97.9% at most in their eight rounds. Over all fifteen the row reads 96.0–101.4%
+  with a median of 99.2% and 24 of 120 rounds at 100% or more, and its control, yyjson
+  against its second copy, 98.0–101.8% with a median of 99.9% and 58 of 120; on the three
+  Xeon 6973P-C 98.4–102.7% (11 of 24). Under Linux the same processor reads the row at
+  102.2–106.4% in all seventy-two rounds of nine machines, and under Windows the EPYC 9V74
+  reads it at 102.6–111.7% and the Xeon 8370C at 99.7–102.5% (38 of 40). At 622a504 one
+  of six Xeon 8573C under Windows had it at 99.7% at most; no commit since 86279de changes a
+  line of the writers.
+  The cause is the register the string is read through. Under Windows the Swift code is
+  compiled without a frame pointer, and three of the four minifying writers keep the
+  pointer into the string in `rbp`: `Writer.o` of a `windows-2025` build has the eight
+  writers in the order of the source, and the first, third and fifth, by that order
+  `writeRootMinify`, `mutWriteRootMinify` and `writeRootMinifyEscaping`, test the sixteen
+  bytes as `movzx eax, byte ptr [rbp + k]`, where the four indented writers and the
+  seventh use `r13` or `r14` (`write-escape-windows-loops.txt` has the loop beside
+  yyjson's, which reads through `rsi + rdx` and stores through `rbp`). Loads through `rbp`
+  are slower on these two processors, the Emerald Rapids Xeon 8573C and the Granite
+  Rapids Xeon 6973P-C, and on no other kind here (the full run at 86279de, the Xeon
+  6973P-C, where it was yyjson that kept its pointer there; section 10). The measurement:
+  eight machines, six Xeon 8573C and two Xeon 6973P-C, each with the default build, the
+  build aligned to 64 and the same two builds with `-Xcc -fno-omit-frame-pointer` passed
+  to the Swift compiler, which keeps `rbp` as the frame pointer of every Swift function
+  and leaves yyjson as it is (`frame-pointer-*.txt`, the write groups, two rounds each,
+  at 59b17e0, which without its flag is 47f332c):
+
+  | row of `gsoc-2018.json` | pointer under Windows | Xeon 8573C, as built | with the frame pointer | Xeon 6973P-C, as built | with the frame pointer |
+  | --- | --- | --- | --- | --- | --- |
+  | `write-escape` | `rbp` | 96.4–103.7%, median 99.3% (6 of 24) | 99.2–104.3%, median 100.6% (22 of 24) | 98.9–103.5%, median 99.9% (3 of 8) | 100.5–102.9%, median 101.7% (8 of 8) |
+  | `write-minify` | `rbp` | 99.9–102.9%, median 101.2% (23 of 24) | 99.0–104.8%, median 101.8% (22 of 24) | 99.2–100.6%, median 100.2% (6 of 8) | 100.6–102.6%, median 101.4% (8 of 8) |
+  | `mut-write-minify` | `rbp` | 99.0–102.3%, median 100.8% (17 of 24) | 98.1–104.4%, median 101.5% (21 of 24) | 99.4–101.4%, median 100.5% (7 of 8) | 98.7–102.1%, median 101.1% (6 of 8) |
+  | `write-pretty` | `r13` | 100.6–105.3%, median 102.8% (24 of 24) | 100.0–105.1%, median 102.8% (24 of 24) | 101.8–103.5%, median 102.4% (8 of 8) | 101.2–104.0%, median 102.5% (8 of 8) |
+
+  The three machines that had `write-escape gsoc-2018.json` under 100% in all four rounds
+  as built (99.2%, 99.5%, 99.7% at most) read it at 101.3%, 100.7% and 100.8% with the
+  frame pointer, and the control beside it reads 13 of 24 rounds at 100% or more as built
+  and 18 of 24 with it. The row that reads through `r13` did not move. No listing of the
+  build with the frame pointer was taken; that `rbp` cannot hold the pointer there follows
+  from the flag. It is not a remedy: over all datasets the same flag costs `write-float`
+  0.8 and 1.5 points in the median on the two processors, `write-pretty` 1.3 and 2.4 and
+  `mut-write-minify` 2.8 and 2.2 (`frame-pointer-summary.txt`), a library cannot set it
+  for the program that uses it, and which register the compiler picks is not something
+  the source decides (section 7). A shorter loop does not answer the row either (section
+  6, the bottom-tested loop).
+- **`build array append 1M uint`** on two of six EPYC 9V74 and three of fifteen Xeon
+  8573C under Windows, 99.8% and 99.9% at most on those five. Over all rounds the row
+  reads 95.7–101.4% on the EPYC 9V74 (median 99.5%, 9 of 48 at 100% or more, the control
+  at a median of 100.0% and 24 of 48), 98.5–101.7% on the Xeon 8573C (99.6%, 41 of 120;
+  the control 100.0%, 63 of 120), 97.7–102.1% on the Xeon 8370C (99.2%, 12 of 40; 100.1%,
+  23 of 40) and 99.3–101.6% on the Xeon 6973P-C (100.2%, 17 of 24). It read the same at
+  9acce1e (3 of 16, 15 of 48 and 6 of 24 on the first three). So under Windows x86_64 the
+  Swift closure is about half a point behind the C closure on three kinds, and on five
+  machines of twenty-nine no round of eight happened to reach 100%. The account this row
+  has is the one of the Cobalt 200 below: under Linux x86_64 the two closures are the
+  same instructions with the blocks in a different order. Whether that holds under
+  Windows was not established: the closures are private, a COFF object carries no name
+  for them, and three listings by name and by object (`dump benchBuild`, `object
+  MutableBench`, `object ControlBench`) did not show the loop.
+- **`build object add 200k strn/uint`** on the one EPYC 7763 under Linux: 92.0% in the
+  default build and 99.1% in the best other, the control at 102.6%.
+- **`build prepend+remove_first 200k`** on two of the four Xeon 8370C under Linux: 98.3%
+  and 99.9% in the best build with the control at 95.0% and 94.5%; the other two reach
+  100.0% and 101.0%.
+- **`obj-iter mut_obj_iter 8 keys`** on all nine Xeon 8573C under Linux: 99.1–99.5% in the
+  best build, the control at 100.0–100.5%.
+
+The rest of what the default build loses another build of the same sources gives back
+on the same machine: `incr-whole` and `incr-64k citm_catalog.json` on the Intel machines
+under Linux, for one (95.4–98.9% in the default build on the Xeon 6975P-C and the Xeon
+8573C and 99.3–116.9% in the three others, with 100% or more in one of them on every
+machine, as at 9acce1e); the file with the rows
+under 100% lists each beside its best other build and its control.
+
+### Earlier runs
+
+**The run at 9acce1e** (`bench-9acce1e-*.txt`, one file per kind of machine, and
+`bench-9acce1e-under-100.txt`), after the second pair of readers and before the second
+incremental reader: the same four builds and two rounds on seventy-two machines of sixteen
+kinds. Forty-eight are from one run on every runner label and one more Xeon 6973P-C from a
+run of a hundred and twenty `windows-2025` jobs gated on that name, at 9acce1e; eight
+under Linux are from a run of a hundred jobs gated on the Xeon 8573C and the Xeon 8370C
+and fifteen under Windows from a run gated on those two and the EPYC 9V45, at 622a504,
+which adds a switch to the benchmark and nothing to its default build (`tools/samecode.py`:
+1,358 functions, none different). No Neoverse-V3 and no Cobalt 200 was drawn. Between
+86279de and 9acce1e the first pair of readers, `readRootSingle` and the incremental reader
+are the same instructions under Linux x86_64 (section 6).
+
+| System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
+| --- | --- | --- | --- | --- |
+| Linux x86_64 | EPYC 7763, Zen 3 (7) | `build` 99.1–99.8% on six, `obj-iter` 99.6% | 6 to 8 | 2 on one, 0 on six |
+| Linux x86_64 | EPYC 9V74, Zen 4 (4) | `obj-iter` 100.2–100.6% | 5 to 8 | 0 |
+| Linux x86_64 | EPYC 9V45, Zen 5 (3) | `obj-iter` 99.9–100.0% | 3, 4, 5 | 0 |
+| Linux x86_64 | Xeon 6975P-C (9) | `obj-iter` 99.8–100.4% | 2 to 6 | 0 |
+| Linux x86_64 | Xeon 8573C (5) | `obj-iter` 99.7–99.8% on four, `build` 97.6% | 4 to 7 | 1 on four, 0 on one |
+| Linux x86_64 | Xeon 8370C (4) | `obj-iter` 100.0–100.1%, `build` 100.1% | 1 on each | 1 on three, 0 on one |
+| Linux arm64 | Neoverse-N2 (8) | `obj-iter` 100.5–101.3%, `build` 100.7–101.3% | 0 to 2 | 0 |
+| macOS arm64 | Apple M1 (1) | `obj-iter` 100.1% | 2 | 0 |
+| macOS x86_64 | i7-8700B (2) | `obj-iter` 100.8%, 101.0% | 6, 6 | 0 |
+| Windows x86_64 | EPYC 7763, Zen 3 (3) | `obj-iter` 100.0–101.9% | 3, 3, 5 | 0 |
+| Windows x86_64 | EPYC 9V74, Zen 4 (2) | `write-float` 100.7%, 100.7% | 2, 2 | 0 |
+| Windows x86_64 | EPYC 9V45, Zen 5 (8) | `obj-iter` 99.0–100.4% | 0 to 3 | 0 |
+| Windows x86_64 | Xeon 8573C (6) | `obj-iter` 100.0–100.1% on five, `build` 102.7% | 3 to 7 | 1 on one, 0 on five |
+| Windows x86_64 | Xeon 8370C (3) | `obj-iter` 100.0–100.2% | 1, 1, 0 | 0 |
+| Windows x86_64 | Xeon 6973P-C (2) | `obj-iter` 100.1%, 100.3% | 7, 5 | 2, 2 |
+| Windows arm64 | Cobalt 100, Neoverse-N2 (5) | `obj-iter` 100.4–100.5%, `build` 100.2–100.8% | 0 to 2 | 0 |
+
+What the second pair did to the four rows of `gsoc-2018.json` that read a whole document
+(`read`, `read-minified`, `read-pretty`, `read-in-place`), lowest and highest round of any
+build on any machine, with the number of rounds at 100% or more:
+
+| System | CPU | at 86279de | at 9acce1e |
+| --- | --- | --- | --- |
+| Linux x86_64 | EPYC 7763 | 101.7–109.1% (192 of 192) | 136.6–145.2% (224 of 224) |
+| Linux x86_64 | EPYC 9V74 | 100.5–104.8% (64 of 64) | 137.2–147.6% (128 of 128) |
+| Linux x86_64 | EPYC 9V45 | 87.6–111.2% (188 of 288) | 124.2–134.1% (96 of 96) |
+| Linux x86_64 | Xeon 6975P-C | 100.2–103.0% (416 of 416) | 143.3–149.6% (288 of 288) |
+| Linux x86_64 | Xeon 8573C | 98.2–103.1% (125 of 128) | 134.2–156.9% (160 of 160) |
+| Linux x86_64 | Xeon 8370C | 103.0–105.0% (64 of 64) | 138.9–146.3% (128 of 128) |
+| Linux arm64 | Neoverse-N2 | 104.0–108.0% (192 of 192) | 152.2–159.8% (256 of 256) |
+| macOS arm64 | Apple M1 | 98.9–107.8% (31 of 32) | 149.5–155.0% (32 of 32) |
+| macOS x86_64 | i7-8700B | 96.5–106.2% (61 of 64) | 111.7–127.2% (64 of 64) |
+| Windows x86_64 | EPYC 7763 | 96.7–103.1% (63 of 96) | 115.4–138.5% (96 of 96) |
+| Windows x86_64 | EPYC 9V74 | 98.7–103.4% (27 of 32) | 116.5–139.7% (64 of 64) |
+| Windows x86_64 | EPYC 9V45 | 97.6–106.0% (55 of 64) | 113.1–133.1% (256 of 256) |
+| Windows x86_64 | Xeon 8573C | 100.5–103.5% (32 of 32) | 120.3–145.5% (192 of 192) |
+| Windows x86_64 | Xeon 8370C | 101.7–105.2% (32 of 32) | 122.1–141.0% (96 of 96) |
+| Windows x86_64 | Xeon 6973P-C | 87.0–118.6% (69 of 224) | 120.2–139.7% (64 of 64) |
+| Windows arm64 | Cobalt 100 | 102.8–108.2% (120 of 120) | 141.5–160.1% (120 of 120) |
+
+So the four rows that were under 100% in every build on one or two of seven Xeon 6973P-C
+are at 120.2% or more in every round there, and the control beside them, yyjson against
+its second copy, still reads 90.6–107.0% with one round of forty-eight at 100% or more.
+The other reading rows moved by two points or less in the median of the default build on
+every kind, but for `read` and `read-in-place marine_ik.json` on the EPYC machines under
+Linux, which read at one of two levels from round to round in both runs (104.4–124.9% on
+the four EPYC 9V74 here, 105.5–125.0% on the two before).
+
+Rows under 100% in every build on some machine in this run. Of the benchmark's own loops,
+the ones of the run below: `build object add 200k strn/uint` on one of seven EPYC 7763
+under Linux (99.7% in the best other build), `build prepend+remove_first 200k` on the same
+machine (99.6%) and on three of four Xeon 8370C under Linux (98.5–99.7%, the control at
+94.8–98.6%), and `obj-iter mut_obj_iter 8 keys` on four of five Xeon 8573C under Linux
+(99.2–99.6%). Of the library, `incr-whole` and `incr-64k gsoc-2018.json` on both Xeon
+6973P-C under Windows (85.5–98.8% over thirty-two rounds), which 47f332c is for, and
+`write-escape gsoc-2018.json` on one of the six Xeon 8573C under Windows (99.7% at most in
+its eight rounds; 96.0–101.3% over the forty-eight rounds of the six), whose account is
+in "Latest numbers".
+
+**The full run at 86279de** (`bench-86279de-*.txt`; `bench-86279de-under-100.txt` lists every
 row that is under 100% in the default build on some machine, with the best other build and
-the control beside it): the SwiftPM build and three more builds of the same sources
+the control beside it), the run before the second pair of readers of 9acce1e, and the run
+in which each row that is still under 100% in every build somewhere got its account: the
+SwiftPM build and three more builds of the same sources
 (`-align-all-functions=5`, `=6` and `-align-all-nofallthru-blocks=5` through the `variants`
 input; the last does not compile on Windows arm64), each with two rounds of one second per
 case, 238 rows and their controls, on sixty-nine machines of eighteen kinds: forty-eight
@@ -514,8 +769,7 @@ from one run on every runner label, twelve more under Linux from a run gated on 
 of the EPYC 9V45, the Xeon 8573C and the Xeon 8370C, the seven Xeon 6973P-C from two
 runs of a hundred and twenty `windows-2025` jobs each, gated on that name, and two Cobalt
 200 from a run of twenty-four `windows-11-arm` jobs gated on theirs (at f8d9f9e, which adds
-results and this file to 86279de). 86279de is the
-last commit that changes the library, and it changes one function: between the SwiftPM
+results and this file to 86279de). 86279de changes one function: between the SwiftPM
 builds before and after it under Linux, `tools/samecode.py` finds 1,354 of the benchmark's
 1,355 functions the same instructions and the indented reader, `readRootPretty`, 182
 instructions longer.
@@ -579,7 +833,7 @@ mut_obj_iter 8 keys`, which follows it.
   every round at 16, which is yyjson's time; the difference is one cycle of that processor
   per pair. At 16 the row reads 100.2% or more in a round on four of the five machines and
   99.4% on the fifth, at 32 it reads 101.4% or more in a round on all five. The control row,
-  yyjson against its own copy, read 96.6–103.8% throughout. Under Linux at the head the
+  yyjson against its own copy, read 96.6–103.8% throughout. Under Linux in this run the
   EPYC 9V74, the EPYC 9V45, the Xeon 6975P-C and the Xeon 8370C read the row at 99.0–100.4%,
   99.3–100.9%, 95.8–105.0% and 99.1–102.0% over all rounds, with 100% or more in some build
   on every machine; on the four Xeon 8573C it moves between 70.5% and 127.0% from one round
@@ -609,7 +863,7 @@ mut_obj_iter 8 keys`, which follows it.
   with the control at 93.3–101.3%.
 
 **`obj-iter mut_obj_iter 8 keys` on the Xeon 8573C under Linux** reads 98.6–99.4% in all
-thirty-two rounds of the four builds on the four machines of the head run, and its control,
+thirty-two rounds of the four builds on the four machines of this run, and its control,
 yyjson's loop against the copy of yyjson's loop, 99.1–100.4%. One pass over a key takes 0.93
 ns there, so the row is about a hundredth of a nanosecond a key. With 64 and 1024 keys it is
 at 100% or more in some build on all four machines, and the one Xeon 8573C under Windows
@@ -617,7 +871,7 @@ reads the row at 99.9–100.3%. What was measured on machines of that kind, in o
 764386d and before; the two closures have not changed since):
 
 - **The two closures are the same instructions** with the same registers
-  (`obj-iter-linux-x86_64.txt` has both listings at the head). The C one has a stack
+  (`obj-iter-linux-x86_64.txt` has both listings). The C one has a stack
   protector around the loop and one `.p2align 4` before the block its taken jump lands on.
 - **As functions of their own the two loops take the same time.** `probe-objiter`
   (`TJSON_BENCH_EXTRA`) times yyjson's loop and TJSON's loop, each in a function that is not
@@ -662,18 +916,18 @@ machines the row reads 97.8–102.7% and the control, C against C, 98.9–101.3%
 rounds under 100%: on that runner two rounds of one executable differ by up to two points
 (99.9% and 97.9% in the default build of the machine in question), which is more than the
 row is short by. None of the three Cobalt 100 of the run at 764386d had a row under 100% in
-every build. On the two Cobalt 200 of the head run the row reads 100.0–102.0% in
+every build. On the two Cobalt 200 of this run the row reads 100.0–102.0% in
 all twelve rounds.
 
 **The Xeon 6973P-C under Windows** is the one kind of machine on which rows of the library
-are under 100% in every build. On the seven machines of the head run they are six, all of
+are under 100% in every build. On the seven machines of this run they are six, all of
 them rows of `gsoc-2018.json`: `incr-whole` and `incr-64k` on six machines each, `read` on
 two, and `read-minified`, `read-pretty` and `read-in-place` on one. The two incremental
 rows come first, then the other rows of that document. `read-pretty canada.json`, which was
 the seventh such row at 764386d and the one without a cause, reads 107.9% or more in every
 round since 86279de; its account comes last.
 
-**`incr-whole gsoc-2018.json`** reads 85.5–101.3% over the fifty-six rounds of the head
+**`incr-whole gsoc-2018.json`** reads 85.5–101.3% over the fifty-six rounds of this
 run, with 100% or more in one of them, and `incr-64k gsoc-2018.json` 84.9–103.8%, again
 with one. Before that the row read 88.6% in the default build and 97.0% in the best other
 on the one machine of the run at 2f84692, 87.0–98.7% over twenty rounds of five builds on
@@ -781,7 +1035,7 @@ gave yyjson's string pointer. Nothing in TJSON is changed for it. Swift does not
 source choose the register; TJSON's loop on Windows is the loop both libraries have under
 Linux; and on documents whose strings are 250 to 4,000 bytes long the same choice costs yyjson 7
 to 34% on a fresh copy and 4 to 13% on a buffer that was read first (the table of lengths).
-Under Linux the thirteen Xeon 6975P-C of the head run read the row at 100.6–101.8% in every
+Under Linux the thirteen Xeon 6975P-C of this run read the row at 100.6–101.8% in every
 round of all four builds, because glibc copies 3.3 MB in a way that leaves it in the cache. One thing is left over from this
 and is not explained: with glibc forced to copy as Windows does, by the variable above,
 neither library's pointer is in `rbp` and `probe-synth gsoc` still reads 95.4–98.2% on four
@@ -795,7 +1049,7 @@ does not cover them. What covers them is the control beside them: on this docume
 processor, yyjson and its own second copy differ by as much as yyjson and TJSON do, and in
 whichever direction the build happens to give.
 
-- **In the four builds of the head run** (seven machines, fifty-six rounds) the rows read
+- **In the four builds of this run** (seven machines, fifty-six rounds) the rows read
   89.8–113.7% (`read`, 100% or more in fifteen rounds), 88.8–118.6% (`read-minified`,
   nineteen), 89.5–111.8% (`read-pretty`, sixteen) and 87.0–115.0% (`read-in-place`,
   nineteen), and each row has 100.9% or more in a round on every machine but the one or two
@@ -831,7 +1085,7 @@ So each of these four rows is at 100% or more in another build of the same libra
 every machine that ran that build, and where it is under 100%, a second copy of yyjson's
 own instructions is under 100% of yyjson by the same amount. What it is about this document
 on this processor that makes two copies of one function differ by 5 to 10% is not known. On
-the one Xeon 8370C under Windows of the head run, the four rows read 101.7% or more in
+the one Xeon 8370C under Windows of this run, the four rows read 101.7% or more in
 every round of the four builds, and the controls 98.8–101.0%.
 
 **`read-pretty canada.json` on that processor** was, up to 764386d, the one row of the
@@ -839,8 +1093,8 @@ library under 100% without a cause: 86.7–101.5% over the twenty-four rounds of
 three machines, and a median between 92.7% and 96.2% in each of the runs below on
 twenty-one more, while the same executables read it at 103.2–107.3% on the Xeon 8370C
 under Windows and at 105.6–114.8% on the EPYC machines under Windows. Since 86279de it
-reads 107.9–126.5% in all fifty-six rounds of the four builds on the seven machines of the
-head run, with its control at 93.5–102.7%. What was measured before the change, in order:
+reads 107.9–126.5% in all fifty-six rounds of the four builds on the seven machines of
+this run, with its control at 93.5–102.7%. What was measured before the change, in order:
 
 - **Not the order, the fresh pages, the allocator or the copy.** With TJSON first the row
   reads 92.8–98.5% (`swap-read-*`). Both sides make the same two allocations of the same
@@ -908,7 +1162,7 @@ yyjson does, not because the slow launches were understood. What `probe-pretty` 
 764386d stands as measured and without a cause: on this processor, on input that is not in
 the cache, TJSON's loops over indentation ran slower than yyjson's longer ones in most
 launches and not in all, and the plainest case of it, the array of ones at depth 5, which
-has five closing brackets in all, was not measured again at the head. No row of the
+has five closing brackets in all, was not measured again after the change. No row of the
 benchmark is that document: `read-pretty` of `mesh.json` and `numbers.json`, the two rows
 that are arrays of numbers, are at 100% or more in the default build on all seven
 machines. Skipping four spaces at a time before a value was tried on the development
@@ -916,7 +1170,7 @@ machine before the pairs and lost on `mesh.json`, `numbers.json` and `canada.jso
 not kept.
 
 **Rows under 100% in the default build that another build of the same sources lifts**, for
-the record of what the default build's placement costs at the head (`bench-under-100.txt` has
+the record of what the default build's placement costs in this run (`bench-86279de-under-100.txt` has
 all of them): `incr-64k` and `incr-whole` of `citm_catalog.json` read 95.6–99.4% in the
 default build on every EPYC 7763, EPYC 9V74, Xeon 8573C and Xeon 6975P-C under Linux and
 108.0–114.9% in another build on the same machine; `ptr-get numbers.json` on the EPYC 7763
@@ -944,8 +1198,6 @@ prepend+remove_first 200k` and `build object add 200k strn/uint` sit within a te
 point of 100% on the Xeon 6975P-C and the EPYC 9V74 and come out on either side of it from
 one run to the next (99.9% in every build on two of twelve Xeon 6975P-C at 2f84692, on none
 of seven at 764386d, on two of thirteen here).
-
-### Earlier runs
 
 **The full run at 764386d** (`bench-764386d-*.txt` and `bench-764386d-under-100.txt`), the
 run before the reader's change of 86279de, with the same four builds and two rounds: on
@@ -982,7 +1234,7 @@ The rows under 100% in every build on some machine were `build object add 200k s
 on one of six EPYC 7763 under Linux, `build prepend+remove_first 200k` on the one Xeon
 8370C under Linux, `obj-iter mut_obj_iter 8 keys` on the two Xeon 8573C, and seven rows of
 the library on the three Xeon 6973P-C under Windows: the six rows of `gsoc-2018.json` that
-"Latest numbers" still has, and `read-pretty canada.json` at 86.7–101.5%, which 86279de
+the full run at 86279de still has, and `read-pretty canada.json` at 86.7–101.5%, which 86279de
 answered.
 
 **The full runs at 2f84692 and fc89772** (`bench-2f84692-*.txt`, `bench-fc89772-*.txt`; each has
@@ -1000,7 +1252,7 @@ machines: `build prepend+remove_first 200k` on two of five EPYC 7763 (99.1–99.
 on three of six EPYC 9V74 (97.2–99.7% and 98.2–99.3%), `build object add 200k strn/uint` on
 one EPYC 9V74 (99.8% and 99.9%), `obj-iter mut_obj_iter 8 keys` on the Xeon 8573C (99.2%),
 and `incr-whole gsoc-2018.json` on the Xeon 6973P-C under Windows (88.6% and 97.0%). The
-marks of 764386d followed for `read-pretty numbers.json`, and "Latest numbers" has what became
+marks of 764386d followed for `read-pretty numbers.json`, and the full run at 86279de has what became
 of each of the others.
 
 **The full run at d2618a5** (`bench-d2618a5-*.txt`), by the rule of "Latest numbers": the SwiftPM build and three more
@@ -1739,6 +1991,161 @@ Harness, benchmark and CI:
   Skipping four spaces at a time before a value was tried first and lost on `mesh.json`,
   `numbers.json` and `canada.json`; making the copy of the input in pieces changed nothing.
 
+- `Core/Reader.swift` and `Core/StringReader.swift`, documents of long strings (9acce1e).
+  yyjson's string reader tests one byte at a time through the character table, sixteen
+  tests to a block. A document of 256 KB or more whose first 4 KB hold strings of 48 bytes
+  or more on average (`startsWithLongStrings`: quotes and backslashes found eight bytes at
+  a time, at most 64 strings counted) is now read by `readRootMinifyLongStrings` or
+  `readRootPrettyLongStrings`. They are `readRoot` again with `longStrings` true, which
+  reaches `readStrOpt` as `wordwise`: after a block of sixteen plain bytes the string
+  reader loads eight bytes at a time and tests them with five operations
+  (`wordAsciiStops` in `Core/Primitives.swift`, which flags a byte under 0x20, a `"`, a `\`
+  and a byte of 0x80 or more; the lowest flagged byte is exact, the ones above it may not
+  be), up to the first byte that is not plain or to fewer than eight bytes before the end
+  of the input. While it is moving a string down after an escape it does the same and
+  stores each word, and the byte tests then move what is left, with yyjson's habit of
+  moving an even number of bytes, so an in-place read leaves the caller's buffer as yyjson
+  does. `readDocument` chooses, as yyjson chooses between its two readers by the two bytes
+  after the first bracket, and the in-function note there says why there are two pairs.
+  Of the benchmark's documents only `gsoc-2018.json` takes the second pair (its strings
+  average 82 bytes in the first 4 KB; the others 8 to 21).
+  **Why a second pair and not the loop in the readers there were.** Four forms of the loop
+  inside the existing readers were measured on the runners or locally, and each cost
+  documents that never reach it:
+  - e593bf5, the loop out of line (`skipPlainWords`, `copyPlainWords`), called after
+    sixteen plain bytes, in every reader. Locally `gsoc-2018.json` 131–140% in all six
+    reader rows; on a Xeon 6973P-C under Windows the six rows at 111–148%. And
+    `incr-whole` and `incr-64k citm_catalog.json` at 77–78% on seven Neoverse-N2, 67–69% on
+    a Neoverse-V3, 79–81% on five Cobalt 100 and 85–89% on the M1, from 119–120%, in every
+    build; `read` and `read-in-place apache_builds.json` at 90–93% in every build on an
+    EPYC 9V45 under Windows.
+  - c0bed10, the same loops in the readers of a whole document only, the skipping one
+    after 48 plain bytes. `gsoc-2018.json` gained 28–40 points on five Cobalt 100, nine
+    Xeon 6975P-C and six EPYC 9V74; the four `apache_builds.json` read rows were under
+    100% in every build on all six EPYC 9V74 under Linux (93.0–99.3%), on both EPYC 9V45
+    under Windows and on three of five EPYC 7763, and `instruments.json` and
+    `citm_catalog.json`, which have no string of 48 bytes, lost 7 to 12 points on the
+    EPYC 9V74.
+  - Locally only: the call hinted as unlikely; and the rest of a string of 48 or 96
+    bytes handed to an out-of-line copy of the string reader.
+  The cause is the same in all of them, and `tools/stacktraffic.py` shows it without a
+  runner: with a call in the string loop, or beside it, the compiler keeps less of the
+  reader's state in registers. On `instruments.json` the indented reader executes
+  561,005 loads and stores of its frame in the build of 86279de (5.1% of its
+  instructions) and 1,292,208 in the build of c0bed10 (11.3%); on `apache_builds.json`
+  216,611 and 593,484. The pointer to the value being written is one of the things that
+  moves from `r13` to the frame. No form kept the counts on every document, and the ones
+  that kept them on one reader raised them on the other. With the second pair the first
+  pair, `readRootSingle`, `incrRead`, `incrReadRootValue` and `incrResumeStr` are, instruction for
+  instruction, what 86279de compiles to on Linux x86_64 (objdump of the two builds with
+  addresses removed: 0 lines differ of 6,525, 6,650, 2,284, 6,004, 2,323 and 806), and the
+  counts are 561,581 and 217,187.
+  **What the second pair does on the other documents**, read through it with the testing
+  switch, locally, best of two runs in the default build: `apache_builds.json` 117–123%,
+  `github_events.json` 130–143%, `update-center.json` 122–125%, `twitter.json` 107–118%,
+  `instruments.json` 105–125%, `citm_catalog.json` 104–118%, `random.json` 99–109%, and
+  the documents of numbers within a few points of the first pair. On the runners
+  (run 47935448579 at 622a504, the four read groups, two rounds: the SwiftPM build beside
+  a build with `TJSON_BENCH_EXTRA` run with `TJSON_BENCH_LONG_STRINGS=1`, so the second
+  build differs in placement as well as in the reader; twelve machines of eight kinds, the
+  two Macs missing because `ExtraBench.swift` did not compile there, which the commit
+  after fixes) the second pair is not a reader for every document. Median of the second
+  build less median of the first, in points, lowest and highest of the four rows:
+
+  | CPU (machines) | `gsoc-2018` | `github_events` | `update-center` | `apache_builds` | `twitter` | `citm_catalog` | `instruments` | `random` |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | EPYC 9V74, Linux (1) | −2.1 to −0.6 | +5.9 to +7.5 | +3.9 to +6.1 | −2.5 to −0.2 | −3.8 to −1.8 | −13.8 to −0.6 | −20.1 to −5.9 | −7.5 to +1.1 |
+  | Xeon 6975P-C, Linux (3) | −0.5 to 0.0 | +26.2 to +30.9 | +17.6 to +19.3 | +10.5 to +16.3 | +4.1 to +7.5 | −4.6 to −2.1 | −4.5 to −1.2 | −2.1 to +5.7 |
+  | Neoverse-V3, Linux (2) | −0.8 to +3.8 | +13.0 to +21.1 | +6.2 to +11.1 | −5.0 to +7.1 | −11.5 to −6.8 | −6.4 to −0.4 | −11.9 to −9.3 | −5.6 to +0.1 |
+  | EPYC 7763, Windows (2) | −1.0 to +0.5 | +30.1 to +31.6 | +6.9 to +15.1 | +16.5 to +21.3 | −2.2 to +6.4 | −5.6 to −3.2 | −14.0 to +1.4 | −1.3 to −0.5 |
+  | EPYC 9V74, Windows (1) | −1.8 to +0.2 | +13.0 to +16.9 | +3.2 to +9.5 | +0.4 to +5.1 | −2.2 to +4.9 | −5.1 to +1.2 | −16.9 to +0.7 | −2.5 to −0.5 |
+  | Xeon 6973P-C, Windows (1) | +1.7 to +9.2 | +35.0 to +36.5 | +11.4 to +21.3 | +16.2 to +21.0 | +1.5 to +9.7 | −5.3 to +1.3 | −5.5 to +7.4 | −1.0 to +3.8 |
+  | Cobalt 200, Windows (1) | −1.9 to +0.7 | +13.4 to +19.4 | −11.2 to +5.7 | −6.1 to +4.3 | −9.5 to −8.6 | −3.8 to −1.7 | −16.5 to −12.0 | −11.1 to −2.3 |
+
+  With every document through the second pair the EPYC 9V74 under Linux reads `read` and
+  `read-in-place random.json` at 94.6–95.3% in both rounds and `read-minified` of
+  `instruments.json`, `citm_catalog.json`, `random.json` and `twitter.json` at 87.2–99.3%,
+  all of which the first pair reads at 100.0% or more beside them; under Windows the two
+  EPYC kinds and the Xeon 6973P-C read rows of `numbers.json`, `mesh.json` and
+  `canada.json` at 93.0–99.9% in that build, documents with almost no strings, which is
+  the placement of the larger build or of the second pair's number paths and was not
+  separated. So the choice stays with long strings. `github_events.json` is the one
+  document that gains on every kind, 6 to 37 points; it is 65 KB, a quarter of what
+  `readDocument` asks for before it runs the test, and its strings average 19.7 bytes in
+  the first 4 KB, half of them keys, where those of `twitter.json`, which loses on four
+  of the seven kinds, average 21.0: the test as it stands cannot tell the two apart
+  (section 7).
+  **The incremental reader is unchanged at 9acce1e**, and the next entry gives it a copy.
+  `plainRunsInDocumentsOfLongStrings` in `ReadingTests.swift` reads runs of 0 to 90 plain
+  bytes before eight kinds of stop, with and without an escape before them, with control
+  characters and without the closing quote, inside minified and indented documents that
+  take the second pair; it fails when either constant of the word test is changed.
+  `plainRunsOfEveryLengthInStrings` does the same in documents that take the first pair.
+- `Core/IncrementalReader.swift`, documents of long strings (47f332c). `incrRead` has a
+  twin, `incrReadLongStrings`: the same 632 lines with the string reader's word loops on
+  in its three `readStrOpt` calls. The three callers now call `incrReadDocument`, which
+  sends a read to the twin when a byte of the state says so. `incrChooseStrings` sets
+  that byte on the first read that has 4,096 bytes of a buffer of 256 KB or more, by the
+  test of the whole-document reader (`startsWithLongStrings`); reads before that go to
+  `incrRead`, and a document can pass from the one to the other between two reads,
+  because everything a read leaves behind is in the state and none of it depends on how
+  a string's plain bytes were stepped over. The byte is the second one after the two
+  string pointers that follow `RawIncrState`, so the struct and every offset in
+  `incrRead` are what they were.
+  **Why a copy in the source.** The body would have to be shared by two functions, and
+  every way of doing that changed the code of the existing one: as a transparent function
+  called by two wrappers it compiled to 24,986 bytes (5,976 instructions for 6,004, with
+  the end of the input kept in the frame and not in `r8`; whether the wrappers are
+  private and whether the three string sites take the flag or two literal calls changes
+  nothing), as a function inlined always to 25,639, and as a generic function specialized
+  twice to 25,516, where `incrRead` is 25,254; `incrRead` with `@inline(never)` alone
+  stays 25,254. Locally the transparent form read `incr-whole` of `numbers.json`,
+  `mesh.json`, `marine_ik.json`, `random.json` and `twitter.json` 3 to 6 points lower
+  and `instruments.json` 4 higher, in two runs each. With the copy, `incrRead` is
+  instruction for instruction what it was on Linux x86_64 (0 lines of 6,004 differ) and
+  `tools/samecode.py` finds 1,356 of the benchmark's 1,358 functions unchanged; the two
+  others are `incrNew`, which clears the byte, and the testing shim, which has the choice
+  inlined. `incrReadLongStrings` is 26,756 bytes. Locally `incr-whole` and `incr-64k
+  gsoc-2018.json` read 138.3–142.2% in four runs where they read 100.7–104.5%, and the other
+  twenty-two rows of the two groups are where they were.
+  **What keeps the two the same.** `tools/incrsync.py` compares the two bodies line by
+  line and fails on any difference but the three string sites; the in-function note at
+  the top of the twin names it. The `incr` suite reads every case twice, the second time
+  with the testing switch, which sends every read to the twin (2,435,356 checks for
+  1,217,683); with one message changed in the twin alone the suite reports 7,148
+  failures and the tool names the line. `longStringsInChunks` in `IncrementalTests.swift`
+  reads a document of 846 KB of long strings in steps of 997, 4,096 and 65,536 bytes and
+  whole, so that the first reads go to `incrRead` and the later ones to the twin, with
+  strings cut at every offset, and expects an error for a control character after runs of
+  eighteen lengths; it fails at all four step sizes when either constant of the word
+  test is changed.
+- `Core/StringWriter.swift`, a bottom-tested loop over sixteen bytes: tried at 59b17e0
+  behind a flag and taken out at e21c69c. `writeStr` tests `end - src >= 16` at the top
+  of its loop and jumps back to the test, and the compiler leaves it so: 59 instructions
+  for sixteen plain bytes in the escaping minifying writer on x86-64, with a taken jump
+  and the copy as two 64-bit moves, where yyjson has 58 under Linux and 57 under Windows
+  with one `movups` pair. Written as `if end - src >= 16 { repeat { … } while end - src >=
+  16 }`, the same body compiles to 55 with the test at the bottom and one `movups` pair
+  (Linux; the function is 1,457 instructions for 1,539 and only the nine writers change).
+  It measured worse. On forty-one machines of thirteen kinds, each with the default
+  build, the build aligned to 64 and the same two with the flag
+  (`string-loop-*.txt`, the write groups), the median over the rows of `write-escape`
+  of the difference between the builds with and without it is −0.2 to −3.9 points on
+  every kind (−2.3 on six Neoverse-N2, −1.8 on five Cobalt 100, −2.6 on two EPYC 9V45
+  under Linux, −1.2 to −1.7 on the other x86-64 kinds under Linux, −0.5 on four Xeon
+  8573C under Windows, −3.9 on the Intel Macs); `mut-write-pretty` lost 0.6 to 6.7 points
+  on eleven kinds; `write-minify` gained 1.3 to 2.7 on the x86-64 kinds under Linux and
+  moved by less than a point elsewhere. Rows that are not under 100% without it went
+  under 100% in every round of both builds with it: `write-escape` of
+  `canada.json`, `citm_catalog.json`, `instruments.json`, `random.json` and
+  `update-center.json` on both EPYC 9V45 under Linux (89.3–99.4% for 100.9–107.6%) and `write-minify
+  canada.json` on the Intel Macs. On the Xeon 8573C under Windows, the processor it was
+  for, `write-escape gsoc-2018.json` read 98.2–100.4% in the default build with it and
+  100.0–101.7% in the aligned one, against 98.8–102.4% and 97.5–101.2% without. So the
+  count of instructions in that loop is not what the row on that processor waits for
+  (section 5, "Latest numbers", has what is), and the loop stays as it was.
+  `tools/flagcmp.py` makes the comparison from the logs.
+
 ## 7. Remaining work
 
 Nothing is known to be broken. In order of value:
@@ -1751,10 +2158,11 @@ Nothing is known to be broken. In order of value:
    `GLIBC_TUNABLES=glibc.cpu.x86_non_temporal_threshold=0x10000`, so it does not need a
    runner of that kind; a listing of the byte loop and of `skipSpacePairs` beside yyjson's,
    and the probe on forms of the two behind a flag, are what has not been tried.
-2. **Why two copies of one function differ on the Xeon 6973P-C and the Xeon 8573C.** The
-   rows of `gsoc-2018.json` on the first and `obj-iter mut_obj_iter 8 keys` on the second
-   rest on it: yyjson's second copy differs from yyjson by as much as TJSON does. What
-   distinguishes a slow copy from a fast one is not known in either case.
+2. **Why two copies of one function differ on the Xeon 6973P-C and the Xeon 8573C.**
+   `obj-iter mut_obj_iter 8 keys` on the second rests on it, and so did the rows of
+   `gsoc-2018.json` on the first until the second readers took them to 113.7% or more:
+   yyjson's second copy differs from yyjson by as much as TJSON does. What distinguishes a
+   slow copy from a fast one is not known in either case.
 3. **The loads through `rbp` on Intel's Golden Cove family** (section 5, the Xeon 6973P-C;
    section 10). The effect is measured and reproduced with hand-written loops on Granite
    Rapids and Emerald Rapids, under Windows and Linux, and its mechanism inside the core is
@@ -1764,6 +2172,14 @@ Nothing is known to be broken. In order of value:
    was made; the loop would lose 4 to 10% on input that is in the cache), and the 2 to 5%
    that `probe-synth gsoc` still shows on the Xeon 6975P-C under Linux when glibc is made to
    copy with non-temporal stores and neither pointer is in `rbp`.
+   Since 47f332c the reading rows no longer depend on it (documents of long strings go
+   through the second readers and read 113.7% or more there), and the one row of the
+   library that it still decides is on the other side: `write-escape gsoc-2018.json` on
+   the Xeon 8573C under Windows, where three of TJSON's minifying writers read the string
+   through `rbp` (section 5, "Latest numbers"). What would settle it is a way to keep one
+   pointer out of one register in a Swift function compiled without a frame pointer; a
+   different shape of the loop moved the row by less than its spread (section 6), and
+   keeping the frame pointer in the whole module costs more than it gives.
 4. **What the marks in the indented reader cost.** `read-pretty marine_ik.json` on the Xeon
    6975P-C reads 96.9–98.3% in the default build and 107.2–108.4% in another build of the
    same sources (section 6, the last entry on `Core/Reader.swift`). A layout in which the
@@ -1773,19 +2189,33 @@ Nothing is known to be broken. In order of value:
    between the two numbers than yyjson's loops do; every row of them is at 100% or above
    since 8947cc7 and 2f84692, and a float writer inlined into the main loop for the default
    format only, which is what the number loops do, has not been tried.
-5. **Controls for the remaining groups.** The control groups cover reading, writing, the
+5. **`build array append 1M uint` under Windows x86_64.** The Swift closure is about half a
+   point behind the C closure on the EPYC 9V74, the Xeon 8573C and the Xeon 8370C (section
+   5, "Latest numbers"), and the listing that would show whether the two are the same
+   instructions there, as they are under Linux, was not obtained: the closures are private
+   and a COFF object has no names for them, so `dump` finds nothing and `object` prints
+   unnamed sections. A build of the benchmark for Windows with the two closures made
+   internal, or a map file from the linker, would give it.
+6. **Documents of medium strings.** Forced through the second pair, `github_events.json`
+   reads 6 to 37 points higher on every kind (section 6, the entry of 9acce1e), but its
+   strings average 19.7 bytes where `twitter.json`, which loses there, has 21.0, and the
+   test on the first 4,096 bytes cannot tell the two apart. It is 65 KB besides, under the
+   size at which the choice is made. A test that separates them was not looked for.
+7. **Controls for the remaining groups.** The control groups cover reading, writing, the
    mutable writers, the two copies into a mutable document, the two merge patches, `build` and
    `obj-iter`. The pointer, patch and `obj-get` groups have none.
-6. **Optional unit tests** for the predicates, in-place setters and file writing that
+8. **Optional unit tests** for the predicates, in-place setters and file writing that
    `AccessorChecks.swift` covers differentially.
-7. **A machine with hardware counters.** Every remaining question about a single row would be
+9. **A machine with hardware counters.** Every remaining question about a single row would be
    settled faster with instructions retired, cycles and branch mispredictions than with samples.
 
 Style checks to rerun after any change: `python3 Benchmarks/Scratch/tools/doccheck.py Sources`
 (documentation on non-public declarations, must be 0) and
 `python3 Benchmarks/Scratch/tools/pubcheck.py Sources` (public declarations without documentation).
-`pubcheck.py` reports 210 declarations, all of them `@_spi(Testing)` shims in
+`pubcheck.py` reports 211 declarations, all of them `@_spi(Testing)` shims in
 `Core/MutableSPI.swift` and `Core/ReaderSPI.swift`; they are not public API and stay undocumented.
+After any change to `Core/IncrementalReader.swift`: `python3 Benchmarks/Scratch/tools/incrsync.py`
+(`incrRead` and `incrReadLongStrings` must be the same lines but for three arguments).
 The only comments in the sources are in-function notes on code that looks wrong but is deliberate.
 
 ## 8. What the benchmark harness must not do
@@ -1816,6 +2246,19 @@ Lessons about the measurement itself, each of which produced a false result at l
 `Benchmarks/Scratch/tools/`:
 
 - `ci-prof.sh`: the profiling jobs of section 5. Environment: `PROF_JOBS`, `PROF_TOP`.
+- `incrsync.py [path]`: compares the bodies of `incrRead` and `incrReadLongStrings` in
+  `Sources/TJSON/Core/IncrementalReader.swift` line by line, comments aside, and exits 1
+  with the first lines that differ unless the only difference is the last argument of the
+  three `readStrOpt` calls.
+- `stacktraffic.py <tjson-bench> <data-dir> [group] [symbol-parts] [-v]`: per dataset, the
+  instructions that the functions named by the parts (`readRoot` by default) execute in one
+  group (`read=` by default) under callgrind, and how many of them load from or store to
+  the function's frame; `-v` lists the twelve most executed of those. Two builds of the same
+  sources give the same counts wherever their code lands, so a difference is a difference in
+  the generated code. It is what showed, on the development machine and without a runner,
+  why a loop added to the string reader cost documents that never reach it (section 6, the
+  entry on documents of long strings): on those documents the frame traffic doubled.
+  Needs valgrind and objdump; x86_64 and arm64 operands are recognized.
 - `rounds.py`: the per-round summary of section 5.
 - `synth.py <data-dir>`: writes the synthetic datasets (`synth-str002` to `synth-str100` with every
   string that many bytes long, `synth-strmix15`, `synth-strmix40`, `synth-strcycle`, `synth-uint`,
@@ -1865,6 +2308,9 @@ Lessons about the measurement itself, each of which produced a false result at l
 - `abrule.py <flag> <log>...`: for an A/B whose variants pair every placement with and without
   `-D<flag>`: applies the rule of section 5 to each form on each machine and prints the rows
   that fail it in either form, then per processor and row how the first build moved.
+  `flagcmp.py <text> <log>...` is the plainer comparison for one flag at two placements:
+  per processor and group the difference between the builds whose variant line has the
+  text and those that do not, and the rows under 100% in every round of either pair.
   `samecode.py <binary> <binary> [symbol regex] [--big]` compares two builds function by
   function with the addresses removed and, with `--big`, lists the largest functions with
   where each starts in both: the proof that a build with other alignment flags runs the same
@@ -1923,17 +2369,32 @@ purpose.
 `Benchmarks/Scratch/results/`: extracts of the job logs behind section 5, one file per runner and
 CPU (a second or third machine of a kind has `-2`, `-3` at the end), each starting with a `cpu:`
 line followed by the benchmark's own output (`== round N` starts a round, `==== variant NAME` or
-`==== placement NAME` a build). A name without a commit is from the head code commit:
+`==== placement NAME` a build). The `bench-*` files carry the commit they were measured at; of
+the others, a name without a commit is from the head code commit of its time:
 
-- `bench-*.txt`: every group and the controls in the SwiftPM build and the alignment builds
-  beside it, two rounds each, at 86279de (section 5, "Latest numbers"; one file per kind of
-  machine and seven for the Xeon 6973P-C under Windows, and `bench-under-100.txt` is
-  `evidence.py -v` over all sixty-nine logs); `bench-764386d-*` the same at the commit
+- `bench-47f332c-*.txt`: every group and the controls in the SwiftPM build and the alignment
+  builds beside it, two rounds each, at the head (section 5, "Latest numbers"; one file per
+  kind of machine, and `bench-47f332c-under-100.txt` is `evidence.py -v` over all
+  eighty-seven logs); `bench-9acce1e-*` the same at the commit of the second pair of
+  readers, with its `-under-100.txt` over seventy-two logs; `bench-86279de-*` the same at
+  that commit (one file per kind and seven for the Xeon 6973P-C under Windows, with
+  `-under-100.txt` over sixty-nine logs); `bench-764386d-*` the same at the commit
   before, one file per kind, with five kinds measured at b2e3300 (section 5, "Earlier
   runs"); `bench-2f84692-*`, `bench-fc89772-*` and `bench-d2618a5-*` the same at those commits, the
   first two with their `-under-100.txt`; `hand-fc89772-*` the five hand builds on two EPYC
   9V45; `bench-75e616d-*` the same as `bench-*` on a Zen 5 machine at that commit; `bench-fe02803-*`, `bench-c40e2aa-*` and `bench-6dfd601-*`
   three rounds of every group at earlier commits.
+- `second-pair-*.txt`: the four read groups in the SwiftPM build and in a build with
+  `TJSON_BENCH_EXTRA` run with `TJSON_BENCH_LONG_STRINGS=1`, which sends every document
+  through the second pair of readers, at 622a504 (section 6, the entry of 9acce1e).
+- `string-loop-*.txt`: the write groups in the default build, the build aligned to 64 and
+  the same two with `-DWRITE_STR_BOTTOM_TEST` at 59b17e0, one file per kind of forty-one
+  machines, and `string-loop-summary.txt`, which is `flagcmp.py` over the logs (section 6).
+  `frame-pointer-*.txt`: the same groups and builds with `-Xcc -fno-omit-frame-pointer`
+  in place of the flag, on six Xeon 8573C and two Xeon 6973P-C under Windows at 59b17e0,
+  with its `-summary.txt`; `write-escape-windows-loops.txt`: the loop over sixteen bytes
+  of a string in TJSON's escaping minifying writer and in yyjson's `write_root` as
+  `windows-2025` compiles them (section 5, "Latest numbers").
 - `shift4-*.txt`: the five hand builds at 106ed83.
 - `writers-b-*.txt`: the default build next to the first form of the number loops for short
   arrays; `writers-c-*.txt`: the default build next to the pointer exchange in the mutable
@@ -1973,7 +2434,7 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
 - `reader-i-*`: `read-pretty` and its control with and without the marks of 764386d, four
   placements each, on thirty-six machines; `reader-i-rule.txt` is `abrule.py` over them.
 - `incrx-*` and `probe-*`: the Xeon 6973P-C under Windows and what was run beside it
-  (section 5, "Latest numbers"). `incrx-*`: the reading groups with the `reuse-`, `swap-`,
+  (section 5, the full run at 86279de). `incrx-*`: the reading groups with the `reuse-`, `swap-`,
   `control-incr-whole` and `phase-incr` groups on six machines. `probe-incr-*`: the
   `probe-incr` group on two. `probe-size-*`: `probe-size`, `probe-smt` and `probe-synth` on
   three, and on an EPYC 7763 and an EPYC 9V74 under Windows. `probe-smt-*` and `probe-nt-*`:
@@ -1990,7 +2451,7 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
   `reuse-read-pretty` on eight more. `copy-ab-*`: the reading groups with TJSON's copy of
   the input made in one call, in pieces of 32 KB and in pieces of 256 KB, on four more.
 - `probe-objiter-*`, `probe-order-*`, `objiter-*`: the Xeon 8573C under Linux and the row
-  `obj-iter mut_obj_iter 8 keys` (section 5, "Latest numbers"). `probe-objiter-*`: the
+  `obj-iter mut_obj_iter 8 keys` (section 5, the full run at 86279de). `probe-objiter-*`: the
   group on three machines. `objiter-phase-swift-*` and `objiter-phase-c-*`: `obj-iter` and
   its control with the Swift closure, or the C one, at four offsets from a 64-byte
   boundary. `objiter-objects-*`: the four settings of `TJSON_BENCH_OBJECTS`.
@@ -2338,6 +2799,29 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
   the C side another way before changing the Swift side. And a control of C against its own
   copy does not catch it, because both copies have the register: the control showed that
   placement was not the cause, and the replicas found what was.
+- **A call in a hot function is paid for where it is not made.** The readers are
+  functions of 25 KB whose state fills the callee-saved registers. A call added to the
+  string loop, even one marked unlikely, and even one whose result ends the string, made
+  the register allocator keep the pointer to the current value and one more value in the
+  frame through the whole of string reading, on documents that never make the call: two
+  to four more loads and stores a string, and 7 to 12% on an EPYC 9V74 (section 6, the
+  entry on documents of long strings). `tools/stacktraffic.py` counts them. A change to
+  one of these functions that adds a call site should be measured that way before it goes
+  to a runner, and a second instance of the function is the form that leaves the first one
+  alone, when the body is already a transparent function (`readRoot`). Where it is not
+  (`incrRead`), making it one changes the code of the instance there was, and the second
+  instance has to be a copy in the source (`incrReadLongStrings`, section 6).
+- **`<=` on two pointers can be a call.** `readStrOpt` is transparent and ends up inside
+  the readers. In the first build of the second pair of readers its loop
+  `while src + 8 <= eof` compiled to a call in every iteration (`src + 8` and `eof` in, a
+  `Bool` back) with the loop's five constants loaded again after it, and
+  `gsoc-2018.json` read at 119–127% locally; written `while eof - src >= 8` the loop is a
+  subtraction and a compare, and the same rows read 130–138%. In a later build of nearly
+  the same sources the `<=` form was inline, so whether the generic comparison is inlined
+  depends on what else is in a function of that size. The subtraction cannot become a call,
+  and the two loops are written that way. The inline eight-byte loop that was tried and
+  given up before the out-of-line forms (83–88% on strings of sixteen bytes) was written
+  with `<=`; whether it had the call was not checked.
 - **Things that were suspected and ruled out**: a tuning mismatch between clang and swiftc (both
   emit `target-cpu=penryn, tune-cpu=generic` for x86_64 macOS and `x86-64, generic` elsewhere); the
   order in which the two documents of a write benchmark are created; the placement of the documents
@@ -2354,10 +2838,18 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
 - A literal value with a literal key on `addString` copies the value unless written
   `as StaticString`.
 - The `unsafe_yyjson_*` helpers are internal.
-- The indented reader steps over the indentation before a closing bracket two spaces at a
-  time, where yyjson goes byte by byte (section 6, the last entry). It is the one place
-  where the reader does something other than what yyjson's does; what it accepts and
-  produces is the same.
+- The reader does something other than what yyjson's does in two places, and in both what
+  it accepts, what it produces and what it leaves in the caller's buffer are the same. The
+  indented reader steps over the indentation before a closing bracket two spaces at a
+  time, where yyjson goes byte by byte. And a document of 256 KB or more that starts with
+  long strings is read by a second pair of readers, and by a second incremental reader,
+  which test a string's plain bytes eight at a time after the first sixteen (section 6,
+  the last three entries on the readers). Documents under 256 KB keep yyjson's string
+  loop.
+- `incrReadLongStrings` in `Core/IncrementalReader.swift` is a copy of `incrRead` in the
+  source, 632 lines, and is meant to be: a body shared by the two changed the code of
+  `incrRead` in every form tried (section 6). A change to one is a change to both, and
+  `Benchmarks/Scratch/tools/incrsync.py` fails when they differ.
 - The managed tier traps on allocation failure; the unsafe tier reports it as C does.
 - watchOS arm64_32 is compiled but never run; no runner executes it. wasm32 is the 32-bit target
   that runs the suites.

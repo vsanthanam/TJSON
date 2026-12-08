@@ -1,0 +1,120 @@
+cpu: AMD EPYC 9V45 (object listing of Writer.o, windows-2025, run 47979191085, at 47f332c)
+== TJSON, the escaping minifying writer: the loop over sixteen bytes of a string
+     321:      	mov	rax, rbx
+     324:      	sub	rax, rbp
+     327:      	cmp	rax, 0xf
+     32b:      	jle	0x440 <.text+0x440>
+     331:      	movzx	eax, byte ptr [rbp]
+     335:      	cmp	byte ptr [r15 + rax], 0x0
+     33a:      	jne	0x4c6 <.text+0x4c6>
+     340:      	movzx	ecx, byte ptr [rbp + 0x1]
+     344:      	cmp	byte ptr [r15 + rcx], 0x0
+     349:      	jne	0x907 <.text+0x907>
+     34f:      	movzx	eax, byte ptr [rbp + 0x2]
+     353:      	cmp	byte ptr [r15 + rax], 0x0
+     358:      	jne	0x4ca <.text+0x4ca>
+     35e:      	movzx	eax, byte ptr [rbp + 0x3]
+     362:      	cmp	byte ptr [r15 + rax], 0x0
+     367:      	jne	0x4d8 <.text+0x4d8>
+     36d:      	movzx	eax, byte ptr [rbp + 0x4]
+     371:      	cmp	byte ptr [r15 + rax], 0x0
+     376:      	jne	0x90e <.text+0x90e>
+     37c:      	movzx	eax, byte ptr [rbp + 0x5]
+     380:      	cmp	byte ptr [r15 + rax], 0x0
+     385:      	jne	0x91d <.text+0x91d>
+     38b:      	movzx	eax, byte ptr [rbp + 0x6]
+     38f:      	cmp	byte ptr [r15 + rax], 0x0
+     394:      	jne	0x933 <.text+0x933>
+     39a:      	movzx	eax, byte ptr [rbp + 0x7]
+     39e:      	cmp	byte ptr [r15 + rax], 0x0
+     3a3:      	jne	0x94a <.text+0x94a>
+     3a9:      	movzx	eax, byte ptr [rbp + 0x8]
+     3ad:      	cmp	byte ptr [r15 + rax], 0x0
+     3b2:      	jne	0x95f <.text+0x95f>
+     3b8:      	movzx	eax, byte ptr [rbp + 0x9]
+     3bc:      	cmp	byte ptr [r15 + rax], 0x0
+     3c1:      	jne	0x970 <.text+0x970>
+     3c7:      	movzx	eax, byte ptr [rbp + 0xa]
+     3cb:      	cmp	byte ptr [r15 + rax], 0x0
+     3d0:      	jne	0x988 <.text+0x988>
+     3d6:      	movzx	eax, byte ptr [rbp + 0xb]
+     3da:      	cmp	byte ptr [r15 + rax], 0x0
+     3df:      	jne	0x9a1 <.text+0x9a1>
+     3e5:      	movzx	eax, byte ptr [rbp + 0xc]
+     3e9:      	cmp	byte ptr [r15 + rax], 0x0
+     3ee:      	jne	0x9b8 <.text+0x9b8>
+     3f4:      	movzx	eax, byte ptr [rbp + 0xd]
+     3f8:      	cmp	byte ptr [r15 + rax], 0x0
+     3fd:      	jne	0x9cf <.text+0x9cf>
+     403:      	movzx	eax, byte ptr [rbp + 0xe]
+     407:      	cmp	byte ptr [r15 + rax], 0x0
+     40c:      	jne	0x9e8 <.text+0x9e8>
+     412:      	movzx	eax, byte ptr [rbp + 0xf]
+     416:      	cmp	byte ptr [r15 + rax], 0x0
+     41b:      	mov	rax, qword ptr [rbp]
+     41f:      	jne	0xa01 <.text+0xa01>
+     425:      	mov	rcx, qword ptr [rbp + 0x8]
+     429:      	mov	qword ptr [rdi], rax
+     42c:      	mov	qword ptr [rdi + 0x8], rcx
+     430:      	add	rdi, 0x10
+     434:      	add	rbp, 0x10
+
+cpu: AMD EPYC 9V74 (dump of write_root, windows-2025, run 47960463930, at 47f332c)
+== yyjson, write_root: the same loop
+   2b332:      	nop	word ptr cs:[rax + rax]
+   2b340:      	lea	rbp, [rax + rdx]
+   2b344:      	inc	rbp
+   2b347:      	lea	rcx, [rsi + rdx]
+   2b34b:      	movzx	r9d, byte ptr [rsi + rdx]
+   2b350:      	cmp	byte ptr [r9 + r15], 0x0
+   2b355:      	jne	0x2b742 <write_root+0xbf2>
+   2b35b:      	movzx	r10d, byte ptr [rsi + rdx + 0x1]
+   2b361:      	cmp	byte ptr [r10 + r15], 0x0
+   2b366:      	jne	0x2b519 <write_root+0x9c9>
+   2b36c:      	movzx	r9d, byte ptr [rsi + rdx + 0x2]
+   2b372:      	cmp	byte ptr [r9 + r15], 0x0
+   2b377:      	jne	0x2b535 <write_root+0x9e5>
+   2b37d:      	movzx	r9d, byte ptr [rsi + rdx + 0x3]
+   2b383:      	cmp	byte ptr [r9 + r15], 0x0
+   2b388:      	jne	0x2b556 <write_root+0xa06>
+   2b38e:      	movzx	r9d, byte ptr [rsi + rdx + 0x4]
+   2b394:      	cmp	byte ptr [r9 + r15], 0x0
+   2b399:      	jne	0x2b57e <write_root+0xa2e>
+   2b39f:      	movzx	r9d, byte ptr [rsi + rdx + 0x5]
+   2b3a5:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3aa:      	jne	0x2b59c <write_root+0xa4c>
+   2b3b0:      	movzx	r9d, byte ptr [rsi + rdx + 0x6]
+   2b3b6:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3bb:      	jne	0x2b5c5 <write_root+0xa75>
+   2b3c1:      	movzx	r9d, byte ptr [rsi + rdx + 0x7]
+   2b3c7:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3cc:      	jne	0x2b5ef <write_root+0xa9f>
+   2b3d2:      	movzx	r9d, byte ptr [rsi + rdx + 0x8]
+   2b3d8:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3dd:      	jne	0x2b617 <write_root+0xac7>
+   2b3e3:      	movzx	r9d, byte ptr [rsi + rdx + 0x9]
+   2b3e9:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3ee:      	jne	0x2b635 <write_root+0xae5>
+   2b3f4:      	movzx	r9d, byte ptr [rsi + rdx + 0xa]
+   2b3fa:      	cmp	byte ptr [r9 + r15], 0x0
+   2b3ff:      	jne	0x2b65e <write_root+0xb0e>
+   2b405:      	movzx	r9d, byte ptr [rsi + rdx + 0xb]
+   2b40b:      	cmp	byte ptr [r9 + r15], 0x0
+   2b410:      	jne	0x2b688 <write_root+0xb38>
+   2b416:      	movzx	r9d, byte ptr [rsi + rdx + 0xc]
+   2b41c:      	cmp	byte ptr [r9 + r15], 0x0
+   2b421:      	jne	0x2b6b0 <write_root+0xb60>
+   2b427:      	movzx	r9d, byte ptr [rsi + rdx + 0xd]
+   2b42d:      	cmp	byte ptr [r9 + r15], 0x0
+   2b432:      	jne	0x2b6d5 <write_root+0xb85>
+   2b438:      	movzx	r9d, byte ptr [rsi + rdx + 0xe]
+   2b43e:      	cmp	byte ptr [r9 + r15], 0x0
+   2b443:      	jne	0x2b6fa <write_root+0xbaa>
+   2b449:      	movzx	r9d, byte ptr [rsi + rdx + 0xf]
+   2b44f:      	cmp	byte ptr [r9 + r15], 0x0
+   2b454:      	jne	0x2b71f <write_root+0xbcf>
+   2b45a:      	movups	xmm0, xmmword ptr [rcx]
+   2b45d:      	movups	xmmword ptr [rbp], xmm0
+   2b461:      	add	rdx, 0x10
+   2b465:      	add	r8, -0x10
+   2b469:      	cmp	r8, 0xf
