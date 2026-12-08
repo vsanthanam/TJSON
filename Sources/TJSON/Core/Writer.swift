@@ -461,7 +461,9 @@ private func writeRootContainer(
             if valType == typeStr {
                 let isKey = ctnObj && (ctnLen & 1) == 0
                 let strLen = val.len
+                #if !STR_LATE
                 let strPtr = val.str.unsafelyUnwrapped
+                #endif
                 if strLenOverflows(strLen) { return writeFail(hdr, alc, datLen, err, wcMemoryAllocation, .malloc) }
                 if MemoryLayout<Int>.size < 8, pretty, noIndent == 0,
                    UInt(bitPattern: level) > (UInt.max &- 16 &- UInt(bitPattern: strLen) &* 6) / 4 {
@@ -477,6 +479,9 @@ private func writeRootContainer(
                     ctx = grown.ctx
                 }
                 if pretty { cur = writeIndent(cur, indent, spaces, tabs) }
+                #if STR_LATE
+                let strPtr = val.str.unsafelyUnwrapped
+                #endif
                 if _fastPath(cpy) && val.subtypeBits != 0 {
                     cur = writeStrNoEsc(cur, strPtr, strLen)
                 } else {
