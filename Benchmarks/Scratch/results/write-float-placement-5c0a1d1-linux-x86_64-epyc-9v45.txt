@@ -1,0 +1,20 @@
+`write-float numbers.json` on four EPYC 9V45 under Linux at 5c0a1d1, run 48089490866 (forty
+ubuntu-24.04 jobs gated on that processor), hand builds, three rounds each, groups `write-float`
+and `control-write-float`. shiftN moves all of TJSON's code by N bytes, phaseN starts writeF32Raw
+and writeF64Raw N bytes after a 64-byte boundary, baseN puts N bytes before yyjson so that both
+libraries move. Row: TJSON against yyjson. Control: yyjson's second copy against yyjson.
+Lowest, highest and median `best` over the twelve rounds of the four machines.
+
+plain    row  99.2- 99.7 median  99.4 ( 0 of 12 at 100% or more)   control  99.8-100.1 median 100.0
+shift16  row  99.3- 99.8 median  99.6 ( 0 of 12 at 100% or more)   control  99.9-100.1 median 100.0
+shift32  row  99.2-100.3 median  99.5 ( 1 of 12 at 100% or more)   control  99.9-100.1 median 100.0
+shift48  row  99.3- 99.8 median  99.5 ( 0 of 12 at 100% or more)   control  99.9-100.2 median 100.0
+phase16  row  99.1- 99.8 median  99.5 ( 0 of 12 at 100% or more)   control 100.0-100.1 median 100.0
+phase32  row  99.2- 99.9 median  99.5 ( 0 of 12 at 100% or more)   control  99.9-100.1 median 100.0
+phase48  row  99.3-100.0 median  99.5 ( 1 of 12 at 100% or more)   control 100.0-100.0 median 100.0
+base16   row 101.0-101.6 median 101.1 (12 of 12 at 100% or more)   control 101.7-101.8 median 101.7
+base32   row  99.3- 99.7 median  99.4 ( 0 of 12 at 100% or more)   control  98.2- 98.6 median  98.3
+base48   row  99.2- 99.9 median  99.4 ( 0 of 12 at 100% or more)   control  99.9-100.1 median 100.0
+
+TJSON's writer reads the same wherever it is put. yyjson's first copy is 1.7% slower than its
+second with 16 bytes before it and 1.7% faster with 32, and the row follows yyjson.

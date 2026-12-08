@@ -1,0 +1,62 @@
+The `write-float` group at d237e14, runs 48102612471 (forty ubuntu-24.04 jobs gated on the EPYC
+9V45, two drawn) and 48102648209 (every runner label), four builds of the same sources and three
+rounds each, with its control. rowstat.py over the logs: per row, system and processor the
+machines, the rounds of all builds, the median, lowest and highest `best`, the rounds at 100% or
+more, and the median of the control (yyjson's second copy against yyjson).
+
+write-float numbers.json
+linux  EPYC 7763        machines  1 rounds  12  median  101.6  min   97.7 max  105.1  >=100:   6 | control median  100.2
+linux  EPYC 9V45        machines  3 rounds  36  median  101.1  min  100.8 max  101.7  >=100:  36 | control median   99.9
+linux  EPYC 9V74        machines  1 rounds  12  median  103.8  min  103.5 max  104.3  >=100:  12 | control median  100.0
+linux  Neoverse-N2      machines  3 rounds  36  median  104.1  min  103.7 max  104.5  >=100:  36 | control median  100.1
+linux  PLATINUM 8573C   machines  1 rounds  12  median  105.2  min  104.3 max  106.4  >=100:  12 | control median  100.2
+linux  Xeon(R) 6975P    machines  4 rounds  48  median  107.0  min  104.6 max  107.9  >=100:  48 | control median  100.1
+mac    Apple M1         machines  3 rounds  36  median  106.3  min  106.1 max  107.6  >=100:  36 | control median  100.0
+mac    i7-8700B         machines  3 rounds  36  median  103.8  min  101.5 max  105.3  >=100:  36 | control median  100.3
+win    Cobalt 100       machines  3 rounds  27  median  104.2  min  103.5 max  104.4  >=100:  27 | control median  100.0
+win    EPYC 7763        machines  5 rounds  60  median  105.6  min  102.8 max  107.5  >=100:  60 | control median  100.0
+win    EPYC 9V45        machines  2 rounds  24  median  101.2  min  100.3 max  102.3  >=100:  24 | control median  100.0
+win    EPYC 9V74        machines  1 rounds  12  median  107.7  min   99.1 max  108.7  >=100:  10 | control median  100.0
+
+write-float canada.json
+linux  EPYC 7763        machines  1 rounds  12  median  104.2  min  103.4 max  108.6  >=100:  12 | control median   97.6
+linux  EPYC 9V45        machines  3 rounds  36  median  101.8  min   97.7 max  102.2  >=100:  35 | control median  100.0
+linux  EPYC 9V74        machines  1 rounds  12  median  102.4  min  101.0 max  103.8  >=100:  12 | control median  100.8
+linux  Neoverse-N2      machines  3 rounds  36  median  107.4  min  106.4 max  108.5  >=100:  36 | control median   99.5
+linux  PLATINUM 8573C   machines  1 rounds  12  median  104.3  min  102.6 max  105.8  >=100:  12 | control median  100.3
+linux  Xeon(R) 6975P    machines  4 rounds  48  median  105.0  min  104.3 max  106.6  >=100:  48 | control median  100.0
+mac    Apple M1         machines  3 rounds  36  median  107.6  min  105.2 max  110.6  >=100:  36 | control median   99.9
+mac    i7-8700B         machines  3 rounds  36  median  104.2  min  102.8 max  105.6  >=100:  36 | control median   99.9
+win    Cobalt 100       machines  3 rounds  27  median  108.2  min  108.0 max  108.3  >=100:  27 | control median  100.0
+win    EPYC 7763        machines  5 rounds  60  median  104.5  min  102.9 max  110.1  >=100:  60 | control median  100.0
+win    EPYC 9V45        machines  2 rounds  24  median  101.8  min  100.9 max  105.7  >=100:  24 | control median  100.0
+win    EPYC 9V74        machines  1 rounds  12  median  102.4  min   99.6 max  104.9  >=100:  11 | control median  100.4
+
+write-float mesh.json
+linux  EPYC 7763        machines  1 rounds  12  median  102.3  min   99.7 max  106.6  >=100:  11 | control median   99.4
+linux  EPYC 9V45        machines  3 rounds  36  median  101.6  min  101.0 max  101.9  >=100:  36 | control median  100.0
+linux  EPYC 9V74        machines  1 rounds  12  median  103.2  min  103.0 max  103.9  >=100:  12 | control median  100.0
+linux  Neoverse-N2      machines  3 rounds  36  median  103.9  min  103.6 max  104.1  >=100:  36 | control median   99.8
+linux  PLATINUM 8573C   machines  1 rounds  12  median  105.9  min  104.6 max  109.3  >=100:  12 | control median   99.4
+linux  Xeon(R) 6975P    machines  4 rounds  48  median  106.5  min  104.4 max  107.9  >=100:  48 | control median   99.8
+mac    Apple M1         machines  3 rounds  36  median  106.0  min  103.3 max  108.4  >=100:  36 | control median  100.0
+mac    i7-8700B         machines  3 rounds  36  median  106.6  min  102.3 max  110.6  >=100:  36 | control median  101.6
+win    Cobalt 100       machines  3 rounds  27  median  103.7  min  103.2 max  103.9  >=100:  27 | control median  100.0
+win    EPYC 7763        machines  5 rounds  60  median  105.5  min  102.3 max  108.3  >=100:  60 | control median  100.0
+win    EPYC 9V45        machines  2 rounds  24  median  100.6  min   99.8 max  101.6  >=100:  22 | control median   99.8
+win    EPYC 9V74        machines  1 rounds  12  median  105.8  min  100.1 max  106.3  >=100:  12 | control median  100.0
+
+write-float marine_ik.json
+linux  EPYC 7763        machines  1 rounds  12  median  104.8  min  103.2 max  107.5  >=100:  12 | control median   99.8
+linux  EPYC 9V45        machines  3 rounds  36  median  103.4  min  102.5 max  104.1  >=100:  36 | control median  100.0
+linux  EPYC 9V74        machines  1 rounds  12  median  103.7  min  103.2 max  103.8  >=100:  12 | control median  100.0
+linux  Neoverse-N2      machines  3 rounds  36  median  105.6  min  105.0 max  105.8  >=100:  36 | control median   99.7
+linux  PLATINUM 8573C   machines  1 rounds  12  median  105.5  min  102.9 max  106.6  >=100:  12 | control median   99.8
+linux  Xeon(R) 6975P    machines  4 rounds  48  median  108.1  min  106.4 max  110.9  >=100:  48 | control median  100.2
+mac    Apple M1         machines  3 rounds  36  median  107.4  min  103.7 max  112.9  >=100:  36 | control median   99.9
+mac    i7-8700B         machines  3 rounds  36  median  103.0  min  100.6 max  106.7  >=100:  36 | control median  100.5
+win    Cobalt 100       machines  3 rounds  27  median  105.5  min  104.6 max  106.0  >=100:  27 | control median  100.0
+win    EPYC 7763        machines  5 rounds  60  median  105.7  min  103.5 max  106.8  >=100:  60 | control median  100.0
+win    EPYC 9V45        machines  2 rounds  24  median  102.0  min  100.4 max  104.4  >=100:  24 | control median   99.6
+win    EPYC 9V74        machines  1 rounds  12  median  105.3  min  100.9 max  106.1  >=100:  12 | control median  100.0
+

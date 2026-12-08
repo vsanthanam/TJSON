@@ -1,0 +1,54 @@
+Instructions executed by the two functions that write a number as a float, per call, over the
+four documents of the `write-float` group (callgrind with --dump-instr=yes on x86-64 Linux,
+`tjson-bench Data 0.02 write-float=`; tools/instrhist.py over the output). Each line is the
+number of instructions of the function that ran on that share of its calls.
+
+yyjson 0.13.0:
+write_f32_raw
+   calls 1610586, instructions per call 181.90
+     30 instructions on 100.0% of the calls
+      6 instructions on  99.9% of the calls
+     82 instructions on  98.5% of the calls
+     46 instructions on  98.0% of the calls
+     18 instructions on  88.9% of the calls
+      5 instructions on  47.1% of the calls
+     11 instructions on   9.6% of the calls
+     18 instructions on   1.4% of the calls
+     71 instructions on   0.5% of the calls
+      4 instructions on   0.1% of the calls
+
+TJSON at 5c0a1d1:
+$s5TJSON11writeF32RawySpys5UInt8VGSgAA6TablesV_AEs6UInt64Vs6UInt32VtF
+   calls 1610586, instructions per call 182.91
+     32 instructions on 100.0% of the calls
+      8 instructions on  99.9% of the calls
+     78 instructions on  98.5% of the calls
+     49 instructions on  98.0% of the calls
+     16 instructions on  88.9% of the calls
+      5 instructions on  47.1% of the calls
+      9 instructions on   9.6% of the calls
+     17 instructions on   1.4% of the calls
+     71 instructions on   0.5% of the calls
+      4 instructions on   0.1% of the calls
+
+TJSON at d237e14:
+$s5TJSON11writeF32RawySpys5UInt8VGSgAA6TablesV_AEs6UInt64Vs6UInt32VtF
+   calls 1610586, instructions per call 180.92
+     18 instructions on 100.0% of the calls
+     21 instructions on  99.9% of the calls
+     77 instructions on  98.5% of the calls
+     49 instructions on  98.0% of the calls
+     16 instructions on  88.9% of the calls
+      5 instructions on  47.1% of the calls
+      9 instructions on   9.6% of the calls
+     17 instructions on   1.4% of the calls
+     71 instructions on   0.5% of the calls
+      5 instructions on   0.1% of the calls
+
+What ran on every call at 5c0a1d1 and not in yyjson's function: the push and the pop of a sixth
+callee-saved register (r13), `lea r14, [rdi + 0xe00]` (the address of the digit table, taken
+from the tables argument before the first branch) and, on the path nearly every number takes,
+`mov qword ptr [rbp - 0x30], r14`, which spilled that address. That path never used it: it
+reads the table as `[rdi + r9 + 0xe00]`. At d237e14 the address is taken where the three other
+paths use it, the two instructions are gone, and the function's prologue has moved behind the
+test for zero.

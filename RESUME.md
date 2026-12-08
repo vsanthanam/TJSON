@@ -2179,7 +2179,8 @@ Harness, benchmark and CI:
   the registers, the place of the loop test, and the address the pool's cursor is stored
   through (`[rax + 0x50]`, the address it is loaded from, in the Swift closure; a register
   that holds that address in the C closure). Under Linux x86_64 they are the same in the
-  same way.
+  same way. Under Linux x86_64 the commit was a loss all the same, and since 5c0a1d1 that
+  platform compiles the earlier form again (the entry after the diagnostic below).
 - `tjson-bench`, a diagnostic for that row (e13016f, 2de5e1e): `PhaseBench.swift` times the
   creation of the document, the million appends and the free separately and together, and
   the same again with an allocator that keeps the blocks it is handed back and gives them
@@ -2187,6 +2188,69 @@ Harness, benchmark and CI:
   It runs only under the filters `phases` and `phases-swift-first`, which differ in which
   side goes first. What it showed is in section 5 ("Latest numbers"): under Windows
   x86_64 the row is mostly the kernel's time, not the loop's.
+  With `TJSON_BENCH_EXTRA` it runs three races more (e2c90a4, facf285): `shared …`, in
+  which both sides are handed the same kept blocks, so that neither the memory nor its
+  addresses differ between them; and `control kept …` and `control shared …`, yyjson's
+  loop against a second copy of yyjson's loop (`phasesOfCAgain`, the same loop with its
+  results stored in the opposite order so that the two functions are not merged). The
+  default build is the same instructions with and without those commits.
+- `Core/MutableValue.swift`, `Core/MutableArray.swift`, `Core/MutableObject.swift`, two
+  forms of the checks, chosen by platform (a80ce3c, 5c0a1d1). The hints of 46b32d1 were
+  measured under Windows, where they took the half point `build array append 1M uint` was
+  behind by, and not under Linux before they went in. The campaign at 5586d0d then read
+  `build array append 1M uint` and `build object add 200k strn/uint` at 95.7–98.7% in
+  every round of four builds on fifteen EPYC 9V45 of fifteen under Linux, where the four
+  drawn at 47f332c had read them at 100% or more; `build prepend+remove_first 200k` at
+  93.6–95.4% in every round of every build on thirteen EPYC 7763 of thirteen; and `build
+  object add 200k strn/uint` at 69–87% on six Xeon 8370C, which had read 100% or more.
+  So the order of blocks that matches yyjson's is slower there than the one it replaced,
+  with one taken jump fewer per value. Why was not established. What is known is that
+  every iteration of these loops loads what the iteration before stored (the pool's
+  cursor, the container's tag and its last child), and that on the EPYC 7763 and the Xeon
+  8370C the same C loop differs from its own copy by 5 to 11% from one build to the next
+  (section 5, the control rows of `build`), so these loops answer to more than their
+  instructions on those processors. On the Xeon 8370C the closure was also moved without being changed
+  (`build-phase16-5586d0d-*.txt`): started 16 bytes later it ran at C's time in every
+  round on three machines of six and not on the other three, so its place was not the
+  whole of it.
+  a80ce3c put three earlier forms behind flags, one build each on the same machine
+  (`hint-forms-a80ce3c.txt`, thirty-one machines of fourteen kinds): none is the best on
+  every kind. With the creation of every value and `mutObjAdd` in the earlier form the
+  two rows of the EPYC 9V45 and `object add` on the Xeon 8370C read 100% or more, and
+  `object add` on the one EPYC 7763 reads 91.8%, where the hinted form reads 100.0%; with
+  the hinted form the Intel Mac, the Apple M1 and every machine under Windows read every
+  row at C's level or above. So the functions the `build` loops call have both forms
+  (`mutValOne`, `mutValOneStr`, `mutArrAppend`, `mutArrPrepend`, `mutArrRemoveFirst`,
+  `mutObjAdd`; the bodies of the three array functions moved into `unsafeMutArr…` so
+  that the two forms share them), and `#if arch(x86_64) && os(Linux)` compiles the
+  earlier one. Under Linux x86_64 the ten closures of the benchmark's `build` and
+  `obj-iter` groups are then instruction for instruction what they were at 47f332c, the
+  state that the runs before 46b32d1 measured; with the condition turned off the whole
+  benchmark is the build of 5586d0d, so no other platform's code changed. The other
+  functions that 46b32d1 touched (insert, replace, remove, clear) keep the hinted form on
+  every platform; no benchmark row runs them. The flags are gone.
+- `Core/NumberWriter.swift`, `writeF32Raw` (d237e14). `write-float numbers.json` read
+  99.2–99.8% on the EPYC 9V45 under Linux in every round of every build but one at
+  5586d0d and of all four at 5c0a1d1, on twenty-five machines, where every other kind of
+  machine reads it at 102–107% in the median. It did not move with TJSON's code: on four
+  machines the row read 99.1–100.3% (median 99.4–99.6%) with all of TJSON shifted by 16,
+  32 and 48 bytes and with the two float writers started 16, 32 and 48 bytes after a
+  64-byte boundary, while yyjson's own writer read 1.7% slower or faster than its second
+  copy depending on what stood before it
+  (`write-float-placement-5c0a1d1-linux-x86_64-epyc-9v45.txt`). A row that sits still
+  through seven placements is not placement, so the instructions were counted
+  (`write-float-instructions.txt`, `tools/instrhist.py`): TJSON's function executed 182.9
+  per number and yyjson's 181.9. Two of TJSON's were for nothing. The function bound
+  `t.digit` to a constant at its top; the path nearly every number takes reaches that
+  table through `t` and never uses the constant, but the compiler computed the address
+  before the first branch and spilled it on that path. With the address taken at the
+  four places that use it (integral values, exponents, subnormals) the function executes
+  180.9, its prologue moves behind the test for zero, and no other function of the
+  benchmark changes (1,382 of 1,383 the same instructions; the ones after it start 64
+  bytes earlier). On three EPYC 9V45 the row then reads 100.8–101.7% in all thirty-six
+  rounds of four builds, and the three other rows of the group 101.0–104.1% but for one
+  round of `canada.json` at 97.7% (`write-float-d237e14.txt`, which has every other kind
+  of machine as well). The lesson is in section 10.
 - `Core/Writer.swift` and `Core/StringWriter.swift`, attempts at the row of long strings
   that were tried and not kept (9c5a895, cb876c1, d977d5d, 0eb754d, and three more that
   were only measured locally). They were for `write-escape
@@ -2456,7 +2520,15 @@ Lessons about the measurement itself, each of which produced a false result at l
   prints one row over all rounds and builds per system and processor, with its control:
   machines, rounds, median, lowest, highest and how many reached 100%. `phstat.py
   <log>...` does that for the rows of the phase diagnostic (the filters `phases` and
-  `phases-swift-first`) and prints the median time of both sides.
+  `phases-swift-first`) and prints the median time of both sides, and `phvar.py <log>...`
+  sets the builds of such a run side by side: per processor and build the best round of
+  each machine, and how many machines reach 100% in some build.
+  `instrhist.py <callgrind output> <name regex>...` reads a profile taken with
+  `--dump-instr=yes` and prints, for each function whose name matches, its calls, its
+  instructions per call, and how many of its instructions ran on which share of the
+  calls. Two functions that do the same work can be compared line by line that way
+  without reading either; it is what found the two instructions of `writeF32Raw`
+  (section 6).
   `samecode.py <binary> <binary> [symbol regex] [--big]` compares two builds function by
   function with the addresses removed and, with `--big`, lists the largest functions with
   where each starts in both: the proof that a build with other alignment flags runs the same
@@ -2610,7 +2682,20 @@ the others, a name without a commit is from the head code commit of its time:
   the second set of writers, against the build without any. `phases-e13016f.txt` and
   `phases-2de5e1e.txt`: `phstat.py` over the two runs of the phase diagnostic.
   `build-append-windows-loops.txt`: the two loops of `build array append 1M uint` under
-  Windows x86_64.
+  Windows x86_64. `phases-windows-loops.txt`: the two loops of the phase diagnostic
+  there. `phases-shared-e2c90a4.txt`, `phases-control-facf285.txt` and
+  `phases-variants-facf285.txt`: the diagnostic with shared blocks, with its controls,
+  and in five builds (`phstat.py` and `phvar.py` over the logs).
+- `hint-forms-a80ce3c.txt`: the `build` group in four forms of the mutable API's checks
+  on thirty-one machines (section 6). `build-phase-5586d0d-*` and
+  `build-phase16-5586d0d-*`: `build object add 200k strn/uint` on six Xeon 8370C under
+  Linux as built and with the Swift closure started 16 bytes later.
+  `incr-variants-5586d0d-windows-x86_64-xeon-6973p.txt`: the two incremental groups on
+  one Xeon 6973P-C under Windows in seven builds.
+- `write-float-placement-5c0a1d1-linux-x86_64-epyc-9v45.txt`, `write-float-instructions.txt`
+  and `write-float-d237e14.txt`: `write-float numbers.json` on the EPYC 9V45 under Linux
+  at ten placements, the instructions the two float writers execute per call before and
+  after d237e14, and the group on every kind of machine after it.
 
 `rounds.py`, `placements.py`, `variants.py` and `ab.py` read these files as they read a job log.
 `results.py` keeps the benchmark's rows and every line that starts with `probe-`.
@@ -2907,6 +2992,17 @@ the others, a name without a commit is from the head code commit of its time:
   101% to 94%). A parser's critical path is its cursor. Behind a predicted branch the processor
   already knows where the next token starts; behind arithmetic it has to wait for the load, the
   count and the add.
+- **A row that sits still is worth counting.** `write-float numbers.json` on the EPYC 9V45
+  under Linux read 99.2–99.8% for three heads, half a point under, and passed for
+  placement because single rounds reached 100% (in one build of four, where yyjson's own
+  copy happened to be slow). It was two instructions of 183: an address computed before a
+  branch for the paths that seldom run (section 6, d237e14). Three signs told it from
+  placement: the ratio was the same to a few tenths on every machine and in every round;
+  it stayed there through seven placements of TJSON's code; and the control moved with
+  yyjson's placement while the row moved only with yyjson. `instrhist.py` (section 9) on a
+  callgrind profile shows such a difference in a minute. A binding at the top of a
+  function (`let d = t.digit`) is computed where it is written when more than one path
+  uses it, whether or not the hot path does.
 - **Placement has more than one dimension** (this was "One function, three placements").
   `write-float` of `numbers.json` read 90% of C on an EPYC 9V74 under Linux and 96–106%
   everywhere else, with the same instructions as C and the control group at 98–102%. Section 5
