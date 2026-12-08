@@ -1,0 +1,29 @@
+`incr-whole` and `incr-64k citm_catalog.json` on two Xeon 6973P-C under Windows, sources of d237e14
+(run 48159965745, dispatched at 00e1de4, which adds only results and notes; a hundred and fifty
+windows-2025 jobs gated on that processor), groups `incr-whole` and `incr-64k`, three rounds in
+each of five builds of the same sources. `incr-whole citm_catalog.json` was under 100% in every
+round of the four builds of the head run on the one machine of this kind drawn there
+(95.7-99.9%); this run looks for a build of the head's sources that is not. Each number is the
+`best` column of one round, TJSON against yyjson. The two groups have no control.
+
+incr-whole citm_catalog.json
+build                              row on each machine
+default                            94.6/95.3/95.6  98.3/96.4/99.8
+-align-all-blocks=4                103.7/103.1/103.2  102.2/104.0/104.5
+-align-all-blocks=5                91.2/92.1/92.9  91.7/92.7/91.3
+-align-all-nofallthru-blocks=4     91.6/94.2/95.7  95.3/93.5/93.2
+-align-all-functions=6             97.5/98.3/97.6  98.2/96.1/97.0
+
+incr-64k citm_catalog.json
+build                              row on each machine
+default                            95.3/96.1/97.0  95.2/95.0/98.6
+-align-all-blocks=4                102.1/104.5/103.4  104.7/104.6/102.8
+-align-all-blocks=5                95.2/91.8/91.9  90.8/94.0/91.2
+-align-all-nofallthru-blocks=4     94.4/96.3/96.2  98.3/97.0/95.7
+-align-all-functions=6             97.5/97.0/98.9  96.4/97.4/98.1
+
+With -align-all-blocks=4 both rows read 102.1-104.7% in six rounds of six on both machines, as
+`incr-whole` did on a machine of this kind at 5586d0d (102.2-102.5%,
+`incr-variants-5586d0d-windows-x86_64-xeon-6973p.txt`). The same instructions read 91.2-92.9%
+with -align-all-blocks=5, so on this processor the row moves by thirteen points with the place
+of the reader's blocks.

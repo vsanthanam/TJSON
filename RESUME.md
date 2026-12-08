@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head (section 5, "Latest numbers") on ninety-seven machines of eighteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 98.8% of C but `build` on one of eight Xeon 8573C under Linux (95.8%, a row that reads 72–145% from round to round there, as its control does). A row is held against parity when it is under 100% in every round of every build on some machine. Six rows are, on twenty-six machines, and none on eleven of the eighteen kinds. Three are rows of the library. `read-pretty numbers.json` on the five Intel Macs (97.2–99.5%) reads 107.4–107.8% in another build of the same sources on three such machines, and `write-float canada.json` on four of five Xeon 8370C under Linux (98.1–99.8%) reads 100.7–100.9% in another build on three; both are where the instructions sit, shown by the experiment. `incr-whole citm_catalog.json` on the one Xeon 6973P-C under Windows (95.7–99.9%) read 102.2–102.5% in another build on a machine of that kind at 5586d0d, with the same reader, and was not given that build again at the head. Three are rows of the benchmark's own loops, each with its account: `obj-iter mut_obj_iter 8 keys` on the Xeon 8573C (99.2–99.8% in the best build on eight machines of nineteen; the same instructions, and copies of the C loop differ by as much), `build prepend+remove_first 200k` under Linux on the Xeon 8370C, the EPYC 7763 and one Xeon 6975P-C (the same instructions in a different block order; on the Xeon 8370C yyjson's loop against its own copy reads 90.4–108.0% over the builds), and `build object add 200k strn/uint` on two of ten EPYC 7763 under Linux (99.8% and 99.9% in the best build; 91.5–92.2% in the default build on all ten, decided by where the closure starts). The three rows or sets of rows that had a cause in the source since 47f332c are answered: `write-escape gsoc-2018.json` on the Xeon 8573C under Windows reads 108.4–114.1% in every round on eleven machines (the second writers, 5586d0d); `build array append 1M uint` under Windows x86_64 reaches 100% on every one of twenty-two machines (the hints, 46b32d1, and under Linux x86_64 the earlier form again, 5c0a1d1); `write-float numbers.json` on the EPYC 9V45 under Linux reads 100.4–101.8% in every round on fourteen machines (d237e14). |
+| Performance | At the head (section 5, "Latest numbers") on ninety-seven machines of eighteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 98.8% of C but `build` on one of eight Xeon 8573C under Linux (95.8%, a row that reads 72–145% from round to round there, as its control does). A row is held against parity when it is under 100% in every round of every build on some machine. Six rows are, on twenty-six machines, and none on eleven of the eighteen kinds. Three are rows of the library. `read-pretty numbers.json` on the five Intel Macs (97.2–99.5%) reads 107.4–107.8% in another build of the same sources on three such machines, and `write-float canada.json` on four of five Xeon 8370C under Linux (98.1–99.8%) reads 100.7–100.9% in another build on three. `incr-whole citm_catalog.json` on the one Xeon 6973P-C under Windows (95.7–99.9%) reads 102.2–104.5% in another build on two machines of that kind. All three are where the instructions sit, shown by the experiment. Three are rows of the benchmark's own loops, each with its account: `obj-iter mut_obj_iter 8 keys` on the Xeon 8573C (99.2–99.8% in the best build on eight machines of nineteen; the same instructions, and copies of the C loop differ by as much), `build prepend+remove_first 200k` under Linux on the Xeon 8370C, the EPYC 7763 and one Xeon 6975P-C (the same instructions in a different block order; on the Xeon 8370C yyjson's loop against its own copy reads 90.4–108.0% over the builds), and `build object add 200k strn/uint` on two of ten EPYC 7763 under Linux (99.8% and 99.9% in the best build; 91.5–92.2% in the default build on all ten, decided by where the closure starts). The three rows or sets of rows that had a cause in the source since 47f332c are answered: `write-escape gsoc-2018.json` on the Xeon 8573C under Windows reads 108.4–114.1% in every round on eleven machines (the second writers, 5586d0d); `build array append 1M uint` under Windows x86_64 reaches 100% on every one of twenty-two machines (the hints, 46b32d1, and under Linux x86_64 the earlier form again, 5c0a1d1); `write-float numbers.json` on the EPYC 9V45 under Linux reads 100.4–101.8% in every round on fourteen machines (d237e14). |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -653,9 +653,10 @@ them for nothing (section 6, d237e14). At the head it reads 100.4–101.8% in a 
 and twelve rounds of a hundred and twelve on fourteen machines.
 
 **Rows under 100% in every build on some machine at the head.** Six rows, on twenty-six
-machines of the ninety-seven. Two are rows of the library and two experiments answer
-them; one is a row of the library on one machine; three are rows of the benchmark's own
-loops (section 5, the control groups).
+machines of the ninety-seven. Three are rows of the library, and each was then given
+more builds of the head's sources on machines of its kind, one of which reads it above
+100% in every round; three are rows of the benchmark's own loops (section 5, the control
+groups).
 
 - **`read-pretty numbers.json`** on five Intel Macs of five: 98.4–99.5% in the default
   build, 97.2–98.1% with the functions aligned to 32 and to 64 bytes and 98.8–99.2% with
@@ -682,13 +683,14 @@ loops (section 5, the control groups).
   the default build is 99.7–102.3% in the ten rounds of the five machines of the head
   run. The other seventeen kinds read the row at a median of 101.7–109.4%.
 - **`incr-whole citm_catalog.json`** on the one Xeon 6973P-C under Windows: 95.7–99.9% in
-  its eight rounds. At 5586d0d a machine of that kind was given seven builds
-  (`incr-variants-5586d0d-windows-x86_64-xeon-6973p.txt`): 95.8–99.4% in the default
-  build and 102.2–102.5% in three rounds of three with `-align-all-blocks=4`. The sources
-  of the incremental reader are the same at the head, and under Linux every function of
-  the benchmark but `writeF32Raw` is the same instructions as at 5586d0d once the
-  platform condition is set aside (section 6); no machine of the kind was given that
-  build again at the head.
+  its eight rounds. Two machines of the kind were given five builds
+  (`incr-builds-d237e14-windows-x86_64-xeon-6973p.txt`, run 48159965745): the row reads
+  94.6–99.8% in the default build and 102.2–104.5% in six rounds of six with
+  `-align-all-blocks=4`, and `incr-64k citm_catalog.json` beside it 102.1–104.7%. With
+  `-align-all-blocks=5` the same instructions read 91.2–92.9%, so on that processor the
+  row moves by thirteen points with the place of the reader's blocks. It did the same at
+  5586d0d (`incr-variants-5586d0d-windows-x86_64-xeon-6973p.txt`), and on the Intel
+  machines under Linux since 9acce1e (the end of the run at 47f332c below).
 - **`obj-iter mut_obj_iter 8 keys`** on seven Xeon 8573C of eight under Linux (99.2–99.5%
   in the best build, the control at 100.0–100.5%) and on one of eleven under Windows
   (99.8%, the control at 100.0%; the other ten reach 100.0–100.5% in a build). The
@@ -2909,11 +2911,12 @@ the others, a name without a commit is from the head code commit of its time:
   and `write-float-d237e14.txt`: `write-float numbers.json` on the EPYC 9V45 under Linux
   at ten placements, the instructions the two float writers execute per call before and
   after d237e14, and the group on every kind of machine after it.
-- `read-pretty-numbers-builds-d237e14-macos-x86_64-i7-8700b.txt` and
-  `write-float-builds-d237e14-linux-x86_64-xeon-8370c.txt`: the two rows of the library
-  that the four builds of the head run read under 100% on every machine of a kind, in
-  seven and nine builds of the same sources on three machines each (section 5, "Latest
-  numbers").
+- `read-pretty-numbers-builds-d237e14-macos-x86_64-i7-8700b.txt`,
+  `write-float-builds-d237e14-linux-x86_64-xeon-8370c.txt` and
+  `incr-builds-d237e14-windows-x86_64-xeon-6973p.txt`: the three rows of the library that
+  the four builds of the head run read under 100% on a machine, in seven, nine and five
+  builds of the same sources on three, three and two machines of the kind (section 5,
+  "Latest numbers").
 
 `rounds.py`, `placements.py`, `variants.py` and `ab.py` read these files as they read a job log.
 `results.py` keeps the benchmark's rows and every line that starts with `probe-`.
