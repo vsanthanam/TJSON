@@ -1,4 +1,4 @@
-√ Test run with 94 tests in 7 suites passed after 0.340 seconds.
+√ Test run with 94 tests in 7 suites passed after 0.324 seconds.
 == read Upstream/yyjson/test/data/json 300
 checks: 1077934, bytes: 377737548, failures: 0
 == write Upstream/yyjson/test/data/json 1500
@@ -9,7 +9,7 @@ checks: 689820, bytes: 644929716, failures: 0
 checks: 88016030, bytes: 9137424676, failures: 0
 == incr Upstream/yyjson/test/data/json
 checks: 2435356, bytes: 1282598504, failures: 0
-== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.lknwTCImMD
+== misc Upstream/yyjson/test/data/json Upstream/yyjson/test/data/num /tmp/tmp.F86qqoTHBQ
 checks: 5633504, bytes: 0, failures: 0
 == mut Upstream/yyjson/test/data/json
 checks: 539167, bytes: 182649, failures: 0

@@ -194,10 +194,11 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 47956969000 at 47f332c (2026-12-08), dispatched on the development
-branch, all nine jobs passed (the lines in `ci-*.txt` are from that run). 47f332c is the
-last commit that changes the library or its tests: the two after it put a loop behind a
-flag and take it out again, and leave every source file as it was. Before it, run
+Latest result: run 47990140442 on `main` at 8cb1e95 (2026-12-08), all nine jobs passed
+(the lines in `ci-*.txt` are from that run). 47f332c is the last commit that changes the
+library or its tests: the two after it put a loop behind a flag and take it out again,
+and leave every source file as it was; run 47956969000 at 47f332c, dispatched on the
+development branch, passed all nine as well. Before it, run
 47932919961 at 9acce1e passed all nine with 93 tests, run 47852697062 on `main` at f8d9f9e
 passed all nine, and so did 47815211881 on 86279de, 47813784747 on 7f1bfea, 47743773624 on
 764386d, 47724302673 on 2f84692 and 47707329145 on fc89772. The
