@@ -93,6 +93,51 @@ struct IncrementalTests {
         }
     }
 
+    @Test(arguments: [997, 4096, 65536, Int.max])
+    func longStringsInChunks(size: Int) throws {
+        let plain = (0x20...0x7F).filter { $0 != 0x22 && $0 != 0x5C }.map { Character(Unicode.Scalar(UInt8($0))) }
+        let stops = ["", "\\n", "\\\"", "\\\\", "\\u00e9", "é", "€", "😀"]
+        let filler = "\"" + String(repeating: "long strings send a document to the second incremental reader; ", count: 4) + "\""
+        let lead = "[" + Array(repeating: filler, count: 1200).joined(separator: ",")
+        #expect(lead.utf8.count >= 1 << 18)
+        var text = lead
+        for length in 0...90 {
+            let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
+            for stop in stops {
+                for tail in [0, 1, 7, 8, 9, 30] {
+                    let rest = String((0..<tail).map { plain[($0 * 11 + length + 3) % plain.count] })
+                    text += ",\"" + run + stop + rest + "\",\"\\t" + run + stop + rest + "\""
+                }
+            }
+        }
+        text += "]"
+
+        func read(_ text: String) throws -> String {
+            let bytes = Array(text.utf8)
+            let reader = try #require(bytes.withUnsafeBytes { UnsafeJSONIncrementalReader.make($0) })
+            defer { reader.free() }
+            var available = 0
+            while true {
+                try #require(available < bytes.count)
+                available = size > bytes.count - available ? bytes.count : available + size
+                if let document = try reader.read(availableCount: available) {
+                    defer { document.free() }
+                    #expect(available == bytes.count)
+                    return try document.jsonString()
+                }
+            }
+        }
+
+        #expect(try read(text) == (try JSONDocument(reading: text).jsonString()))
+        for length in [0, 1, 7, 8, 9, 15, 16, 17, 23, 24, 25, 31, 32, 33, 47, 48, 49, 90] {
+            let run = String((0..<length).map { plain[($0 * 7 + length) % plain.count] })
+            for control in ["\u{01}", "\n", "\u{1F}"] {
+                #expect(throws: JSONReadError.self) { try read(lead + ",\"" + run + control + "\"]") }
+                #expect(throws: JSONReadError.self) { try read(lead + ",\"\\t" + run + control + "x\"]") }
+            }
+        }
+    }
+
     @Test
     func scalarsAndOptions() throws {
         for text in ["123", "\"s\"", "true", "null", "-1.5", "[]", "{}"] {

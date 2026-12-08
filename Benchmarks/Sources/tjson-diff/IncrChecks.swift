@@ -144,6 +144,17 @@ func materialize(_ schedule: IncrSchedule, _ total: Int) -> [Int] {
 }
 
 func checkIncrAlloc(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32, _ lens: [Int], _ failAt: Int) -> Int {
+    let count = checkIncrAllocOnce(name, bytes, flags, lens, failAt)
+    spiReadsWithLongStringReaders = true
+    let countLong = checkIncrAllocOnce(name + " (long-string reader)", bytes, flags, lens, failAt)
+    spiReadsWithLongStringReaders = false
+    if count != countLong {
+        report(name, flags, "allocations \(count) and \(countLong) with the long-string reader")
+    }
+    return count
+}
+
+func checkIncrAllocOnce(_ name: String, _ bytes: UnsafeRawBufferPointer, _ flags: UInt32, _ lens: [Int], _ failAt: Int) -> Int {
     checks += 1
     let len = bytes.count
     totalBytes += len
@@ -289,6 +300,20 @@ func checkIncr(
     _ schedule: IncrSchedule,
     garbage: Bool,
     validation: Bool = false
+) {
+    checkIncrOnce(name, bytes, flags, schedule, garbage: garbage, validation: validation)
+    spiReadsWithLongStringReaders = true
+    checkIncrOnce(name + " (long-string reader)", bytes, flags, schedule, garbage: garbage, validation: validation)
+    spiReadsWithLongStringReaders = false
+}
+
+func checkIncrOnce(
+    _ name: String,
+    _ bytes: UnsafeRawBufferPointer,
+    _ flags: UInt32,
+    _ schedule: IncrSchedule,
+    garbage: Bool,
+    validation: Bool
 ) {
     checks += 1
     let len = bytes.count

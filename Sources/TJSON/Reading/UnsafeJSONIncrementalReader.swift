@@ -65,7 +65,7 @@ public struct UnsafeJSONIncrementalReader {
     /// - Throws: ``JSONReadError`` if the text is not a valid JSON document.
     public func read(availableCount: Int) throws(JSONReadError) -> UnsafeJSONDocument? {
         var err = RawReadError()
-        if let doc = incrRead(state, availableCount, &err) {
+        if let doc = incrReadDocument(state, availableCount, &err) {
             return UnsafeJSONDocument(doc)
         }
         if err.code == rcMore {

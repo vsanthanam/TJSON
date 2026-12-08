@@ -49,7 +49,7 @@ public func spiIncrNew(_ buf: UnsafeMutableRawPointer?, _ len: Int, _ flags: UIn
 
 @_spi(Testing)
 public func spiIncrRead(_ state: OpaquePointer?, _ len: Int, _ err: inout SPIReadError) -> UnsafeJSONDocument? {
-    guard let doc = incrRead(UnsafeMutablePointer<RawIncrState>(state), len, &err.raw) else { return nil }
+    guard let doc = incrReadDocument(UnsafeMutablePointer<RawIncrState>(state), len, &err.raw) else { return nil }
     return UnsafeJSONDocument(doc)
 }
 

@@ -38,7 +38,11 @@ struct RawIncrState {
     var rawPtr: BytePtr
 }
 
-let incrStateSize = MemoryLayout<RawIncrState>.stride + 2 * MemoryLayout<BytePtr?>.stride + 1
+let incrStateSize = MemoryLayout<RawIncrState>.stride + 2 * MemoryLayout<BytePtr?>.stride + 2
+
+private let incrStringsUnknown: UInt8 = 0
+private let incrStringsShort: UInt8 = 1
+private let incrStringsLong: UInt8 = 2
 
 extension UnsafeMutablePointer where Pointee == RawIncrState {
     @inline(__always)
@@ -49,6 +53,11 @@ extension UnsafeMutablePointer where Pointee == RawIncrState {
     @inline(__always)
     var rawEnd: BytePtr {
         UnsafeMutableRawPointer(self + 1).advanced(by: 2 * MemoryLayout<BytePtr?>.stride).assumingMemoryBound(to: UInt8.self)
+    }
+
+    @inline(__always)
+    var strings: BytePtr {
+        rawEnd + 1
     }
 }
 
@@ -131,6 +140,7 @@ func incrNew(
     con[0] = nil
     con[1] = nil
     state.rawEnd.pointee = 0
+    state.strings.pointee = incrStringsUnknown
     return state
 }
 
@@ -364,6 +374,7 @@ private func incrReadRootValue(
     return IncrRootResult(cur: cur, pre: pre, code: rcUnexpectedCharacter, msg: msg)
 }
 
+@inline(never)
 func incrRead(
     _ statePtr: UnsafeMutablePointer<RawIncrState>?,
     _ len: Int,
@@ -1001,4 +1012,683 @@ func incrRead(
             return incrFail(state, cur, end, savedEnd, code, msg, ctn, err)
         }
     }
+}
+
+@inline(never)
+private func incrReadLongStrings(
+    _ statePtr: UnsafeMutablePointer<RawIncrState>?,
+    _ len: Int,
+    _ err: UnsafeMutablePointer<RawReadError>
+) -> DocPtr? {
+    // This is incrRead line for line, with the string reader's eight-byte loops on in the three
+    // readStrOpt calls. It is a copy because every way of sharing one body between the two
+    // changed the code of incrRead itself, and documents of short strings were read more slowly.
+    // Benchmarks/Scratch/tools/incrsync.py checks that the two are still the same.
+    guard let state = statePtr else {
+        err.pointee = RawReadError(code: rcInvalidParameter, msg: .incrStateNull, pos: 0)
+        return nil
+    }
+    if _slowPath(len == 0) {
+        err.pointee = RawReadError(code: rcInvalidParameter, msg: .inputLengthZero, pos: 0)
+        return nil
+    }
+    if _slowPath(UInt(bitPattern: len) > UInt(bitPattern: state.pointee.bufLen)) {
+        err.pointee = RawReadError(code: rcInvalidParameter, msg: .incrLengthTooLarge, pos: 0)
+        return nil
+    }
+    guard let hdr = state.pointee.hdr else {
+        err.pointee = RawReadError(code: rcInvalidParameter, msg: .incrInvalidState, pos: 0)
+        return nil
+    }
+
+    let t = CharacterBaseTables(tables: tables)
+    let end = hdr + len
+    let con = state.strCon
+    var cur = state.pointee.cur
+    var ctnLen = state.pointee.ctnLen
+    var rawPtr = state.pointee.rawPtr
+    var msg = Msg.none
+    var code = rcSuccess
+    var st: IncrStep
+    var val: ValPtr
+    var ctn: ValPtr
+
+    let savedEnd = end.pointee
+    end.pointee = 0
+
+    let label = state.pointee.label
+    if label == incrLabelDocBegin {
+        if _slowPath(!charIsCtn(cur.pointee)) {
+            while charIsSpace(t, cur.pointee) { cur += 1 }
+            if _slowPath(!(cur < end)) {
+                return incrMore(state, end, savedEnd, state.pointee.ctn, err)
+            }
+        }
+
+        if state.pointee.valHdr != nil, let saved = state.pointee.val {
+            val = saved
+            ctn = val
+        } else {
+            let hdrLen = docHeaderLen
+            let alcLen: Int
+            if _fastPath(charIsCtn(cur.pointee)) {
+                let alcMax = UInt.max / UInt(valSize)
+                let datLen = state.pointee.flg & rfStopWhenDone != 0 ? 256 : UInt(bitPattern: state.pointee.bufLen)
+                let count = UInt(bitPattern: hdrLen) &+ (datLen / UInt(bitPattern: readerEstimatedMinifyRatio)) &+ 4
+                alcLen = Int(bitPattern: count < alcMax ? count : alcMax)
+            } else {
+                alcLen = hdrLen &+ 1
+            }
+            let alc = state.pointee.alc
+            guard let mem = alc.malloc(alc.context, alcLen &* valSize) else {
+                err.pointee.pos = cur - hdr
+                err.pointee.code = rcMemoryAllocation
+                err.pointee.msg = .malloc
+                end.pointee = savedEnd
+                return nil
+            }
+            let valHdr = mem.assumingMemoryBound(to: RawValue.self)
+            val = valHdr + hdrLen
+            ctn = val
+            ctnLen = 0
+            state.pointee.valHdr = valHdr
+            state.pointee.valEnd = valHdr + (alcLen &- 2)
+            state.pointee.alcLen = alcLen
+            state.pointee.hdrLen = hdrLen
+            incrSave(state, incrLabelDocBegin, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                return incrMore(state, end, savedEnd, ctn, err)
+            }
+        }
+
+        let c = cur.pointee
+        if c == 0x7B {
+            cur += 1
+            ctn.pointee.tag = UInt64(typeObj)
+            ctn.pointee.uni = 0
+            st = .objKeyBegin
+        } else if c == 0x5B {
+            cur += 1
+            ctn.pointee.tag = UInt64(typeArr)
+            ctn.pointee.uni = 0
+            st = .arrValBegin
+        } else {
+            let r = incrReadRootValue(t.tables, state, cur, end, val, rawPtr)
+            cur = r.cur
+            rawPtr = r.pre
+            if _fastPath(r.code == rcSuccess) {
+                st = .docEnd
+            } else if r.code == rcMore {
+                st = .unexpectedEnd
+            } else {
+                code = r.code
+                msg = r.msg
+                st = .fail
+            }
+        }
+    } else {
+        switch label {
+        case incrLabelArrValBegin: st = .arrValBegin
+        case incrLabelArrValEnd: st = .arrValEnd
+        case incrLabelObjKeyBegin: st = .objKeyBegin
+        case incrLabelObjKeyEnd: st = .objKeyEnd
+        case incrLabelObjValBegin: st = .objValBegin
+        case incrLabelObjValEnd: st = .objValEnd
+        case incrLabelDocEnd: st = .docEnd
+        default:
+            end.pointee = savedEnd
+            err.pointee = RawReadError(code: rcInvalidParameter, msg: .incrInvalidState, pos: 0)
+            return nil
+        }
+        guard state.pointee.valHdr != nil,
+              let savedVal = state.pointee.val,
+              let savedCtn = state.pointee.ctn
+        else {
+            end.pointee = savedEnd
+            err.pointee = RawReadError(code: rcInvalidParameter, msg: .incrInvalidState, pos: 0)
+            return nil
+        }
+        val = savedVal
+        ctn = savedCtn
+    }
+
+    while true {
+        switch st {
+        case .arrBegin:
+            ctn.pointee.tag = ((UInt64(truncatingIfNeeded: ctnLen) &+ 1) << tagBit) | (ctn.pointee.tag & UInt64(tagMask))
+            if !incrValIncr(state, &val, &ctn) {
+                st = .failAlloc
+                continue
+            }
+            val.pointee.tag = UInt64(typeArr)
+            val.pointee.uni = incrOffset(val, ctn)
+            ctn = val
+            ctnLen = 0
+            fallthrough
+
+        case .arrValBegin:
+            incrSave(state, incrLabelArrValBegin, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            fallthrough
+
+        case .arrValContinue:
+            let c = cur.pointee
+            if c == 0x7B {
+                cur += 1
+                st = .objBegin
+                continue
+            }
+            if c == 0x5B {
+                cur += 1
+                st = .arrBegin
+                continue
+            }
+            if charIsNum(t, c) {
+                if !incrValIncr(state, &val, &ctn) {
+                    st = .failAlloc
+                    continue
+                }
+                ctnLen &+= 1
+                if _fastPath(readNum(t.tables, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
+                    st = .arrValMaybeEnd
+                    continue
+                }
+                code = rcInvalidNumber
+                st = .fail
+                continue
+            }
+            if c == 0x22 {
+                if !incrValIncr(state, &val, &ctn) {
+                    st = .failAlloc
+                    continue
+                }
+                ctnLen &+= 1
+                if _slowPath(incrStrPending(con)) {
+                    let r = incrResumeStr(t.tables, state, cur, end, val)
+                    cur = r.cur
+                    msg = r.msg
+                    if _fastPath(r.ok) {
+                        st = .arrValEnd
+                        continue
+                    }
+                    code = rcInvalidString
+                    st = .fail
+                    continue
+                }
+                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, true)) {
+                    st = .arrValEnd
+                    continue
+                }
+                code = rcInvalidString
+                st = .fail
+                continue
+            }
+            if c == 0x74 {
+                if !incrValIncr(state, &val, &ctn) {
+                    st = .failAlloc
+                    continue
+                }
+                ctnLen &+= 1
+                if _fastPath(readTrue(&cur, val)) {
+                    st = .arrValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charT
+                st = .fail
+                continue
+            }
+            if c == 0x66 {
+                if !incrValIncr(state, &val, &ctn) {
+                    st = .failAlloc
+                    continue
+                }
+                ctnLen &+= 1
+                if _fastPath(readFalse(&cur, val)) {
+                    st = .arrValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charF
+                st = .fail
+                continue
+            }
+            if c == 0x6E {
+                if !incrValIncr(state, &val, &ctn) {
+                    st = .failAlloc
+                    continue
+                }
+                ctnLen &+= 1
+                if _fastPath(readNull(&cur, val)) {
+                    st = .arrValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charN
+                st = .fail
+                continue
+            }
+            if c == 0x5D {
+                cur += 1
+                if _fastPath(ctnLen == 0) {
+                    st = .arrEnd
+                    continue
+                }
+                repeat { cur -= 1 } while cur.pointee != 0x2C
+                code = rcJSONStructure
+                msg = .comma
+                st = .fail
+                continue
+            }
+            if charIsSpace(t, c) {
+                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                st = .arrValContinue
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .char
+            st = .fail
+            continue
+
+        case .arrValMaybeEnd:
+            if _slowPath(!(cur < end)) {
+                if _slowPath(state.pointee.cur + incrNumMaxLen < cur) {
+                    code = rcInvalidNumber
+                    msg = .incrNumberTooLong
+                    st = .fail
+                    continue
+                }
+                st = .unexpectedEnd
+                continue
+            }
+            fallthrough
+
+        case .arrValEnd:
+            incrSave(state, incrLabelArrValEnd, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            let c = cur.pointee
+            if c == 0x2C {
+                cur += 1
+                st = .arrValBegin
+                continue
+            }
+            if c == 0x5D {
+                cur += 1
+                st = .arrEnd
+                continue
+            }
+            if charIsSpace(t, c) {
+                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                st = .arrValEnd
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .arrEnd
+            st = .fail
+            continue
+
+        case .arrEnd:
+            let parent = UnsafeMutableRawPointer(ctn).advanced(by: 0 &- ctn.ofs).assumingMemoryBound(to: RawValue.self)
+            ctn.pointee.uni = incrOffset(val, ctn) &+ UInt64(valSize)
+            ctn.pointee.tag = (UInt64(truncatingIfNeeded: ctnLen) << tagBit) | UInt64(typeArr)
+            if _slowPath(ctn == parent) {
+                st = .docEnd
+                continue
+            }
+            ctn = parent
+            ctnLen = Int(truncatingIfNeeded: ctn.pointee.tag >> tagBit)
+            if UInt8(truncatingIfNeeded: ctn.pointee.tag) & typeMask == typeObj {
+                st = .objValEnd
+            } else {
+                st = .arrValEnd
+            }
+            continue
+
+        case .objBegin:
+            ctn.pointee.tag = ((UInt64(truncatingIfNeeded: ctnLen) &+ 1) << tagBit) | (ctn.pointee.tag & UInt64(tagMask))
+            if !incrValIncr(state, &val, &ctn) {
+                st = .failAlloc
+                continue
+            }
+            val.pointee.tag = UInt64(typeObj)
+            val.pointee.uni = incrOffset(val, ctn)
+            ctn = val
+            ctnLen = 0
+            fallthrough
+
+        case .objKeyBegin:
+            incrSave(state, incrLabelObjKeyBegin, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            if _fastPath(cur.pointee == 0x22) {
+                st = .objKeyString
+                continue
+            }
+            fallthrough
+
+        case .objKeyOther:
+            var c = cur.pointee
+            if charIsSpace(t, c) {
+                repeat {
+                    cur += 1
+                    c = cur.pointee
+                } while charIsSpace(t, c)
+                if _fastPath(c == 0x22) {
+                    st = .objKeyString
+                    continue
+                }
+            }
+            if _fastPath(c == 0x7D) {
+                cur += 1
+                if _fastPath(ctnLen == 0) {
+                    st = .objEnd
+                    continue
+                }
+                repeat { cur -= 1 } while cur.pointee != 0x2C
+                code = rcJSONStructure
+                msg = .comma
+                st = .fail
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .objKey
+            st = .fail
+            continue
+
+        case .objKeyString:
+            if !incrValIncr(state, &val, &ctn) {
+                st = .failAlloc
+                continue
+            }
+            ctnLen &+= 1
+            if _slowPath(incrStrPending(con)) {
+                let r = incrResumeStr(t.tables, state, cur, end, val)
+                cur = r.cur
+                msg = r.msg
+                if _fastPath(r.ok) {
+                    st = .objKeyEnd
+                    continue
+                }
+                code = rcInvalidString
+                st = .fail
+                continue
+            }
+            if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, true)) {
+                st = .objKeyEnd
+                continue
+            }
+            code = rcInvalidString
+            st = .fail
+            continue
+
+        case .objKeyEnd:
+            incrSave(state, incrLabelObjKeyEnd, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            let c = cur.pointee
+            if _fastPath(c == 0x3A) {
+                cur += 1
+                st = .objValBegin
+                continue
+            }
+            if charIsSpace(t, c) {
+                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                st = .objKeyEnd
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .objSep
+            st = .fail
+            continue
+
+        case .objValBegin:
+            incrSave(state, incrLabelObjValBegin, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            fallthrough
+
+        case .objValContinue:
+            let c = cur.pointee
+            if c == 0x22 {
+                val += 1
+                ctnLen &+= 1
+                if _slowPath(incrStrPending(con)) {
+                    let r = incrResumeStr(t.tables, state, cur, end, val)
+                    cur = r.cur
+                    msg = r.msg
+                    if _fastPath(r.ok) {
+                        st = .objValEnd
+                        continue
+                    }
+                    code = rcInvalidString
+                    st = .fail
+                    continue
+                }
+                if _fastPath(readStrOpt(t, 0x22, &cur, end, state.pointee.flg, val, &msg, con, true)) {
+                    st = .objValEnd
+                    continue
+                }
+                code = rcInvalidString
+                st = .fail
+                continue
+            }
+            if charIsNum(t, c) {
+                val += 1
+                ctnLen &+= 1
+                if _fastPath(readNum(t.tables, &cur, &rawPtr, state.pointee.flg, val, &msg)) {
+                    st = .objValMaybeEnd
+                    continue
+                }
+                code = rcInvalidNumber
+                st = .fail
+                continue
+            }
+            if c == 0x7B {
+                cur += 1
+                st = .objBegin
+                continue
+            }
+            if c == 0x5B {
+                cur += 1
+                st = .arrBegin
+                continue
+            }
+            if c == 0x74 {
+                val += 1
+                ctnLen &+= 1
+                if _fastPath(readTrue(&cur, val)) {
+                    st = .objValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charT
+                st = .fail
+                continue
+            }
+            if c == 0x66 {
+                val += 1
+                ctnLen &+= 1
+                if _fastPath(readFalse(&cur, val)) {
+                    st = .objValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charF
+                st = .fail
+                continue
+            }
+            if c == 0x6E {
+                val += 1
+                ctnLen &+= 1
+                if _fastPath(readNull(&cur, val)) {
+                    st = .objValEnd
+                    continue
+                }
+                code = rcLiteral
+                msg = .charN
+                st = .fail
+                continue
+            }
+            if charIsSpace(t, c) {
+                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                st = .objValContinue
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .char
+            st = .fail
+            continue
+
+        case .objValMaybeEnd:
+            if _slowPath(!(cur < end)) {
+                if _slowPath(state.pointee.cur + incrNumMaxLen < cur) {
+                    code = rcInvalidNumber
+                    msg = .incrNumberTooLong
+                    st = .fail
+                    continue
+                }
+                st = .unexpectedEnd
+                continue
+            }
+            fallthrough
+
+        case .objValEnd:
+            incrSave(state, incrLabelObjValEnd, cur, val, ctnLen, rawPtr)
+            if _slowPath(!(cur < end)) {
+                st = .unexpectedEnd
+                continue
+            }
+            let c = cur.pointee
+            if _fastPath(c == 0x2C) {
+                cur += 1
+                st = .objKeyBegin
+                continue
+            }
+            if _fastPath(c == 0x7D) {
+                cur += 1
+                st = .objEnd
+                continue
+            }
+            if charIsSpace(t, c) {
+                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                st = .objValEnd
+                continue
+            }
+            code = rcUnexpectedCharacter
+            msg = .objEnd
+            st = .fail
+            continue
+
+        case .objEnd:
+            let parent = UnsafeMutableRawPointer(ctn).advanced(by: 0 &- ctn.ofs).assumingMemoryBound(to: RawValue.self)
+            ctn.pointee.uni = incrOffset(val, ctn) &+ UInt64(valSize)
+            ctn.pointee.tag = (UInt64(truncatingIfNeeded: ctnLen) << (tagBit - 1)) | UInt64(typeObj)
+            if _slowPath(ctn == parent) {
+                st = .docEnd
+                continue
+            }
+            ctn = parent
+            ctnLen = Int(truncatingIfNeeded: ctn.pointee.tag >> tagBit)
+            if UInt8(truncatingIfNeeded: ctn.pointee.tag) & typeMask == typeObj {
+                st = .objValEnd
+            } else {
+                st = .arrValEnd
+            }
+            continue
+
+        case .docEnd:
+            let hdr = state.pointee.hdr.unsafelyUnwrapped
+            let flg = state.pointee.flg
+            let pending = UInt(bitPattern: end - hdr) < UInt(bitPattern: state.pointee.bufLen)
+            if _slowPath(cur < end || pending) && flg & rfStopWhenDone == 0 {
+                incrSave(state, incrLabelDocEnd, cur, val, ctnLen, rawPtr)
+                if _slowPath(!(cur < end)) {
+                    st = .unexpectedEnd
+                    continue
+                }
+                while charIsSpace(t, cur.pointee) { cur += 1 }
+                if _slowPath(cur < end) {
+                    code = rcUnexpectedContent
+                    msg = .garbage
+                    st = .fail
+                    continue
+                }
+                if _slowPath(pending) {
+                    st = .unexpectedEnd
+                    continue
+                }
+            }
+
+            end.pointee = savedEnd
+            rawPtr.pointee = 0
+            let valHdr = state.pointee.valHdr.unsafelyUnwrapped
+            let doc = UnsafeMutableRawPointer(valHdr).assumingMemoryBound(to: RawDocument.self)
+            let root = valHdr + docHeaderLen
+            doc.pointee.root = root
+            doc.pointee.alc = state.pointee.alc
+            doc.pointee.datRead = cur - hdr
+            doc.pointee.valRead = (val - root) &+ 1
+            doc.pointee.strPool = flg & rfInsitu != 0 ? nil : hdr
+            state.pointee.hdr = nil
+            state.pointee.valHdr = nil
+            err.pointee = RawReadError()
+            return doc
+
+        case .unexpectedEnd:
+            return incrMore(state, end, savedEnd, ctn, err)
+
+        case .failAlloc:
+            return incrFailAlloc(state, cur, end, savedEnd, ctn, err)
+
+        case .fail:
+            return incrFail(state, cur, end, savedEnd, code, msg, ctn, err)
+        }
+    }
+}
+
+@inline(never)
+private func incrChooseStrings(_ state: UnsafeMutablePointer<RawIncrState>, _ len: Int) {
+    let strings = state.strings
+    #if DifferentialTesting
+    if spiReadsWithLongStringReaders {
+        strings.pointee = incrStringsLong
+        return
+    }
+    #endif
+    let bufLen = state.pointee.bufLen
+    if bufLen < 1 << 18 {
+        strings.pointee = incrStringsShort
+        return
+    }
+    guard let hdr = state.pointee.hdr else { return }
+    if len < 4096 || len > bufLen { return }
+    strings.pointee = startsWithLongStrings(hdr, hdr + 4096) ? incrStringsLong : incrStringsShort
+}
+
+func incrReadDocument(
+    _ statePtr: UnsafeMutablePointer<RawIncrState>?,
+    _ len: Int,
+    _ err: UnsafeMutablePointer<RawReadError>
+) -> DocPtr? {
+    guard let state = statePtr else { return incrRead(statePtr, len, err) }
+    let strings = state.strings
+    if _slowPath(strings.pointee == incrStringsUnknown) {
+        incrChooseStrings(state, len)
+    }
+    if _slowPath(strings.pointee == incrStringsLong) {
+        return incrReadLongStrings(statePtr, len, err)
+    }
+    return incrRead(statePtr, len, err)
 }

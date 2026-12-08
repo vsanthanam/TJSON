@@ -409,7 +409,11 @@ private func controlIncremental(_ name: String, _ bytes: [UInt8], chunk: Int, bu
 #if !os(Windows)
 private func minorFaults() -> Int {
     var usage = rusage()
+    #if canImport(Glibc)
     getrusage(RUSAGE_SELF.rawValue, &usage)
+    #else
+    getrusage(RUSAGE_SELF, &usage)
+    #endif
     return usage.ru_minflt
 }
 

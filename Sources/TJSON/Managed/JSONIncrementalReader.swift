@@ -96,7 +96,7 @@ public final class JSONIncrementalReader {
             return nil
         }
         var err = RawReadError()
-        guard let doc = incrRead(state, count, &err) else {
+        guard let doc = incrReadDocument(state, count, &err) else {
             if err.code == rcMore {
                 return nil
             }
