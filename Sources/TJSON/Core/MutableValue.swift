@@ -263,6 +263,58 @@ func mutVal(_ doc: MutDocPtr, _ count: Int) -> MutValPtr? {
 }
 
 @inlinable @inline(__always)
+func isSome<Pointee>(_ pointer: UnsafeMutablePointer<Pointee>?) -> Bool {
+    // `pointer != nil` is a switch over the optional, and a `_fastPath` or `_slowPath` around it
+    // does not reach the branch: the optimizer merges that switch with the unwrapping that
+    // follows, and the merged branch has no weight or even weights, so the path for `nil` is
+    // laid out inside the caller's loop. Comparing the bits is a branch that keeps its hint,
+    // provided the pointer is then unwrapped with `unsafelyUnwrapped` and not with `let`.
+    unsafeBitCast(pointer, to: UInt.self) != 0
+}
+
+@inlinable @inline(__always)
+func isSome<Pointee>(_ pointer: UnsafePointer<Pointee>?) -> Bool {
+    unsafeBitCast(pointer, to: UInt.self) != 0
+}
+
+@inlinable @inline(__always)
+func mutIsLikelyStr(_ val: MutValPtr?) -> Bool {
+    _fastPath(isSome(val)) && _fastPath(val.unsafelyUnwrapped.isStr)
+}
+
+@inlinable @inline(__always)
+func mutIsLikelyArr(_ val: MutValPtr?) -> Bool {
+    _fastPath(isSome(val)) && _fastPath(val.unsafelyUnwrapped.isArr)
+}
+
+@inlinable @inline(__always)
+func mutIsLikelyObj(_ val: MutValPtr?) -> Bool {
+    _fastPath(isSome(val)) && _fastPath(val.unsafelyUnwrapped.isObj)
+}
+
+@inlinable @inline(__always)
+func mutValOne(_ doc: MutDocPtr?, _ set: (MutValPtr) -> Void) -> MutValPtr? {
+    guard _fastPath(isSome(doc)) else { return nil }
+    let val = mutVal(doc.unsafelyUnwrapped, 1)
+    guard _fastPath(isSome(val)) else { return nil }
+    set(val.unsafelyUnwrapped)
+    return val
+}
+
+@inlinable @inline(__always)
+func mutValOneStr(
+    _ doc: MutDocPtr?,
+    _ str: UnsafePointer<UInt8>?,
+    _ set: (MutDocPtr, MutValPtr, UnsafePointer<UInt8>) -> Bool
+) -> MutValPtr? {
+    guard _fastPath(isSome(doc)), _fastPath(isSome(str)) else { return nil }
+    let val = mutVal(doc.unsafelyUnwrapped, 1)
+    guard _fastPath(isSome(val)) else { return nil }
+    guard set(doc.unsafelyUnwrapped, val.unsafelyUnwrapped, str.unsafelyUnwrapped) else { return nil }
+    return val
+}
+
+@inlinable @inline(__always)
 func mutDocGetRoot(_ doc: MutDocPtr?) -> MutValPtr? {
     guard let doc else { return nil }
     return doc.pointee.root
@@ -432,132 +484,120 @@ func mutSetObj(_ val: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutRaw(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    val.setRaw(str, cStringLength(str))
-    return val
+    mutValOneStr(doc, str) { _, val, str in
+        val.setRaw(str, cStringLength(str))
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutRawn(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    val.setRaw(str, len)
-    return val
+    mutValOneStr(doc, str) { _, val, str in
+        val.setRaw(str, len)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutRawcpy(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    let len = cStringLength(str)
-    guard let newStr = unsafeMutStrncpy(doc, str, len) else { return nil }
-    val.setRaw(newStr, len)
-    return val
+    mutValOneStr(doc, str) { doc, val, str in
+        let len = cStringLength(str)
+        guard let newStr = unsafeMutStrncpy(doc, str, len) else { return false }
+        val.setRaw(newStr, len)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutRawncpy(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    guard let newStr = unsafeMutStrncpy(doc, str, len) else { return nil }
-    val.setRaw(newStr, len)
-    return val
+    mutValOneStr(doc, str) { doc, val, str in
+        guard let newStr = unsafeMutStrncpy(doc, str, len) else { return false }
+        val.setRaw(newStr, len)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutNull(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setNull()
-    return val
+    mutValOne(doc) { $0.setNull() }
 }
 
 @inlinable @inline(__always)
 func mutTrue(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setBool(true)
-    return val
+    mutValOne(doc) { $0.setBool(true) }
 }
 
 @inlinable @inline(__always)
 func mutFalse(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setBool(false)
-    return val
+    mutValOne(doc) { $0.setBool(false) }
 }
 
 @inlinable @inline(__always)
 func mutBool(_ doc: MutDocPtr?, _ value: Bool) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setBool(value)
-    return val
+    mutValOne(doc) { $0.setBool(value) }
 }
 
 @inlinable @inline(__always)
 func mutUInt(_ doc: MutDocPtr?, _ num: UInt64) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setUInt(num)
-    return val
+    mutValOne(doc) { $0.setUInt(num) }
 }
 
 @inlinable @inline(__always)
 func mutSInt(_ doc: MutDocPtr?, _ num: Int64) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setSInt(num)
-    return val
+    mutValOne(doc) { $0.setSInt(num) }
 }
 
 @inlinable @inline(__always)
 func mutInt(_ doc: MutDocPtr?, _ num: Int64) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setSInt(num)
-    return val
+    mutValOne(doc) { $0.setSInt(num) }
 }
 
 @inlinable @inline(__always)
 func mutFloat(_ doc: MutDocPtr?, _ num: Float) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setFloat(num)
-    return val
+    mutValOne(doc) { $0.setFloat(num) }
 }
 
 @inlinable @inline(__always)
 func mutDouble(_ doc: MutDocPtr?, _ num: Double) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setDouble(num)
-    return val
+    mutValOne(doc) { $0.setDouble(num) }
 }
 
 @inlinable @inline(__always)
 func mutReal(_ doc: MutDocPtr?, _ num: Double) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.setReal(num)
-    return val
+    mutValOne(doc) { $0.setReal(num) }
 }
 
 @inlinable @inline(__always)
 func mutStr(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    val.setStr(str)
-    return val
+    mutValOneStr(doc, str) { _, val, str in
+        val.setStr(str)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutStrn(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    val.setStrn(str, len)
-    return val
+    mutValOneStr(doc, str) { _, val, str in
+        val.setStrn(str, len)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutStrcpy(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    let len = cStringLength(str)
-    guard let newStr = unsafeMutStrncpy(doc, str, len) else { return nil }
-    val.setStrn(newStr, len)
-    return val
+    mutValOneStr(doc, str) { doc, val, str in
+        let len = cStringLength(str)
+        guard let newStr = unsafeMutStrncpy(doc, str, len) else { return false }
+        val.setStrn(newStr, len)
+        return true
+    }
 }
 
 @inlinable @inline(__always)
 func mutStrncpy(_ doc: MutDocPtr?, _ str: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    guard _fastPath(doc != nil && str != nil), let doc, let str, let val = mutVal(doc, 1) else { return nil }
-    guard let newStr = unsafeMutStrncpy(doc, str, len) else { return nil }
-    val.setStrn(newStr, len)
-    return val
+    mutValOneStr(doc, str) { doc, val, str in
+        guard let newStr = unsafeMutStrncpy(doc, str, len) else { return false }
+        val.setStrn(newStr, len)
+        return true
+    }
 }

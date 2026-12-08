@@ -211,9 +211,7 @@ func mutObjIterGetn(_ iter: UnsafeMutablePointer<RawMutObjIter>?, _ key: UnsafeP
 
 @inlinable @inline(__always)
 func mutObj(_ doc: MutDocPtr?) -> MutValPtr? {
-    guard _fastPath(doc != nil), let doc, let val = mutVal(doc, 1) else { return nil }
-    val.pointee.tag = 7
-    return val
+    mutValOne(doc) { $0.pointee.tag = 7 }
 }
 
 @inlinable @inline(__always)
@@ -368,7 +366,10 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
+        let val = val.unsafelyUnwrapped
         unsafeMutObjAdd(obj, key, val, obj.len)
         return true
     }
@@ -400,7 +401,10 @@ func mutObjPut(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool 
 
 @inlinable @inline(__always)
 func mutObjInsert(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?, _ idx: Int) -> Bool {
-    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
+        let val = val.unsafelyUnwrapped
         let len = obj.len
         if _fastPath(UInt(bitPattern: len) >= UInt(bitPattern: idx)) {
             if UInt(bitPattern: len) > UInt(bitPattern: idx) {
@@ -419,7 +423,9 @@ func mutObjInsert(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?, _ idx
 
 @inlinable @inline(__always)
 func mutObjRemove(_ obj: MutValPtr?, _ key: MutValPtr?) -> MutValPtr? {
-    if _fastPath(mutIsObj(obj) && mutIsStr(key)), let obj, let key {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
         return unsafeMutObjRemove(obj, key.str, key.len)
     }
     return nil
@@ -427,7 +433,9 @@ func mutObjRemove(_ obj: MutValPtr?, _ key: MutValPtr?) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutObjRemoveKey(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValPtr? {
-    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
+    if mutIsLikelyObj(obj), _fastPath(isSome(key)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
         return unsafeMutObjRemove(obj, key, cStringLength(key))
     }
     return nil
@@ -435,7 +443,9 @@ func mutObjRemoveKey(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValP
 
 @inlinable @inline(__always)
 func mutObjRemoveKeyn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen: Int) -> MutValPtr? {
-    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
+    if mutIsLikelyObj(obj), _fastPath(isSome(key)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
         return unsafeMutObjRemove(obj, key, keyLen)
     }
     return nil
@@ -443,7 +453,8 @@ func mutObjRemoveKeyn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ keyLen:
 
 @inlinable @inline(__always)
 func mutObjClear(_ obj: MutValPtr?) -> Bool {
-    if _fastPath(mutIsObj(obj)), let obj {
+    if mutIsLikelyObj(obj) {
+        let obj = obj.unsafelyUnwrapped
         obj.setLen(0)
         return true
     }
@@ -452,7 +463,10 @@ func mutObjClear(_ obj: MutValPtr?) -> Bool {
 
 @inlinable @inline(__always)
 func mutObjReplace(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
+        let val = val.unsafelyUnwrapped
         return unsafeMutObjReplace(obj, key, val)
     }
     return false
@@ -475,7 +489,9 @@ func mutObjRemoveStr(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?) -> MutValP
 
 @inlinable @inline(__always)
 func mutObjRemoveStrn(_ obj: MutValPtr?, _ key: UnsafePointer<UInt8>?, _ len: Int) -> MutValPtr? {
-    if _fastPath(mutIsObj(obj) && key != nil), let obj, let key {
+    if mutIsLikelyObj(obj), _fastPath(isSome(key)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
         var valRemoved: MutValPtr? = nil
         var iter = RawMutObjIter()
         mutObjIterInit(obj, &iter)
