@@ -106,9 +106,9 @@ cd Benchmarks && ./verify.sh
 | Suite | Arguments | Checks, 0 failures |
 | --- | --- | --- |
 | `read` | `<json-dir> 300` | 1,077,934 |
-| `write` | `<json-dir> 1500` | 471,812 |
-| `mutwrite` | `<json-dir>` | 689,820 |
-| `numbers` | `<num-dir> 200000` | 88,016,030 |
+| `write` | `<json-dir> 1500` | 949,064 |
+| `mutwrite` | `<json-dir>` | 1,401,400 |
+| `numbers` | `<num-dir> 200000` | 115,186,986 |
 | `incr` | `<json-dir>` | 2,435,356 |
 | `misc` | `<json-dir> <num-dir> <tmp-dir>` | 5,636,528 (5,633,504 on Windows) |
 | `mut` | `<json-dir>` | 539,167 |
@@ -126,7 +126,12 @@ the library would read it, and once with `spiReadsWithLongStringReaders` set, wh
 document to the second pair of readers whatever its size and strings (section 6, the entry on
 documents of long strings). That is why the two counts are about twice what they were before
 9acce1e (538,967 and 59,953,082). Every case of `incr` is read twice in the same way since
-47f332c, the second time by `incrReadLongStrings` (1,217,683 checks before).
+47f332c, the second time by `incrReadLongStrings` (1,217,683 checks before). Every write of a
+document in `write` and `mutwrite`, and the ones `numbers` makes, is checked twice in the same
+way since 5586d0d, the second time with `spiWritesWithLongStringWriters` set, which sends the
+document to the second set of writers (section 6); `write` and `mutwrite` also write twenty-two
+generated documents of long strings. Before that the three counts were 471,812, 689,820 and
+88,016,030.
 
 ### How the harness compares
 
@@ -163,7 +168,7 @@ was added to `TreeWalk`.
 ### Unit tests
 
 ```sh
-swift test          # 94 tests in 7 suites
+swift test          # 96 tests in 7 suites
 ```
 
 Swift Testing notes: a closure whose only `try` sits inside `#expect(...)` needs an explicit
@@ -2336,7 +2341,7 @@ Nothing is known to be broken. In order of value:
 Style checks to rerun after any change: `python3 Benchmarks/Scratch/tools/doccheck.py Sources`
 (documentation on non-public declarations, must be 0) and
 `python3 Benchmarks/Scratch/tools/pubcheck.py Sources` (public declarations without documentation).
-`pubcheck.py` reports 211 declarations, all of them `@_spi(Testing)` shims in
+`pubcheck.py` reports 212 declarations, all of them `@_spi(Testing)` shims in
 `Core/MutableSPI.swift` and `Core/ReaderSPI.swift`; they are not public API and stay undocumented.
 After any change to `Core/IncrementalReader.swift`: `python3 Benchmarks/Scratch/tools/incrsync.py`
 (`incrRead` and `incrReadLongStrings` must be the same lines but for three arguments).
@@ -2435,6 +2440,14 @@ Lessons about the measurement itself, each of which produced a false result at l
   `flagcmp.py <text> <log>...` is the plainer comparison for one flag at two placements:
   per processor and group the difference between the builds whose variant line has the
   text and those that do not, and the rows under 100% in every round of either pair.
+  `varcmp.py <log>...` needs no pairing: per system and processor it sets every other
+  build of a job against the first, with the median and the range of the difference per
+  group, the rows of `gsoc-2018.json` apart, and lists the rows under 100% in every round
+  of each build with the same row in the others. `rowstat.py <group> <text> <log>...`
+  prints one row over all rounds and builds per system and processor, with its control:
+  machines, rounds, median, lowest, highest and how many reached 100%. `phstat.py
+  <log>...` does that for the rows of the phase diagnostic (the filters `phases` and
+  `phases-swift-first`) and prints the median time of both sides.
   `samecode.py <binary> <binary> [symbol regex] [--big]` compares two builds function by
   function with the addresses removed and, with `--big`, lists the largest functions with
   where each starts in both: the proof that a build with other alignment flags runs the same
@@ -2581,6 +2594,14 @@ the others, a name without a commit is from the head code commit of its time:
   boundary. `objiter-objects-*`: the four settings of `TJSON_BENCH_OBJECTS`.
   `objiter-align-*`: `benchalign` and `benchunalign`. `probe-order-*`: `probe-order` on two
   machines.
+- `long-string-writer-d977d5d-*` and `long-string-writer-0eb754d-*`: `varcmp.py` over the
+  runs that had the out-of-line writer for long strings behind `-DLONG_STR`, with eight
+  arguments and with four (section 6). `long-string-writers-callgrind.txt`: instructions and
+  frame traffic of the eight writers under callgrind for each form that was tried and for
+  the second set of writers, against the build without any. `phases-e13016f.txt` and
+  `phases-2de5e1e.txt`: `phstat.py` over the two runs of the phase diagnostic.
+  `build-append-windows-loops.txt`: the two loops of `build array append 1M uint` under
+  Windows x86_64.
 
 `rounds.py`, `placements.py`, `variants.py` and `ab.py` read these files as they read a job log.
 `results.py` keeps the benchmark's rows and every line that starts with `probe-`.
