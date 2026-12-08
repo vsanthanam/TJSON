@@ -1,6 +1,6 @@
 import CYYJSON
 import Foundation
-import TJSON
+@_spi(Testing) import TJSON
 
 func describeBytes(_ p: UnsafePointer<UInt8>, _ n: Int, around pos: Int) -> String {
     let lo = max(0, pos - 24)
@@ -10,6 +10,13 @@ func describeBytes(_ p: UnsafePointer<UInt8>, _ n: Int, around pos: Int) -> Stri
 }
 
 func checkWrite(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ sdoc: UnsafeJSONDocument, _ flags: UInt32) {
+    checkWriteOnce(name, cdoc, sdoc, flags)
+    spiWritesWithLongStringWriters = true
+    checkWriteOnce(name + " (long-string writers)", cdoc, sdoc, flags)
+    spiWritesWithLongStringWriters = false
+}
+
+func checkWriteOnce(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ sdoc: UnsafeJSONDocument, _ flags: UInt32) {
     checks += 1
     var cerr = yyjson_write_err()
     var clen = 0
@@ -46,6 +53,13 @@ func checkWrite(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ sdoc
 }
 
 func checkWriteBuf(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ sdoc: UnsafeJSONDocument, _ flags: UInt32, _ size: Int) {
+    checkWriteBufOnce(name, cdoc, sdoc, flags, size)
+    spiWritesWithLongStringWriters = true
+    checkWriteBufOnce(name + " (long-string writers)", cdoc, sdoc, flags, size)
+    spiWritesWithLongStringWriters = false
+}
+
+func checkWriteBufOnce(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_doc>, _ sdoc: UnsafeJSONDocument, _ flags: UInt32, _ size: Int) {
     checks += 1
     let cbuf = UnsafeMutablePointer<CChar>.allocate(capacity: size + 16)
     let sbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: size + 16)
@@ -120,6 +134,60 @@ func writeFlagSets(_ rng: inout SplitMix64) -> [UInt32] {
     return sets
 }
 
+func longStringDocuments() -> [(name: String, bytes: [UInt8])] {
+    let sentence = Array("The quick brown fox jumps over the lazy dog, then keeps on running. ".utf8)
+    let plain = (0 ..< 200).map { sentence[$0 % sentence.count] }
+    let specials: [(String, [UInt8])] = [
+        ("quote", [0x5C, 0x22]),
+        ("backslash", [0x5C, 0x5C]),
+        ("slash", [0x2F]),
+        ("newline", [0x5C, 0x6E]),
+        ("control", Array("\\u0001".utf8)),
+        ("delete", [0x7F]),
+        ("two-byte", [0xC3, 0xA9]),
+        ("three-byte", [0xE4, 0xB8, 0xAD]),
+        ("four-byte", [0xF0, 0x9F, 0x98, 0x80]),
+        ("invalid", [0xFF]),
+        ("continuation", [0x80]),
+    ]
+    var docs: [(name: String, bytes: [UInt8])] = []
+    for (label, special) in specials {
+        func string(_ index: Int) -> [UInt8] {
+            let offset = index % 190
+            return [0x22] + plain[..<offset] + special + plain[offset...] + [0x22]
+        }
+        var array: [UInt8] = [0x5B]
+        for index in 0 ..< 1100 {
+            if index != 0 { array.append(0x2C) }
+            array += string(index)
+        }
+        array.append(0x5D)
+        docs.append(("long strings (\(label), array)", array))
+        var object: [UInt8] = [0x7B]
+        for index in 0 ..< 570 {
+            if index != 0 { object.append(0x2C) }
+            object += string(index * 2)
+            object.append(0x3A)
+            object += string(index * 2 + 1)
+        }
+        object.append(0x7D)
+        docs.append(("long strings (\(label), object)", object))
+    }
+    return docs
+}
+
+func writeInputs(_ dir: String, _ files: [String], _ rflags: [UInt32]) -> [(name: String, bytes: [UInt8], readFlags: [UInt32])] {
+    var inputs: [(name: String, bytes: [UInt8], readFlags: [UInt32])] = []
+    for path in files {
+        guard let data = FileManager.default.contents(atPath: path) else { continue }
+        inputs.append((String(path.dropFirst(dir.count + 1)), [UInt8](data), rflags))
+    }
+    for doc in longStringDocuments() {
+        inputs.append((doc.name, doc.bytes, [0, 0x7FFE]))
+    }
+    return inputs
+}
+
 func runWriteChecks(_ args: [String]) {
     guard args.count >= 1 else {
         print("usage: tjson-diff write <data-dir> [random-number-rounds]")
@@ -132,11 +200,8 @@ func runWriteChecks(_ args: [String]) {
     let wflags = writeFlagSets(&rng)
     let rflags: [UInt32] = [0, 0x7FFE & ~(1 << 5), 1 << 5, (1 << 7) | (1 << 4), (1 << 6) | (1 << 4) | (1 << 13), 0x7FFE]
 
-    for path in files {
-        guard let data = FileManager.default.contents(atPath: path) else { continue }
-        let name = String(path.dropFirst(args[0].count + 1))
-        let bytes = [UInt8](data)
-        for rf in rflags {
+    for (name, bytes, readFlags) in writeInputs(args[0], files, rflags) {
+        for rf in readFlags {
             bytes.withUnsafeBytes { raw in
                 withBothDocs(name, raw, rf) { cdoc, sdoc in
                     for wf in wflags {

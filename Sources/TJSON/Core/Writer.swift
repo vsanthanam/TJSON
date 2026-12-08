@@ -125,12 +125,12 @@ private func writeGrow(
 }
 
 @inline(__always)
-private func mutNext(_ val: ValPtr) -> ValPtr {
+func mutNext(_ val: ValPtr) -> ValPtr {
     UnsafeMutableRawPointer(val).load(fromByteOffset: 16, as: ValPtr.self)
 }
 
 @inline(__always)
-private func mutTail(_ val: ValPtr) -> ValPtr {
+func mutTail(_ val: ValPtr) -> ValPtr {
     ValPtr(bitPattern: UInt(truncatingIfNeeded: val.pointee.uni)).unsafelyUnwrapped
 }
 
@@ -180,15 +180,9 @@ private func writeRootSingle(
         if _fastPath(cpy) && val.subtypeBits != 0 {
             cur = writeStrNoEsc(hdr, strPtr, strLen)
         } else {
-            #if LONG_STR
-            guard let end = writeLongStr(hdr, val, t, flg) else {
+            guard let end = writeStr(hdr, esc, inv, strPtr, strLen, encTable, hexTable, t.escSingleChar, false) else {
                 return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
             }
-            #else
-            guard let end = writeStr(hdr, esc, inv, strPtr, strLen, encTable, hexTable, t.escSingleChar) else {
-                return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
-            }
-            #endif
             cur = end
         }
     case typeNum:
@@ -366,6 +360,7 @@ private func writeRootContainer(
     pretty: Bool,
     mutable: Bool,
     escapes: Bool,
+    longStrings: Bool,
     _ t: Tables,
     _ root: ValPtr,
     _ estimatedValNum: Int,
@@ -486,24 +481,10 @@ private func writeRootContainer(
                 if _fastPath(cpy) && val.subtypeBits != 0 {
                     cur = writeStrNoEsc(cur, strPtr, strLen)
                 } else {
-                    #if LONG_STR
-                    if _slowPath(strLen >= longStrLen) {
-                        guard let next = writeLongStr(cur, val, t, flg) else {
-                            return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
-                        }
-                        cur = next
-                    } else {
-                        guard let next = writeStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
-                            return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
-                        }
-                        cur = next
-                    }
-                    #else
-                    guard let next = writeStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single) else {
+                    guard let next = writeStr(cur, esc, inv, strPtr, strLen, encTable, hexTable, single, longStrings) else {
                         return writeFail(hdr, alc, datLen, err, wcInvalidString, .errUTF8)
                     }
                     cur = next
-                    #endif
                 }
                 if pretty {
                     store16(cur, isKey ? pat16(0x3A, 0x20) : pat16(0x2C, 0x0A))
@@ -779,42 +760,114 @@ private func writeRootContainer(
 
 @inline(never)
 private func writeRootMinify(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: false, escapes: false, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: false, escapes: false, longStrings: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func writeRootPretty(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: false, escapes: false, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: false, escapes: false, longStrings: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootMinify(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: true, escapes: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: true, escapes: false, longStrings: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootPretty(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: true, escapes: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: true, escapes: false, longStrings: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func writeRootMinifyEscaping(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: false, escapes: true, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: false, escapes: true, longStrings: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func writeRootPrettyEscaping(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: false, escapes: true, t, root, 0, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: false, escapes: true, longStrings: false, t, root, 0, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootMinifyEscaping(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: false, mutable: true, escapes: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: false, mutable: true, escapes: true, longStrings: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
 }
 
 @inline(never)
 private func mutWriteRootPrettyEscaping(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
-    writeRootContainer(pretty: true, mutable: true, escapes: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+    writeRootContainer(pretty: true, mutable: true, escapes: true, longStrings: false, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootMinifyLongStrings(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: false, escapes: false, longStrings: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootPrettyLongStrings(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: false, escapes: false, longStrings: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootMinifyLongStrings(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: true, escapes: false, longStrings: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootPrettyLongStrings(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: true, escapes: false, longStrings: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootMinifyEscapingLongStrings(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: false, escapes: true, longStrings: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeRootPrettyEscapingLongStrings(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: false, escapes: true, longStrings: true, t, root, 0, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootMinifyEscapingLongStrings(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: false, mutable: true, escapes: true, longStrings: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func mutWriteRootPrettyEscapingLongStrings(_ t: Tables, _ root: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    writeRootContainer(pretty: true, mutable: true, escapes: true, longStrings: true, t, root, estimatedValNum, flg, alc, buf, datLen, err)
+}
+
+@inline(never)
+private func writeValueLongStrings(_ t: Tables, _ root: ValPtr, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
+        if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+            return writeRootPrettyEscapingLongStrings(t, root, flg, alc, buf, datLen, err)
+        } else {
+            return writeRootMinifyEscapingLongStrings(t, root, flg, alc, buf, datLen, err)
+        }
+    }
+    if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+        return writeRootPrettyLongStrings(t, root, flg, alc, buf, datLen, err)
+    } else {
+        return writeRootMinifyLongStrings(t, root, flg, alc, buf, datLen, err)
+    }
+}
+
+@inline(never)
+private func mutWriteValueLongStrings(_ t: Tables, _ val: ValPtr, _ estimatedValNum: Int, _ flg: UInt32, _ alc: JSONAllocator, _ buf: BytePtr?, _ datLen: UnsafeMutablePointer<Int>, _ err: UnsafeMutablePointer<RawWriteError>) -> BytePtr? {
+    if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
+        if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+            return mutWriteRootPrettyEscapingLongStrings(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+        } else {
+            return mutWriteRootMinifyEscapingLongStrings(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+        }
+    }
+    if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
+        return mutWriteRootPrettyLongStrings(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+    } else {
+        return mutWriteRootMinifyLongStrings(t, val, estimatedValNum, flg, alc, buf, datLen, err)
+    }
 }
 
 func writeValue(
@@ -833,6 +886,19 @@ func writeValue(
     let t = tables
     if !root.isContainer || root.len == 0 {
         return writeRootSingle(t, root, flg, alc, buf, datLen, err)
+    }
+    // A document of more than 1,024 values whose first 128 hold at least sixteen strings of
+    // 48 bytes or more on average goes to a second set of writers, the same code except
+    // that a string's plain bytes after the first sixteen are copied eight at once. That
+    // loop is not in the first set: with a call to it there, or a branch to a writer that
+    // has it, the compiler keeps less of a writer's state in registers and documents of
+    // short strings are written more slowly.
+    var longStrings = valuesStartWithLongStrings(root)
+    #if DifferentialTesting
+    longStrings = longStrings || spiWritesWithLongStringWriters
+    #endif
+    if _slowPath(longStrings) {
+        return writeValueLongStrings(t, root, flg, alc, buf, datLen, err)
     }
     if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
         if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {
@@ -866,6 +932,13 @@ func mutWriteValue(
     let val = root.asVal
     if !val.isContainer || val.len == 0 {
         return writeRootSingle(t, val, flg, alc, buf, datLen, err)
+    }
+    var longStrings = mutValuesStartWithLongStrings(val, estimatedValNum)
+    #if DifferentialTesting
+    longStrings = longStrings || spiWritesWithLongStringWriters
+    #endif
+    if _slowPath(longStrings) {
+        return mutWriteValueLongStrings(t, val, estimatedValNum, flg, alc, buf, datLen, err)
     }
     if flg & (wfEscapeUnicode | wfEscapeSlashes) != 0 {
         if flg & (wfPretty | wfPrettyTwoSpaces | wfPrettyTabs) != 0 {

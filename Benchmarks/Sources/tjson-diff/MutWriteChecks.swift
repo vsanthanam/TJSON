@@ -1,6 +1,6 @@
 import CYYJSON
 import Foundation
-import TJSON
+@_spi(Testing) import TJSON
 
 func compareWritten(
     _ name: String,
@@ -43,6 +43,13 @@ func compareWritten(
 }
 
 func checkMutWrite(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_mut_doc>, _ sdoc: UnsafeMutableJSONDocument, _ flags: UInt32) {
+    checkMutWriteOnce(name, cdoc, sdoc, flags)
+    spiWritesWithLongStringWriters = true
+    checkMutWriteOnce(name + " (long-string writers)", cdoc, sdoc, flags)
+    spiWritesWithLongStringWriters = false
+}
+
+func checkMutWriteOnce(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_mut_doc>, _ sdoc: UnsafeMutableJSONDocument, _ flags: UInt32) {
     let options = JSONWriteOptions(rawValue: flags)
     var cerr = yyjson_write_err()
     var clen = 0
@@ -63,6 +70,13 @@ func checkMutWrite(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_mut_doc>,
 }
 
 func checkMutWriteBuf(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_mut_doc>, _ sdoc: UnsafeMutableJSONDocument, _ flags: UInt32, _ size: Int) {
+    checkMutWriteBufOnce(name, cdoc, sdoc, flags, size)
+    spiWritesWithLongStringWriters = true
+    checkMutWriteBufOnce(name + " (long-string writers)", cdoc, sdoc, flags, size)
+    spiWritesWithLongStringWriters = false
+}
+
+func checkMutWriteBufOnce(_ name: String, _ cdoc: UnsafeMutablePointer<yyjson_mut_doc>, _ sdoc: UnsafeMutableJSONDocument, _ flags: UInt32, _ size: Int) {
     checks += 1
     let cbuf = UnsafeMutablePointer<CChar>.allocate(capacity: size + 16)
     let sbuf = UnsafeMutablePointer<UInt8>.allocate(capacity: size + 16)
@@ -156,11 +170,8 @@ func runMutWriteChecks(_ args: [String]) {
     let wflags = writeFlagSets(&rng)
     let rflags: [UInt32] = [0, 0x7FFE & ~(1 << 5), 1 << 5, (1 << 7) | (1 << 4), (1 << 6) | (1 << 4) | (1 << 13), 0x7FFE]
 
-    for path in files {
-        guard let data = FileManager.default.contents(atPath: path) else { continue }
-        let name = String(path.dropFirst(args[0].count + 1))
-        let bytes = [UInt8](data)
-        for rf in rflags {
+    for (name, bytes, readFlags) in writeInputs(args[0], files, rflags) {
+        for rf in readFlags {
             bytes.withUnsafeBytes { raw in
                 withBothDocs(name, raw, rf) { cdoc, sdoc in
                     guard let cmut = yyjson_doc_mut_copy(cdoc, nil), let smut = UnsafeMutableJSONDocument.make(copying: sdoc) else {

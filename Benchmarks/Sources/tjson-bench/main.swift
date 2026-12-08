@@ -244,6 +244,7 @@ let budget = args.count >= 3 ? Double(args[2]) ?? 0.5 : 0.5
 #if TJSON_BENCH_EXTRA
 if ProcessInfo.processInfo.environment["TJSON_BENCH_LONG_STRINGS"] != nil {
     spiReadsWithLongStringReaders = true
+    spiWritesWithLongStringWriters = true
 }
 #endif
 let filter = args.count >= 4 ? args[3] : ""

@@ -102,6 +102,54 @@ struct WritingTests {
         #expect(try JSONDocument(reading: "{\(input):\(input)}").jsonString(options: options) == "{\(input):\(input)}")
     }
 
+    @Test(arguments: [[], .escapeSlashes, .escapeUnicode, [.escapeSlashes, .escapeUnicode]] as [JSONWriteOptions])
+    func documentsOfLongStrings(options: JSONWriteOptions) throws {
+        func quoted(_ text: String, slashes: Bool, unicode: Bool) -> String {
+            var out = "\""
+            for scalar in text.unicodeScalars {
+                switch scalar {
+                case "\"": out += "\\\""
+                case "\\": out += "\\\\"
+                case "\n": out += "\\n"
+                case "/" where slashes: out += "\\/"
+                case _ where scalar.value < 0x20 || (unicode && scalar.value >= 0x80):
+                    out += "\\u" + String(repeating: "0", count: 4 - String(scalar.value, radix: 16).count) + String(scalar.value, radix: 16, uppercase: true)
+                default: out.unicodeScalars.append(scalar)
+                }
+            }
+            return out + "\""
+        }
+        let plain = String(repeating: "The quick brown fox jumps over the lazy dog, 0123456789 times. ", count: 4)
+        let slashes = options.contains(.escapeSlashes)
+        let unicode = options.contains(.escapeUnicode)
+        for special in ["\"", "\\", "/", "\n", "\u{1}", "\u{7F}", "é", "中"] {
+            var inputs: [String] = []
+            var outputs: [String] = []
+            for index in 0 ..< 1200 {
+                var text = plain
+                text.insert(contentsOf: special, at: text.index(text.startIndex, offsetBy: index % 200))
+                inputs.append(quoted(text, slashes: false, unicode: false))
+                outputs.append(quoted(text, slashes: slashes, unicode: unicode))
+            }
+            let array = try JSONDocument(reading: "[" + inputs.joined(separator: ",") + "]")
+            #expect(try array.jsonString(options: options) == "[" + outputs.joined(separator: ",") + "]")
+            #expect(try array.jsonString(options: options.union(.pretty)) == "[\n    " + outputs.joined(separator: ",\n    ") + "\n]")
+            let mutableArray = MutableJSONDocument(copying: array)
+            #expect(try mutableArray.jsonString(options: options) == "[" + outputs.joined(separator: ",") + "]")
+            #expect(try mutableArray.jsonString(options: options.union(.pretty)) == "[\n    " + outputs.joined(separator: ",\n    ") + "\n]")
+
+            let pairs = stride(from: 0, to: 1200, by: 2).map { inputs[$0] + ":" + inputs[$0 + 1] }
+            let written = stride(from: 0, to: 1200, by: 2).map { outputs[$0] + ":" + outputs[$0 + 1] }
+            let spaced = stride(from: 0, to: 1200, by: 2).map { outputs[$0] + ": " + outputs[$0 + 1] }
+            let object = try JSONDocument(reading: "{" + pairs.joined(separator: ",") + "}")
+            #expect(try object.jsonString(options: options) == "{" + written.joined(separator: ",") + "}")
+            #expect(try object.jsonString(options: options.union(.pretty)) == "{\n    " + spaced.joined(separator: ",\n    ") + "\n}")
+            let mutableObject = MutableJSONDocument(copying: object)
+            #expect(try mutableObject.jsonString(options: options) == "{" + written.joined(separator: ",") + "}")
+            #expect(try mutableObject.jsonString(options: options.union(.pretty)) == "{\n    " + spaced.joined(separator: ",\n    ") + "\n}")
+        }
+    }
+
     @Test
     func invalidUnicode() throws {
         let bytes: [UInt8] = [0x22, 0x61, 0xFF, 0x62, 0x22]
