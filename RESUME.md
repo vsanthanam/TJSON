@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head (section 5, "Latest numbers") on eighty-five machines of eighteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 98.4% of C (`obj-iter` on one Neoverse-N2) and none is under 99.2% on any other kind. A row is held against parity when it is under 100% in every round of every build on some machine. Six rows are, on eleven machines, and none on thirteen of the eighteen kinds. Each of the six reads 100% or more in another build of the same sources on machines of its kind: `write-float canada.json` on the Xeon 8370C under Linux (100.2–100.8% with one block of the float writer moved by four or five bytes), `build array append 1M uint` there (104.5–106.3%), `build prepend+remove_first 200k` on the Xeon 8573C under Linux (a median of 100.7%), `build object add 200k strn/uint` on the EPYC 9V45 under Linux (111.0–111.8%), `obj-iter mut_obj_iter 8 keys` on the Neoverse-N2 (a median of 101.5%) and `read-pretty numbers.json` on the Intel Mac (101.7–104.3%). All six are where the instructions sit, shown by the experiment; two copies of yyjson's own `build` loops in one binary differ by 5 to 7% on the EPYC 7763 and by up to 22% on the Xeon 8370C. Two causes that were not placement were found on the way and removed: the timing function gave yyjson the better of two copies of its loop in three groups (2466e86), and a nil check that the optimizer could not drop cost one row up to 3.5% on the Neoverse-V3 (ddbcb9d). What is not known is the mechanism inside the processors in the placement cases (section 7). |
+| Performance | At the head (section 5, "Latest numbers") on ninety-nine machines of eighteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 97.9% of C (`build` on one Xeon 8573C of eleven; `obj-iter` 98.4% on one Neoverse-N2) and none is under 99.2% on any other kind. A row is held against parity when it is under 100% in every round of every build on some machine. Five rows are, on eleven machines, and none on twelve of the eighteen kinds: `write-float canada.json` on the Xeon 8370C under Linux (98.6–99.2%; TJSON executes fewer instructions and jumps there than yyjson, the row reads 100.3–100.8% with one block moved four bytes, and yyjson's writer against itself spans 97.1–101.6% under the same treatment), `build prepend+remove_first 200k` on one EPYC 7763 and one Xeon 8573C under Linux (99.3–99.8%; the same instructions on both sides), `obj-iter mut_obj_iter 1024 keys` on one EPYC 7763 and one EPYC 9V45 under Linux (99.5–99.9%; the same instructions), `obj-iter mut_obj_iter 8 keys` on one Neoverse-N2 (99.1–99.9%; the same instructions, 102.2–104.3% with the two loops' places exchanged) and `read-pretty numbers.json` on the Intel Mac (96.0–98.8%; the Skylake jump erratum, 101.7–104.3% in three other builds, and yyjson's own copy 96.4–97.0%). The largest gap that only the default build has is `build array append 1M uint` on the EPYC 7763 under Linux, 92.7–95.4%: the two loops are the same instructions, yyjson's own loop runs at either of two speeds 5% apart according to its address, as does yyjson against itself in the control row, and TJSON's reads 105.5–106.2% with its blocks in yyjson's order and in a suitable place. Three causes that were not placement were found on the way and removed: the timing function gave yyjson the better of two copies of its loop in three groups (2466e86), a nil check that the optimizer could not drop cost one row up to 3.5% on the Neoverse-V3 (ddbcb9d), and a form of the nil checks that only Linux on x86-64 compiled took one or two more taken jumps a pass in the `build` loops (1a1680c). What is not known is which part of each processor answers to the place of the code (section 7); the hosted runners expose no counters. |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -487,7 +487,7 @@ gh api -X POST repos/<owner>/<repo>/actions/workflows/bench.yml/dispatches -f re
 | `environment` | space-separated `NAME=value` pairs for the benchmark process: `TJSON_BENCH_ADDR=1` prints the addresses of the documents and output buffers of the write groups; `TJSON_BENCH_SOURCE=c` or `swift` makes both sides of `mut-mut-copy` copy that side's document; `TJSON_BENCH_SITES=1` prints under each row the best time of each side from each of the two places that time it (a `sites` line), which shows whether a side is one copy of its loop or two |
 | `placements` | space-separated values of `TJSON_BENCH_PLACE`, each benchmarked in turn with the default build: `4096` (the default) puts every document the timed code walks on a page boundary on both sides, `4096+16` sixteen bytes after one, `malloc` leaves it to malloc. An entry of the form `NAME=value` sets that variable instead (`TJSON_BENCH_OBJECTS=swap`, with a build that has `TJSON_BENCH_EXTRA`) |
 | `variants` | sets of extra `swift build` arguments separated by `;`. Each set is built in its own scratch directory and benchmarked after the default build, on the same machine; the log marks each with `==== variant ...` |
-| `hand_build` | variants for `Benchmarks/Scratch/tools/hand-build.sh`: `plain`, or `pad-swift`, `pad-c`, `swap-base`, `table-base`, `phaseN`, `benchphaseN`, `shiftN`, `baseN`, `defineNAME` and `blocksF-LO-HI` joined by `+` (x86_64 Linux and macOS). Replaces the SwiftPM build with one that goes through assembly and LLVM 18's assembler, so that a script can edit the assembly between compiler and assembler. The plain variant has the same instructions at the same addresses as the SwiftPM build (section 9). Every variant of one dispatch runs on the same machine, which is what makes them comparable. With it, the filter `all` stands for every group, and `environment` reaches the script too |
+| `hand_build` | variants for `Benchmarks/Scratch/tools/hand-build.sh`: `plain`, or `pad-swift`, `pad-c`, `swap-base`, `table-base`, `phaseN`, `benchphaseN`, `shiftN`, `baseN`, `defineNAME`, `blocksF-LO-HI`, `cblocks-LO-HI`, `insertF-B-HEX`, `cinsert-B-HEX`, `placeSUFFIX@BYTES` and `editNAME` joined by `+` (Linux and macOS; `plain` and `place` on arm64 too, the others on x86_64). Replaces the SwiftPM build with one that goes through assembly and LLVM 18's assembler, so that a script can edit the assembly between compiler and assembler. The plain variant has the same instructions at the same addresses as the SwiftPM build (section 9). Every variant of one dispatch runs on the same machine, which is what makes them comparable. With it, the filter `all` stands for every group, and `environment` reaches the script too |
 | `require_cpu` | an extended regular expression for the processor's name, for example `EPYC 9V45`. A job whose `Environment` step does not match it builds and measures nothing and ends green within a minute, so a hundred jobs can be dispatched to find the few that land on a scarce processor |
 
 Runner CPUs seen: `ubuntu-24.04` is a lottery between AMD EPYC 7763 (Zen 3), EPYC 9V74 (Zen 4,
@@ -540,7 +540,9 @@ tools stand in:
   benchmark's private functions have no symbols and whole-module compilation puts their
   code in `Placement.o`, so its loops are found by the calls they make. All three work on
   Windows, where nothing else here does; they are how the code the Windows compiler
-  generated was read.
+  generated was read. `dump` reads object files, so its addresses are offsets within one;
+  a job `addr <name> ...` prints the addresses of the matching symbols in the linked
+  benchmark, which is what an instruction's place in a cache line has to be worked out from.
 
 ### Latest numbers
 
@@ -553,6 +555,162 @@ more in another build of the same sources on the same machine, which shows that 
 instructions run at C's speed there and that what the default build lost it lost to where
 they sit; the same instructions on both sides; or a cause. `tools/evidence.py` applies the
 first test to a set of job logs and lists what is left.
+
+**The head, 1a1680c.** One commit since 9d133ea changes code, and only what Linux on x86-64
+compiles (section 6): the nil checks of `mutValOne`, `mutValOneStr`, `mutArrAppend`,
+`mutArrPrepend`, `mutArrRemoveFirst` and `mutObjAdd` have one form on every platform. The
+form Linux on x86-64 had compiled until then laid the paths for `nil` inside the
+benchmark's loops: a pass of `array append 1M uint` took two taken jumps where yyjson's
+takes one, and a pass of `object add 200k strn/uint` three
+(`build-places-28cc8b4-linux-x86_64.txt`, counted by callgrind). The second row had read
+99.2–99.8% on the EPYC 9V45 at each of eight places of its closure on three machines, which
+is what a row does when the loop is the cause and its place is not. With one form the
+loops execute yyjson's instructions with yyjson's taken jumps, and that row reads a
+median of 100.3% in the default build on six EPYC 9V45, with seven rounds of twelve at 100% or
+more, and 100.0–101.2% in the best build of each machine.
+
+**The runs.** Linux on x86-64 was measured at 1a1680c on thirty-four machines of six
+kinds: a run on every runner label (48297048141: four EPYC 7763, seven EPYC 9V74, one Xeon
+8573C, four Xeon 6975P-C), a run gated on the Xeon 8573C and the Xeon 8370C (48297068347: ten
+and two) and a run gated on the EPYC 9V45 (48308765992: six). Every other platform was
+measured at ddbcb9d, and compiles at 1a1680c the sources it compiled then; those runs are
+described under "Earlier runs". Four builds of the same sources and two rounds of every
+group and control on ninety-nine machines of eighteen kinds
+(`bench-1a1680c-linux-x86_64-*.txt` and `bench-ddbcb9d-*.txt`, one file per kind of
+machine; `bench-1a1680c-under-100.txt` and `bench-ddbcb9d-under-100.txt`, which are
+`evidence.py -v` over the logs). Under Windows arm64 a machine has three builds, not four
+(the compiler stops on `-align-all-nofallthru-blocks=5` there).
+
+| System | CPU (machines) | lowest group, default build | rows under 100% in the default build | of those under 100% in every build |
+| --- | --- | --- | --- | --- |
+| Linux arm64 | Neoverse-N2 (7) | `obj-iter` 98.4–100.3% | 2 to 4 | 1 on one |
+| Linux arm64 | Neoverse-V3 (17) | `build` 99.5–100.6% on seven, `obj-iter` 99.9–100.0% on ten | 1 to 4 | 0 |
+| Linux x86_64 | EPYC 7763, Zen 3 (4) | `obj-iter` 100.1–100.7% | 2 to 4 | 2 on one |
+| Linux x86_64 | EPYC 9V45, Zen 5 (6) | `obj-iter` 99.9–102.1% | 5 to 8 | 1 on one |
+| Linux x86_64 | EPYC 9V74, Zen 4 (7) | `obj-iter` 100.0–100.5% on six, `write-float` 101.9% on one | 2 to 4 | 0 |
+| Linux x86_64 | Xeon 8573C (11) | `obj-iter` 100.0–103.2% on ten, `build` 97.9% on one | 0 to 4 | 1 on one |
+| Linux x86_64 | Xeon 6975P-C (4) | `obj-iter` 100.1–100.4% | 0 to 1 | 0 |
+| Linux x86_64 | Xeon 8370C (2) | `write-float` 100.0%, `obj-iter` 100.1% | 2 to 4 | 1 on each |
+| Windows arm64 | Cobalt 100, Neoverse-N2 (8) | `obj-iter` 99.2–100.2% on six, `build` 99.8–100.3% on two | 1 to 3 | 0 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (6) | `obj-iter` 100.0–100.5% | 0 to 1 | 0 |
+| Windows x86_64 | EPYC 7763, Zen 3 (4) | `obj-iter` 99.9–100.1% | 1 to 3 | 0 |
+| Windows x86_64 | EPYC 9V45, Zen 5 (1) | `obj-iter` 100.7% | 1 | 0 |
+| Windows x86_64 | EPYC 9V74, Zen 4 (2) | `write-float` 100.1–100.2% | 3 to 5 | 0 |
+| Windows x86_64 | Xeon 8573C (9) | `obj-iter` 99.9–100.9% | 0 to 3 | 0 |
+| Windows x86_64 | Xeon 6973P-C (1) | `obj-iter` 100.2% | 4 | 0 |
+| Windows x86_64 | Xeon 8370C (1) | `obj-iter` 100.1% | 0 | 0 |
+| macOS arm64 | Apple M1 (4) | `obj-iter` 99.8–104.2% on three, `write-float` 106.9% on one | 0 to 3 | 0 |
+| macOS x86_64 | i7-8700B (5) | `obj-iter` 100.0–103.0% | 5 to 9 | 1 on each |
+
+**Rows under 100% in every build on some machine at the head.** Five rows, on eleven
+machines of the ninety-nine. Two that were on this list at 9d133ea are off it: `build
+object add 200k strn/uint` on the EPYC 9V45 (above) and `build array append 1M uint` on the
+Xeon 8370C (99.3% and 103.2% in the default build on the two machines, 102.7% and 102.5% in
+the best of the others).
+
+- **`write-float canada.json`** on two Xeon 8370C of two under Linux: 98.7% and 98.6% in
+  the default build and 99.0% and 99.2% at best in the three others. Three things are
+  measured about it. TJSON does less work on the row than yyjson: its float writer and
+  root writer together execute 98.9% of the instructions yyjson's execute and take 90.9%
+  of the jumps (callgrind, `write-float-c-placement-1900be5-linux-x86_64-xeon-8370c.txt`).
+  The row answers to four bytes: with the sixth basic block of `writeF32Raw` started on
+  a 16-byte boundary it reads 100.3–100.8% in twelve rounds of twelve on four machines,
+  and with the twelfth 95.1–95.5%
+  (`write-float-placement-c5bf57c-linux-x86_64-xeon-8370c.txt` and the file above). And
+  yyjson's own writer answers to the same treatment: its control copy, set against
+  yyjson as built, reads 100.5–101.6% with any one of blocks 5 to 14 padded and
+  97.1–97.8% with two instructions put before its `tzcnt`, so one C function against
+  itself spans 97.1–101.6% on this processor through four bytes in one block. The
+  writers run from the decoded cache, not the legacy decoder (a length-changing prefix
+  on the path of every number costs nothing). What in that cache or after it answers to
+  four bytes is not known.
+- **`build prepend+remove_first 200k`** on one EPYC 7763 of four (99.5% in the default
+  build, 99.3% at best in the others) and one Xeon 8573C of eleven (99.8% and 99.8%)
+  under Linux. The two sides execute the same forty-nine instructions a pass in the same
+  order with the same three taken jumps, one store differing in how it addresses the
+  pool cursor (callgrind and `linuxprof/looporder.py`), which is not what the EPYC 7763
+  answers to (below). The other three EPYC 7763 read 100.0–100.4% in the default build
+  and each of the other ten Xeon 8573C reads 100.1% or more in one build. With the two
+  loops' places exchanged the row reads 103.2–108.5% in eighteen rounds of eighteen on
+  six Xeon 8370C, and on three EPYC 7763 it is yyjson's loop that has a place where it
+  takes 95.2% of its time elsewhere (`build-places-1a1680c-linux-x86_64.txt`).
+- **`obj-iter mut_obj_iter 1024 keys`** on one EPYC 7763 of four (99.8% and 99.9%) and
+  one EPYC 9V45 of six (99.5% and 99.6%) under Linux. The two closures are the same
+  instructions with the same registers; yyjson's has a stack protector outside the
+  loop. The other machines of the two kinds read 100.1–106.0% in the default build.
+- **`obj-iter mut_obj_iter 8 keys`** on one Neoverse-N2 of seven: 99.1% in the default
+  build and 99.9% at best in the others. The two loops are the same twenty-eight
+  instructions; with their places exchanged the row reads 102.2–104.3%; and two starts
+  of sixteen within a 64-byte line are slow for either library, by a fixed 0.2 to 0.4 ns
+  for each entry of the loop (`obj-iter-places-28cc8b4-linux-aarch64-neoverse-n2.txt`).
+  The default build has TJSON's loop at one of the two.
+- **`read-pretty numbers.json`** on five Intel Macs of five: 96.0–96.3% in the default
+  build and 98.8% at best in the others. Its control reads 96.4–97.0% in the default
+  build: yyjson's own second copy is as far behind yyjson there as TJSON is. On three
+  machines given eight builds of the sources
+  (`read-pretty-numbers-builds-9d133ea-macos-x86_64-i7-8700b.txt`) the row reads
+  101.7–102.1% in nine rounds of nine with `-align-all-nofallthru-blocks=6` and
+  103.8–104.3% in nine of nine with `-align-all-blocks=4`. This is the jump erratum of
+  section 10, which the toolchain mitigates for ELF and not for Mach-O.
+
+**Rows under 100% in the default build that another build of the same sources clears.**
+The rule does not hold these against parity. The larger ones, and what is measured about
+each:
+
+- **`build array append 1M uint`** on four EPYC 7763 of four under Linux: 92.7–95.4% in
+  eight rounds of eight in the default build, a median of 100.1% with
+  `-align-all-nofallthru-blocks=5` (six rounds of eight at 100% or more). The loop has
+  two speeds on this processor about 5% apart, and its place decides which
+  (`build-places-1a1680c-linux-x86_64.txt`, fifteen machines in three runs). The two
+  loops are the same thirty-five instructions with one taken jump. yyjson's runs at the
+  faster speed where the default build has it and at the slower one in a build that
+  puts the same bytes at the same offset of another page; moved by 8 to 24 bytes it is
+  slow, by 32 to 56 fast. yyjson against itself does the same: the control row's two
+  sides are one merged function that holds this loop byte for byte, and it takes 94.4–
+  95.3% of the reference time in the builds that leave it in place and 98.2–101.1% in
+  those that move it. The two loops differ in two details, and each was exchanged in
+  the assembly. The store's addressing is not the cause: yyjson's loop with TJSON's
+  store stays fast, TJSON's with yyjson's stays slow. The order of the blocks is: in its
+  own order TJSON's loop was slow at each of the eleven places it was put, and in
+  yyjson's order it runs at the faster speed at one of the places tried, where the row
+  reads 105.5–106.2% (twenty rounds of twenty-one on seven machines). The order is the
+  compiler's for the benchmark's closure. No change to TJSON's source that changes it
+  was found, and none is kept that only moves code.
+- **`build object add 200k strn/uint`** on two Xeon 8370C of two under Linux: 89.2% and
+  97.0% in the default build, 102.7% and 102.0% in the best of the others. On six
+  machines given hand builds, yyjson's loop keeps its time wherever TJSON's is put, and
+  TJSON's takes 96.4–97.1% of yyjson's time at two places of six and 103.5–105.8% at
+  the other four; the row reads 102.4% and 102.9% at the two (the same file).
+- **`write-minify numbers.json` and `write-escape numbers.json`** on seven EPYC 9V74 of
+  seven under Linux: 97.7–98.7% in the default build, 102.1–104.4% in the best of the
+  others on every machine.
+- **`read` and `read-in-place` of `apache_builds.json` and `github_events.json`** on six
+  EPYC 9V45 under Linux: 91.5–101.2% in the default build, 104.4–114.7% in the best of
+  the others, and the control of `read`, yyjson against its own copy, 94.4–102.2%.
+
+**What the head does not have.** No source is tuned to a placement. Where padding one
+block lifts a row, padding its neighbours lowers the same row by more (the float writer
+above), and where two forms of one piece of code were set against each other one form's
+lead on a row became the other's with a different alignment of the same sources (the
+nil checks under Linux on x86-64, `nil-check-forms-9e6e9fa-linux-x86_64.txt`, section 6).
+A change that gives `valPoolGrow` yyjson's parameters, which makes the compiler emit
+yyjson's store and registers in the `build` loops, was built, passed the nine suites and
+was not kept: the experiment above shows the store is not what the EPYC 7763 answers to,
+and every platform would have had to be measured again for nothing.
+
+**What is not known at the head.** Which part of each processor answers to the place of
+this code. For the `build` loop on the EPYC 7763 the bits of the address above the
+offset within a page decide, which points away from the instruction cache and the cache
+of decoded instructions and toward what takes higher bits, the branch predictor's tables
+among them; that is an inference, not a reading. For the float writer on the Xeon 8370C
+the legacy decoder is ruled out and nothing is ruled in. For `mut_obj_iter` on the
+Neoverse-N2 the cost is a fixed time for each entry of the loop at two starts of
+sixteen. The hosted runners expose no counters (section 7), so none of the three was
+read from the processor.
+
+### Earlier runs
+
+**At 9d133ea, the head before 1a1680c.** Kept as it was written then; "the head" in it is 9d133ea.
 
 **The head, 9d133ea.** Two commits since d237e14 change what the numbers mean, and both
 came out of rows that were under 100% in every build.
@@ -690,8 +848,6 @@ placement cases: which instruction of the float writer's fifth and sixth blocks 
 Xeon 8370C answers to, why two copies of one `build` loop differ on the EPYC 7763 and the two
 Xeons, and why the `mut_obj_iter` loop answers to its start on the Neoverse-N2. The
 runners have no counters (section 7).
-
-### Earlier runs
 
 **The run at d237e14** (`bench-d237e14-*.txt`, one file per kind of machine, and
 `bench-d237e14-under-100.txt`, which is `evidence.py -v` over all the logs): four builds
@@ -2621,6 +2777,28 @@ Harness, benchmark and CI:
   9V45 and the Xeon 8370C one form's lead on a row becomes the other's with a different
   alignment of the same sources. The form stays, and 9d133ea took the flag out; the
   sources at 9d133ea are those of ddbcb9d.
+- `Core/MutableValue.swift`, `Core/MutableArray.swift`, `Core/MutableObject.swift`, one
+  form of the checks on every platform (1a1680c). The split above is gone: Linux on
+  x86-64 compiles what the other platforms compile. What decided it was a row that did
+  not move. `build object add 200k strn/uint` on the EPYC 9V45 read 99.2–99.8% for five
+  heads; with its two closures moved as wholes to eight pairs of places on three machines
+  it read a median of 99.6–99.7% at every one
+  (`build-places-28cc8b4-linux-x86_64.txt`), which is not what placement does. The loops
+  were then read in the order they run (`linuxprof/looporder.py` on a callgrind profile
+  with `--collect-jumps=yes`). In both forms each of the three loops is yyjson's
+  instructions in yyjson's order, the store of the pool's cursor apart (through `[rax +
+  0x50]`, where yyjson's goes through a register that holds that address); the forms
+  differ in where the blocks sit. With the form Linux on x86-64 compiled the paths for nil
+  are inside the loop and the pass jumps over them: two taken jumps a pass for yyjson's
+  one in `array append 1M uint`, three for one in `object add 200k strn/uint`. With the
+  one form the taken jumps are yyjson's in all three loops, and `object add` executes 58
+  instructions a pass for yyjson's 60. The measurement of 9e6e9fa had the two forms level
+  over the six kinds of processor; on the rows that were under 100% in every build at the
+  head it had the one form ahead (the EPYC 9V45 and the Xeon 8573C in the table of
+  `nil-check-forms-9e6e9fa-linux-x86_64.txt`). What the change costs is the lead the
+  other form had on the EPYC 9V74, where `object add` read a median of 110–120% and now
+  reads C's time; what it does not do is steady the rows on the EPYC 7763 and the Xeon
+  8370C, which move by five to ten points with the build in either form (section 5).
 - `Core/NumberWriter.swift`, `writeF32Raw` (d237e14). `write-float numbers.json` read
   99.2–99.8% on the EPYC 9V45 under Linux in every round of every build but one at
   5586d0d and of all four at 5c0a1d1, on twenty-five machines, where every other kind of
@@ -2792,25 +2970,26 @@ Nothing is known to be broken. In order of value:
    between the two numbers than yyjson's loops do; every row of them is at 100% or above
    since 8947cc7 and 2f84692, and a float writer inlined into the main loop for the default
    format only, which is what the number loops do, has not been tried.
-5. **What the `build` loops and the float writer answer to on x86-64 under Linux.** The
-   question this item used to ask, why yyjson's order of blocks was the slower one for
-   TJSON's closures there, came from a timing function that gave yyjson the better of two
-   copies of its loop (section 8); with one copy a side neither form of the checks is
-   ahead (`nil-check-forms-9e6e9fa-linux-x86_64.txt`). What is measured: two copies of one
-   C loop in one binary differ by 5 to 7% on the EPYC 7763 and by up to 22% on the Xeon
-   8370C (`race-copies-2466e86-linux-x86_64.txt`); every `build` row that the default
-   build has under 100% on a machine reads 100% or more in another build of the same
-   sources there (`build-follow-ups-2466e86.txt`); and `write-float canada.json` on the
-   Xeon 8370C goes from 97.7–99.1% in eleven rounds of twelve to 100.2–100.8% in every
-   round when one basic block of `writeF32Raw` starts on a 16-byte boundary, which is
-   four or five bytes of padding
-   (`write-float-placement-c5bf57c-linux-x86_64-xeon-8370c.txt`). What is not known is
-   the mechanism inside those processors: which instruction of that block matters, and
-   why. Every iteration of the `build` loops loads what the iteration before stored (the
-   pool's cursor, the container's tag and its last child), which is a reason for them to
-   answer to more than their instructions, and no more than that was established.
-   Nothing in the source is tuned to those placements, because a nudge that suits one
-   processor's default build is as likely to cost another's.
+5. **What the `build` loops and the float writer answer to on x86-64 under Linux.** Two
+   causes that were in the code or the harness have been found here and removed: the
+   timing function gave yyjson the better of two copies of its loop (2466e86, section 8),
+   and the form of the nil checks that only this platform compiled put the paths for `nil`
+   inside the loops, one or two more taken jumps a pass than yyjson's (1a1680c, section
+   6). What is left is where the code sits, and it is measured from both sides
+   (`build-places-1a1680c-linux-x86_64.txt`,
+   `write-float-c-placement-1900be5-linux-x86_64-xeon-8370c.txt`): on the EPYC 7763
+   yyjson's own `array append` loop, the same bytes, runs at either of two speeds 5%
+   apart according to its address, TJSON's loop of the same instructions reaches the
+   faster one when its blocks are in yyjson's order and it is in a suitable place, and
+   the store that differs between the two is not what matters; on the Xeon 8370C yyjson's
+   float writer set against itself spans 97.1–101.6% through four bytes in one block.
+   What is not known is which part of either processor it is. Two things were not tried:
+   finding what makes the compiler order the blocks of TJSON's closure as it does (the
+   two closures are the same Swift loop around bodies that differ in whether the library
+   was inlined from Swift or from a C header), and reading the branch predictor's
+   behaviour on a machine with counters. Nothing in the source is tuned to a placement,
+   because a nudge that suits one processor's default build is as likely to cost
+   another's.
 6. **Documents of medium strings.** Forced through the second pair, `github_events.json`
    reads 6 to 37 points higher on every kind (section 6, the entry of 9acce1e), but its
    strings average 19.7 bytes where `twitter.json`, which loses there, has 21.0, and the
@@ -2888,7 +3067,7 @@ Lessons about the measurement itself, each of which produced a false result at l
   string that many bytes long, `synth-strmix15`, `synth-strmix40`, `synth-strcycle`, `synth-uint`,
   `synth-obj`), about 200 KB each. A row that is slow with every string the same length is not slow
   because of branch prediction.
-- `hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI]`: builds
+- `hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX] [placeSUFFIX@BYTES] [editNAME]`: builds
   `tjson-bench` by hand through assembly (`swiftc -emit-assembly`, `clang -S`, then the assembler
   named by `MC`, `llvm-mc` by default). It passes what SwiftPM passes for a release build: `-g`,
   `-Xcc -fno-omit-frame-pointer` (which is what gives Swift functions a frame pointer),
@@ -2913,7 +3092,20 @@ Lessons about the measurement itself, each of which produced a false result at l
   `blocksF-LO-HI` starts the basic blocks numbered LO to HI of one function of TJSON on 16-byte
   boundaries (the function whose mangled name starts with prefix number F of `ALIGN_FUNCTIONS`,
   `writeF32Raw` and `writeRootMinify` by default) and can be given several times, which is how a
-  row that answers to `-align-all-blocks` is narrowed to the blocks it answers to.
+  row that answers to `-align-all-blocks` is narrowed to the blocks it answers to;
+  `cblocks-LO-HI` does the same to the control copy of yyjson (`write_f32_raw` by default,
+  `C_ALIGN_FUNCTION`), which asks whether yyjson's own code answers to the same treatment;
+  `insertF-B-HEX` and `cinsert-B-HEX` put the bytes HEX at the start of block B of that
+  function of TJSON or of the control copy, for an instruction chosen for what it costs in
+  one stage of the processor (section 10, the decoder); `placeSUFFIX@BYTES` starts the
+  function of the benchmark whose mangled name ends in SUFFIX that many bytes after a
+  4096-byte boundary, with the code after it resuming on a 64-byte boundary, and can be
+  given once for each closure of a row, which is how the places of two loops are exchanged
+  (section 10); `editNAME` runs `tools/edits/NAME.py` or `NAME.awk` over the benchmark's
+  assembly before anything is placed, for the case where two closures hold the same
+  instructions and differ in a detail the compiler chose (`c-cursor-direct`,
+  `swift-cursor-register` and `swift-rotate` exchange the two details in which the closures
+  of `build array append 1M uint` differ).
 - `placements.py <log> [rows]`: for a log that holds several builds on one machine, how far one row
   moves between them, how many rows are under 98% in each, and which are under 98% in all.
   `variants.py <log> [threshold] [filter ...]` prints the same log as one line per row with a
@@ -2976,6 +3168,9 @@ Lessons about the measurement itself, each of which produced a false result at l
   source of truth; it was edited by hand after generation.
 
 `Benchmarks/Scratch/linuxprof/`: `prof.c` is the preloaded sampler (output file in `PROF_OUT`);
+`looporder.py <callgrind profile> <binary> <symbol suffix> [count]` prints the instructions of one
+function that ran at least `count` times a call (1000), in address order with the taken jumps
+marked, from a profile taken with `--collect-jumps=yes --dump-instr=yes`: a loop as it runs.
 `hot.py <samples> <disassembly> <top> [functions]` is the report `ci-prof.sh` prints; `instr.py`
 is the callgrind report (with `INSTR_FUNCTIONS` set to parts of symbol names it prints those
 functions instead of the hottest one of each side); `jcc.py <objdump -d output with raw bytes> [name ...]` is the jump scan
@@ -3019,8 +3214,16 @@ line followed by the benchmark's own output (`== round N` starts a round, `==== 
 `==== placement NAME` a build). The `bench-*` files carry the commit they were measured at; of
 the others, a name without a commit is from the head code commit of its time:
 
-- `bench-d237e14-*.txt`: every group and the controls in the SwiftPM build and the alignment
-  builds beside it, two rounds each, at the head (section 5, "Latest numbers"; one file per
+- `bench-1a1680c-linux-x86_64-*.txt`: every group and the controls in the SwiftPM build and the
+  alignment builds beside it, two rounds each, at the head under Linux on x86-64 (section 5,
+  "Latest numbers"; one file per kind of machine, the first machine of the kind, and
+  `bench-1a1680c-under-100.txt` is `evidence.py -v` over all thirty-four logs);
+  `bench-ddbcb9d-*` the same for every other platform and `bench-2466e86-*` the run before;
+  `build-places-1a1680c-linux-x86_64.txt` the `build` rows with their closures' places
+  exchanged on four kinds of processor and, for `array append 1M uint` on the EPYC 7763,
+  moved every eight bytes and edited (section 5); `build-places-28cc8b4-linux-x86_64.txt`
+  the sweep before the nil checks had one form, with the counts of taken jumps.
+- `bench-d237e14-*.txt`: the same at that commit (one file per
   kind of machine, the first machine of the kind, and `bench-d237e14-under-100.txt` is
   `evidence.py -v` over all ninety-seven logs); `bench-47f332c-*` the same at the commit
   of the second incremental reader, with its `-under-100.txt` over eighty-seven logs;
@@ -3540,6 +3743,69 @@ the others, a name without a commit is from the head code commit of its time:
   not know (the document, a value) and `!= nil` for one they usually know (a string, a
   key's bytes). A row that reads the same in every build, to a tenth of a point, is the
   sign to list both loops and count.
+- **Exchange the places of two loops before calling a row placement, and after.** Another
+  build that reads 100% shows that the instructions can run at C's speed; it does not show
+  what the default build lost. `obj-iter mut_obj_iter 8 keys` on the Neoverse-N2 was that
+  kind of row for four heads. Its two closures are the same twenty-eight instructions,
+  branch for branch, so one build was made with each closure started where the other one
+  starts in the default build (`placeSUFFIX@BYTES`, section 9; the addresses come from an
+  `addr` job, not from a `dump`, which prints offsets within an object file). The row went
+  from 95.0–99.3% in thirty rounds of thirty to 102.2–104.3% in nine of nine: the slow loop
+  is the one whose first instruction is the last of a 64-byte line, whichever library it
+  walks. Sixteen offsets for each side then found two slow ones, 28 and 60, the last slot
+  of a 32-byte block, and the cost is the same third of a nanosecond for each entry of the
+  loop with 8 keys and with 64, about one period of the clock
+  (`obj-iter-places-28cc8b4-linux-aarch64-neoverse-n2.txt`). That is what a proof of
+  placement looks like: the same instructions, the two places exchanged, and the gap
+  changing sides.
+- **A row that no move of its loop changes is the loop.** `build object add 200k
+  strn/uint` on the EPYC 9V45 read 99.2–99.8% for five heads, half a point under, and
+  another build read 111%, so it passed for placement. With its two closures moved as
+  wholes to eight pairs of places on three machines it read a median of 99.6–99.7% at
+  every one, the two sides' times moving together
+  (`build-places-28cc8b4-linux-x86_64.txt`). So the loop was counted: sixty instructions
+  a pass on both sides, and three taken jumps for yyjson's one, because the form of the
+  nil checks that Linux on x86-64 compiled laid the paths for nil out inside the loop
+  (section 6, 1a1680c). The earlier count of instructions had come out equal and stopped
+  there. Count taken jumps as well, per pass, and read the loop in the order it runs
+  (`linuxprof/looporder.py`; `taken.py` gives the totals). In a
+  callgrind profile `jcnd=` lines exist only for conditional jumps that were taken at
+  least once, so they count taken jumps and not conditional jumps.
+- **Set C against itself under the same treatment.** When padding one block of TJSON's
+  float writer moved `write-float canada.json` on the Xeon 8370C from 97.8–98.2% to
+  100.3–100.8%, the question left was whether TJSON's code was unusually fragile. The
+  control copy of yyjson's writer was given the same padding (`cblocks-LO-HI`): against
+  yyjson as built it reads 99.7–100.5% unchanged, 100.5–101.6% with any one of ten blocks
+  moved, and 97.1–97.8% with two short instructions put before its `tzcnt`
+  (`write-float-c-placement-1900be5-linux-x86_64-xeon-8370c.txt`). One C function is four
+  and a half points faster or slower than itself on that processor through four bytes,
+  which is more than the row's gap, and on that row TJSON executes 98.9% of yyjson's
+  instructions and takes 90.9% of its jumps.
+- **When two loops are the same instructions, exchange what is left.** After the nil
+  checks had one form, `build array append 1M uint` still read 93–95% in the default build
+  on the EPYC 7763, with thirty-five instructions and one taken jump a pass on both sides.
+  Moving each closure every eight bytes showed yyjson's loop at two speeds 5% apart and
+  TJSON's at the slower one everywhere, which looked like a difference between the loops.
+  Two were left: how one store addresses the pool cursor, and the order of the blocks.
+  Each was exchanged in the assembly (`editNAME` of hand-build.sh) with the other held.
+  The store changed nothing on either side. With yyjson's order TJSON's loop reached the
+  faster speed at one place of five and the row read 105.5–106.2%. And the control row,
+  whose two sides the compiler had merged into one function holding yyjson's loop byte
+  for byte, ran at the faster speed in the builds that left it alone and the slower in
+  those that moved it (`build-places-1a1680c-linux-x86_64.txt`). Three things to keep:
+  an edit of the assembly tests one detail where a change of the source would move ten;
+  a control row whose sides are merged still tells the loop's absolute time, which is
+  worth reading across builds; and the plain build and a build that puts the same bytes
+  at the same offset of another page can differ, so the offset within a page or a cache
+  line is not all a place is.
+- **An instruction that only one stage pays for says which stage the code is in.** Without
+  counters, whether a loop is served by the legacy decoder or by the decoded cache can
+  still be asked: an instruction with a length-changing prefix (`66 a9 34 12`, `test ax,
+  0x1234`) stalls the predecoder for about three cycles each time it is decoded and costs
+  nothing when it comes from the decoded cache. Put on the path of every number in either
+  float writer (`insertF-B-HEX`, `cinsert-B-HEX`) it cost nothing on the Xeon 8370C, where
+  a no-op of the same length is the comparison, so the 16-byte period of that row is not
+  the predecoder's, which an earlier results file had said it was.
 - **Things that were suspected and ruled out**: a tuning mismatch between clang and swiftc (both
   emit `target-cpu=penryn, tune-cpu=generic` for x86_64 macOS and `x86-64, generic` elsewhere); the
   order in which the two documents of a write benchmark are created; the placement of the documents

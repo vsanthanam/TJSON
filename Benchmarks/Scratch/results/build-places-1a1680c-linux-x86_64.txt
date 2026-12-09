@@ -1,0 +1,335 @@
+The rows of the `build` group whose loops are the benchmark's own code, under Linux x86_64 at
+1a1680c, with the two closures of a row moved as wholes and, for `array append 1M uint` on the
+EPYC 7763, with the two details in which the closures differ exchanged in the assembly. Hand
+builds (`placeSUFFIX@BYTES` and `editNAME` of hand-build.sh), three rounds of `build` and
+`control-build` in each, TJSON_BENCH_SITES=1.
+
+Runs: 48309791498 (three EPYC 7763, three EPYC 9V74, fifteen Xeon 6975P-C; a fourth EPYC 7763 job
+failed while unpacking the toolchain and gave no data), 48309812689 (six Xeon 8370C), 48316478092
+(five EPYC 7763), 48328386417 and 48328974116 (two and five EPYC 7763, at cf07ea6, which has the
+sources of 1a1680c).
+
+"plain" is the hand build with nothing placed or edited, which has the instructions of the SwiftPM
+build at the same addresses. "row" is the least, median and greatest `best` percentage over the
+rounds of all machines, then the rounds at 100% or more. The times are each side's time as a
+percentage of yyjson's time on the same machine in the reference build, which has both closures at
+the offsets within a page that the plain build gives them: least, median and greatest.
+
+
+1. Places exchanged (runs 48309791498 and 48309812689)
+
+"as built" has the closures at their offsets of the plain build, "exchanged" has each loop at the
+other's offset, and "+16" and so on move TJSON's closure by that many bytes.
+
+## 6975P-C | build array append 1M uint | machines 15
+   plain              rounds 45  row  97.9 100.0 100.9  >=100 21/45 | time yyjson  97.4  99.2 101.6 | TJSON  97.7  99.9 101.1
+   as built           rounds 45  row  98.9 100.1 102.0  >=100 30/45 | time yyjson 100.0 100.0 100.0 | TJSON  98.5  99.8 100.2
+   exchanged          rounds 45  row 100.1 101.6 104.8  >=100 45/45 | time yyjson  99.4 100.5 102.1 | TJSON  97.6  99.3 101.5
+   both at yyjson's   rounds 45  row  97.9 100.1 102.1  >=100 29/45 | time yyjson  96.1  99.9 102.0 | TJSON  97.6  99.7 101.3
+   both at TJSON's    rounds 45  row 100.0 101.8 104.5  >=100 44/45 | time yyjson  99.7 100.9 102.5 | TJSON  97.9  99.7 100.7
+## 6975P-C | build object add 200k strn/uint | machines 15
+   plain              rounds 45  row  96.2 101.8 104.6  >=100 37/45 | time yyjson  95.5 100.0 101.1 | TJSON  95.4  97.2 100.6
+   as built           rounds 45  row  95.9 100.6 103.6  >=100 35/45 | time yyjson 100.0 100.0 100.0 | TJSON  96.5  99.2 104.3
+   exchanged          rounds 45  row  98.0 100.3 104.5  >=100 36/45 | time yyjson  98.4  99.9 104.8 | TJSON  95.7  99.2 101.3
+   TJSON +16          rounds 45  row  99.8 101.2 105.0  >=100 42/45 | time yyjson  98.6 100.2 105.3 | TJSON  95.7  98.1 103.4
+   TJSON +32          rounds 45  row  96.0 100.8 104.6  >=100 35/45 | time yyjson  95.2  99.9 105.2 | TJSON  95.6  98.9 103.8
+   TJSON +48          rounds 45  row  97.2 100.7 104.2  >=100 42/45 | time yyjson  96.5 100.0 107.9 | TJSON  95.9  99.2 107.9
+## 6975P-C | build prepend+remove_first 200k | machines 15
+   plain              rounds 45  row  99.9 100.1 100.3  >=100 41/45 | time yyjson  92.7 100.3 109.1 | TJSON  92.5 100.1 108.8
+   as built           rounds 45  row  99.6 100.0 100.2  >=100 17/45 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.0 100.2
+   exchanged          rounds 45  row  99.7 100.0 100.2  >=100 19/45 | time yyjson  92.6 100.0 108.2 | TJSON  92.5 100.0 108.3
+   TJSON +16          rounds 45  row  99.3  99.9 100.3  >=100 16/45 | time yyjson  98.9 100.3 109.1 | TJSON  99.2 100.7 109.1
+   TJSON +32          rounds 45  row  99.7 100.0 100.2  >=100 27/45 | time yyjson  92.2 100.1 108.7 | TJSON  92.3 100.1 108.6
+## 6975P-C | control-build array append 1M uint | machines 15
+   plain              rounds 45  row  98.5 100.0 102.1  >=100 19/45 | time yyjson  99.0 100.0 102.4 | TJSON  98.3 100.4 102.8
+   as built           rounds 45  row  97.8 100.0 101.3  >=100 25/45 | time yyjson 100.0 100.0 100.0 | TJSON  98.7  99.9 102.0
+   exchanged          rounds 45  row  98.9 100.0 102.1  >=100 28/45 | time yyjson  95.5 100.1 102.8 | TJSON  95.5  99.8 102.8
+   both at yyjson's   rounds 45  row  98.8 100.0 100.9  >=100 24/45 | time yyjson  97.4  99.9 103.6 | TJSON  98.2  99.9 103.7
+   both at TJSON's    rounds 45  row  99.1 100.0 101.1  >=100 21/45 | time yyjson  97.5  99.7 103.4 | TJSON  97.8  99.7 103.7
+## 6975P-C | control-build object add 200k strn/uint | machines 15
+   plain              rounds 45  row  97.8 100.0 104.7  >=100 24/45 | time yyjson  98.5 100.0 105.2 | TJSON  97.9  99.7 103.9
+   as built           rounds 45  row  94.7 100.0 104.9  >=100 24/45 | time yyjson 100.0 100.0 100.0 | TJSON  95.3  99.9 103.6
+   exchanged          rounds 45  row  95.4 100.0 101.2  >=100 19/45 | time yyjson  97.7  99.8 100.4 | TJSON  98.3  99.6 104.7
+   TJSON +16          rounds 45  row  97.7 100.0 102.8  >=100 24/45 | time yyjson  98.6 100.1 105.4 | TJSON  97.2  99.9 105.3
+   TJSON +32          rounds 45  row  99.8 100.0 104.3  >=100 30/45 | time yyjson  98.3 100.0 105.2 | TJSON  95.9  99.6 105.1
+   TJSON +48          rounds 45  row  94.5 100.0 104.2  >=100 17/45 | time yyjson  95.3 100.0 105.3 | TJSON  96.6  99.9 105.1
+## 6975P-C | control-build prepend+remove_first 200k | machines 15
+   plain              rounds 45  row  99.8 100.0 100.2  >=100 23/45 | time yyjson  92.1 100.0 100.4 | TJSON  92.1 100.0 100.5
+   as built           rounds 45  row  99.8 100.0 100.3  >=100 25/45 | time yyjson 100.0 100.0 100.0 | TJSON  99.8 100.0 100.2
+   exchanged          rounds 45  row  99.9 100.0 100.2  >=100 29/45 | time yyjson  91.9 100.0 107.4 | TJSON  91.9  99.9 107.6
+   TJSON +16          rounds 45  row  99.7 100.0 100.2  >=100 18/45 | time yyjson  92.3 100.2 108.4 | TJSON  92.4 100.3 108.4
+   TJSON +32          rounds 45  row  99.8 100.0 100.2  >=100 27/45 | time yyjson  91.9 100.0 108.4 | TJSON  91.9 100.0 108.3
+## 8370C | build array append 1M uint | machines 6
+   plain              rounds 18  row  97.9  99.9 104.9  >=100  8/18 | time yyjson  91.3 104.3 121.1 | TJSON  91.4 103.6 122.0
+   as built           rounds 18  row  92.4  99.4 104.7  >=100  7/18 | time yyjson 100.0 100.0 100.0 | TJSON  98.9 100.9 105.8
+   exchanged          rounds 18  row  98.5  99.7 127.4  >=100  7/18 | time yyjson  92.5  99.0 107.5 | TJSON  90.6 100.0 108.1
+   both at yyjson's   rounds 18  row  91.8  98.4 102.6  >=100  3/18 | time yyjson  81.2  98.4 115.4 | TJSON  87.0 101.6 115.6
+   both at TJSON's    rounds 18  row  92.9  99.8 101.2  >=100  8/18 | time yyjson  87.7 103.6 108.7 | TJSON  86.9 104.1 111.2
+## 8370C | build object add 200k strn/uint | machines 6
+   plain              rounds 18  row  87.2  95.7  99.6  >=100  0/18 | time yyjson  99.3 100.5 104.0 | TJSON  99.7 103.5 110.2
+   as built           rounds 18  row  95.2 102.4 103.3  >=100 11/18 | time yyjson 100.0 100.0 100.0 | TJSON  96.9  97.1  97.9
+   exchanged          rounds 18  row  72.7  91.3  99.4  >=100  0/18 | time yyjson  99.3 100.2 104.8 | TJSON 100.0 104.4 137.4
+   TJSON +16          rounds 18  row  80.9  93.2  97.5  >=100  0/18 | time yyjson  99.2 100.1 100.2 | TJSON 101.7 105.0 110.2
+   TJSON +32          rounds 18  row  97.3 102.9 104.0  >=100 15/18 | time yyjson  99.4  99.9 100.1 | TJSON  95.7  96.4  96.9
+   TJSON +48          rounds 18  row  82.7  93.7  98.4  >=100  0/18 | time yyjson  99.5 100.0 100.2 | TJSON 101.6 105.8 112.0
+## 8370C | build prepend+remove_first 200k | machines 6
+   plain              rounds 18  row  94.8 105.0 106.6  >=100 17/18 | time yyjson  89.1 101.4 111.0 | TJSON  94.0  96.4 105.4
+   as built           rounds 18  row  98.0  99.4 100.3  >=100  4/18 | time yyjson 100.0 100.0 100.0 | TJSON 100.0 100.8 102.0
+   exchanged          rounds 18  row 103.2 106.2 108.5  >=100 18/18 | time yyjson  95.9  96.8 105.9 | TJSON  89.0  90.5 100.5
+   TJSON +16          rounds 18  row 100.0 101.4 105.3  >=100 17/18 | time yyjson  99.6 100.7 110.4 | TJSON  95.6  96.3 105.3
+   TJSON +32          rounds 18  row 102.0 109.5 110.9  >=100 18/18 | time yyjson  89.0  99.5 109.5 | TJSON  87.3  90.6 100.9
+## 8370C | control-build array append 1M uint | machines 6
+   plain              rounds 18  row  98.4  99.9 102.7  >=100  8/18 | time yyjson  96.1 108.2 134.1 | TJSON  96.5 107.7 130.6
+   as built           rounds 18  row  97.0 100.1 104.3  >=100 11/18 | time yyjson 100.0 100.0 100.0 | TJSON  98.3  99.1 101.7
+   exchanged          rounds 18  row  95.0 100.8 106.3  >=100 10/18 | time yyjson  75.1  99.5 112.4 | TJSON  72.1  98.6 112.8
+   both at yyjson's   rounds 18  row  95.7  99.5 104.5  >=100  6/18 | time yyjson  88.9  94.9 105.8 | TJSON  89.1  95.7 101.9
+   both at TJSON's    rounds 18  row  94.2  99.4 104.5  >=100  5/18 | time yyjson  85.3  91.7 133.9 | TJSON  86.3  93.2 135.1
+## 8370C | control-build object add 200k strn/uint | machines 6
+   plain              rounds 18  row  95.7  99.9 106.6  >=100  8/18 | time yyjson 100.0 100.4 102.3 | TJSON 100.2 100.7 102.8
+   as built           rounds 18  row  99.9 100.0 100.1  >=100 10/18 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.0 100.0
+   exchanged          rounds 18  row  99.5 100.0 100.1  >=100  6/18 | time yyjson  99.1 100.0 100.1 | TJSON  99.0  99.9 100.3
+   TJSON +16          rounds 18  row  99.9 100.0 100.1  >=100  7/18 | time yyjson  99.1 100.0 101.8 | TJSON  99.1 100.0 101.8
+   TJSON +32          rounds 18  row  99.9 100.0 100.3  >=100  6/18 | time yyjson  98.9  99.8 100.0 | TJSON  98.9  99.9 100.1
+   TJSON +48          rounds 18  row  99.9 100.0 100.1  >=100 10/18 | time yyjson  98.8  99.9 100.2 | TJSON  98.8  99.9 100.2
+## 8370C | control-build prepend+remove_first 200k | machines 6
+   plain              rounds 18  row  98.6  99.9 101.1  >=100  9/18 | time yyjson  85.8  89.9 102.4 | TJSON  86.0  90.3 102.2
+   as built           rounds 18  row  99.0 100.0 101.7  >=100  9/18 | time yyjson 100.0 100.0 100.0 | TJSON  98.7  99.8 100.7
+   exchanged          rounds 18  row  98.9 100.0 102.1  >=100  9/18 | time yyjson  98.2 101.4 114.0 | TJSON  98.9 101.0 114.7
+   TJSON +16          rounds 18  row  99.0 100.1 101.1  >=100 10/18 | time yyjson  98.4 100.6 114.8 | TJSON  99.0 100.9 114.6
+   TJSON +32          rounds 18  row  98.9 100.0 101.0  >=100  9/18 | time yyjson  99.0 100.7 114.0 | TJSON  99.1 100.7 114.4
+## EPYC 7763 | build array append 1M uint | machines 3
+   plain              rounds  9  row  93.3  94.3  95.6  >=100  0/ 9 | time yyjson  94.8  95.8  96.1 | TJSON 100.6 100.9 101.7
+   as built           rounds  9  row  99.0 100.0 100.7  >=100  4/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.4 100.0 100.3
+   exchanged          rounds  9  row  93.2  94.2  96.5  >=100  0/ 9 | time yyjson  94.1  95.8  95.9 | TJSON  98.9  99.6 101.8
+   both at yyjson's   rounds  9  row  97.8 100.2 101.0  >=100  5/ 9 | time yyjson  97.1 100.4 101.2 | TJSON  98.5 100.2 101.0
+   both at TJSON's    rounds  9  row  93.6  94.0  95.9  >=100  0/ 9 | time yyjson  92.4  95.3  95.4 | TJSON  98.3  99.9 101.4
+## EPYC 7763 | build object add 200k strn/uint | machines 3
+   plain              rounds  9  row 101.1 101.6 102.0  >=100  9/ 9 | time yyjson  91.9  92.6  99.0 | TJSON  90.4  91.6  97.4
+   as built           rounds  9  row  97.1  98.9 109.8  >=100  3/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  91.1  96.2  97.4
+   exchanged          rounds  9  row  99.6 101.9 103.8  >=100  8/ 9 | time yyjson  97.5  99.1 104.8 | TJSON  95.6  95.9 103.2
+   TJSON +16          rounds  9  row  97.3 102.5 105.1  >=100  5/ 9 | time yyjson  99.9 100.5 100.5 | TJSON  95.8  97.0  98.0
+   TJSON +32          rounds  9  row  97.0  99.1 109.5  >=100  4/ 9 | time yyjson  99.5 100.0 100.4 | TJSON  91.6  95.0  95.0
+   TJSON +48          rounds  9  row  98.1 103.1 109.8  >=100  7/ 9 | time yyjson  98.8 100.0 100.6 | TJSON  90.0  94.3  94.5
+## EPYC 7763 | build prepend+remove_first 200k | machines 3
+   plain              rounds  9  row  98.9 100.1 101.0  >=100  6/ 9 | time yyjson  99.1  99.8 101.0 | TJSON  99.0 100.4 100.8
+   as built           rounds  9  row  99.0  99.1  99.9  >=100  0/ 9 | time yyjson 100.0 100.0 100.0 | TJSON 100.4 100.6 100.9
+   exchanged          rounds  9  row  94.1  94.4  95.3  >=100  0/ 9 | time yyjson  94.6  95.2  95.5 | TJSON 100.3 100.9 101.1
+   TJSON +16          rounds  9  row  98.8  99.8 100.1  >=100  4/ 9 | time yyjson  99.4 100.0 100.0 | TJSON  99.3 100.2 100.7
+   TJSON +32          rounds  9  row  98.9  99.3 100.6  >=100  1/ 9 | time yyjson  99.8  99.9  99.9 | TJSON 100.5 100.7 100.9
+## EPYC 7763 | control-build array append 1M uint | machines 3
+   plain              rounds  9  row  99.8 100.1 101.0  >=100  6/ 9 | time yyjson  94.8  95.9  97.7 | TJSON  94.7  95.5  97.1
+   as built           rounds  9  row  99.7 100.0 100.2  >=100  4/ 9 | time yyjson 100.0 100.0 100.0 | TJSON 100.0 100.3 100.3
+   exchanged          rounds  9  row  99.5  99.8 100.5  >=100  3/ 9 | time yyjson  99.0  99.8 101.5 | TJSON  99.2 100.2 101.7
+   both at yyjson's   rounds  9  row  99.1  99.9 100.2  >=100  4/ 9 | time yyjson  96.3  98.2 101.0 | TJSON  96.2  98.5 101.3
+   both at TJSON's    rounds  9  row  99.4  99.8 100.7  >=100  2/ 9 | time yyjson  96.5  99.1 102.5 | TJSON  96.6  98.4 102.7
+## EPYC 7763 | control-build object add 200k strn/uint | machines 3
+   plain              rounds  9  row  99.5 100.0 100.2  >=100  3/ 9 | time yyjson  97.8  99.8 103.5 | TJSON  98.0  99.8 104.0
+   as built           rounds  9  row  99.5 100.1 100.4  >=100  6/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.6 100.0 100.1
+   exchanged          rounds  9  row  99.8 100.0 100.3  >=100  3/ 9 | time yyjson 100.6 101.3 104.5 | TJSON 100.7 101.5 104.4
+   TJSON +16          rounds  9  row  99.5 100.0 100.5  >=100  3/ 9 | time yyjson  96.4  99.9 104.7 | TJSON  96.5  99.8 104.8
+   TJSON +32          rounds  9  row  99.8  99.9 100.2  >=100  4/ 9 | time yyjson 100.0 101.6 104.7 | TJSON 100.0 101.7 104.6
+   TJSON +48          rounds  9  row  99.7 100.2 100.6  >=100  6/ 9 | time yyjson  93.6 101.8 104.3 | TJSON  93.8 102.1 104.7
+## EPYC 7763 | control-build prepend+remove_first 200k | machines 3
+   plain              rounds  9  row  99.9 100.0 101.2  >=100  4/ 9 | time yyjson  99.4 100.1 100.2 | TJSON  99.5  99.7 100.1
+   as built           rounds  9  row  99.7 100.0 100.0  >=100  2/ 9 | time yyjson 100.0 100.0 100.0 | TJSON 100.0 100.0 100.3
+   exchanged          rounds  9  row 100.0 100.0 100.0  >=100  5/ 9 | time yyjson  99.6 100.2 100.3 | TJSON  99.6 100.2 100.3
+   TJSON +16          rounds  9  row 100.0 100.0 100.1  >=100  4/ 9 | time yyjson  98.7  99.3 101.1 | TJSON  98.7  99.2 101.0
+   TJSON +32          rounds  9  row  99.9 100.0 100.1  >=100  4/ 9 | time yyjson  99.0  99.3 100.8 | TJSON  99.0  99.2 100.8
+## EPYC 9V74 | build array append 1M uint | machines 3
+   plain              rounds  9  row  99.8 100.0 100.0  >=100  3/ 9 | time yyjson  99.6  99.9 100.2 | TJSON  99.6 100.0 100.2
+   as built           rounds  9  row  96.9 100.0 100.1  >=100  3/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.0 100.1
+   exchanged          rounds  9  row  99.7 100.0 100.0  >=100  2/ 9 | time yyjson  99.9 100.0 100.3 | TJSON  99.9 100.2 100.3
+   both at yyjson's   rounds  9  row  99.5  99.9 100.1  >=100  3/ 9 | time yyjson 100.1 100.1 100.6 | TJSON 100.1 100.1 100.7
+   both at TJSON's    rounds  9  row  99.5 100.0 100.1  >=100  4/ 9 | time yyjson 100.0 100.1 100.3 | TJSON 100.1 100.2 100.3
+## EPYC 9V74 | build object add 200k strn/uint | machines 3
+   plain              rounds  9  row  98.4  99.7 101.2  >=100  1/ 9 | time yyjson  99.6  99.7 112.6 | TJSON  99.9 100.7 112.0
+   as built           rounds  9  row  99.3  99.7 101.7  >=100  2/ 9 | time yyjson 100.0 100.0 100.0 | TJSON 100.1 100.3 100.3
+   exchanged          rounds  9  row  98.6  99.4 101.3  >=100  2/ 9 | time yyjson  99.5  99.9 100.2 | TJSON 100.4 100.7 101.3
+   TJSON +16          rounds  9  row  99.2 100.1 101.0  >=100  5/ 9 | time yyjson  99.8  99.9 112.0 | TJSON 100.0 100.7 111.5
+   TJSON +32          rounds  9  row  99.0  99.6 101.8  >=100  4/ 9 | time yyjson  99.9  99.9 100.0 | TJSON 100.1 100.5 100.9
+   TJSON +48          rounds  9  row  98.9  99.8 100.8  >=100  4/ 9 | time yyjson  99.8  99.9 100.0 | TJSON 100.3 100.5 100.8
+## EPYC 9V74 | build prepend+remove_first 200k | machines 3
+   plain              rounds  9  row 100.0 100.0 100.0  >=100  5/ 9 | time yyjson  99.8 100.1 100.3 | TJSON  99.8 100.1 100.3
+   as built           rounds  9  row 100.0 100.0 100.1  >=100  9/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.0 100.0
+   exchanged          rounds  9  row  99.9 100.0 100.0  >=100  3/ 9 | time yyjson  99.9 100.1 100.1 | TJSON  99.8 100.0 100.1
+   TJSON +16          rounds  9  row 100.0 100.0 100.1  >=100  5/ 9 | time yyjson  99.8 100.0 100.0 | TJSON  99.8 100.0 100.0
+   TJSON +32          rounds  9  row 100.0 100.0 100.0  >=100  8/ 9 | time yyjson  99.9 100.0 100.1 | TJSON  99.8 100.1 100.1
+## EPYC 9V74 | control-build array append 1M uint | machines 3
+   plain              rounds  9  row  99.9 100.0 100.1  >=100  5/ 9 | time yyjson  99.5 100.0 100.1 | TJSON  99.5 100.1 100.1
+   as built           rounds  9  row  99.9 100.0 100.1  >=100  6/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.0 100.1
+   exchanged          rounds  9  row  99.8 100.0 100.1  >=100  4/ 9 | time yyjson  99.7 100.0 100.1 | TJSON  99.9  99.9 100.1
+   both at yyjson's   rounds  9  row  99.9 100.0 100.1  >=100  5/ 9 | time yyjson 100.0 100.1 100.5 | TJSON  99.9 100.2 100.3
+   both at TJSON's    rounds  9  row  99.7 100.0 100.1  >=100  4/ 9 | time yyjson  99.9 100.1 100.1 | TJSON  99.9 100.0 100.1
+## EPYC 9V74 | control-build object add 200k strn/uint | machines 3
+   plain              rounds  9  row  99.9 100.1 100.3  >=100  6/ 9 | time yyjson  99.4  99.9 100.1 | TJSON  99.4  99.8 100.3
+   as built           rounds  9  row  99.7  99.9 100.1  >=100  1/ 9 | time yyjson 100.0 100.0 100.0 | TJSON  99.9 100.1 100.2
+   exchanged          rounds  9  row  99.8 100.0 100.2  >=100  4/ 9 | time yyjson  99.9 100.0 100.0 | TJSON  99.7  99.9 100.1
+   TJSON +16          rounds  9  row  99.4  99.9 100.3  >=100  3/ 9 | time yyjson  99.6  99.7 112.3 | TJSON  99.8  99.9 112.7
+   TJSON +32          rounds  9  row  99.8 100.2 100.4  >=100  6/ 9 | time yyjson  99.7  99.8 100.2 | TJSON  99.4  99.7 100.0
+   TJSON +48          rounds  9  row  99.7 100.0 100.2  >=100  4/ 9 | time yyjson  99.9 100.1 112.8 | TJSON 100.0 100.2 112.8
+## EPYC 9V74 | control-build prepend+remove_first 200k | machines 3
+   plain              rounds  9  row  99.9 100.0 100.0  >=100  4/ 9 | time yyjson  99.8 100.0 100.1 | TJSON  99.9 100.0 100.1
+   as built           rounds  9  row  99.9 100.0 100.0  >=100  4/ 9 | time yyjson 100.0 100.0 100.0 | TJSON 100.0 100.0 100.0
+   exchanged          rounds  9  row 100.0 100.0 100.0  >=100  4/ 9 | time yyjson 100.0 100.1 100.1 | TJSON 100.0 100.1 100.1
+   TJSON +16          rounds  9  row 100.0 100.0 100.0  >=100  4/ 9 | time yyjson  99.9 100.0 100.2 | TJSON  99.9 100.0 100.2
+   TJSON +32          rounds  9  row 100.0 100.0 100.1  >=100  5/ 9 | time yyjson  99.7 100.1 100.2 | TJSON  99.8 100.1 100.2
+
+
+2. `array append 1M uint` on the EPYC 7763, every eight bytes (run 48316478092, five machines)
+
+Y@ and T@ are the offsets within a page at which yyjson's and TJSON's closure start; 3440 and 3824
+are those of the plain build.
+
+## build array append 1M uint | machines 5
+  plain                                  n 15 row  93.1  94.7  96.0 >=100  0/15 | yyjson  93.7  95.0  96.0 | TJSON  98.5 100.4 102.6
+  Y@3440 T@3824                          n 15 row  98.7  99.9 102.0 >=100  5/15 | yyjson  96.4 100.0 122.5 | TJSON  96.5 100.5 120.1
+  Y@3440 T@3832                          n 15 row  98.7  99.4 100.6 >=100  3/15 | yyjson  97.7 100.2 102.1 | TJSON  98.7 101.0 102.9
+  Y@3440 T@3840                          n 15 row  98.6  99.3 100.1 >=100  1/15 | yyjson  97.9  99.9 101.9 | TJSON  98.6 100.5 102.7
+  Y@3440 T@3848                          n 15 row  99.1  99.9 100.6 >=100  6/15 | yyjson  97.6 100.3 103.6 | TJSON  97.5 100.5 103.8
+  Y@3440 T@3856                          n 15 row  99.3 100.5 101.1 >=100 12/15 | yyjson  96.2 100.5 102.8 | TJSON  95.2  99.7 102.7
+  Y@3440 T@3864                          n 15 row  98.9 100.0 100.6 >=100  7/15 | yyjson  98.3  99.8 103.0 | TJSON  98.5 100.5 103.1
+  Y@3440 T@3872                          n 15 row  98.5  99.5 100.1 >=100  1/15 | yyjson  98.0 100.2 102.1 | TJSON  98.8 100.4 102.4
+  Y@3440 T@3880                          n 15 row  98.3  99.7 100.6 >=100  7/15 | yyjson  98.9 100.6 104.1 | TJSON  99.6 101.3 103.4
+  Y@3448 T@3824                          n 15 row  99.2  99.8 100.6 >=100  6/15 | yyjson  98.6 101.0 102.4 | TJSON  99.2 101.4 102.7
+  Y@3456 T@3824                          n 15 row  98.5  99.5 100.3 >=100  2/15 | yyjson  95.5  99.6 107.9 | TJSON  95.5 100.0 108.4
+  Y@3464 T@3824                          n 15 row  98.8  99.5 100.1 >=100  3/15 | yyjson  97.6  99.9 103.6 | TJSON  98.2 100.5 103.7
+  Y@3472 T@3824                          n 15 row  90.3  94.4  95.5 >=100  0/15 | yyjson  93.1  94.8 111.6 | TJSON  98.8 100.7 123.5
+  Y@3480 T@3824                          n 15 row  93.3  94.5  95.9 >=100  0/15 | yyjson  93.0  95.1  96.8 | TJSON  98.7  99.6 102.9
+  Y@3488 T@3824                          n 15 row  93.7  94.3  96.5 >=100  0/15 | yyjson  92.5  95.1 100.6 | TJSON  97.7 100.1 107.1
+  Y@3496 T@3824                          n 15 row  93.0  93.9  94.9 >=100  0/15 | yyjson  92.7  95.5  96.3 | TJSON  99.0 101.2 103.5
+## control-build array append 1M uint | machines 5
+  plain                                  n 15 row  99.0 100.1 100.3 >=100  8/15 | yyjson  92.4  93.9  97.5 | TJSON  93.2  93.9  97.3
+  Y@3440 T@3824                          n 15 row  99.2 100.0 100.9 >=100  7/15 | yyjson  98.4 100.0 101.6 | TJSON  98.1  99.8 102.2
+  Y@3440 T@3832                          n 15 row  99.6 100.1 101.0 >=100 11/15 | yyjson  97.9  99.1 102.0 | TJSON  97.6  98.9 102.0
+  Y@3440 T@3840                          n 15 row  98.9  99.8 100.7 >=100  3/15 | yyjson  97.0  99.2 106.7 | TJSON  96.4  99.4 106.7
+  Y@3440 T@3848                          n 15 row  98.7  99.8 100.4 >=100  5/15 | yyjson  96.3  99.6 107.2 | TJSON  96.5  99.8 106.9
+  Y@3440 T@3856                          n 15 row  99.4  99.9 100.3 >=100  5/15 | yyjson  97.9  99.9 121.0 | TJSON  98.0  99.9 121.2
+  Y@3440 T@3864                          n 15 row  99.1  99.9 101.2 >=100  5/15 | yyjson  96.2  99.1 108.3 | TJSON  97.1  99.1 108.0
+  Y@3440 T@3872                          n 15 row  99.6 100.0 100.4 >=100  8/15 | yyjson  96.6  99.5 106.9 | TJSON  96.3  99.6 107.2
+  Y@3440 T@3880                          n 15 row  99.3  99.9 100.4 >=100  6/15 | yyjson  94.9  99.3 103.8 | TJSON  94.9  99.5 104.3
+  Y@3448 T@3824                          n 15 row  98.7  99.9 100.6 >=100  6/15 | yyjson  98.0  99.8 120.9 | TJSON  98.3  99.9 121.3
+  Y@3456 T@3824                          n 15 row  99.3  99.9 101.3 >=100  7/15 | yyjson  97.1  98.8 109.3 | TJSON  96.2  98.9 109.9
+  Y@3464 T@3824                          n 15 row  99.5 100.1 100.6 >=100 11/15 | yyjson  97.5  99.7 104.8 | TJSON  97.4  99.8 104.7
+  Y@3472 T@3824                          n 15 row  98.2 100.0 100.8 >=100  7/15 | yyjson  97.2  99.9 127.7 | TJSON  97.2  99.8 130.0
+  Y@3480 T@3824                          n 15 row  99.0  99.9 100.5 >=100  4/15 | yyjson  96.2  99.3 106.3 | TJSON  95.7  99.4 106.2
+  Y@3488 T@3824                          n 15 row  99.1 100.0 100.7 >=100  8/15 | yyjson  96.2  99.6 105.6 | TJSON  96.0  99.6 105.8
+  Y@3496 T@3824                          n 15 row  99.2  99.9 100.7 >=100  6/15 | yyjson  96.6 100.3 104.8 | TJSON  96.6  99.9 104.6
+
+
+3. `array append 1M uint` on the EPYC 7763, the closures' two differences exchanged (runs
+   48328386417 and 48328974116, seven machines)
+
+The two loops execute the same 35 instructions a pass with one taken jump. They differ in two
+details. yyjson's stores the pool cursor through a register that holds its address
+(`mov [rbx], rdx`) and TJSON's through the document pointer (`mov [rax+0x50], rdx`). And the
+blocks are in a different order: yyjson's pass ends with `cmp r12, 999999; jne` back to
+`inc r12; test rax, rax; je`, TJSON's ends with `cmp r14, 999999; je` out, `inc r14;
+test rax, rax; jne` back.
+
+C:direct gives yyjson's loop TJSON's store. S:register gives TJSON's loop yyjson's store.
+S:rotate gives TJSON's loop yyjson's order of blocks. With S:rotate and S:register TJSON's loop
+has yyjson's instructions in yyjson's order with yyjson's lengths, under other register names.
+
+## build array append 1M uint | machines 7
+  plain                                  n 21 row  92.9  94.5  95.5 >=100  0/21 | yyjson  93.5  94.6  97.8 | TJSON  98.4  99.7 103.4
+  Y@3440 T@3824                          n 21 row  98.7  99.8 100.8 >=100  8/21 | yyjson  97.6 100.0 103.7 | TJSON  97.7 100.4 103.5
+  C:direct                               n 21 row  92.8  94.6  97.1 >=100  0/21 | yyjson  93.7  95.1  97.1 | TJSON  98.5 100.5 102.1
+  C:direct Y@3472 T@3824                 n 21 row  92.5  94.5  96.3 >=100  0/21 | yyjson  93.8  95.1  97.2 | TJSON  98.8 100.6 105.1
+  C:direct Y@3488 T@3824                 n 21 row  92.7  94.2 111.1 >=100  3/21 | yyjson  93.2  94.9 311.1 | TJSON  99.3 101.1 280.4
+  C:direct Y@3824 T@3440                 n 21 row  98.7  99.9 102.1 >=100  6/21 | yyjson  97.2 100.3 104.7 | TJSON  96.0 100.3 104.4
+  S:register                             n 21 row  92.7  95.0 108.3 >=100  2/21 | yyjson  91.4  95.6 128.1 | TJSON  92.8 100.2 131.5
+  S:register Y@3440 T@3824               n 21 row  95.6 100.3 102.8 >=100 14/21 | yyjson  96.5 100.9 317.8 | TJSON  96.8 100.5 309.1
+  S:register Y@3440 T@3840               n 21 row  99.6 100.8 102.0 >=100 20/21 | yyjson  96.4 100.3 103.7 | TJSON  96.8  99.3 102.3
+  S:register Y@3440 T@3856               n 21 row  98.8 100.1 102.5 >=100 14/21 | yyjson  96.4  99.5 103.2 | TJSON  96.1  99.6 101.4
+  S:register Y@3440 T@3872               n 21 row  99.2 100.8 101.8 >=100 15/21 | yyjson  97.7 100.3 105.0 | TJSON  97.3  99.8 103.5
+  S:rotate                               n 21 row  93.0  94.3  97.0 >=100  0/21 | yyjson  92.2  95.2  97.8 | TJSON  97.7 100.5 104.6
+  S:rotate Y@3440 T@3824                 n 21 row  99.2 100.0 100.4 >=100 10/21 | yyjson  97.7 101.1 107.4 | TJSON  97.6 101.2 107.0
+  S:rotate Y@3440 T@3840                 n 21 row  98.3 106.2 108.7 >=100 20/21 | yyjson  97.2 101.7 122.6 | TJSON  92.6  95.4 124.7
+  S:rotate Y@3440 T@3856                 n 21 row  97.9  99.8 102.5 >=100  5/21 | yyjson  97.4  99.0 104.1 | TJSON  96.4  99.7 103.8
+  S:rotate Y@3440 T@3872                 n 21 row  98.6  99.9 101.8 >=100 10/21 | yyjson  96.1 100.2 104.5 | TJSON  96.0 100.7 104.5
+  S:rotate S:register                    n 21 row  92.7  94.8  96.8 >=100  0/21 | yyjson  92.4  94.7  96.8 | TJSON  97.2  99.8 103.2
+  S:rotate S:register Y@3440 T@3824      n 21 row  98.8  99.8 100.5 >=100  7/21 | yyjson  97.0  99.9 105.4 | TJSON  96.8 100.2 105.1
+  S:rotate S:register Y@3440 T@3840      n 21 row  97.9 105.5 108.6 >=100 20/21 | yyjson  96.1 100.1 121.5 | TJSON  91.9  95.0 124.1
+  S:rotate S:register Y@3440 T@3856      n 21 row  97.7  99.8 101.0 >=100  5/21 | yyjson  95.6  99.8 102.8 | TJSON  97.8 100.2 102.7
+  S:rotate S:register Y@3440 T@3872      n 21 row  97.6 100.0 100.9 >=100  8/21 | yyjson  96.1 100.3 105.7 | TJSON  97.3 100.4 105.5
+  S:rotate S:register Y@3824 T@3440      n 21 row  87.4 100.0 120.3 >=100  9/21 | yyjson  96.4  99.6 308.8 | TJSON  95.8 100.1 280.2
+## control-build array append 1M uint | machines 7
+  plain                                  n 21 row  99.5 100.0 100.3 >=100  9/21 | yyjson  90.7  94.9  96.1 | TJSON  90.6  94.9  96.2
+  Y@3440 T@3824                          n 21 row  98.7 100.1 100.6 >=100 15/21 | yyjson  96.5 100.0 102.3 | TJSON  96.4  99.9 102.3
+  C:direct                               n 21 row  99.2 100.0 100.5 >=100 11/21 | yyjson  92.0  94.9  96.2 | TJSON  91.5  95.0  96.2
+  C:direct Y@3472 T@3824                 n 21 row  99.1  99.9 100.4 >=100  8/21 | yyjson  96.9  99.9 101.4 | TJSON  97.0  99.9 101.6
+  C:direct Y@3488 T@3824                 n 21 row  99.4 100.1 100.4 >=100 11/21 | yyjson  97.2  99.6 313.0 | TJSON  97.1  99.7 313.0
+  C:direct Y@3824 T@3440                 n 21 row  98.6  99.8 100.6 >=100  9/21 | yyjson  95.7 100.2 103.4 | TJSON  95.5 100.7 103.3
+  S:register                             n 21 row  96.0  99.9 100.4 >=100 10/21 | yyjson  90.9  95.1 306.4 | TJSON  91.1  95.3 313.2
+  S:register Y@3440 T@3824               n 21 row  90.7 100.0 100.6 >=100 10/21 | yyjson  95.7 100.3 312.0 | TJSON  95.8 100.1 312.2
+  S:register Y@3440 T@3840               n 21 row  99.4 100.0 101.0 >=100 11/21 | yyjson  92.8 100.0 103.6 | TJSON  93.3  99.7 102.8
+  S:register Y@3440 T@3856               n 21 row  99.5 100.0 100.5 >=100 11/21 | yyjson  93.5  98.4 184.0 | TJSON  93.7  98.2 183.4
+  S:register Y@3440 T@3872               n 21 row  99.2 100.0 100.5 >=100 10/21 | yyjson  95.6 100.5 105.6 | TJSON  95.7 100.5 105.6
+  S:rotate                               n 21 row  99.6 100.0 100.2 >=100 11/21 | yyjson  92.1  94.4  97.3 | TJSON  91.9  94.4  97.5
+  S:rotate Y@3440 T@3824                 n 21 row  99.3 100.0 101.1 >=100 12/21 | yyjson  96.1 100.2 103.5 | TJSON  96.2 100.3 102.5
+  S:rotate Y@3440 T@3840                 n 21 row  99.6 100.0 101.1 >=100 11/21 | yyjson  96.8 100.8 106.7 | TJSON  97.1 100.5 106.8
+  S:rotate Y@3440 T@3856                 n 21 row  97.8 100.0 102.3 >=100 11/21 | yyjson  96.6  99.3 104.1 | TJSON  96.4  99.5 104.1
+  S:rotate Y@3440 T@3872                 n 21 row  99.3 100.0 102.4 >=100 11/21 | yyjson  94.1  99.4 104.3 | TJSON  94.1  99.1 104.3
+  S:rotate S:register                    n 21 row  99.6 100.1 100.4 >=100 13/21 | yyjson  89.9  94.9  96.5 | TJSON  89.9  94.8  97.0
+  S:rotate S:register Y@3440 T@3824      n 21 row  99.1  99.9 100.7 >=100  7/21 | yyjson  96.2 100.3 123.3 | TJSON  96.2 100.5 123.4
+  S:rotate S:register Y@3440 T@3840      n 21 row  98.8 100.0 100.7 >=100 11/21 | yyjson  95.3  99.4 103.7 | TJSON  95.6  99.0 104.0
+  S:rotate S:register Y@3440 T@3856      n 21 row  99.3  99.8 100.5 >=100  8/21 | yyjson  97.2  98.9 103.4 | TJSON  97.5  98.9 103.7
+  S:rotate S:register Y@3440 T@3872      n 21 row  99.6 100.1 100.5 >=100 11/21 | yyjson  94.8  99.7 102.9 | TJSON  94.9  99.6 103.1
+  S:rotate S:register Y@3824 T@3440      n 21 row  99.6 100.0 100.6 >=100 11/21 | yyjson  96.7 101.1 317.1 | TJSON  96.5 100.5 318.0
+
+
+Reading
+
+The EPYC 7763 and `array append 1M uint`:
+
+- The loop has two speeds on this processor, about 5% apart, and which one it runs at is decided
+  by where the code is, not by which library it calls. yyjson's closure runs at the faster one in
+  the plain build (its time 93.5 to 97.8% of the reference, median 94.6, over 21 rounds on seven
+  machines) and at the slower one when the same bytes start at the same offset within a page in
+  the placed build (the reference). Moved by 8, 16 or 24 bytes from there it stays slow (medians
+  101.0, 99.6, 99.9), moved by 32, 40, 48 or 56 it is fast (94.8, 95.1, 95.1, 95.5), and the row
+  then reads 93.9 to 94.5% with no round of fifteen at 100%.
+- yyjson against itself shows the same two speeds. The compiler merges the two closures of
+  `control-build array append 1M uint` into one function, which holds the same loop as yyjson's
+  closure of the `build` row, byte for byte, and both sides of the control row run it. In the five
+  builds of section 3 that leave it where the plain build has it, it runs at 94.4 to 95.3% of the
+  reference (medians), and in the seventeen that move it as a side effect of the padding (by 6672
+  bytes in the reference build), at 98.2 to 101.1%. The control row's median is 99.8 to 100.1% in
+  every build, because both of its sides are that one loop.
+- An offset within a page does not decide the speed: yyjson's loop at the same offset is fast in
+  the plain build and slow in the placed one, where the page is another. The instruction cache
+  and the cache of decoded instructions are indexed by the offset within a page, which leaves
+  the structures that take higher bits of a code address, the branch predictor's tables among
+  them. That is an inference from which bits matter. No counter was read, and the hosted runners
+  expose none, so which structure it is has not been measured.
+- The store is not the cause. yyjson's loop with TJSON's store is fast where it was fast before
+  (plain: 95.1; started 32 and 48 bytes later: 95.1 and 94.9), and TJSON's loop with yyjson's
+  store is slow at all five places tried (99.3 to 100.5).
+- The order of the blocks is what TJSON's loop lacks. In its own order it ran at the slower speed
+  at every place it was put: the plain build, eight starts eight bytes apart, and two places
+  elsewhere in the page. With yyjson's order it runs at the faster speed at one of the places
+  tried (started 16 bytes later: its time 95.4% of the reference and the row 106.2%, 20 of 21
+  rounds at 100% or more; with yyjson's store as well 95.0% and 105.5%, 20 of 21) and at the
+  slower speed at the others.
+- So on this processor the row reads 94 to 95% when yyjson's loop is in a fast place and 99 to
+  101% when it is not, and it reads 105.5 to 106.2% with TJSON's loop in yyjson's order and in a
+  fast place of its own. The order is the compiler's choice for the benchmark's closure, into
+  which the library's code is inlined. The two closures are the same Swift loop around bodies
+  that execute the same instructions, and no change to TJSON's source was found that changes the
+  order: giving `valPoolGrow` yyjson's parameters (the pool, the allocator, the count) makes the
+  compiler emit yyjson's store and yyjson's registers, and leaves the order as it is. That change
+  was tried and not kept, since the store is not the cause.
+
+The Xeon 8370C:
+
+- `object add 200k strn/uint`: yyjson's loop keeps its time wherever TJSON's is (medians 99.9 to
+  100.5%). TJSON's loop runs at 96.4 to 97.1% of yyjson's at two of the six places and at 103.5
+  to 105.8% at the other four, and the row follows: 102.4% and 102.9% (11 and 15 of 18 rounds at
+  100% or more) against 91.3 to 95.7% (none of 72). As on the EPYC 7763, the plain build and the
+  build that places both closures at the plain build's offsets differ (95.7% against 102.4%), so
+  the offset within a page is not what decides it.
+- `prepend+remove_first 200k`: 106.2% and 109.5% with the loops exchanged or TJSON's 32 bytes
+  later (18 of 18 rounds each), 105.0% in the plain build (17 of 18), 99.4% as built.
+
+The Xeon 6975P-C and the EPYC 9V74: every row's median within 99.4 to 101.8% at every place; `array
+append 1M uint` on the 6975P-C is at 100.1 to 104.8% in all 45 rounds with the loops exchanged.
