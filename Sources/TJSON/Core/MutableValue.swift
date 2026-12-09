@@ -326,7 +326,9 @@ func mutValOneStr(
         guard set(doc, val, str) else { return nil }
         return val
     #else
-        guard _fastPath(isSome(doc)), _fastPath(isSome(str)) else { return nil }
+        // `str != nil` and not `isSome(str)`: a caller that passes a pointer that is not optional
+        // then has no check of it left, where the comparison of bits stays in the caller's loop.
+        guard _fastPath(isSome(doc)), _fastPath(str != nil) else { return nil }
         let val = mutVal(doc.unsafelyUnwrapped, 1)
         guard _fastPath(isSome(val)) else { return nil }
         guard set(doc.unsafelyUnwrapped, val.unsafelyUnwrapped, str.unsafelyUnwrapped) else { return nil }
