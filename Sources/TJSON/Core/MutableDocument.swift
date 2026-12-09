@@ -97,32 +97,6 @@ func valPoolGrow(_ pool: UnsafeMutablePointer<RawValPool>, _ alc: UnsafePointer<
     return true
 }
 
-#if TJSON_POOL_VIA_DOC
-@usableFromInline
-func valPoolGrowDoc(_ doc: MutDocPtr, _ count: Int) -> Bool {
-    let stride = UInt(MemoryLayout<RawMutableValue>.stride)
-    let maxCount = UInt.max / stride &- 1
-    if _slowPath(UInt(bitPattern: count) > maxCount) { return false }
-    var size = (UInt(bitPattern: count) &+ 1) &* stride
-    let chunkSize = UInt(bitPattern: doc.pointee.valPool.chunkSize)
-    let chunkSizeMax = UInt(bitPattern: doc.pointee.valPool.chunkSizeMax)
-    size = max(chunkSize, size)
-    guard let raw = doc.pointee.alc.malloc(doc.pointee.alc.context, Int(bitPattern: size)) else { return false }
-    let chunk = raw.assumingMemoryBound(to: RawValChunk.self)
-
-    chunk.pointee.next = doc.pointee.valPool.chunks
-    chunk.pointee.chunkSize = Int(bitPattern: size)
-    doc.pointee.valPool.chunks = chunk
-    doc.pointee.valPool.cur = raw.assumingMemoryBound(to: RawMutableValue.self) + 1
-    doc.pointee.valPool.end = (raw + Int(bitPattern: size)).assumingMemoryBound(to: RawMutableValue.self)
-
-    size = min(chunkSize &* 2, chunkSizeMax)
-    if size < chunkSize { size = chunkSizeMax }
-    doc.pointee.valPool.chunkSize = Int(bitPattern: size)
-    return true
-}
-#endif
-
 func mutDocSetStrPoolSize(_ doc: MutDocPtr?, _ len: Int) -> Bool {
     let hdrSize = UInt(MemoryLayout<RawStrChunk>.stride)
     let maxSize = UInt.max &- hdrSize

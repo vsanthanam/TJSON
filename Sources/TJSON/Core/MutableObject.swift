@@ -363,11 +363,17 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
     obj.child = key
 }
 
-#if TJSON_OBJ_ADD_ALL_HINTS
+#if arch(x86_64) && !canImport(Darwin)
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
+    // The two forms of this function differ only in which checks carry a hint, on purpose. The
+    // hints decide the order the compiler gives the blocks of a caller's loop, and processors
+    // answer to that order: here the hints are on the first, fourth and fifth checks, the
+    // branches that carry a weight in yyjson's compiled `yyjson_mut_obj_add`, which is worth up
+    // to 6% and 20% on two processors under Linux; on Darwin and on arm64 a hint on every check
+    // is worth 6% to 7%.
+    if _fastPath(isSome(obj)), obj.unsafelyUnwrapped.isObj, isSome(key), _fastPath(key.unsafelyUnwrapped.isStr), _fastPath(isSome(val)) {
         let obj = obj.unsafelyUnwrapped
         let key = key.unsafelyUnwrapped
         let val = val.unsafelyUnwrapped
@@ -380,12 +386,7 @@ func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool 
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    // The hints are on the first, fourth and fifth checks only, and not through
-    // `mutIsLikelyObj` and `mutIsLikelyStr`, on purpose: those are the branches that carry a
-    // weight in yyjson's compiled `yyjson_mut_obj_add`. With a hint on every check the compiler
-    // orders the blocks of a caller's loop differently from yyjson's, which two processors
-    // answer to by up to 6% and 20%.
-    if _fastPath(isSome(obj)), obj.unsafelyUnwrapped.isObj, isSome(key), _fastPath(key.unsafelyUnwrapped.isStr), _fastPath(isSome(val)) {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
         let obj = obj.unsafelyUnwrapped
         let key = key.unsafelyUnwrapped
         let val = val.unsafelyUnwrapped

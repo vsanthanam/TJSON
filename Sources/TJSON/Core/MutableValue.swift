@@ -250,19 +250,6 @@ func unsafeMutStrncpy(_ doc: MutDocPtr, _ str: UnsafePointer<UInt8>?, _ len: Int
     return mem
 }
 
-#if TJSON_POOL_VIA_DOC
-@inlinable @inline(__always)
-func mutVal(_ doc: MutDocPtr, _ count: Int) -> MutValPtr? {
-    let free = UInt(bitPattern: doc.pointee.valPool.end) &- UInt(bitPattern: doc.pointee.valPool.cur)
-    let full = count == 1 ? free == 0 : free / UInt(MemoryLayout<RawMutableValue>.stride) < UInt(bitPattern: count)
-    if _slowPath(full) {
-        if _slowPath(!valPoolGrowDoc(doc, count)) { return nil }
-    }
-    let val = doc.pointee.valPool.cur.unsafelyUnwrapped
-    doc.pointee.valPool.cur = val + count
-    return val
-}
-#else
 @inlinable @inline(__always)
 func mutVal(_ doc: MutDocPtr, _ count: Int) -> MutValPtr? {
     let pool = valPoolPtr(doc)
@@ -275,7 +262,6 @@ func mutVal(_ doc: MutDocPtr, _ count: Int) -> MutValPtr? {
     pool.pointee.cur = val + count
     return val
 }
-#endif
 
 @inlinable @inline(__always)
 func isSome<Pointee>(_ pointer: UnsafeMutablePointer<Pointee>?) -> Bool {
