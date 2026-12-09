@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -46,6 +46,11 @@
 # is slow at every shift is slow at every address.
 # With defineNAME, TJSON is compiled with -D NAME, for a source that keeps two forms of some code
 # under #if while they are being compared: build each form at each shift on one machine.
+# With blocksF-LO-HI (ELF only), the basic blocks numbered LO to HI, counted from the top of the
+# function, of the function of TJSON whose mangled name starts with prefix number F (from 0) of
+# ALIGN_FUNCTIONS (writeF32Raw and writeRootMinify by default) start on 16-byte
+# boundaries, as -align-all-blocks=4 would start them, and nothing else changes. It can be given
+# several times. Used to find which blocks a row that answers to -align-all-blocks answers to.
 set -eu
 out="$1"
 shift
@@ -60,6 +65,7 @@ bench_unalign=""
 shift_by=""
 base_by=""
 defines=""
+block_specs=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
@@ -72,6 +78,7 @@ for arg in "$@"; do
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
         base*) base_by="${arg#base}" ;;
+        blocks*) block_specs="$block_specs ${arg#blocks}" ;;
         define*) defines="$defines -D ${arg#define}" ;;
     esac
 done
@@ -155,6 +162,28 @@ align_block() {
         mv "$file.aligned" "$file"
     done
 }
+align_blocks() {
+    for file in "$1"/*.s; do
+        awk -v name="$2" -v lo="$3" -v hi="$4" '
+            /^[^ \t.#][^ \t]*:/ { inside = index($0, name) == 1; ordinal = 0 }
+            inside && (/^\.LBB[0-9]+_[0-9]+:/ || /^# %bb\.[0-9]+:/) {
+                if (ordinal >= lo && ordinal <= hi) { print "\t.p2align\t4, 0x90"; count++ }
+                ordinal++
+                total++
+            }
+            { print }
+            END { if (count) print "blocks: aligned " count " of " total " in " substr(name, 1, 40) > "/dev/stderr" }
+        ' "$file" > "$file.blocks"
+        mv "$file.blocks" "$file"
+    done
+}
+for spec in $block_specs; do
+    index="${spec%%-*}"
+    range="${spec#*-}"
+    set -- ${ALIGN_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON15writeRootMinify}
+    shift "$index"
+    align_blocks "$out/asm" "$1" "${range%-*}" "${range#*-}"
+done
 if [ -n "$phase" ]; then
     move_functions "$out/asm" "$phase" "${PHASE_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON11writeF64Raw}"
 fi

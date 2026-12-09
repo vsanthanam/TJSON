@@ -37,7 +37,7 @@ on:
         description: Extended regular expression; a job whose processor name does not match it stops after printing its environment (the runners hand out several kinds of processor under one label)
         default: ""
       hand_build:
-        description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or its variants (pad-swift, pad-c, swap-base, table-base, phaseN, shiftN, baseN, defineNAME) joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build; the environment input reaches the script too)
+        description: Builds for Benchmarks/Scratch/tools/hand-build.sh, each "plain" or its variants (pad-swift, pad-c, swap-base, table-base, phaseN, shiftN, baseN, defineNAME, blocksF-LO-HI) joined by "+" (x86_64 macOS and Linux, replaces the SwiftPM build; the environment input reaches the script too)
         default: ""
 
 permissions:
