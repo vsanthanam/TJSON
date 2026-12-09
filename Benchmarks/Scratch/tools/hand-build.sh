@@ -85,6 +85,11 @@
 # compiler has it come back through the callee's push and pop of a callee-saved register;
 # swift-f32-val-nop and c-f32-val-nop put two no-ops of the same lengths in the same places.
 # Used to test whether a row answers to the next number's pointer waiting on that pop.
+# swift-f32-reload-lea and c-f32-reload-lea turn the 32-bit float writer's load of the eight
+# bytes of digits it has just stored (the copy that makes room for the decimal point) into an
+# address computation of the same length, so the function keeps every instruction's place and
+# loses that one load; the digits after the point come out wrong, which the benchmark does not
+# read. Used to test whether a row that answers to the writer's place answers through that load.
 # With benchfalignN the benchmark is compiled with -align-all-functions=N, which puts its
 # closures where the SwiftPM build with that option has them, so that an edit can be tried at the
 # placement one of the standard builds measured.
