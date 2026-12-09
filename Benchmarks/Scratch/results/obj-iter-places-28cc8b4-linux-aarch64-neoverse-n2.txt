@@ -30,12 +30,19 @@ What was found:
   each object, so its cost shows in the 8-key row and is an eighth of that in the 64-key row:
   99.4-99.8% there at offsets 28 and 60 against a median of 99.9-100.0% elsewhere, and 100.2-100.5% when the loop
   so placed is yyjson's.
+- The cost is a fixed time for each entry of the loop, whatever the loop then does. Per pass
+  over the object, from the median site times of each sweep on each of the ten machines (26
+  readings): a pass over 8 keys takes 8.03-8.08 ns at the fourteen other offsets and 0.16-0.28 ns
+  more at offset 28 or 60 (median 0.22); a pass over 64 keys takes 127.98-127.99 ns and 0.30-0.59
+  ns more (median 0.35, all but one reading at 0.30-0.42). Eight times the work, the same
+  third of a nanosecond: about one period of the clock, once per taken jump to that target.
 - So the default build's 2.7% is where the linker put one loop: one of the two slow places of
   sixteen. The builds of obj-iter-builds-9d133ea-linux-aarch64.txt that read 100% are the ones
   that moved it (in the linked binaries of runs 48283511531 to 48283538645 TJSON's loop starts
   12, 0 and 12 bytes into a line with -align-all-functions=4, -align-all-nofallthru-blocks=4 and
   -align-all-functions=5, and yyjson's 8, 0 and 8).
-  What the processor does at such a target was not measured; the runners expose no counters.
+  Which stage of the processor loses that period was not measured; the runners expose no
+  counters.
 
 The two loops in the default build (address, offset within its 64-byte line, instruction):
    yyjson                                          TJSON        
