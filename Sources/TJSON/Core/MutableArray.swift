@@ -398,17 +398,10 @@ func unsafeMutArrAppend(_ arr: MutValPtr, _ val: MutValPtr) {
 @inlinable @inline(__always)
 @discardableResult
 func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if arch(x86_64) && os(Linux)
-        if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
-            unsafeMutArrAppend(arr, val)
-            return true
-        }
-    #else
-        if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
-            unsafeMutArrAppend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
-            return true
-        }
-    #endif
+    if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
+        unsafeMutArrAppend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
+        return true
+    }
     return false
 }
 
@@ -429,17 +422,10 @@ func unsafeMutArrPrepend(_ arr: MutValPtr, _ val: MutValPtr) {
 
 @inlinable @inline(__always)
 func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if arch(x86_64) && os(Linux)
-        if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
-            unsafeMutArrPrepend(arr, val)
-            return true
-        }
-    #else
-        if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
-            unsafeMutArrPrepend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
-            return true
-        }
-    #endif
+    if mutIsLikelyArr(arr), _fastPath(isSome(val)) {
+        unsafeMutArrPrepend(arr.unsafelyUnwrapped, val.unsafelyUnwrapped)
+        return true
+    }
     return false
 }
 
@@ -532,15 +518,9 @@ func unsafeMutArrRemoveFirst(_ arr: MutValPtr) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
-    #if arch(x86_64) && os(Linux)
-        if _fastPath(mutIsArr(arr)), let arr {
-            return unsafeMutArrRemoveFirst(arr)
-        }
-    #else
-        if mutIsLikelyArr(arr) {
-            return unsafeMutArrRemoveFirst(arr.unsafelyUnwrapped)
-        }
-    #endif
+    if mutIsLikelyArr(arr) {
+        return unsafeMutArrRemoveFirst(arr.unsafelyUnwrapped)
+    }
     return nil
 }
 
