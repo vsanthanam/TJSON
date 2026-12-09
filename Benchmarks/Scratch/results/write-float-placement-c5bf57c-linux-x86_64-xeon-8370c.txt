@@ -48,6 +48,10 @@ What the numbers show:
   works on 16-byte units, which on this processor is the instruction predecoder; that the code
   runs from it rather than from the decoded cache was not measured (the runners expose no
   performance counters).
+  Measured afterwards, and it does not: an instruction with a length-changing prefix on the path
+  costs nothing, so the code comes from the decoded cache and the predecoder is not the cause
+  (write-float-c-placement-1900be5-linux-x86_64-xeon-8370c.txt, which also has yyjson's own
+  writer under the same padding).
 
 First run: the function's start
 

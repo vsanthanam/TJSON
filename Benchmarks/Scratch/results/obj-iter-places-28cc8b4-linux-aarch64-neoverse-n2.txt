@@ -1,0 +1,108 @@
+`obj-iter mut_obj_iter 8 keys` on the Neoverse-N2 under Linux, which the head run has under 100% in
+the default build on all seven machines (96.3-99.2%) and in every build on one: where the row is
+decided. Sources of 28cc8b4, whose library and benchmark are those of ddbcb9d.
+
+What was found:
+- The two timed loops are the same instructions. The benchmark's two closures, one walking a
+  yyjson object and one a TJSON object, compile to the same twenty-eight instructions in the
+  same order, branch for branch (listed below from the default build, run 48281845337, with the
+  addresses of the linked binary from run 48283495822 and each instruction's offset within its
+  64-byte line). They differ in where they are: yyjson's outer loop starts on a 64-byte boundary
+  and TJSON's 60 bytes after one, so the first instruction of TJSON's loop is the last in its line.
+- The row follows the place and not the library. Hand builds (hand-build.sh, placeSUFFIX@BYTES)
+  put each closure a chosen number of bytes after a 4096-byte boundary and change nothing else
+  (runs 48284515608, 48284527439 and 48284540327: twelve ubuntu-24.04-arm jobs, ten of them on a
+  Neoverse-N2; groups `obj-iter` and `control-obj-iter`, three rounds a build, TJSON_BENCH_SITES=1).
+  With the loops where the default build has them the row reads 95.0-99.3% in thirty rounds of
+  thirty on ten machines (median 97.3%). With the two places exchanged it reads 102.2-104.3% in
+  nine rounds of nine on three machines. With both loops at the start of a line it reads a median
+  of 100.3% on ten machines, and with both 60 bytes in, 101.1% on three.
+- Two places of sixteen are slow, for either library. A loop of this shape can start at sixteen
+  offsets within a 64-byte line. TJSON's loop moved through all sixteen with yyjson's held at 0:
+  0 of 12 rounds at 100% or more at offset 28 (96.2-98.5%) and 0 of 30 at offset 60, and medians
+  of 98.9-100.8% at the fourteen others. yyjson's loop moved through all sixteen with TJSON's
+  held at 0: 100.7-104.1% in nine rounds of nine at offset 28 and 102.2-104.3% at offset 60,
+  and medians of 100.1-101.3% at the fourteen others. In the best round's times the loop at
+  offset 28 or 60 takes 102.2-104.6% of what yyjson's loop takes at offset 0 on the same
+  machine, and the loop at any other offset 98.6-102.1%.
+- Offsets 28 and 60 are the ones at which the first instruction of the outer loop, the target of
+  the jump that closes it, is the last instruction of a 32-byte block. The loop runs once for
+  each object, so its cost shows in the 8-key row and is an eighth of that in the 64-key row:
+  99.4-99.8% there at offsets 28 and 60 against a median of 99.9-100.0% elsewhere, and 100.2-100.5% when the loop
+  so placed is yyjson's.
+- So the default build's 2.7% is where the linker put one loop: one of the two slow places of
+  sixteen. The builds of obj-iter-builds-9d133ea-linux-aarch64.txt that read 100% are the ones
+  that moved it (in the linked binaries of runs 48283511531 to 48283538645 TJSON's loop starts
+  12, 0 and 12 bytes into a line with -align-all-functions=4, -align-all-nofallthru-blocks=4 and
+  -align-all-functions=5, and yyjson's 8, 0 and 8).
+  What the processor does at such a target was not measured; the runners expose no counters.
+
+The two loops in the default build (address, offset within its 64-byte line, instruction):
+   yyjson                                          TJSON        
+   26480    0   add   x10, x10, #0x1               265bc    60  add   x10, x10, #0x1
+   26484    4   cmp   x10, x9                      265c0    0   cmp   x10, x9
+   26488    8   b.eq  0x264f0                      265c4    4   b.eq  0x2662c
+   2648c    12  cbz   x1, 0x26480                  265c8    8   cbz   x1, 0x265bc
+   26490    16  ldr   x11, [x1]                    265cc    12  ldr   x11, [x1]
+   26494    20  mvn   w12, w11                     265d0    16  mvn   w12, w11
+   26498    24  tst   x12, #0x7                265d4    20  tst   x12, #0x7
+   2649c    28  b.ne  0x26480                      265d8    24  b.ne  0x265bc
+   264a0    32  cmp   x11, #0x100                  265dc    28  cmp   x11, #0x100
+   264a4    36  b.hs  0x264b8                      265e0    32  b.hs  0x265f4
+   264a8    40  mov   x12, xzr                     265e4    36  mov   x12, xzr
+   264ac    44  cmp   x11, #0x100                  265e8    40  cmp   x11, #0x100
+   264b0    48  b.lo  0x26480                      265ec    44  b.lo  0x265bc
+   264b4    52  b     0x264c4                      265f0    48  b     0x26600
+   264b8    56  ldr   x12, [x1, #0x8]              265f4    52  ldr   x12, [x1, #0x8]
+   264bc    60  cmp   x11, #0x100                  265f8    56  cmp   x11, #0x100
+   264c0    0   b.lo  0x26480                      265fc    60  b.lo  0x265bc
+   264c4    4   lsr   x11, x11, #8                 26600    0   lsr   x11, x11, #8
+   264c8    8   ldr   x12, [x12, #0x10]            26604    4   ldr   x12, [x12, #0x10]
+   264cc    12  ldr   x12, [x12, #0x10]            26608    8   ldr   x12, [x12, #0x10]
+   264d0    16  cbz   x12, 0x26480                 2660c    12  cbz   x12, 0x265bc
+   264d4    20  ldr   x12, [x12, #0x10]            26610    16  ldr   x12, [x12, #0x10]
+   264d8    24  cbz   x12, 0x26588                 26614    20  cbz   x12, 0x266a4
+   264dc    28  ldr   x13, [x12, #0x8]             26618    24  ldr   x13, [x12, #0x8]
+   264e0    32  subs  x11, x11, #0x1               2661c    28  subs  x11, x11, #0x1
+   264e4    36  add   x8, x13, x8                  26620    32  add   x8, x13, x8
+   264e8    40  b.ne  0x264cc                      26624    36  b.ne  0x26608
+   264ec    44  b     0x26480                      26628    40  b     0x265bc
+
+Each line: the bytes into a 64-byte line at which each library's outer loop starts; machines and
+rounds; the least, median and greatest `best` percentage of the 8-key row; rounds at 100% or
+more; the median over machines of each side's best time as a percentage of yyjson's best time
+with both loops at offset 0 on the same machine; and the 64-key row.
+
+   yyjson  TJSON   machines rounds   8 keys, row          >=100      time yyjson  TJSON   64 keys, row
+        0      0         10     39    97.4 100.3 102.0   24 of 39    100.0  100.0     100.0 100.0 100.0
+        0      4          3      9    95.9  98.9 102.4    2 of  9    101.2  101.1      93.5 100.0 100.0
+        0      8          3      9    96.2 100.5 101.0    7 of  9    100.2  101.4      99.9  99.9 100.0
+        0     12          3      9    98.4  99.5 103.3    4 of  9    101.6   99.4     100.0 100.0 100.0
+        0     16          3      9    98.2 100.8 102.2    8 of  9    101.8  100.9     100.0 100.0 100.0
+        0     20          3      9    98.1  99.5 101.1    3 of  9    101.6  102.0     100.0 100.0 100.0
+        0     24          3      9    98.7 100.3 101.4    7 of  9    101.2  102.1     100.0 100.0 100.0
+        0     28          4     12    96.2  97.7  98.5    0 of 12     99.3  102.2      99.4  99.7  99.8
+        0     32          4     12    98.4 100.1 101.7    8 of 12     99.5   99.3      87.2 100.0 100.0
+        0     36          4     12    97.0  99.9 102.3    6 of 12     99.0   99.2     100.0 100.0 100.0
+        0     40          4     12    98.8  99.8 102.0    5 of 12     99.4   99.6      99.9  99.9 100.0
+        0     44          4     12    97.7  99.8 102.4    6 of 12     99.6   99.2     100.0 100.0 100.0
+        0     48          4     12    98.1  99.8 101.9    5 of 12     98.8   99.6     100.0 100.0 100.0
+        0     52          4     12    97.3 100.0 101.5    6 of 12     99.2   99.5     100.0 100.0 100.0
+        0     56          4     12    98.8 100.3 102.2    8 of 12     98.9   99.4     100.0 100.0 100.0
+        0     60         10     30    95.0  97.3  99.3    0 of 30    100.2  102.7      99.5  99.7  99.8
+        4      0          4     12    95.5 100.5 103.9    6 of 12     98.6   99.8     100.0 100.0 100.0
+        8      0          4     12    99.2 100.7 103.5    9 of 12     99.8   99.4     100.0 100.1 100.1
+       12      0          4     12    97.2 100.2 103.6    8 of 12     99.5   99.0     100.0 100.0 100.0
+       16      0          3      9    98.6 100.1 102.4    6 of  9    100.2   99.4     100.0 100.0 100.0
+       20      0          3      9    98.8 101.3 103.0    6 of  9    100.9   99.9     100.0 100.0 100.0
+       24      0          3      9    99.5 101.1 102.9    6 of  9    100.6   99.6     100.0 100.0 100.0
+       28      0          3      9   100.7 103.0 104.1    9 of  9    103.9  100.3     100.2 100.3 100.5
+       32      0          3      9    98.2 100.9 102.2    5 of  9    100.1   99.2     100.0 100.0 100.0
+       36      0          3      9    98.1 100.9 102.3    6 of  9     99.1   99.5     100.0 100.0 100.0
+       40      0          3      9    98.6 100.9 103.7    6 of  9     99.8   99.5     100.0 100.0 100.1
+       44      0          3      9    98.4 101.2 102.5    5 of  9     99.2   99.5     100.0 100.0 100.0
+       48      0          3      9    99.3 101.2 103.2    6 of  9    100.9   99.8     100.0 100.0 100.0
+       52      0          3      9    99.1 100.6 102.9    6 of  9    100.5  100.1     100.0 100.0 100.0
+       56      0          3      9    97.8 100.5 103.3    8 of  9     99.5   98.8     100.0 100.0 100.0
+       60      0          3      9   102.2 103.0 104.3    9 of  9    104.6  101.1     100.2 100.2 100.3
+       60     60          3      9    98.7 101.1 101.7    8 of  9    104.6  103.7      99.9 100.0 100.2
