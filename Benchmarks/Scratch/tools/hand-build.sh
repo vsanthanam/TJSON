@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -56,6 +56,14 @@
 # stays as it is. The control group of a row then sets yyjson's code against the same code with
 # that padding, which is the test of whether a row that answers to padding in TJSON answers to it
 # in C as well.
+# With insertF-B-HEX (ELF only), the bytes HEX are put at the start of basic block B of that
+# function of TJSON, as instructions that run whenever the block does, and with cinsert-B-HEX at
+# the start of block B of C_ALIGN_FUNCTION in the control copy. The caller chooses bytes that are
+# harmless there. Used to tell which decoder a function runs from: 66a93412 is `test ax, 0x1234`,
+# whose operand-size prefix changes the length of the instruction and stalls the predecoder for
+# about three cycles when the instruction is decoded and costs nothing when it comes from the
+# decoded cache, and a8126690 is `test al, 0x12` and a two-byte no-op, the same four bytes and
+# the same flags without such a prefix. Both are harmless where the flags are dead.
 set -eu
 out="$1"
 shift
@@ -72,6 +80,8 @@ base_by=""
 defines=""
 block_specs=""
 c_block_specs=""
+insert_specs=""
+c_insert_specs=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
@@ -84,6 +94,8 @@ for arg in "$@"; do
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
         base*) base_by="${arg#base}" ;;
+        cinsert-*) c_insert_specs="$c_insert_specs ${arg#cinsert-}" ;;
+        insert*) insert_specs="$insert_specs ${arg#insert}" ;;
         cblocks-*) c_block_specs="$c_block_specs ${arg#cblocks-}" ;;
         blocks*) block_specs="$block_specs ${arg#blocks}" ;;
         define*) defines="$defines -D ${arg#define}" ;;
@@ -185,6 +197,32 @@ align_blocks() {
         mv "$file.blocks" "$file"
     done
 }
+insert_bytes() {
+    if [ -d "$1" ]; then set -- "$1/*.s" "$2" "$3" "$4"; fi
+    for file in $1; do
+        awk -v name="$2" -v block="$3" -v hex="$4" '
+            /^[^ \t.#][^ \t]*:/ { inside = index($0, name) == 1; ordinal = 0 }
+            { print }
+            inside && (/^\.LBB[0-9]+_[0-9]+:/ || /^# %bb\.[0-9]+:/) {
+                if (ordinal == block) {
+                    line = "\t.byte\t"
+                    for (k = 1; k < length(hex); k += 2) line = line (k > 1 ? ", " : "") "0x" substr(hex, k, 2)
+                    print line
+                    print "insert: " hex " at block " block " of " substr(name, 1, 40) > "/dev/stderr"
+                }
+                ordinal++
+            }
+        ' "$file" > "$file.inserted"
+        mv "$file.inserted" "$file"
+    done
+}
+for spec in $insert_specs; do
+    index="${spec%%-*}"
+    rest="${spec#*-}"
+    set -- ${ALIGN_FUNCTIONS:-\$s5TJSON11writeF32Raw \$s5TJSON15writeRootMinify}
+    shift "$index"
+    insert_bytes "$out/asm" "$1" "${rest%-*}" "${rest#*-}"
+done
 for spec in $block_specs; do
     index="${spec%%-*}"
     range="${spec#*-}"
@@ -216,6 +254,9 @@ if [ -n "$base_by" ]; then
     { printf '\t.text\n\t.skip\t%s, 0x90\n' "$base_by"; cat "$out/yyjson.s"; } > "$out/yyjson.s.based"
     mv "$out/yyjson.s.based" "$out/yyjson.s"
 fi
+for spec in $c_insert_specs; do
+    insert_bytes "$out/yyjson_control.s" "${C_ALIGN_FUNCTION:-write_f32_raw}:" "${spec%-*}" "${spec#*-}"
+done
 for spec in $c_block_specs; do
     align_blocks "$out/yyjson_control.s" "${C_ALIGN_FUNCTION:-write_f32_raw}:" "${spec%-*}" "${spec#*-}"
 done
