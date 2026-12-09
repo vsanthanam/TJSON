@@ -19,6 +19,8 @@ struct Measurement {
     var best: UInt64 = .max
     var total: UInt64 = 0
     var runs: Int = 0
+    var bestOfFirstSite: UInt64 = .max
+    var bestOfSecondSite: UInt64 = .max
 
     var mean: Double {
         Double(total) / Double(max(runs, 1))
@@ -29,9 +31,35 @@ struct Measurement {
         total += ns
         runs += 1
     }
+
+    mutating func add(_ ns: UInt64, secondSite: Bool) {
+        add(ns)
+        if secondSite {
+            bestOfSecondSite = min(bestOfSecondSite, ns)
+        } else {
+            bestOfFirstSite = min(bestOfFirstSite, ns)
+        }
+    }
+}
+
+@inline(never) @_optimize(none)
+func opaque(_ body: @escaping () -> Void) -> () -> Void {
+    body
 }
 
 func race(budget: Double, _ a: () -> Void, _ b: () -> Void) -> (Measurement, Measurement) {
+    #if TJSON_BENCH_SPECIALIZED_RACE
+    return timed(budget: budget, a, b)
+    #else
+    return withoutActuallyEscaping(a) { a in
+        withoutActuallyEscaping(b) { b in
+            timed(budget: budget, opaque(a), opaque(b))
+        }
+    }
+    #endif
+}
+
+func timed(budget: Double, _ a: () -> Void, _ b: () -> Void) -> (Measurement, Measurement) {
     var ma = Measurement()
     var mb = Measurement()
     a()
@@ -42,17 +70,17 @@ func race(budget: Double, _ a: () -> Void, _ b: () -> Void) -> (Measurement, Mea
         if flip {
             let t0 = now()
             b()
-            mb.add(now() - t0)
+            mb.add(now() - t0, secondSite: true)
             let t1 = now()
             a()
-            ma.add(now() - t1)
+            ma.add(now() - t1, secondSite: true)
         } else {
             let t0 = now()
             a()
-            ma.add(now() - t0)
+            ma.add(now() - t0, secondSite: false)
             let t1 = now()
             b()
-            mb.add(now() - t1)
+            mb.add(now() - t1, secondSite: false)
         }
         flip.toggle()
     } while now() < deadline || ma.runs < 5
@@ -73,12 +101,23 @@ func fmt(_ v: Double, _ digits: Int = 2) -> String {
 
 var ratios: [String: [Double]] = [:]
 
+let printsSites = ProcessInfo.processInfo.environment["TJSON_BENCH_SITES"] != nil
+
+func siteLine(_ group: String, _ name: String, _ c: Measurement, _ s: Measurement) {
+    guard printsSites, c.bestOfSecondSite != .max, s.bestOfSecondSite != .max else { return }
+    func spread(_ m: Measurement) -> String {
+        fmt(Double(m.bestOfSecondSite) / Double(m.bestOfFirstSite) * 100, 1)
+    }
+    print("sites \(pad(group, 17)) \(pad(name, 26)) yyjson \(c.bestOfFirstSite) \(c.bestOfSecondSite) ns (\(spread(c))%)  TJSON \(s.bestOfFirstSite) \(s.bestOfSecondSite) ns (\(spread(s))%)")
+}
+
 func line(_ group: String, _ name: String, _ bytes: Int, _ c: Measurement, _ s: Measurement) {
     let cg = Double(bytes) / Double(c.best)
     let sg = Double(bytes) / Double(s.best)
     let ratio = Double(c.best) / Double(s.best)
     ratios[group, default: []].append(ratio)
     print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cg), 7)) GB/s  \(lpad(fmt(sg), 7)) GB/s  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
+    siteLine(group, name, c, s)
 }
 
 func operationLine(_ group: String, _ name: String, _ ops: Int, _ c: Measurement, _ s: Measurement) {
@@ -87,6 +126,7 @@ func operationLine(_ group: String, _ name: String, _ ops: Int, _ c: Measurement
     let ratio = Double(c.best) / Double(s.best)
     ratios[group, default: []].append(ratio)
     print("\(pad(group, 17)) \(pad(name, 26)) \(lpad(fmt(cn), 7)) ns/op \(lpad(fmt(sn), 7)) ns/op  \(lpad(fmt(c.mean / s.mean * 100, 1), 6))%  \(lpad(fmt(ratio * 100, 1), 6))%")
+    siteLine(group, name, c, s)
 }
 
 func minifyWithC(_ bytes: [UInt8]) -> [UInt8] {
