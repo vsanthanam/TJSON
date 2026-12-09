@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [editNAME] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -38,6 +38,14 @@
 # boundary. It can be given several times. Used to exchange the places of two closures that hold
 # the same loop, one calling yyjson and one TJSON: if the row follows the place and not the
 # closure, the place is the cause.
+# With editNAME, the program edits/NAME.py or edits/NAME.awk rewrites the benchmark's assembly
+# before any place option is applied. It can be given several times. Used when two closures hold
+# the same instructions and differ in one detail the compiler chose: give one side the other's
+# form and see whether the row follows it. c-cursor-direct makes yyjson's `array append 1M uint`
+# loop store the pool cursor through the document pointer and a displacement, as TJSON's does,
+# swift-cursor-register makes TJSON's store it through a register that holds the cursor's address,
+# as yyjson's does, and swift-rotate gives TJSON's loop yyjson's order of blocks, so that with both
+# Swift edits the two loops are the same instructions in the same order with the same lengths.
 # With shift16, shift32 or shift48, that many bytes of padding precede the code of TJSON, so that
 # together with the plain build every function of TJSON is seen at each of the four offsets a
 # function can have within a 64-byte cache line, with the same instructions and the same distances
@@ -81,6 +89,7 @@ bench_phase=""
 bench_align=""
 bench_unalign=""
 bench_place=""
+bench_edits=""
 shift_by=""
 base_by=""
 defines=""
@@ -97,6 +106,7 @@ for arg in "$@"; do
         benchalign) bench_align=1 ;;
         benchunalign) bench_unalign=1 ;;
         place*) bench_place="$bench_place ${arg#place}" ;;
+        edit*) bench_edits="$bench_edits ${arg#edit}" ;;
         benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
@@ -292,10 +302,20 @@ printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJS
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
 find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
 bench_flags="$common -swift-version 5 -module-name tjson_bench -I $out -I $out/maps/CYYJSON -I $out/maps/CYYJSONControl"
-if [ -n "$bench_phase$bench_align$bench_unalign$bench_place" ]; then
+if [ -n "$bench_phase$bench_align$bench_unalign$bench_place$bench_edits" ]; then
     file_map "$out/bench.files" assembly "$out/bench" s > "$out/bench.map"
     swiftc $bench_flags @"$out/bench.files" -emit-assembly -output-file-map "$out/bench.map"
     if [ -n "$bench_phase" ]; then move_functions "$out/bench" "$bench_phase" "$BENCH_PHASE_FUNCTIONS"; fi
+    for edit in $bench_edits; do
+        for file in "$out/bench"/*.s; do
+            if [ -f "Benchmarks/Scratch/tools/edits/$edit.py" ]; then
+                python3 "Benchmarks/Scratch/tools/edits/$edit.py" "$file"
+            else
+                awk -f "Benchmarks/Scratch/tools/edits/$edit.awk" "$file" > "$file.edited"
+                mv "$file.edited" "$file"
+            fi
+        done
+    done
     if [ -n "$bench_place" ]; then place_functions "$out/bench" "$bench_place"; fi
     if [ -n "$bench_align" ]; then align_block "$out/bench" "$BENCH_ALIGN_BLOCK" add; fi
     if [ -n "$bench_unalign" ]; then align_block "$out/bench" "$BENCH_UNALIGN_BLOCK" remove; fi
