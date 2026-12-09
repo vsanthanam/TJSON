@@ -31,6 +31,12 @@ What the numbers show:
   One C function set against itself spans 97.1-101.6% on this processor through four bytes in one
   block; TJSON's writer spans 94.6-100.8% through the same kind of change, and as built stands
   at 97.7-98.3% of yyjson as built.
+- TJSON does less counted work on this row than yyjson. Callgrind with `--collect-jumps=yes` over
+  `write-float canada.json` in the default build of 28cc8b4, whose writers are these: the float
+  writer executes 123,892,182 instructions and takes 1,999,482 jumps where yyjson's executes
+  124,557,780 and takes 1,999,794, and the root writer 52,881,600 and 4,675,560 where yyjson's
+  executes 54,186,606 and takes 5,345,892. Together that is 98.9% of yyjson's instructions and
+  90.9% of its taken jumps.
 - Neither writer runs from the legacy decoder. An instruction with a length-changing prefix
   stalls the predecoder for about three cycles each time it is decoded, about 3% of what one
   number takes here, and costs nothing when the instruction comes from the decoded cache. With
