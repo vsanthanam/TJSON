@@ -363,10 +363,14 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
     obj.child = key
 }
 
-#if TJSON_OBJ_ADD_WEIGHTS
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
+    // The hints are on the first, fourth and fifth checks only, and not through
+    // `mutIsLikelyObj` and `mutIsLikelyStr`, on purpose: those are the branches that carry a
+    // weight in yyjson's compiled `yyjson_mut_obj_add`. With a hint on every check the compiler
+    // orders the blocks of a caller's loop differently from yyjson's, which two processors
+    // answer to by up to 6% and 20%.
     if _fastPath(isSome(obj)), obj.unsafelyUnwrapped.isObj, isSome(key), _fastPath(key.unsafelyUnwrapped.isStr), _fastPath(isSome(val)) {
         let obj = obj.unsafelyUnwrapped
         let key = key.unsafelyUnwrapped
@@ -376,20 +380,6 @@ func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool 
     }
     return false
 }
-#else
-@inlinable @inline(__always)
-@discardableResult
-func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
-        let obj = obj.unsafelyUnwrapped
-        let key = key.unsafelyUnwrapped
-        let val = val.unsafelyUnwrapped
-        unsafeMutObjAdd(obj, key, val, obj.len)
-        return true
-    }
-    return false
-}
-#endif
 
 @inlinable @inline(__always)
 @discardableResult
