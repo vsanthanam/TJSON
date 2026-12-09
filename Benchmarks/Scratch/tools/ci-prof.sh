@@ -18,6 +18,8 @@
 # yyjson and the benchmark, the compares of memory with an immediate that sit before a conditional jump, and how
 # many of them carry a displacement, which stops an AMD processor from fusing the two.
 # A job "dump <name> ..." prints the disassembly of those functions from the same object files.
+# A job "addr <name> ..." prints the addresses the linked benchmark gives the symbols whose name
+# contains one of the names, which a dump, read from the object files, does not have.
 # A job "object <file>" prints the whole disassembly of the object file of that name, with its
 # relocations, which is what is left on Windows for the benchmark's private functions: they have
 # no symbols there.
@@ -50,6 +52,12 @@ echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     if [ "${job#jcc }" != "$job" ]; then
         if [ ! -f "$tmp/raw.s" ]; then $objdump -d $syntax "$bin/tjson-bench" > "$tmp/raw.s" 2> /dev/null; fi
         $python Benchmarks/Scratch/linuxprof/jcc.py "$tmp/raw.s" ${job#jcc }
+        continue
+    fi
+    if [ "${job#addr }" != "$job" ]; then
+        for name in ${job#addr }; do
+            nm "$bin/tjson-bench" | grep -F -- "$name" || echo "no symbol matches $name"
+        done
         continue
     fi
     if [ "${job#object }" != "$job" ]; then

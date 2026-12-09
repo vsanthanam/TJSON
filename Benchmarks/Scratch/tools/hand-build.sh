@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -33,6 +33,11 @@
 # gets the 16-byte alignment the compiler gives some blocks (.p2align 4 before .LBB<n>_<block>),
 # and with benchunalign the block named the same way in BENCH_UNALIGN_BLOCK loses the one it has.
 # Used when two closures are the same instructions and differ in one such directive.
+# With placeSUFFIX@BYTES (ELF only), the function of the benchmark whose mangled name ends in
+# SUFFIX starts BYTES bytes after a 4096-byte boundary, and the code after it resumes on a 64-byte
+# boundary. It can be given several times. Used to exchange the places of two closures that hold
+# the same loop, one calling yyjson and one TJSON: if the row follows the place and not the
+# closure, the place is the cause.
 # With shift16, shift32 or shift48, that many bytes of padding precede the code of TJSON, so that
 # together with the plain build every function of TJSON is seen at each of the four offsets a
 # function can have within a 64-byte cache line, with the same instructions and the same distances
@@ -75,6 +80,7 @@ phase=""
 bench_phase=""
 bench_align=""
 bench_unalign=""
+bench_place=""
 shift_by=""
 base_by=""
 defines=""
@@ -90,6 +96,7 @@ for arg in "$@"; do
         table-base) table_base=1 ;;
         benchalign) bench_align=1 ;;
         benchunalign) bench_unalign=1 ;;
+        place*) bench_place="$bench_place ${arg#place}" ;;
         benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
@@ -164,6 +171,24 @@ move_functions() {
             inside && /^\t\.size\t/ { print "\t.p2align\t6, 0x90"; inside = 0 }
         ' "$file" > "$file.phased"
         mv "$file.phased" "$file"
+    done
+}
+place_functions() {
+    for file in "$1"/*.s; do
+        awk -v places="$2" '
+            BEGIN { count = split(places, entry, " "); for (k = 1; k <= count; k++) { split(entry[k], part, "@"); suffix[k] = part[1] ":"; at[k] = part[2] } }
+            /^[^ \t.#][^ \t]*:/ {
+                for (k = 1; k <= count; k++) if (length($1) >= length(suffix[k]) && substr($1, length($1) - length(suffix[k]) + 1) == suffix[k]) {
+                    print "\t.p2align\t12"
+                    if (at[k] > 0) print "\t.skip\t" at[k]
+                    inside = 1
+                    print "place: " suffix[k] " at " at[k] > "/dev/stderr"
+                }
+            }
+            { print }
+            inside && /^\t\.size\t/ { print "\t.p2align\t6"; inside = 0 }
+        ' "$file" > "$file.placed"
+        mv "$file.placed" "$file"
     done
 }
 align_block() {
@@ -267,10 +292,11 @@ printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJS
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
 find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
 bench_flags="$common -swift-version 5 -module-name tjson_bench -I $out -I $out/maps/CYYJSON -I $out/maps/CYYJSONControl"
-if [ -n "$bench_phase$bench_align$bench_unalign" ]; then
+if [ -n "$bench_phase$bench_align$bench_unalign$bench_place" ]; then
     file_map "$out/bench.files" assembly "$out/bench" s > "$out/bench.map"
     swiftc $bench_flags @"$out/bench.files" -emit-assembly -output-file-map "$out/bench.map"
     if [ -n "$bench_phase" ]; then move_functions "$out/bench" "$bench_phase" "$BENCH_PHASE_FUNCTIONS"; fi
+    if [ -n "$bench_place" ]; then place_functions "$out/bench" "$bench_place"; fi
     if [ -n "$bench_align" ]; then align_block "$out/bench" "$BENCH_ALIGN_BLOCK" add; fi
     if [ -n "$bench_unalign" ]; then align_block "$out/bench" "$BENCH_UNALIGN_BLOCK" remove; fi
     while read -r file; do
