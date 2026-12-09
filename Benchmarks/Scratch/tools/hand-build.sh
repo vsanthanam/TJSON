@@ -57,6 +57,12 @@
 # of both libraries at its offset within a cache line and changes only where they sit within a
 # page and which address bits they have in common with other code. Used to test whether a row that
 # is slow at every shift is slow at every address.
+# swift-objadd-load-direct, swift-objadd-stack-load and swift-objadd-nop4 are for TJSON's loop of
+# build object add once valPoolGrow has yyjson's parameters: the first gives the second load of
+# the pool cursor yyjson's address form (through the document's register and a displacement, where
+# the compiler loads through the register that holds the cursor's address; the two encodings are
+# the same length), the second adds a load from the stack to every pass, as yyjson's loop has for
+# a flag, and the third adds a four-byte no-op in the same place.
 # With defineNAME, TJSON is compiled with -D NAME, for a source that keeps two forms of some code
 # under #if while they are being compared: build each form at each shift on one machine.
 # With blocksF-LO-HI (ELF only), the basic blocks numbered LO to HI, counted from the top of the
