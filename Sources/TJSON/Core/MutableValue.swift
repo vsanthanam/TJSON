@@ -279,21 +279,21 @@ func isSome<Pointee>(_ pointer: UnsafePointer<Pointee>?) -> Bool {
 
 @inlinable @inline(__always)
 func mutIsLikelyStr(_ val: MutValPtr?) -> Bool {
-    // The nil check has no hint on purpose, here and in the two functions below. yyjson's hint
-    // covers the whole condition of its caller and does not reach the nil check inside
-    // `yyjson_mut_is_str`, and with a hint here the compiler orders the blocks of a caller's
-    // loop differently from yyjson's, which one processor answers to by 5%.
-    isSome(val) && _fastPath(val.unsafelyUnwrapped.isStr)
+    _fastPath(isSome(val)) && _fastPath(val.unsafelyUnwrapped.isStr)
 }
 
 @inlinable @inline(__always)
 func mutIsLikelyArr(_ val: MutValPtr?) -> Bool {
+    // The nil check has no hint on purpose, unlike the two beside it. In yyjson's compiled
+    // array functions the nil check inside `yyjson_mut_is_arr` ends up with no weight, and
+    // with a hint here the compiler orders the blocks of a caller's loop differently from
+    // yyjson's, which one processor answers to by 5%.
     isSome(val) && _fastPath(val.unsafelyUnwrapped.isArr)
 }
 
 @inlinable @inline(__always)
 func mutIsLikelyObj(_ val: MutValPtr?) -> Bool {
-    isSome(val) && _fastPath(val.unsafelyUnwrapped.isObj)
+    _fastPath(isSome(val)) && _fastPath(val.unsafelyUnwrapped.isObj)
 }
 
 @inlinable @inline(__always)
