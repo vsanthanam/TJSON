@@ -1,0 +1,159 @@
+The `obj-iter` group under Linux on arm64 in eight builds of the head's sources (run
+48239933670 at 9d133ea, eight ubuntu-24.04-arm jobs: five Neoverse-N2 and three Neoverse-V3).
+The group and its control only, three rounds of each in every build, TJSON_BENCH_SITES=1. The
+builds are the default and seven with one flag each, passed as -Xswiftc -Xllvm -Xswiftc <flag>.
+
+The head run has `obj-iter mut_obj_iter 8 keys` under 100% in every round of its four builds on
+one Neoverse-N2 of seven (99.1% at best in the default build, 99.9% in the others).
+
+What the numbers show, on the five Neoverse-N2:
+- `mut_obj_iter 8 keys` reads 95.0-99.0% in the default build in all fifteen rounds and
+  99.6-103.2% with -align-all-nofallthru-blocks=4 (median 101.5%, twelve rounds of fifteen at
+  100% or more, at least one on each machine); with -align-all-functions=4 and =7 and with
+  -align-all-blocks=5 the median is 100.0-100.2% and every machine has a round at 100% or more.
+- `mut_obj_iter 64 keys` reads 99.5-99.8% in the default build and 100.0-100.1% in all fifteen
+  rounds with -align-all-functions=4, with =7 and with either -align-all-nofallthru-blocks.
+- So the loop's instructions run at yyjson's speed on this processor, and the default build
+  loses 0.3% and 3% to where they start. The same holds over the two full runs (fourteen
+  machines, below): in the default build `64 keys` reads 98.6-100.0% with one round of
+  twenty-eight at 100%, and in each of the three other builds 100.0-100.1% in all twenty-eight.
+
+A line gives, for one row in one build: machines, rounds, the least, median and greatest `best`
+percentage over all rounds, the rounds at 100% or more, and the machines where every round
+("all on") and where some round ("some on") is at 100% or more.
+
+## Neoverse-V3
+   obj-iter mut_obj_iter 8 keys
+      default                                 3 machines   9 rounds   98.2 100.0 102.0  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=4                  3 machines   9 rounds   98.6 100.0 100.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  100.0 100.0 102.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   98.0 100.0 102.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.8 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   99.0 100.0 100.1  >=100:   6 rounds, all on 0, some on 3
+      -align-loops=32                         3 machines   9 rounds   99.7 100.0 102.0  >=100:   8 rounds, all on 2, some on 3
+   obj-iter mut_obj_iter 64 keys
+      default                                 3 machines   9 rounds   99.9 100.0 100.0  >=100:   7 rounds, all on 1, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   99.9 100.0 100.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  100.0 100.0 100.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  100.0 100.0 100.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+   obj-iter mut_obj_iter 1024 keys
+      default                                 3 machines   9 rounds   99.5  99.9 100.0  >=100:   4 rounds, all on 0, some on 2
+      -align-all-functions=4                  3 machines   9 rounds   99.5  99.8 100.3  >=100:   3 rounds, all on 0, some on 2
+      -align-all-functions=7                  3 machines   9 rounds   99.8  99.9 100.1  >=100:   4 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   99.6  99.9 100.2  >=100:   4 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   99.8 100.0 100.6  >=100:   6 rounds, all on 0, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.7 100.0 100.3  >=100:   5 rounds, all on 0, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   99.4  99.9 100.2  >=100:   4 rounds, all on 0, some on 3
+      -align-loops=32                         3 machines   9 rounds   99.1 100.0 100.7  >=100:   5 rounds, all on 0, some on 3
+   control-obj-iter mut_obj_iter 8 keys
+      default                                 3 machines   9 rounds  100.0 100.0 101.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   98.4 100.0 100.9  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds   99.3 100.0 100.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   98.0 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   98.0 100.0 100.5  >=100:   7 rounds, all on 1, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.9 100.0 100.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   99.5 100.0 100.0  >=100:   6 rounds, all on 1, some on 3
+      -align-loops=32                         3 machines   9 rounds   99.6 100.0 100.0  >=100:   8 rounds, all on 2, some on 3
+   control-obj-iter mut_obj_iter 64 keys
+      default                                 3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   96.5 100.0 100.0  >=100:   7 rounds, all on 1, some on 3
+   control-obj-iter mut_obj_iter 1024 keys
+      default                                 3 machines   9 rounds   97.8  99.9 100.3  >=100:   4 rounds, all on 0, some on 2
+      -align-all-functions=4                  3 machines   9 rounds   99.4 100.2 100.6  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=7                  3 machines   9 rounds   99.5  99.9 100.3  >=100:   4 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   99.1 100.0 100.9  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   99.7 100.0 100.5  >=100:   5 rounds, all on 1, some on 2
+      -align-all-blocks=4                     3 machines   9 rounds   99.3  99.9 100.5  >=100:   4 rounds, all on 0, some on 2
+      -align-all-blocks=5                     3 machines   9 rounds   99.9 100.1 100.3  >=100:   7 rounds, all on 1, some on 3
+      -align-loops=32                         3 machines   9 rounds   99.7 100.0 100.3  >=100:   6 rounds, all on 0, some on 3
+## Neoverse-N2
+   obj-iter mut_obj_iter 8 keys
+      default                                 5 machines  15 rounds   95.0  96.9  99.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  5 machines  15 rounds   98.4 100.0 102.6  >=100:   9 rounds, all on 1, some on 5
+      -align-all-functions=7                  5 machines  15 rounds   97.1 100.1 104.0  >=100:  10 rounds, all on 1, some on 5
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds   99.6 101.5 103.2  >=100:  12 rounds, all on 2, some on 5
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds   97.7 101.4 104.6  >=100:   8 rounds, all on 0, some on 5
+      -align-all-blocks=4                     5 machines  15 rounds   98.3  98.9  99.4  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     5 machines  15 rounds   99.3 100.2 100.8  >=100:  10 rounds, all on 1, some on 5
+      -align-loops=32                         5 machines  15 rounds   96.1  97.4  99.4  >=100:   0 rounds, all on 0, some on 0
+   obj-iter mut_obj_iter 64 keys
+      default                                 5 machines  15 rounds   99.5  99.7  99.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  5 machines  15 rounds  100.0 100.1 100.1  >=100:  15 rounds, all on 5, some on 5
+      -align-all-functions=7                  5 machines  15 rounds  100.0 100.1 100.1  >=100:  15 rounds, all on 5, some on 5
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-blocks=4                     5 machines  15 rounds   99.6  99.6  99.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     5 machines  15 rounds   99.5 100.1 100.5  >=100:  11 rounds, all on 2, some on 5
+      -align-loops=32                         5 machines  15 rounds   99.5  99.7  99.8  >=100:   0 rounds, all on 0, some on 0
+   obj-iter mut_obj_iter 1024 keys
+      default                                 5 machines  15 rounds   96.7 100.1 102.8  >=100:   8 rounds, all on 1, some on 5
+      -align-all-functions=4                  5 machines  15 rounds   95.0 100.2 103.0  >=100:  10 rounds, all on 2, some on 5
+      -align-all-functions=7                  5 machines  15 rounds   95.6 100.5 101.6  >=100:  10 rounds, all on 1, some on 5
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds   94.7  99.5 102.6  >=100:   6 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds   94.0  98.4 101.7  >=100:   6 rounds, all on 0, some on 5
+      -align-all-blocks=4                     5 machines  15 rounds   94.6 100.4 102.3  >=100:  10 rounds, all on 2, some on 5
+      -align-all-blocks=5                     5 machines  15 rounds   94.9  99.5 102.5  >=100:   6 rounds, all on 0, some on 5
+      -align-loops=32                         5 machines  15 rounds   92.9  99.8 102.2  >=100:   7 rounds, all on 0, some on 5
+   control-obj-iter mut_obj_iter 8 keys
+      default                                 5 machines  15 rounds   97.8  99.9 102.7  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=4                  5 machines  15 rounds   98.8 100.0 102.8  >=100:   8 rounds, all on 1, some on 4
+      -align-all-functions=7                  5 machines  15 rounds   97.3 100.0 101.2  >=100:   8 rounds, all on 0, some on 5
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds   98.8  99.9 101.6  >=100:   7 rounds, all on 0, some on 5
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds   98.2 100.0 101.9  >=100:   9 rounds, all on 1, some on 5
+      -align-all-blocks=4                     5 machines  15 rounds   99.3  99.9 100.5  >=100:   7 rounds, all on 1, some on 4
+      -align-all-blocks=5                     5 machines  15 rounds   99.3 100.0 100.7  >=100:   9 rounds, all on 1, some on 5
+      -align-loops=32                         5 machines  15 rounds   99.0  99.9 101.3  >=100:   7 rounds, all on 0, some on 4
+   control-obj-iter mut_obj_iter 64 keys
+      default                                 5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-functions=4                  5 machines  15 rounds   99.9 100.0 100.0  >=100:  14 rounds, all on 4, some on 5
+      -align-all-functions=7                  5 machines  15 rounds  100.0 100.0 100.1  >=100:  15 rounds, all on 5, some on 5
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-blocks=4                     5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+      -align-all-blocks=5                     5 machines  15 rounds   99.9 100.0 100.4  >=100:  14 rounds, all on 4, some on 5
+      -align-loops=32                         5 machines  15 rounds  100.0 100.0 100.0  >=100:  15 rounds, all on 5, some on 5
+   control-obj-iter mut_obj_iter 1024 keys
+      default                                 5 machines  15 rounds   96.0  97.6 105.8  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=4                  5 machines  15 rounds   95.1  98.5 102.5  >=100:   6 rounds, all on 0, some on 4
+      -align-all-functions=7                  5 machines  15 rounds   95.2  98.0 100.7  >=100:   2 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=4          5 machines  15 rounds   96.3  98.2 101.4  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=6          5 machines  15 rounds   96.0  97.3 101.4  >=100:   3 rounds, all on 0, some on 3
+      -align-all-blocks=4                     5 machines  15 rounds   95.3  98.6 102.1  >=100:   5 rounds, all on 0, some on 4
+      -align-all-blocks=5                     5 machines  15 rounds   95.4  98.1 101.4  >=100:   4 rounds, all on 0, some on 3
+      -align-loops=32                         5 machines  15 rounds   96.7  97.8 101.7  >=100:   2 rounds, all on 0, some on 2
+
+The two rows and their controls on the Neoverse-N2 of the two full runs (48203780613 at 2466e86
+and 48228569104 at ddbcb9d, seven machines each, two rounds in each of four builds):
+
+## Neoverse-N2
+   obj-iter mut_obj_iter 8 keys
+      default                                14 machines  28 rounds   94.1  97.0  99.5  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5                 14 machines  28 rounds   97.6 100.2 102.8  >=100:  15 rounds, all on 4, some on 11
+      -align-all-functions=6                 14 machines  28 rounds   97.1 100.0 102.8  >=100:  17 rounds, all on 5, some on 12
+      -align-all-nofallthru-blocks=5         14 machines  28 rounds   96.4 100.0 102.0  >=100:  15 rounds, all on 5, some on 10
+   obj-iter mut_obj_iter 64 keys
+      default                                14 machines  28 rounds   98.6  99.7 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                 14 machines  28 rounds  100.0 100.1 100.1  >=100:  28 rounds, all on 14, some on 14
+      -align-all-functions=6                 14 machines  28 rounds  100.0 100.1 100.1  >=100:  28 rounds, all on 14, some on 14
+      -align-all-nofallthru-blocks=5         14 machines  28 rounds  100.0 100.0 100.0  >=100:  28 rounds, all on 14, some on 14
+   control-obj-iter mut_obj_iter 8 keys
+      default                                14 machines  28 rounds   97.8 100.0 101.9  >=100:  17 rounds, all on 5, some on 12
+      -align-all-functions=5                 14 machines  28 rounds   96.9 100.0 101.2  >=100:  16 rounds, all on 4, some on 12
+      -align-all-functions=6                 14 machines  28 rounds   99.4 100.0 102.2  >=100:  15 rounds, all on 4, some on 11
+      -align-all-nofallthru-blocks=5         14 machines  28 rounds   98.6 100.1 102.9  >=100:  18 rounds, all on 6, some on 12
+   control-obj-iter mut_obj_iter 64 keys
+      default                                14 machines  28 rounds  100.0 100.0 100.0  >=100:  28 rounds, all on 14, some on 14
+      -align-all-functions=5                 14 machines  28 rounds  100.0 100.0 100.0  >=100:  28 rounds, all on 14, some on 14
+      -align-all-functions=6                 14 machines  28 rounds   99.9 100.0 100.0  >=100:  27 rounds, all on 13, some on 14
+      -align-all-nofallthru-blocks=5         14 machines  28 rounds  100.0 100.0 100.0  >=100:  28 rounds, all on 14, some on 14

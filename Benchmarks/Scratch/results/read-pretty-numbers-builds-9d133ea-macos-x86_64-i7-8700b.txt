@@ -1,0 +1,245 @@
+The `read-pretty` group on the Intel Mac in eight builds of the head's sources (run 48239930638
+at 9d133ea, three macos-15-intel jobs, three machines). The group and its control only, three
+rounds of each in every build. The builds are the default and seven with one flag each, passed as
+-Xswiftc -Xllvm -Xswiftc <flag>.
+
+The head run has `read-pretty numbers.json` under 100% in every round of its four builds on five
+machines of five (96.0-96.3% in the default build, 98.8% at best in the others); the run before
+it, at 2466e86, read 107.9-108.1% with -align-all-nofallthru-blocks=5 on its five, and no commit
+between the two changes the reader.
+
+What the numbers show:
+- `read-pretty numbers.json` reads 96.0-96.4% in the default build, 101.7-102.1% in nine rounds
+  of nine with -align-all-nofallthru-blocks=6, 103.8-104.3% in nine of nine with
+  -align-all-blocks=4, and 101.9-102.0% in eight of nine with -align-all-nofallthru-blocks=4
+  (85.7% in the other).
+- Its control, yyjson's second copy against yyjson, reads 96.3-96.8% in the default build and
+  between 95.1% and 97.4% in three other builds, and 101.1-107.4% in all twenty-seven rounds of
+  the builds with -align-all-functions=7, -align-all-blocks=4 and -align-all-blocks=5. The two
+  copies of yyjson's reader differ by as much as TJSON's reader differs from yyjson's, and in
+  builds that are not the same ones.
+- This is a processor on which a conditional jump that crosses or ends on a 32-byte boundary is
+  decoded again on every pass, and the toolchain's option that pads such jumps away does nothing
+  for Mach-O (RESUME.md, section 10).
+
+A line gives, for one row in one build: machines, rounds, the least, median and greatest `best`
+percentage over all rounds, the rounds at 100% or more, and the machines where every round
+("all on") and where some round ("some on") is at 100% or more.
+
+## Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+   read-pretty apache_builds.json
+      default                                 3 machines   9 rounds  110.8 111.4 116.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   99.3 100.7 104.4  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  111.2 111.8 116.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  103.3 103.4 104.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  106.3 106.9 107.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  104.4 105.4 105.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   99.6  99.9 100.3  >=100:   3 rounds, all on 0, some on 2
+      -align-loops=32                         3 machines   9 rounds  107.4 111.3 113.5  >=100:   9 rounds, all on 3, some on 3
+   read-pretty canada.json
+      default                                 3 machines   9 rounds   92.6 105.4 106.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  100.7 104.2 131.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  103.0 105.9 107.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   95.6 106.8 107.9  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  101.1 107.1 107.9  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   95.4  96.0  97.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     3 machines   9 rounds   99.2 106.0 106.7  >=100:   8 rounds, all on 2, some on 3
+      -align-loops=32                         3 machines   9 rounds  104.1 106.0 114.3  >=100:   9 rounds, all on 3, some on 3
+   read-pretty citm_catalog.json
+      default                                 3 machines   9 rounds   99.6 116.0 128.6  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  106.4 109.7 114.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  114.0 115.7 118.3  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  114.9 116.1 116.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  111.0 113.5 114.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  114.8 116.0 116.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  108.6 116.3 116.7  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  111.2 116.3 122.7  >=100:   9 rounds, all on 3, some on 3
+   read-pretty github_events.json
+      default                                 3 machines   9 rounds  107.7 109.0 110.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   98.2 102.2 103.2  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  106.4 107.1 109.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  100.7 103.8 104.9  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  100.4 104.4 106.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   96.3 101.6 105.6  >=100:   7 rounds, all on 1, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   95.5  96.9  98.5  >=100:   0 rounds, all on 0, some on 0
+      -align-loops=32                         3 machines   9 rounds  105.8 108.1 111.0  >=100:   9 rounds, all on 3, some on 3
+   read-pretty gsoc-2018.json
+      default                                 3 machines   9 rounds  110.2 112.3 124.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  105.5 119.7 123.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  112.2 114.3 118.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  108.9 110.9 115.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  110.3 112.8 116.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  109.4 111.6 112.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  111.6 119.5 120.0  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  109.1 111.8 113.2  >=100:   9 rounds, all on 3, some on 3
+   read-pretty instruments.json
+      default                                 3 machines   9 rounds  115.8 117.2 129.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  103.8 104.2 105.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  117.4 118.0 118.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  112.9 113.2 113.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  111.8 112.3 114.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  122.3 122.5 122.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  113.3 113.4 121.7  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  116.5 117.0 117.3  >=100:   9 rounds, all on 3, some on 3
+   read-pretty marine_ik.json
+      default                                 3 machines   9 rounds  108.5 109.8 126.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   93.1 109.4 117.8  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  103.4 110.2 111.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  107.8 110.9 112.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  105.7 111.1 121.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.5  99.7 106.0  >=100:   2 rounds, all on 0, some on 2
+      -align-all-blocks=5                     3 machines   9 rounds  104.9 108.4 108.8  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  110.1 110.7 129.3  >=100:   9 rounds, all on 3, some on 3
+   read-pretty mesh.json
+      default                                 3 machines   9 rounds   94.4  99.2  99.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   99.8 100.2 106.9  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds   90.5 101.5 102.2  >=100:   7 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   90.6 103.5 103.8  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  100.2 105.9 111.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   95.6  96.2  97.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     3 machines   9 rounds   98.3  99.4  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-loops=32                         3 machines   9 rounds   99.5  99.6 105.6  >=100:   3 rounds, all on 1, some on 1
+   read-pretty numbers.json
+      default                                 3 machines   9 rounds   96.0  96.1  96.4  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   97.7  97.9 100.3  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=7                  3 machines   9 rounds   97.7  97.9  98.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   85.7 101.9 102.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  101.7 101.9 102.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  103.8 103.9 104.3  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   98.6  98.7  98.8  >=100:   0 rounds, all on 0, some on 0
+      -align-loops=32                         3 machines   9 rounds   95.8  96.2  98.6  >=100:   0 rounds, all on 0, some on 0
+   read-pretty random.json
+      default                                 3 machines   9 rounds  105.1 109.6 109.9  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   98.3  99.1  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds  101.0 109.1 110.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  103.0 103.1 103.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   97.9 105.1 109.3  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  107.5 108.0 108.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  108.2 108.7 108.9  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  109.3 109.6 123.2  >=100:   9 rounds, all on 3, some on 3
+   read-pretty twitter.json
+      default                                 3 machines   9 rounds  105.7 111.8 117.5  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   93.5 103.9 110.0  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  110.9 111.3 113.3  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  107.6 107.9 108.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  103.1 107.3 108.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  105.6 106.2 106.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   92.2 100.0 100.2  >=100:   6 rounds, all on 1, some on 3
+      -align-loops=32                         3 machines   9 rounds  108.2 112.3 118.7  >=100:   9 rounds, all on 3, some on 3
+   read-pretty update-center.json
+      default                                 3 machines   9 rounds  108.6 109.5 110.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=4                  3 machines   9 rounds  101.6 102.0 102.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  107.7 108.3 113.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  104.5 104.8 105.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds  103.1 106.4 107.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds  103.7 104.3 104.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  100.5 100.8 101.0  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds  105.1 109.5 129.1  >=100:   9 rounds, all on 3, some on 3
+   control-read-pretty apache_builds.json
+      default                                 3 machines   9 rounds   95.0  98.6  99.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   97.7  98.5  99.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds   98.7  99.3 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   96.8  97.4  97.6  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   97.9  98.4  99.4  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  100.8 101.0 101.7  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   99.9 100.9 101.4  >=100:   8 rounds, all on 2, some on 3
+      -align-loops=32                         3 machines   9 rounds   97.5  98.6 101.0  >=100:   1 rounds, all on 0, some on 1
+   control-read-pretty canada.json
+      default                                 3 machines   9 rounds   93.6  94.9  98.4  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   90.6  95.5  97.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds   96.2  98.8 119.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   95.1  95.6  96.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   90.4  95.2  95.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  100.8 101.6 102.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  101.1 101.9 119.7  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   93.0  94.9 119.5  >=100:   1 rounds, all on 0, some on 1
+   control-read-pretty citm_catalog.json
+      default                                 3 machines   9 rounds   94.8  95.9  96.6  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   94.4  96.0 104.6  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=7                  3 machines   9 rounds   94.8  97.5 100.6  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   93.7  95.7  96.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   94.4  95.8  99.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  103.0 103.2 105.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  102.5 103.7 109.8  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   94.0  96.2  98.3  >=100:   0 rounds, all on 0, some on 0
+   control-read-pretty github_events.json
+      default                                 3 machines   9 rounds   95.0  96.5 100.4  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=4                  3 machines   9 rounds   94.9  96.3  97.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds   92.7  94.5 101.2  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   94.0  97.1  97.6  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   96.5  97.3  99.1  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  102.7 103.4 105.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  102.2 102.9 105.1  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   94.7  96.5 100.2  >=100:   1 rounds, all on 0, some on 1
+   control-read-pretty gsoc-2018.json
+      default                                 3 machines   9 rounds   97.7  98.6 104.6  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=4                  3 machines   9 rounds   97.4  98.8 102.3  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=7                  3 machines   9 rounds   98.6  99.3 108.4  >=100:   3 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   98.1  99.1 101.2  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   98.5  99.4 101.7  >=100:   1 rounds, all on 0, some on 1
+      -align-all-blocks=4                     3 machines   9 rounds   99.1  99.7 101.9  >=100:   4 rounds, all on 0, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   91.0  99.7 106.2  >=100:   3 rounds, all on 0, some on 3
+      -align-loops=32                         3 machines   9 rounds   95.1  99.2 110.0  >=100:   2 rounds, all on 0, some on 1
+   control-read-pretty instruments.json
+      default                                 3 machines   9 rounds   91.6  91.8 100.6  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=4                  3 machines   9 rounds   91.4  91.8 106.7  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=7                  3 machines   9 rounds   93.2  93.4  94.5  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   91.7  92.0  92.2  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   91.7  92.0  92.6  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  107.9 108.3 108.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  106.7 108.3 110.5  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   91.7  91.9 104.1  >=100:   1 rounds, all on 0, some on 1
+   control-read-pretty marine_ik.json
+      default                                 3 machines   9 rounds   99.4 100.2 108.7  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   98.7 100.4 111.9  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  102.1 102.7 103.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   98.7 100.0 100.7  >=100:   5 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   92.7  99.9 100.9  >=100:   4 rounds, all on 0, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   97.4  98.2  99.3  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     3 machines   9 rounds   83.9  98.2 103.7  >=100:   1 rounds, all on 0, some on 1
+      -align-loops=32                         3 machines   9 rounds   96.2 100.0 107.2  >=100:   5 rounds, all on 0, some on 3
+   control-read-pretty mesh.json
+      default                                 3 machines   9 rounds   91.1 100.8 106.1  >=100:   7 rounds, all on 1, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   80.2 101.5 126.9  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=7                  3 machines   9 rounds  102.3 103.7 124.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds  100.9 101.3 101.9  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   88.6 101.4 106.6  >=100:   8 rounds, all on 2, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   99.0  99.3  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     3 machines   9 rounds   98.8  99.7 100.6  >=100:   3 rounds, all on 0, some on 3
+      -align-loops=32                         3 machines   9 rounds   87.1 101.7 127.2  >=100:   8 rounds, all on 2, some on 3
+   control-read-pretty numbers.json
+      default                                 3 machines   9 rounds   96.3  96.5  96.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   96.3  96.6  97.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds  101.1 101.2 107.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   96.6  97.0  97.2  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   95.1  96.9  97.4  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  103.0 103.1 103.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  102.7 103.1 103.3  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   96.6  96.7 101.3  >=100:   1 rounds, all on 0, some on 1
+   control-read-pretty random.json
+      default                                 3 machines   9 rounds   95.0  95.9  96.2  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   80.6  95.9 110.9  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=7                  3 machines   9 rounds   95.0  96.4 103.8  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   95.6  95.7  96.5  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   94.2  95.9  96.2  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  103.4 103.8 104.8  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds  103.0 103.8 104.2  >=100:   9 rounds, all on 3, some on 3
+      -align-loops=32                         3 machines   9 rounds   92.4  95.6  97.3  >=100:   0 rounds, all on 0, some on 0
+   control-read-pretty twitter.json
+      default                                 3 machines   9 rounds   88.0 100.1 109.5  >=100:   5 rounds, all on 0, some on 3
+      -align-all-functions=4                  3 machines   9 rounds   88.7 100.1 100.4  >=100:   5 rounds, all on 1, some on 3
+      -align-all-functions=7                  3 machines   9 rounds   99.3 100.7 101.6  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   99.7 100.0 100.2  >=100:   5 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   99.8 100.1 104.0  >=100:   7 rounds, all on 1, some on 3
+      -align-all-blocks=4                     3 machines   9 rounds   98.9  99.3  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=5                     3 machines   9 rounds   98.9  99.2 106.1  >=100:   1 rounds, all on 0, some on 1
+      -align-loops=32                         3 machines   9 rounds   99.8 100.1 100.9  >=100:   7 rounds, all on 1, some on 3
+   control-read-pretty update-center.json
+      default                                 3 machines   9 rounds   96.4  96.6  97.1  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4                  3 machines   9 rounds   94.3  96.4  96.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=7                  3 machines   9 rounds   95.0  96.0  96.5  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=4          3 machines   9 rounds   96.5  96.6  97.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=6          3 machines   9 rounds   93.6  96.8  97.0  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4                     3 machines   9 rounds  102.1 102.2 102.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-blocks=5                     3 machines   9 rounds   94.3 101.8 102.0  >=100:   8 rounds, all on 2, some on 3
+      -align-loops=32                         3 machines   9 rounds   95.1  96.8 102.1  >=100:   1 rounds, all on 0, some on 1

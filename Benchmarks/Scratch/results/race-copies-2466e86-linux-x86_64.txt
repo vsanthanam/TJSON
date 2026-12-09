@@ -1,0 +1,595 @@
+The `build` and `obj-iter` groups under Linux x86_64 with the timing function in two forms,
+sources of 2466e86 (runs 48200663299, a hundred and fifty ubuntu-24.04 jobs gated on the Xeon
+Platinum 8370C, one machine; and 48200666633, twenty-four jobs gated on the EPYC 7763 and the Xeon
+Platinum 8573C, four machines and one). Six builds on each machine, three rounds of each group
+and of its control in each build, TJSON_BENCH_SITES=1.
+
+Until 2466e86 `race` was specialized for each pair of closures. Where the timed work is inline
+code the compiler put yyjson's closure into the specialized function three times (once for the
+warm-up call and once for each of the two places that time it) and left TJSON's closure as one
+function called from the three places, so a row compared the better of two copies of yyjson's loop
+with the one copy of TJSON's; in the control both closures were inlined, two timed copies each.
+From 2466e86 both closures pass through a function the optimizer cannot see through and each side
+is one copy called from both places. The builds marked "specialized" are compiled with
+TJSON_BENCH_SPECIALIZED_RACE, which restores the earlier form.
+
+Each row gives the `best` column of the three rounds, then for each round the best time from the
+second timing place as a percentage of the best time from the first, for yyjson's closure (C) and
+for TJSON's (S; in a control group, yyjson's second copy). Where a side is one copy called from
+two places the percentage is the noise of the measurement; where it is two inlined copies it is
+one copy of the loop against another copy of the same loop.
+
+What the numbers show:
+- Two copies of one C loop in one binary differ by as much as the rows do. `array append 1M uint`
+  on the four EPYC 7763: yyjson's second copy takes 104.8-106.7% of the first in the specialized
+  default build in all twelve rounds and 93.3-95.1% in the specialized -align-all-functions=5
+  build in eleven of twelve (98.0% in the other); `object add 200k strn/uint` 101.0-104.6% and 99.5-106.3%;
+  the control's `prepend+remove_first 200k` 105.1-107.0% and 94.6-95.2%. On the Xeon 8370C
+  `object add 200k strn/uint`: 95.3-95.6% in the specialized default build, 78.0-91.4% in the
+  specialized -align-all-nofallthru-blocks=5 build. Called from two places, one copy reads
+  99.0-101.1% in 1,250 of 1,260 readings on the EPYC 7763 and 98.6-102.0% in all of them.
+- `prepend+remove_first 200k` on the Xeon 8370C, which the head run had at 89.5-91.8% in three
+  builds of four on four machines of five: with one copy a side 99.2/100.1/100.4, 100.4/100.1/101.2
+  and 101.8/100.6/99.3 in the three builds; in the specialized form on the same machine
+  104.1/103.5/104.2, 99.4/99.6/99.3 and 88.2/88.1/87.6, with yyjson's two copies within 1.5% of
+  each other in all three, so there the one copy of TJSON's loop is what moved between builds.
+- With one copy a side the rows still take one of a few values by build on the EPYC 7763:
+  `object add 200k strn/uint` 90.9-92.7% in the default build on all four machines, 97.0-101.8%
+  with -align-all-functions=5 and 100.3-101.8% with -align-all-nofallthru-blocks=5;
+  `array append 1M uint` 94.0-98.6%, 98.9-100.2% and 99.5-100.7%; `prepend+remove_first 200k`
+  105.0-106.9%, 104.5-106.1% and 99.4-100.3%. The controls of the same builds read 99.3-100.7%.
+- The one Xeon 8573C is noisy in `object add` (72-138% between rounds on both sides of both
+  groups); its `prepend+remove_first 200k` reads 97.6-98.2%, 97.6-97.8% and 99.3-99.8% with one
+  copy a side and 100.1-101.3% in the specialized -align-all-functions=5 build.
+
+Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (job 147951936593)
+ == default, one copy a side
+   build              array append 1M uint       99.6 100.0 99.4   | C 99.3 100.7 100.5 ; S 99.5 99.7 101.1
+   build              array append 1M strncpy    106.4 106.7 107.8   | C 98.8 99.1 100.1 ; S 98.0 100.0 99.5
+   build              object add 200k strn/uint  100.1 100.2 100.3   | C 99.9 99.8 99.9 ; S 100.0 99.9 99.9
+   build              prepend+remove_first 200k  99.2 100.1 100.4   | C 102.9 100.6 99.9 ; S 100.0 100.5 99.4
+   control-build      array append 1M uint       100.5 100.0 98.9   | C 100.8 98.8 101.5 ; S 99.9 100.5 102.7
+   control-build      array append 1M strncpy    100.1 100.9 99.7   | C 100.5 100.6 100.3 ; S 100.4 100.6 99.9
+   control-build      object add 200k strn/uint  100.3 92.8 100.2   | C 100.5 109.1 98.3 ; S 100.3 96.7 101.5
+   control-build      prepend+remove_first 200k  100.0 100.3 100.3   | C 101.3 100.2 99.9 ; S 98.8 98.7 100.4
+   obj-iter           mut_obj_iter 8 keys        100.2 100.2 100.2   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.1 100.0 100.3   | C 100.1 100.1 100.1 ; S 99.9 99.9 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 100.2 99.8   | C 100.1 100.1 100.1 ; S 99.9 99.9 99.9
+ == default, specialized
+   build              array append 1M uint       102.1 103.6 103.5   | C 97.7 99.6 101.0 ; S 96.5 103.0 99.2
+   build              array append 1M strncpy    105.7 105.3 105.9   | C 99.0 98.6 98.8 ; S 99.7 99.5 99.6
+   build              object add 200k strn/uint  95.6 99.1 95.4   | C 95.6 95.3 95.3 ; S 104.9 105.0 104.5
+   build              prepend+remove_first 200k  104.1 103.5 104.2   | C 100.3 100.2 100.0 ; S 100.8 100.2 100.6
+   control-build      array append 1M uint       101.5 97.9 100.3   | C 100.2 96.7 100.4 ; S 103.6 98.2 100.2
+   control-build      array append 1M strncpy    99.9 100.1 100.5   | C 99.9 99.6 99.9 ; S 99.7 100.2 100.0
+   control-build      object add 200k strn/uint  99.9 99.9 99.8   | C 100.1 100.1 100.1 ; S 103.3 105.6 104.7
+   control-build      prepend+remove_first 200k  98.6 100.5 99.4   | C 95.4 100.0 96.8 ; S 103.0 90.7 104.2
+   obj-iter           mut_obj_iter 8 keys        99.2 99.2 99.2   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.8 99.8 99.8   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.6 100.2 100.6   | C 100.1 100.0 100.1 ; S 99.9 99.9 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.3 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.2 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.7 100.2 99.9   | C 100.0 100.1 100.1 ; S 99.9 99.9 99.9
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       97.3 97.6 91.6   | C 101.7 103.7 92.5 ; S 99.3 99.4 100.2
+   build              array append 1M strncpy    107.3 106.8 108.0   | C 99.9 100.1 100.8 ; S 100.6 100.6 100.7
+   build              object add 200k strn/uint  97.0 99.5 99.5   | C 99.9 100.1 100.0 ; S 102.9 100.9 100.8
+   build              prepend+remove_first 200k  100.4 100.1 101.2   | C 99.9 98.4 99.8 ; S 100.8 101.0 100.2
+   control-build      array append 1M uint       102.1 100.1 101.1   | C 97.0 100.0 101.4 ; S 97.8 99.1 97.8
+   control-build      array append 1M strncpy    100.8 99.8 99.8   | C 99.1 99.7 99.7 ; S 100.8 99.7 99.7
+   control-build      object add 200k strn/uint  100.1 100.1 99.9   | C 99.9 99.9 99.9 ; S 99.9 100.0 100.2
+   control-build      prepend+remove_first 200k  100.2 99.9 98.5   | C 99.7 99.7 98.5 ; S 100.3 100.1 100.2
+   obj-iter           mut_obj_iter 8 keys        99.4 99.2 99.2   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.8 99.8 99.8   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.1 100.2 100.1   | C 100.1 100.1 100.1 ; S 99.9 99.9 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 99.6 100.2   | C 100.1 100.0 100.1 ; S 100.0 99.9 99.9
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       103.2 101.4 107.8   | C 101.5 97.8 99.3 ; S 99.0 102.6 98.1
+   build              array append 1M strncpy    108.2 107.3 106.8   | C 99.5 100.3 100.3 ; S 99.6 99.9 100.4
+   build              object add 200k strn/uint  100.2 100.7 100.6   | C 97.9 103.6 99.9 ; S 101.3 100.4 100.2
+   build              prepend+remove_first 200k  99.4 99.6 99.3   | C 98.7 99.3 99.5 ; S 99.9 100.5 99.7
+   control-build      array append 1M uint       111.0 104.9 113.4   | C 99.8 98.0 99.8 ; S 90.1 93.6 88.8
+   control-build      array append 1M strncpy    99.2 100.2 99.9   | C 99.4 100.2 100.3 ; S 100.6 99.8 101.1
+   control-build      object add 200k strn/uint  93.5 95.0 93.6   | C 99.9 99.9 99.9 ; S 88.5 90.1 84.5
+   control-build      prepend+remove_first 200k  95.2 97.7 95.5   | C 102.0 100.2 101.3 ; S 100.0 97.9 99.4
+   obj-iter           mut_obj_iter 8 keys        99.5 99.2 99.2   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.8 99.8 99.8   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.7 100.4 100.1   | C 100.1 100.1 100.1 ; S 99.9 100.0 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 100.2 100.2   | C 100.1 100.1 100.1 ; S 99.9 100.0 99.9
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       99.2 99.8 99.4   | C 99.8 100.4 100.5 ; S 99.0 98.6 99.4
+   build              array append 1M strncpy    106.1 107.4 107.5   | C 99.3 100.1 100.4 ; S 100.2 100.1 99.6
+   build              object add 200k strn/uint  99.2 99.5 101.6   | C 100.1 99.8 98.2 ; S 100.1 100.2 110.2
+   build              prepend+remove_first 200k  101.8 100.6 99.3   | C 99.3 100.8 98.5 ; S 99.2 102.1 100.2
+   control-build      array append 1M uint       100.7 99.7 99.4   | C 99.3 101.1 99.3 ; S 99.8 98.8 100.9
+   control-build      array append 1M strncpy    99.6 99.1 99.8   | C 100.0 101.0 99.7 ; S 99.3 99.7 99.9
+   control-build      object add 200k strn/uint  99.9 99.7 100.3   | C 99.7 99.7 99.9 ; S 99.8 100.1 100.3
+   control-build      prepend+remove_first 200k  100.1 99.6 99.3   | C 99.7 100.6 101.1 ; S 100.5 100.7 99.7
+   obj-iter           mut_obj_iter 8 keys        100.0 99.3 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.6 100.3 99.7   | C 100.1 100.1 100.1 ; S 99.9 99.9 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.4 99.9 100.2   | C 100.1 100.1 100.1 ; S 100.0 100.0 99.9
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       98.4 100.2 98.9   | C 99.5 101.0 102.1 ; S 99.6 99.0 101.9
+   build              array append 1M strncpy    106.8 106.9 106.0   | C 99.7 100.4 99.3 ; S 99.4 99.6 100.0
+   build              object add 200k strn/uint  98.7 99.3 99.2   | C 78.0 91.4 89.9 ; S 98.7 100.0 99.7
+   build              prepend+remove_first 200k  88.2 88.1 87.6   | C 100.2 100.3 98.9 ; S 99.8 99.7 100.1
+   control-build      array append 1M uint       98.1 101.3 95.7   | C 104.7 100.6 103.8 ; S 102.1 102.0 100.6
+   control-build      array append 1M strncpy    100.4 100.1 99.7   | C 100.0 99.0 99.0 ; S 99.9 100.4 101.0
+   control-build      object add 200k strn/uint  96.9 96.8 91.8   | C 99.9 98.2 100.1 ; S 77.4 75.1 74.2
+   control-build      prepend+remove_first 200k  103.9 105.2 105.1   | C 100.4 99.5 100.0 ; S 103.8 105.6 104.9
+   obj-iter           mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.3 100.5 100.2   | C 100.0 100.1 100.0 ; S 100.0 99.9 99.9
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 100.0 100.4   | C 100.1 100.1 100.1 ; S 99.9 99.9 99.9
+
+AMD EPYC 7763 64-Core Processor (job 147951967671)
+ == default, one copy a side
+   build              array append 1M uint       94.5 94.9 94.3   | C 99.7 100.1 99.8 ; S 100.0 100.3 100.2
+   build              array append 1M strncpy    111.0 109.5 107.4   | C 100.6 101.5 99.5 ; S 101.6 101.7 100.5
+   build              object add 200k strn/uint  92.0 91.5 91.2   | C 99.9 100.0 100.1 ; S 100.0 100.0 100.0
+   build              prepend+remove_first 200k  106.9 105.0 105.1   | C 99.9 100.0 100.0 ; S 99.8 99.9 100.1
+   control-build      array append 1M uint       99.7 100.2 99.9   | C 99.8 99.9 99.4 ; S 100.3 99.8 100.1
+   control-build      array append 1M strncpy    100.2 99.8 100.2   | C 100.4 99.8 99.8 ; S 99.5 100.1 100.0
+   control-build      object add 200k strn/uint  99.8 100.1 100.0   | C 99.6 99.8 99.6 ; S 100.2 100.0 99.7
+   control-build      prepend+remove_first 200k  100.0 100.0 99.9   | C 100.0 99.9 100.0 ; S 100.0 100.1 100.0
+   obj-iter           mut_obj_iter 8 keys        99.9 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 99.9
+   obj-iter           mut_obj_iter 64 keys       100.4 100.1 100.0   | C 100.0 100.0 100.2 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.1 100.4 100.1   | C 99.8 99.6 99.7 ; S 99.8 100.4 100.2
+   control-obj-iter   mut_obj_iter 8 keys        100.0 99.4 100.0   | C 100.0 99.4 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.1 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 99.9 100.1   | C 99.6 100.0 99.9 ; S 100.3 100.0 100.2
+ == default, specialized
+   build              array append 1M uint       93.5 93.5 94.7   | C 106.7 106.5 104.8 ; S 100.1 99.9 99.6
+   build              array append 1M strncpy    109.1 108.5 109.1   | C 100.1 100.0 99.7 ; S 99.8 100.0 100.2
+   build              object add 200k strn/uint  98.4 98.0 100.9   | C 104.6 103.4 101.0 ; S 100.2 100.0 100.1
+   build              prepend+remove_first 200k  99.8 99.8 99.9   | C 100.0 99.9 100.1 ; S 100.0 100.1 100.0
+   control-build      array append 1M uint       99.8 99.9 99.6   | C 99.9 100.0 100.7 ; S 100.2 100.5 100.1
+   control-build      array append 1M strncpy    100.2 99.7 99.8   | C 100.0 100.4 100.5 ; S 99.8 100.1 99.9
+   control-build      object add 200k strn/uint  99.1 100.5 96.3   | C 99.9 100.0 100.0 ; S 97.8 104.1 97.1
+   control-build      prepend+remove_first 200k  99.2 99.1 98.8   | C 107.0 106.9 106.9 ; S 100.3 100.4 99.9
+   obj-iter           mut_obj_iter 8 keys        97.9 97.7 96.6   | C 100.0 99.9 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.1 97.2 97.1   | C 100.0 100.0 100.0 ; S 100.1 100.3 100.2
+   obj-iter           mut_obj_iter 1024 keys     97.9 96.1 96.3   | C 100.0 99.8 99.9 ; S 100.4 100.2 100.1
+   control-obj-iter   mut_obj_iter 8 keys        99.4 100.0 100.6   | C 100.0 100.6 100.0 ; S 100.0 99.4 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.4 100.2 99.7   | C 100.1 100.0 100.3 ; S 99.8 100.0 100.1
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       100.0 99.5 100.1   | C 100.0 99.8 99.7 ; S 99.8 99.9 99.5
+   build              array append 1M strncpy    110.0 110.8 111.7   | C 101.4 101.7 99.7 ; S 100.2 99.7 99.7
+   build              object add 200k strn/uint  101.8 101.5 101.3   | C 99.6 100.0 100.1 ; S 99.7 99.6 100.1
+   build              prepend+remove_first 200k  104.5 104.5 104.6   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.1
+   control-build      array append 1M uint       100.4 100.4 100.4   | C 99.6 100.2 100.0 ; S 100.0 100.2 99.7
+   control-build      array append 1M strncpy    99.3 99.7 99.7   | C 100.5 99.0 99.9 ; S 100.3 99.9 99.6
+   control-build      object add 200k strn/uint  100.2 100.1 99.9   | C 100.0 99.9 99.9 ; S 100.3 99.9 100.0
+   control-build      prepend+remove_first 200k  100.1 100.1 100.0   | C 100.1 100.1 100.1 ; S 100.0 100.2 99.9
+   obj-iter           mut_obj_iter 8 keys        98.0 97.9 97.7   | C 100.0 99.9 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.2 97.2 97.2   | C 100.0 100.0 100.0 ; S 100.0 100.2 100.0
+   obj-iter           mut_obj_iter 1024 keys     96.8 96.9 96.7   | C 100.1 99.9 99.5 ; S 100.0 100.1 100.0
+   control-obj-iter   mut_obj_iter 8 keys        100.0 99.8 100.0   | C 100.0 100.0 100.0 ; S 100.0 99.9 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.7 99.8 100.1   | C 100.0 100.0 99.9 ; S 100.1 100.2 99.8
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       100.4 100.3 100.7   | C 95.1 95.0 98.0 ; S 100.0 100.1 100.6
+   build              array append 1M strncpy    108.3 107.3 107.6   | C 101.4 101.4 100.9 ; S 102.0 100.7 100.0
+   build              object add 200k strn/uint  91.9 91.9 91.8   | C 105.3 104.5 103.8 ; S 100.0 100.0 99.9
+   build              prepend+remove_first 200k  100.1 99.9 100.0   | C 100.1 100.1 100.1 ; S 100.1 100.0 100.0
+   control-build      array append 1M uint       100.1 99.8 100.0   | C 100.0 99.9 99.9 ; S 105.7 107.1 104.4
+   control-build      array append 1M strncpy    100.7 100.2 100.7   | C 100.7 100.3 100.3 ; S 99.3 99.5 99.8
+   control-build      object add 200k strn/uint  102.3 101.2 101.8   | C 99.7 99.7 99.4 ; S 97.5 98.7 97.5
+   control-build      prepend+remove_first 200k  95.6 95.7 95.7   | C 94.6 94.7 94.7 ; S 98.9 98.0 99.0
+   obj-iter           mut_obj_iter 8 keys        97.7 97.9 97.7   | C 100.0 100.0 99.9 ; S 99.9 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.2 97.2 97.1   | C 100.0 100.0 100.0 ; S 100.2 100.2 99.9
+   obj-iter           mut_obj_iter 1024 keys     97.2 102.9 96.6   | C 100.1 99.6 99.4 ; S 100.2 100.2 100.0
+   control-obj-iter   mut_obj_iter 8 keys        99.9 100.0 100.2   | C 100.0 99.9 100.0 ; S 99.9 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.1 100.0 ; S 100.0 99.9 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 99.6 100.3   | C 99.8 99.8 99.8 ; S 100.0 99.9 99.7
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       99.7 99.8 99.7   | C 100.2 99.9 100.5 ; S 99.9 99.8 99.8
+   build              array append 1M strncpy    110.8 111.1 111.2   | C 100.6 100.0 100.4 ; S 100.6 99.9 100.6
+   build              object add 200k strn/uint  100.3 100.7 101.3   | C 99.8 99.9 100.3 ; S 100.0 99.9 99.5
+   build              prepend+remove_first 200k  100.0 99.4 99.8   | C 100.0 100.5 99.9 ; S 99.0 100.1 100.0
+   control-build      array append 1M uint       100.0 99.7 100.0   | C 99.9 100.3 100.1 ; S 100.1 99.9 99.8
+   control-build      array append 1M strncpy    100.5 100.0 100.2   | C 99.8 100.6 100.0 ; S 100.3 100.9 100.4
+   control-build      object add 200k strn/uint  100.0 100.0 100.0   | C 100.0 100.0 100.2 ; S 100.1 100.0 100.0
+   control-build      prepend+remove_first 200k  99.9 100.1 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.1
+   obj-iter           mut_obj_iter 8 keys        100.7 100.5 99.8   | C 100.0 100.0 100.2 ; S 100.6 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       98.7 98.9 98.8   | C 100.0 99.9 100.0 ; S 100.0 100.1 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.9 99.7 99.7   | C 99.9 99.5 99.9 ; S 99.8 100.0 100.1
+   control-obj-iter   mut_obj_iter 8 keys        99.6 100.1 99.3   | C 100.0 99.9 100.0 ; S 100.3 100.0 100.1
+   control-obj-iter   mut_obj_iter 64 keys       99.9 100.0 99.9   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.8 99.8 99.8   | C 99.8 100.2 100.0 ; S 100.2 99.8 100.2
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       100.0 100.4 100.3   | C 99.8 100.1 100.0 ; S 99.8 100.0 100.0
+   build              array append 1M strncpy    107.2 108.9 108.1   | C 99.2 99.8 99.7 ; S 99.8 99.3 99.7
+   build              object add 200k strn/uint  93.1 93.8 90.7   | C 102.2 102.5 100.6 ; S 100.1 100.0 100.0
+   build              prepend+remove_first 200k  100.1 101.4 100.0   | C 99.9 99.9 99.9 ; S 100.1 98.6 100.0
+   control-build      array append 1M uint       99.8 99.8 99.5   | C 97.6 96.8 95.9 ; S 97.6 97.2 96.3
+   control-build      array append 1M strncpy    100.5 99.9 99.9   | C 100.0 100.5 100.3 ; S 99.5 100.4 99.9
+   control-build      object add 200k strn/uint  100.1 98.9 101.8   | C 99.8 97.9 99.9 ; S 99.5 98.8 98.3
+   control-build      prepend+remove_first 200k  99.9 100.1 100.0   | C 100.2 100.1 100.1 ; S 99.9 99.7 99.9
+   obj-iter           mut_obj_iter 8 keys        99.2 99.5 99.5   | C 100.0 100.0 99.4 ; S 99.9 100.0 99.7
+   obj-iter           mut_obj_iter 64 keys       101.0 101.2 101.1   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.3 100.0 100.0   | C 99.5 99.6 99.7 ; S 100.0 100.0 100.5
+   control-obj-iter   mut_obj_iter 8 keys        99.2 99.3 99.9   | C 99.4 100.3 100.2 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 99.9 ; S 100.0 99.9 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     96.6 99.5 99.8   | C 100.4 100.0 100.0 ; S 100.5 100.0 100.1
+
+AMD EPYC 7763 64-Core Processor (job 147951967725)
+ == default, one copy a side
+   build              array append 1M uint       94.0 94.8 94.4   | C 99.9 99.8 99.9 ; S 99.9 99.5 99.5
+   build              array append 1M strncpy    108.0 107.9 109.1   | C 99.6 99.6 99.9 ; S 100.3 100.0 101.2
+   build              object add 200k strn/uint  91.2 92.4 90.9   | C 99.9 99.9 100.1 ; S 100.0 100.1 100.0
+   build              prepend+remove_first 200k  105.4 105.0 105.4   | C 100.1 100.0 100.0 ; S 100.0 100.1 100.0
+   control-build      array append 1M uint       100.0 100.0 99.7   | C 100.7 100.0 100.8 ; S 100.2 100.1 99.9
+   control-build      array append 1M strncpy    99.5 100.5 99.5   | C 99.1 99.9 99.8 ; S 100.0 100.8 99.4
+   control-build      object add 200k strn/uint  100.2 99.9 99.9   | C 99.8 100.2 100.5 ; S 100.1 100.1 100.7
+   control-build      prepend+remove_first 200k  99.9 100.1 100.0   | C 100.3 100.1 100.0 ; S 99.9 100.3 100.0
+   obj-iter           mut_obj_iter 8 keys        100.4 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.4 100.1 99.9
+   obj-iter           mut_obj_iter 64 keys       100.1 100.4 99.9   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.4 100.0 99.7   | C 99.7 100.0 99.7 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 8 keys        100.1 99.4 99.6   | C 100.0 99.4 100.0 ; S 99.9 100.0 99.8
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 100.5 100.1   | C 100.1 99.9 100.0 ; S 100.0 100.1 100.0
+ == default, specialized
+   build              array append 1M uint       94.7 94.5 95.6   | C 106.1 106.4 105.4 ; S 100.1 101.4 99.6
+   build              array append 1M strncpy    109.1 109.1 109.3   | C 99.9 100.4 100.2 ; S 99.4 99.8 100.7
+   build              object add 200k strn/uint  97.9 98.5 99.9   | C 103.8 103.0 103.8 ; S 99.5 100.1 100.2
+   build              prepend+remove_first 200k  99.9 99.9 99.8   | C 100.0 100.1 100.1 ; S 100.0 100.1 100.0
+   control-build      array append 1M uint       99.7 100.4 99.6   | C 99.2 100.0 99.5 ; S 100.3 100.7 100.2
+   control-build      array append 1M strncpy    100.0 99.6 100.6   | C 98.7 99.5 100.1 ; S 100.4 100.0 101.4
+   control-build      object add 200k strn/uint  98.3 96.7 99.3   | C 100.2 100.2 100.0 ; S 97.6 98.6 97.9
+   control-build      prepend+remove_first 200k  98.8 99.0 98.8   | C 106.9 106.5 106.9 ; S 100.0 99.9 100.0
+   obj-iter           mut_obj_iter 8 keys        97.8 97.8 97.9   | C 100.0 99.9 100.1 ; S 100.0 100.2 99.9
+   obj-iter           mut_obj_iter 64 keys       97.1 97.1 97.2   | C 100.0 100.0 100.0 ; S 100.1 100.2 99.8
+   obj-iter           mut_obj_iter 1024 keys     97.3 97.4 96.9   | C 99.8 100.2 99.6 ; S 100.1 100.2 100.1
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.6 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.2 100.1 100.0   | C 100.0 100.0 100.0 ; S 100.2 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.6 99.8 98.9   | C 99.9 100.0 99.9 ; S 100.2 100.0 99.9
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       99.9 98.9 100.2   | C 100.2 98.8 99.9 ; S 99.5 99.7 100.0
+   build              array append 1M strncpy    111.6 111.3 112.3   | C 99.8 99.6 99.6 ; S 99.0 100.0 99.1
+   build              object add 200k strn/uint  101.8 98.2 97.7   | C 99.7 99.7 100.2 ; S 99.6 99.9 100.1
+   build              prepend+remove_first 200k  106.1 104.6 104.8   | C 99.8 100.1 100.0 ; S 99.9 100.0 99.8
+   control-build      array append 1M uint       100.7 100.2 99.8   | C 100.0 100.5 100.3 ; S 100.4 100.6 99.3
+   control-build      array append 1M strncpy    99.5 100.0 100.0   | C 99.5 100.0 100.5 ; S 99.7 99.7 100.1
+   control-build      object add 200k strn/uint  99.9 99.9 99.9   | C 100.1 99.9 99.8 ; S 100.0 100.1 99.9
+   control-build      prepend+remove_first 200k  99.9 100.0 100.0   | C 99.9 99.9 100.1 ; S 100.1 100.0 99.8
+   obj-iter           mut_obj_iter 8 keys        97.8 98.0 97.9   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.2 97.2 97.2   | C 100.0 99.5 100.0 ; S 100.1 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     96.7 97.1 97.4   | C 99.7 99.9 99.9 ; S 100.3 100.4 99.8
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.1   | C 99.9 100.0 100.0 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 100.0 100.4   | C 99.9 99.9 99.9 ; S 100.0 100.3 100.1
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       99.7 99.5 99.2   | C 93.9 93.5 93.3 ; S 100.3 99.3 99.9
+   build              array append 1M strncpy    109.0 108.8 108.8   | C 99.7 100.0 100.2 ; S 100.3 100.8 99.8
+   build              object add 200k strn/uint  92.1 92.1 92.1   | C 104.3 105.1 104.6 ; S 100.0 100.0 100.0
+   build              prepend+remove_first 200k  100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.2
+   control-build      array append 1M uint       100.6 100.6 99.9   | C 100.0 99.9 100.0 ; S 104.4 106.3 106.2
+   control-build      array append 1M strncpy    99.9 100.4 99.9   | C 100.1 100.3 99.6 ; S 100.1 100.8 99.8
+   control-build      object add 200k strn/uint  101.6 101.4 102.2   | C 100.7 99.8 99.8 ; S 97.8 98.5 97.9
+   control-build      prepend+remove_first 200k  95.7 95.5 95.8   | C 94.9 94.9 95.1 ; S 99.1 99.3 99.3
+   obj-iter           mut_obj_iter 8 keys        97.6 97.9 97.7   | C 99.9 100.1 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.2 97.2 97.1   | C 100.0 100.0 100.0 ; S 100.2 100.0 100.1
+   obj-iter           mut_obj_iter 1024 keys     100.8 102.9 104.6   | C 100.2 100.0 100.6 ; S 99.8 100.1 99.6
+   control-obj-iter   mut_obj_iter 8 keys        100.0 99.9 100.0   | C 100.0 100.2 100.0 ; S 100.1 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 100.0 99.6   | C 100.0 99.9 99.8 ; S 100.1 99.6 99.9
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       99.9 99.5 100.7   | C 100.1 100.3 100.2 ; S 99.8 99.7 99.5
+   build              array append 1M strncpy    111.5 111.4 111.6   | C 100.4 100.0 100.0 ; S 100.2 99.9 100.6
+   build              object add 200k strn/uint  101.6 101.7 101.8   | C 100.5 99.6 100.5 ; S 99.9 100.6 99.9
+   build              prepend+remove_first 200k  99.8 100.0 100.3   | C 99.8 100.1 100.2 ; S 100.0 99.8 100.3
+   control-build      array append 1M uint       100.1 99.7 99.8   | C 100.0 100.8 100.6 ; S 100.1 100.5 100.3
+   control-build      array append 1M strncpy    100.4 100.0 99.5   | C 100.1 100.1 100.3 ; S 100.1 99.7 100.3
+   control-build      object add 200k strn/uint  99.8 100.1 99.9   | C 100.1 100.1 99.8 ; S 99.8 99.8 100.0
+   control-build      prepend+remove_first 200k  100.0 100.0 99.9   | C 100.0 100.0 99.8 ; S 100.0 99.9 100.1
+   obj-iter           mut_obj_iter 8 keys        100.2 100.3 100.5   | C 100.3 99.8 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.0 99.1 99.2   | C 100.0 100.0 100.0 ; S 100.1 100.0 100.2
+   obj-iter           mut_obj_iter 1024 keys     100.0 100.7 99.6   | C 100.1 99.7 99.9 ; S 100.3 99.6 100.1
+   control-obj-iter   mut_obj_iter 8 keys        99.8 99.5 99.8   | C 100.0 100.4 99.4 ; S 99.9 100.0 100.3
+   control-obj-iter   mut_obj_iter 64 keys       99.7 100.2 100.0   | C 100.0 100.0 100.1 ; S 100.0 100.1 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.2 100.2 100.4   | C 99.8 100.0 99.9 ; S 100.4 100.2 99.9
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       99.7 99.5 99.8   | C 99.9 98.7 100.5 ; S 99.6 100.5 99.5
+   build              array append 1M strncpy    108.6 109.1 108.6   | C 99.8 100.1 100.1 ; S 99.2 100.1 100.1
+   build              object add 200k strn/uint  93.8 93.7 96.4   | C 102.1 100.8 100.0 ; S 100.1 100.2 100.1
+   build              prepend+remove_first 200k  99.8 100.1 100.0   | C 100.3 100.0 99.9 ; S 100.0 99.9 100.1
+   control-build      array append 1M uint       100.2 100.2 100.1   | C 96.0 94.7 95.8 ; S 95.3 94.4 95.3
+   control-build      array append 1M strncpy    100.0 100.6 100.0   | C 100.2 99.9 100.2 ; S 100.3 99.8 100.1
+   control-build      object add 200k strn/uint  101.1 102.4 101.1   | C 99.8 100.1 99.5 ; S 99.0 97.5 98.0
+   control-build      prepend+remove_first 200k  100.0 100.0 100.1   | C 100.2 99.9 100.0 ; S 99.8 99.9 99.9
+   obj-iter           mut_obj_iter 8 keys        99.5 100.1 99.7   | C 100.3 100.0 100.0 ; S 100.2 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       101.1 101.0 101.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.1
+   obj-iter           mut_obj_iter 1024 keys     99.9 99.9 100.1   | C 99.8 99.8 99.8 ; S 100.0 99.9 99.8
+   control-obj-iter   mut_obj_iter 8 keys        100.6 100.0 99.8   | C 99.8 100.0 100.4 ; S 99.6 100.0 100.2
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.1 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.1 99.8 99.7   | C 100.1 100.0 100.2 ; S 100.3 100.1 100.4
+
+INTEL(R) XEON(R) PLATINUM 8573C (job 147951967749)
+ == default, one copy a side
+   build              array append 1M uint       99.4 99.4 98.3   | C 100.1 100.0 100.8 ; S 100.4 100.5 100.2
+   build              array append 1M strncpy    111.8 111.2 111.7   | C 99.8 100.0 100.0 ; S 98.9 99.6 99.2
+   build              object add 200k strn/uint  134.9 101.5 116.6   | C 97.9 99.8 100.1 ; S 91.1 100.8 86.0
+   build              prepend+remove_first 200k  98.2 97.6 97.9   | C 98.8 99.4 101.4 ; S 99.9 99.9 100.2
+   control-build      array append 1M uint       90.2 100.0 97.7   | C 110.5 99.9 104.3 ; S 100.2 100.0 98.0
+   control-build      array append 1M strncpy    100.1 99.6 99.5   | C 99.9 99.3 100.5 ; S 100.2 100.0 100.4
+   control-build      object add 200k strn/uint  100.0 100.0 100.2   | C 100.1 100.1 100.2 ; S 100.1 100.1 98.4
+   control-build      prepend+remove_first 200k  99.9 99.9 100.2   | C 99.7 100.1 101.3 ; S 100.1 98.5 99.2
+   obj-iter           mut_obj_iter 8 keys        99.9 99.9 99.8   | C 100.0 100.1 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.7 100.5 100.0   | C 100.1 100.1 100.1 ; S 100.2 100.1 100.1
+   control-obj-iter   mut_obj_iter 8 keys        100.1 100.0 100.0   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 99.9   | C 100.0 99.9 100.1 ; S 100.1 100.0 100.1
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 100.3 100.5   | C 100.0 100.1 100.0 ; S 100.0 99.8 99.9
+ == default, specialized
+   build              array append 1M uint       101.5 99.3 102.6   | C 101.0 100.0 100.7 ; S 97.1 100.0 98.8
+   build              array append 1M strncpy    106.4 106.5 106.1   | C 99.9 100.1 100.4 ; S 100.4 99.9 100.0
+   build              object add 200k strn/uint  138.0 81.5 84.3   | C 99.2 122.1 118.2 ; S 78.3 100.2 99.6
+   build              prepend+remove_first 200k  97.7 97.7 98.1   | C 97.3 97.3 97.4 ; S 100.6 99.7 99.4
+   control-build      array append 1M uint       101.7 100.2 93.7   | C 100.2 99.2 91.7 ; S 100.4 98.2 100.6
+   control-build      array append 1M strncpy    99.8 99.9 99.8   | C 100.1 99.8 99.8 ; S 99.9 100.1 100.0
+   control-build      object add 200k strn/uint  111.5 126.3 104.5   | C 120.5 94.9 106.5 ; S 72.3 74.2 81.6
+   control-build      prepend+remove_first 200k  102.2 101.7 101.7   | C 99.9 101.3 101.2 ; S 97.9 97.2 97.5
+   obj-iter           mut_obj_iter 8 keys        100.4 100.4 100.5   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.9 99.9 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 99.9
+   obj-iter           mut_obj_iter 1024 keys     100.4 100.1 99.7   | C 100.1 100.0 100.1 ; S 100.3 100.0 100.3
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 100.1 100.0 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 64 keys       100.1 100.0 100.1   | C 100.0 100.0 100.0 ; S 100.1 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.6 101.1 100.5   | C 100.1 100.0 100.0 ; S 99.9 99.9 99.9
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       98.1 100.0 91.1   | C 102.1 100.4 89.4 ; S 99.0 100.1 98.3
+   build              array append 1M strncpy    112.8 112.1 112.4   | C 99.8 99.9 99.8 ; S 100.2 99.8 99.5
+   build              object add 200k strn/uint  100.7 102.0 102.0   | C 100.0 99.5 99.6 ; S 101.3 102.3 101.4
+   build              prepend+remove_first 200k  97.7 97.8 97.6   | C 99.7 99.8 99.8 ; S 100.0 99.9 99.7
+   control-build      array append 1M uint       96.4 100.1 100.1   | C 96.1 99.9 100.0 ; S 100.4 100.1 100.1
+   control-build      array append 1M strncpy    100.1 99.4 100.3   | C 100.2 99.8 100.2 ; S 99.9 99.9 100.3
+   control-build      object add 200k strn/uint  100.9 99.7 100.0   | C 115.4 99.6 100.1 ; S 89.5 100.0 100.1
+   control-build      prepend+remove_first 200k  100.0 100.0 99.8   | C 100.1 100.0 99.7 ; S 100.1 100.1 100.1
+   obj-iter           mut_obj_iter 8 keys        100.0 100.6 100.4   | C 100.1 100.0 100.1 ; S 100.1 99.9 100.0
+   obj-iter           mut_obj_iter 64 keys       99.9 99.9 99.9   | C 100.0 100.0 100.0 ; S 100.1 100.1 100.1
+   obj-iter           mut_obj_iter 1024 keys     99.9 100.1 100.0   | C 99.9 100.0 100.1 ; S 100.0 100.2 100.1
+   control-obj-iter   mut_obj_iter 8 keys        100.1 100.1 100.0   | C 99.9 100.0 99.9 ; S 99.9 99.9 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.8 99.8 99.2   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.0
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       97.7 97.9 97.8   | C 99.7 99.9 100.2 ; S 100.0 100.2 100.0
+   build              array append 1M strncpy    114.1 112.3 114.0   | C 97.9 100.1 100.9 ; S 100.7 100.1 100.2
+   build              object add 200k strn/uint  125.4 101.8 134.9   | C 112.0 102.1 102.1 ; S 73.2 102.4 74.6
+   build              prepend+remove_first 200k  100.3 101.3 100.1   | C 100.1 99.9 100.0 ; S 99.7 98.9 99.7
+   control-build      array append 1M uint       100.1 99.8 100.1   | C 100.0 99.8 99.9 ; S 101.1 101.2 101.2
+   control-build      array append 1M strncpy    99.9 99.9 100.0   | C 100.1 100.2 99.9 ; S 100.1 100.3 100.2
+   control-build      object add 200k strn/uint  81.9 94.5 96.5   | C 92.9 84.5 82.6 ; S 101.4 76.4 104.1
+   control-build      prepend+remove_first 200k  101.8 103.5 102.9   | C 99.9 100.0 99.9 ; S 102.0 103.5 102.9
+   obj-iter           mut_obj_iter 8 keys        100.6 100.5 100.5   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.9 99.9 99.9   | C 100.0 99.9 100.0 ; S 100.0 99.9 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.3 100.1 99.5   | C 100.0 100.1 100.1 ; S 100.1 100.0 100.1
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.1   | C 100.0 100.0 100.0 ; S 100.1 100.0 100.1
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.1 99.9   | C 99.9 100.0 99.9 ; S 100.1 100.1 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.9 99.9 99.7   | C 100.0 100.0 100.1 ; S 99.9 99.9 99.9
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       96.7 97.9 100.4   | C 103.5 102.1 99.7 ; S 100.6 99.9 99.9
+   build              array append 1M strncpy    114.1 118.4 115.4   | C 99.5 99.6 100.0 ; S 99.8 100.1 99.5
+   build              object add 200k strn/uint  128.1 101.1 99.8   | C 100.2 138.1 100.3 ; S 108.1 72.4 100.0
+   build              prepend+remove_first 200k  99.8 99.3 99.4   | C 100.2 100.3 100.0 ; S 99.6 100.1 100.1
+   control-build      array append 1M uint       96.8 99.9 101.1   | C 104.1 99.7 104.4 ; S 100.6 99.9 104.6
+   control-build      array append 1M strncpy    100.0 99.9 100.0   | C 100.2 100.0 100.0 ; S 100.1 99.9 100.0
+   control-build      object add 200k strn/uint  110.1 74.0 99.9   | C 119.6 94.2 99.9 ; S 114.2 100.1 99.6
+   control-build      prepend+remove_first 200k  100.0 100.1 100.4   | C 100.3 99.7 99.8 ; S 100.1 100.2 99.6
+   obj-iter           mut_obj_iter 8 keys        100.3 100.0 100.0   | C 100.0 100.1 100.1 ; S 99.7 100.0 100.2
+   obj-iter           mut_obj_iter 64 keys       99.9 100.1 100.0   | C 100.1 100.0 99.9 ; S 100.1 100.1 100.1
+   obj-iter           mut_obj_iter 1024 keys     99.9 100.3 99.6   | C 100.0 100.1 100.1 ; S 100.1 100.3 100.2
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 99.9   | C 99.9 99.8 100.0 ; S 100.0 99.8 99.9
+   control-obj-iter   mut_obj_iter 64 keys       99.9 100.0 100.0   | C 100.0 100.0 100.1 ; S 100.0 100.1 99.9
+   control-obj-iter   mut_obj_iter 1024 keys     99.9 99.8 99.9   | C 100.1 100.1 100.1 ; S 100.0 100.0 99.9
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       99.1 102.7 99.1   | C 100.2 99.8 99.7 ; S 100.0 104.1 100.0
+   build              array append 1M strncpy    107.8 108.2 108.6   | C 99.6 99.8 100.2 ; S 100.1 99.9 99.7
+   build              object add 200k strn/uint  83.9 102.4 100.7   | C 98.7 99.6 98.3 ; S 101.1 101.8 100.2
+   build              prepend+remove_first 200k  99.5 99.4 99.5   | C 99.9 100.3 100.2 ; S 100.1 99.7 100.0
+   control-build      array append 1M uint       99.9 102.7 109.6   | C 100.2 100.5 100.9 ; S 100.1 96.9 112.0
+   control-build      array append 1M strncpy    100.3 100.6 100.2   | C 99.8 100.0 100.1 ; S 99.7 100.6 100.3
+   control-build      object add 200k strn/uint  80.6 81.2 78.9   | C 78.8 85.3 89.3 ; S 109.0 96.7 99.7
+   control-build      prepend+remove_first 200k  102.0 102.8 101.0   | C 99.7 99.9 100.1 ; S 97.8 97.1 99.0
+   obj-iter           mut_obj_iter 8 keys        100.0 100.0 99.8   | C 100.0 100.0 99.8 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       99.9 100.1 100.0   | C 100.1 100.0 100.0 ; S 100.0 100.0 100.1
+   obj-iter           mut_obj_iter 1024 keys     100.8 99.9 100.1   | C 100.1 100.1 100.0 ; S 100.1 100.3 100.2
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 100.0   | C 100.0 99.9 99.9 ; S 100.0 100.0 100.1
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.1   | C 100.0 100.0 100.0 ; S 100.1 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 99.9 99.7   | C 100.1 100.0 100.0 ; S 99.9 100.0 99.9
+
+AMD EPYC 7763 64-Core Processor (job 147951967763)
+ == default, one copy a side
+   build              array append 1M uint       94.3 94.2 96.2   | C 99.9 99.9 99.8 ; S 99.8 99.8 99.3
+   build              array append 1M strncpy    108.6 108.5 108.6   | C 100.8 100.3 100.0 ; S 99.9 99.9 100.2
+   build              object add 200k strn/uint  92.6 91.9 91.7   | C 100.0 99.9 100.0 ; S 100.1 100.0 100.0
+   build              prepend+remove_first 200k  105.4 105.3 105.0   | C 99.9 100.0 100.0 ; S 100.0 100.1 100.0
+   control-build      array append 1M uint       99.8 100.3 100.3   | C 100.1 100.1 100.4 ; S 100.1 100.3 100.4
+   control-build      array append 1M strncpy    100.1 100.1 99.5   | C 99.7 100.1 99.6 ; S 100.3 100.5 100.1
+   control-build      object add 200k strn/uint  99.7 99.9 99.4   | C 99.6 100.2 99.2 ; S 99.9 99.8 99.8
+   control-build      prepend+remove_first 200k  100.0 99.9 100.0   | C 100.0 100.1 100.0 ; S 100.0 99.9 99.9
+   obj-iter           mut_obj_iter 8 keys        100.0 99.9 100.0   | C 100.3 100.1 100.0 ; S 99.7 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.3 100.0 100.4   | C 100.0 100.0 100.0 ; S 100.0 99.9 100.1
+   obj-iter           mut_obj_iter 1024 keys     105.8 99.6 99.8   | C 99.7 99.8 99.6 ; S 100.1 100.1 99.9
+   control-obj-iter   mut_obj_iter 8 keys        99.7 100.0 100.2   | C 100.0 100.6 100.4 ; S 99.8 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.1 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.4 99.9 100.1   | C 100.0 100.0 99.9 ; S 100.2 100.3 100.4
+ == default, specialized
+   build              array append 1M uint       94.2 94.2 94.6   | C 106.6 105.9 105.4 ; S 99.8 99.9 100.3
+   build              array append 1M strncpy    108.6 108.6 108.9   | C 99.4 100.4 100.1 ; S 99.8 100.2 100.2
+   build              object add 200k strn/uint  98.4 99.1 98.9   | C 103.2 102.5 102.6 ; S 99.8 99.9 99.9
+   build              prepend+remove_first 200k  99.9 99.9 99.8   | C 100.0 100.1 99.9 ; S 100.0 100.0 100.0
+   control-build      array append 1M uint       99.6 100.9 99.9   | C 100.7 100.3 99.9 ; S 100.8 99.5 99.8
+   control-build      array append 1M strncpy    100.2 100.1 100.0   | C 100.2 99.8 100.1 ; S 100.1 100.1 99.9
+   control-build      object add 200k strn/uint  99.7 100.1 100.1   | C 99.9 100.0 100.2 ; S 101.4 100.0 101.1
+   control-build      prepend+remove_first 200k  99.3 98.8 98.8   | C 106.8 106.9 106.9 ; S 100.3 100.0 99.9
+   obj-iter           mut_obj_iter 8 keys        97.6 97.7 96.8   | C 99.9 100.1 100.0 ; S 99.8 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       96.9 97.0 97.1   | C 100.2 100.0 100.0 ; S 100.2 100.0 100.2
+   obj-iter           mut_obj_iter 1024 keys     98.2 96.9 96.8   | C 100.0 99.8 99.5 ; S 100.0 100.1 100.4
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.0 99.6   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.1
+   control-obj-iter   mut_obj_iter 64 keys       100.2 100.1 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.7 99.7 100.2   | C 100.0 100.0 99.9 ; S 99.8 100.1 99.9
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       99.8 99.9 100.1   | C 99.6 100.2 99.6 ; S 99.9 100.3 100.2
+   build              array append 1M strncpy    111.3 111.4 111.7   | C 99.4 100.4 99.6 ; S 100.0 99.9 99.3
+   build              object add 200k strn/uint  99.7 97.0 99.0   | C 100.4 99.9 100.0 ; S 99.8 99.9 100.2
+   build              prepend+remove_first 200k  104.5 104.8 104.5   | C 100.0 100.0 100.0 ; S 99.9 100.1 99.9
+   control-build      array append 1M uint       100.1 100.3 99.8   | C 99.8 100.2 100.2 ; S 100.3 99.3 99.9
+   control-build      array append 1M strncpy    100.5 99.9 100.3   | C 99.8 100.2 99.7 ; S 99.6 100.0 100.2
+   control-build      object add 200k strn/uint  99.8 100.0 100.0   | C 100.1 100.1 100.0 ; S 100.0 99.8 99.9
+   control-build      prepend+remove_first 200k  100.0 99.9 100.0   | C 99.9 100.0 100.1 ; S 100.0 100.0 99.9
+   obj-iter           mut_obj_iter 8 keys        97.8 96.6 97.7   | C 99.9 99.0 99.9 ; S 100.0 100.2 100.4
+   obj-iter           mut_obj_iter 64 keys       97.2 97.1 97.2   | C 100.0 100.0 100.0 ; S 100.0 100.2 100.3
+   obj-iter           mut_obj_iter 1024 keys     97.1 96.3 96.8   | C 100.1 99.7 99.9 ; S 100.0 100.0 100.1
+   control-obj-iter   mut_obj_iter 8 keys        100.2 99.8 100.0   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.3 99.7 99.7   | C 100.0 99.9 100.5 ; S 100.0 100.0 100.3
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       100.9 101.0 101.3   | C 94.1 93.8 94.3 ; S 100.4 99.7 100.6
+   build              array append 1M strncpy    108.6 108.7 108.7   | C 99.9 99.8 100.2 ; S 100.2 100.1 100.2
+   build              object add 200k strn/uint  92.2 91.2 92.3   | C 104.1 99.5 103.6 ; S 100.0 100.0 99.9
+   build              prepend+remove_first 200k  99.9 99.9 100.1   | C 100.1 99.6 100.1 ; S 100.2 100.3 100.1
+   control-build      array append 1M uint       100.0 99.8 100.0   | C 99.8 99.9 100.2 ; S 106.5 106.2 106.4
+   control-build      array append 1M strncpy    100.0 100.0 100.6   | C 100.0 98.8 100.7 ; S 100.0 98.7 100.3
+   control-build      object add 200k strn/uint  101.6 101.3 101.4   | C 99.8 100.3 100.0 ; S 98.4 98.3 98.1
+   control-build      prepend+remove_first 200k  95.8 95.8 95.8   | C 94.8 94.9 94.8 ; S 99.0 99.0 98.9
+   obj-iter           mut_obj_iter 8 keys        97.9 97.4 96.6   | C 99.9 100.3 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       97.2 96.9 97.2   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.3
+   obj-iter           mut_obj_iter 1024 keys     97.0 103.0 96.8   | C 99.7 99.7 99.7 ; S 100.3 100.4 100.4
+   control-obj-iter   mut_obj_iter 8 keys        99.8 100.0 99.8   | C 100.0 100.0 100.0 ; S 100.0 99.7 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 99.9   | C 100.0 100.0 100.1 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.5 99.7 99.9   | C 99.4 99.6 100.0 ; S 100.0 99.9 100.0
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       99.7 100.1 99.8   | C 100.5 99.8 100.1 ; S 100.1 100.6 100.2
+   build              array append 1M strncpy    111.8 111.1 111.6   | C 99.8 99.4 100.0 ; S 99.6 100.1 99.3
+   build              object add 200k strn/uint  100.7 101.2 101.8   | C 100.0 100.0 99.7 ; S 100.2 99.8 99.7
+   build              prepend+remove_first 200k  100.0 99.8 100.0   | C 100.0 99.9 99.9 ; S 100.0 100.1 99.9
+   control-build      array append 1M uint       100.2 99.8 99.6   | C 99.7 100.2 100.5 ; S 100.1 100.0 100.2
+   control-build      array append 1M strncpy    99.7 99.9 100.0   | C 100.1 100.5 100.6 ; S 100.0 100.0 99.7
+   control-build      object add 200k strn/uint  99.9 100.1 99.7   | C 99.9 99.9 99.8 ; S 100.2 100.3 100.1
+   control-build      prepend+remove_first 200k  99.8 100.0 99.9   | C 99.9 100.0 100.2 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 8 keys        100.1 100.6 100.2   | C 100.3 100.0 99.7 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       98.8 98.9 99.1   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.7 99.5 98.9   | C 99.9 99.6 99.7 ; S 100.2 100.0 100.2
+   control-obj-iter   mut_obj_iter 8 keys        99.6 99.9 100.0   | C 100.6 100.2 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       99.9 100.0 100.0   | C 100.0 100.0 100.1 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.2 99.8 100.1   | C 100.2 100.0 100.0 ; S 99.9 99.8 100.0
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       100.2 99.8 100.2   | C 99.7 100.1 100.2 ; S 99.7 99.8 100.4
+   build              array append 1M strncpy    108.6 108.9 108.6   | C 100.0 99.8 100.3 ; S 100.6 99.9 99.7
+   build              object add 200k strn/uint  94.4 94.7 93.5   | C 102.2 101.8 101.6 ; S 100.1 100.1 100.0
+   build              prepend+remove_first 200k  100.0 100.0 100.1   | C 99.9 100.0 99.9 ; S 100.2 100.0 100.0
+   control-build      array append 1M uint       99.8 99.9 100.3   | C 95.9 95.5 95.7 ; S 95.6 95.4 95.9
+   control-build      array append 1M strncpy    100.0 100.0 99.9   | C 99.9 99.5 100.2 ; S 100.2 99.8 99.9
+   control-build      object add 200k strn/uint  99.3 101.6 102.3   | C 97.8 99.7 99.9 ; S 98.7 98.3 97.3
+   control-build      prepend+remove_first 200k  100.1 99.9 100.2   | C 99.0 100.1 99.2 ; S 101.1 99.9 101.0
+   obj-iter           mut_obj_iter 8 keys        99.6 99.5 99.8   | C 100.0 100.0 100.0 ; S 99.9 100.0 100.3
+   obj-iter           mut_obj_iter 64 keys       101.1 101.1 101.2   | C 100.0 100.0 100.0 ; S 100.1 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     100.0 99.9 99.8   | C 99.6 100.0 99.8 ; S 100.3 100.1 99.8
+   control-obj-iter   mut_obj_iter 8 keys        100.2 99.7 100.0   | C 100.3 100.0 100.0 ; S 99.8 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 99.9 100.0   | C 100.0 100.1 100.0 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 1024 keys     100.4 99.8 99.8   | C 99.9 100.2 100.1 ; S 99.9 100.1 100.4
+
+AMD EPYC 7763 64-Core Processor (job 147951967812)
+ == default, one copy a side
+   build              array append 1M uint       98.6 98.3 95.3   | C 100.2 99.7 99.9 ; S 99.7 100.1 100.3
+   build              array append 1M strncpy    108.6 108.2 108.4   | C 100.3 99.5 100.1 ; S 99.8 100.1 99.9
+   build              object add 200k strn/uint  92.1 92.1 92.7   | C 99.8 100.1 99.9 ; S 100.0 100.0 100.0
+   build              prepend+remove_first 200k  106.1 106.0 105.7   | C 100.0 100.1 100.0 ; S 100.0 99.3 99.8
+   control-build      array append 1M uint       100.0 100.0 99.9   | C 99.4 99.8 99.9 ; S 100.5 100.1 100.1
+   control-build      array append 1M strncpy    99.9 99.9 99.9   | C 100.0 100.2 99.8 ; S 100.1 100.2 100.2
+   control-build      object add 200k strn/uint  99.8 100.4 99.9   | C 100.5 99.7 100.3 ; S 100.1 100.0 100.0
+   control-build      prepend+remove_first 200k  99.9 100.0 99.9   | C 100.0 100.0 100.1 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 8 keys        99.7 100.0 100.0   | C 99.7 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       100.4 99.9 99.9   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.9 103.3 100.7   | C 99.8 99.8 99.7 ; S 100.3 99.7 100.0
+   control-obj-iter   mut_obj_iter 8 keys        99.4 100.6 99.4   | C 100.5 100.0 100.0 ; S 100.0 100.6 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.1   | C 100.0 100.0 100.0 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 100.0 99.8   | C 100.0 100.3 99.6 ; S 99.8 100.3 99.8
+ == default, specialized
+   build              array append 1M uint       95.5 94.7 94.7   | C 105.0 105.6 105.6 ; S 99.9 100.4 100.2
+   build              array append 1M strncpy    108.9 108.7 109.1   | C 100.1 100.4 99.9 ; S 100.0 99.6 99.5
+   build              object add 200k strn/uint  99.9 99.6 99.9   | C 101.4 102.0 101.6 ; S 100.0 99.7 100.2
+   build              prepend+remove_first 200k  99.8 100.0 99.8   | C 100.1 100.1 99.9 ; S 100.0 100.1 100.1
+   control-build      array append 1M uint       100.0 100.1 100.0   | C 100.0 100.1 100.2 ; S 100.0 99.9 100.3
+   control-build      array append 1M strncpy    100.1 100.5 100.2   | C 100.1 100.0 100.0 ; S 99.8 99.8 100.3
+   control-build      object add 200k strn/uint  100.4 100.3 99.0   | C 100.3 100.1 99.8 ; S 95.0 101.7 98.1
+   control-build      prepend+remove_first 200k  98.8 99.1 100.4   | C 106.8 106.9 105.1 ; S 99.8 100.3 100.1
+   obj-iter           mut_obj_iter 8 keys        97.8 96.3 97.6   | C 100.0 100.0 99.9 ; S 100.0 100.1 100.1
+   obj-iter           mut_obj_iter 64 keys       97.2 97.1 97.2   | C 100.0 100.0 100.0 ; S 100.0 100.2 100.0
+   obj-iter           mut_obj_iter 1024 keys     96.7 96.8 96.8   | C 100.0 99.4 99.5 ; S 100.3 100.0 100.0
+   control-obj-iter   mut_obj_iter 8 keys        100.0 100.6 100.1   | C 100.0 100.0 100.0 ; S 99.9 100.6 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.2 99.8 99.9   | C 100.0 99.8 99.9 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.8 99.9 99.9   | C 100.1 99.9 100.0 ; S 99.9 100.1 100.0
+ == -align-all-functions=5, one copy a side
+   build              array append 1M uint       99.3 99.8 100.0   | C 99.9 100.1 100.0 ; S 99.9 100.1 100.1
+   build              array append 1M strncpy    111.6 111.9 111.3   | C 100.0 100.1 100.2 ; S 100.0 99.8 100.2
+   build              object add 200k strn/uint  101.5 100.6 97.7   | C 100.4 99.9 100.0 ; S 99.6 100.1 100.2
+   build              prepend+remove_first 200k  104.7 105.1 105.2   | C 100.0 100.0 100.0 ; S 100.0 100.7 99.6
+   control-build      array append 1M uint       99.8 100.2 100.1   | C 100.1 100.0 100.0 ; S 100.1 100.0 99.8
+   control-build      array append 1M strncpy    100.3 100.2 99.9   | C 100.1 100.1 99.7 ; S 100.5 100.0 100.2
+   control-build      object add 200k strn/uint  99.8 100.1 100.0   | C 99.7 100.0 100.0 ; S 100.2 99.7 100.0
+   control-build      prepend+remove_first 200k  100.1 100.0 99.9   | C 99.8 100.0 100.2 ; S 100.1 100.1 100.0
+   obj-iter           mut_obj_iter 8 keys        97.8 96.6 97.8   | C 100.0 100.0 100.0 ; S 100.3 100.0 99.8
+   obj-iter           mut_obj_iter 64 keys       97.2 97.2 97.3   | C 100.0 100.0 100.0 ; S 100.1 100.2 100.2
+   obj-iter           mut_obj_iter 1024 keys     97.0 97.4 97.1   | C 100.1 99.7 99.9 ; S 99.8 100.1 100.1
+   control-obj-iter   mut_obj_iter 8 keys        99.8 99.9 100.0   | C 99.8 99.8 100.0 ; S 100.1 99.9 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.1 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 99.9 100.1   | C 99.8 100.2 100.1 ; S 100.0 100.0 99.6
+ == -align-all-functions=5, specialized
+   build              array append 1M uint       99.6 100.3 99.8   | C 94.4 94.5 94.3 ; S 100.0 99.8 100.0
+   build              array append 1M strncpy    108.6 108.6 108.5   | C 99.8 100.0 99.9 ; S 100.0 99.9 100.2
+   build              object add 200k strn/uint  92.1 91.7 91.6   | C 103.8 106.3 105.0 ; S 100.1 100.0 100.0
+   build              prepend+remove_first 200k  100.4 99.8 100.5   | C 100.0 99.9 99.4 ; S 99.2 100.0 101.1
+   control-build      array append 1M uint       100.0 99.7 100.0   | C 99.9 100.2 100.0 ; S 104.8 104.6 104.0
+   control-build      array append 1M strncpy    100.1 100.3 100.3   | C 100.2 100.0 99.8 ; S 99.9 99.5 99.9
+   control-build      object add 200k strn/uint  102.0 101.3 101.8   | C 99.9 100.0 99.9 ; S 98.0 98.5 98.2
+   control-build      prepend+remove_first 200k  95.9 95.9 95.8   | C 95.1 95.2 95.1 ; S 99.3 99.4 99.3
+   obj-iter           mut_obj_iter 8 keys        97.9 97.2 97.7   | C 100.1 100.0 100.3 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       96.9 97.2 97.2   | C 100.0 100.0 100.0 ; S 100.0 100.2 100.3
+   obj-iter           mut_obj_iter 1024 keys     96.6 99.1 98.0   | C 99.7 99.6 100.1 ; S 100.0 99.9 100.2
+   control-obj-iter   mut_obj_iter 8 keys        99.9 99.8 100.2   | C 100.0 100.0 100.1 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.0 100.0   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     99.8 99.8 99.6   | C 99.8 99.8 99.6 ; S 100.0 99.9 99.9
+ == -align-all-nofallthru-blocks=5, one copy a side
+   build              array append 1M uint       100.2 100.4 100.2   | C 99.9 100.2 99.9 ; S 99.7 99.6 99.8
+   build              array append 1M strncpy    111.4 111.1 111.8   | C 100.0 99.8 99.7 ; S 99.8 99.7 99.8
+   build              object add 200k strn/uint  101.5 101.0 101.8   | C 99.9 99.8 99.7 ; S 99.8 99.8 99.5
+   build              prepend+remove_first 200k  99.9 100.2 99.9   | C 99.9 100.0 99.9 ; S 99.9 100.2 100.0
+   control-build      array append 1M uint       100.0 99.7 99.9   | C 99.6 99.6 100.0 ; S 100.1 99.9 100.0
+   control-build      array append 1M strncpy    99.9 100.2 99.8   | C 100.0 100.0 99.6 ; S 100.1 99.7 99.9
+   control-build      object add 200k strn/uint  100.4 100.2 99.9   | C 100.0 99.9 99.8 ; S 99.6 99.9 99.8
+   control-build      prepend+remove_first 200k  99.8 100.0 100.0   | C 99.8 100.1 99.9 ; S 100.0 99.9 99.9
+   obj-iter           mut_obj_iter 8 keys        100.5 100.5 101.1   | C 100.0 100.1 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 64 keys       98.8 98.8 98.8   | C 99.9 100.0 100.0 ; S 100.0 100.0 100.0
+   obj-iter           mut_obj_iter 1024 keys     99.8 99.9 94.1   | C 99.5 100.0 99.8 ; S 100.2 100.1 99.8
+   control-obj-iter   mut_obj_iter 8 keys        99.7 100.7 99.3   | C 100.0 100.0 100.4 ; S 100.0 99.7 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.0 100.1 99.9   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.0
+   control-obj-iter   mut_obj_iter 1024 keys     100.0 99.8 100.0   | C 99.9 100.1 99.6 ; S 99.8 100.1 100.2
+ == -align-all-nofallthru-blocks=5, specialized
+   build              array append 1M uint       99.7 99.9 99.8   | C 100.1 100.0 100.3 ; S 99.8 100.2 99.7
+   build              array append 1M strncpy    109.2 110.8 109.2   | C 100.3 99.8 100.2 ; S 100.5 100.0 100.3
+   build              object add 200k strn/uint  94.2 94.2 95.9   | C 101.1 101.7 101.0 ; S 100.0 100.0 100.0
+   build              prepend+remove_first 200k  100.1 100.0 100.0   | C 100.0 100.1 100.0 ; S 100.0 100.1 100.0
+   control-build      array append 1M uint       100.1 100.1 99.9   | C 97.2 95.7 97.1 ; S 96.7 95.7 97.2
+   control-build      array append 1M strncpy    100.0 100.1 100.0   | C 100.2 100.1 99.6 ; S 99.9 100.1 100.0
+   control-build      object add 200k strn/uint  100.7 100.6 98.5   | C 99.8 99.4 97.0 ; S 99.1 99.1 98.1
+   control-build      prepend+remove_first 200k  99.9 100.1 100.2   | C 99.7 100.0 100.1 ; S 99.9 100.0 100.1
+   obj-iter           mut_obj_iter 8 keys        99.8 99.6 99.2   | C 100.0 100.0 99.7 ; S 100.0 100.0 99.8
+   obj-iter           mut_obj_iter 64 keys       101.2 100.8 101.3   | C 100.0 100.2 100.0 ; S 100.0 100.0 99.9
+   obj-iter           mut_obj_iter 1024 keys     99.6 100.0 100.1   | C 99.2 99.5 99.9 ; S 100.0 100.0 99.9
+   control-obj-iter   mut_obj_iter 8 keys        99.9 100.0 100.1   | C 100.0 100.0 100.0 ; S 100.0 100.0 100.0
+   control-obj-iter   mut_obj_iter 64 keys       100.1 100.0 100.2   | C 100.0 100.0 100.0 ; S 100.0 100.1 100.1
+   control-obj-iter   mut_obj_iter 1024 keys     100.1 99.8 99.4   | C 100.1 99.9 100.1 ; S 99.4 100.0 100.0

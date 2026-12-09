@@ -1,0 +1,295 @@
+`build object add 200k strn/uint` under Linux on arm64: the instructions of the loop before and
+after ddbcb9d, and the row on the Neoverse-V3 before and after.
+
+The loop adds a key made with `yyjson_mut_strn` / `spiMutStrn` and a value made with
+`yyjson_mut_uint` / `spiMutUInt` to an object, 200,000 times. The disassembly is of the default
+build's object files on an ubuntu-24.04-arm runner (runs 48226150979 at c5bf57c and 48228144053
+at ddbcb9d, `profile` input `dump <names>`). One iteration, in the order it executes when nothing
+is nil and the pool has room:
+
+yyjson, 48 instructions (the same in both runs):
+    4eec  mul x28, x24, x22
+    4ef0  smulh x8, x24, x22
+    4ef4  cmp x8, x28, asr #63
+    4ef8  b.ne 0x5050 <f>
+    4efc  cbz w25, 0x4f88 <f>
+    4f00  ldp x27, x8, [x0, #0x50]
+    4f04  cmp x8, x27
+    4f08  b.eq 0x4fc0 <f>
+    4f0c  add x8, x27, #0x18
+    4f10  stur x8, [x0, #0x50]
+    4f14  cbz x27, 0x4f20 <f>
+    4f18  add x8, x20, x28
+    4f1c  stp x21, x8, [x27]
+    4f20  ldp x8, x9, [x0, #0x50]
+    4f24  cmp x9, x8
+    4f28  b.eq 0x4f98 <f>
+    4f2c  add x9, x8, #0x18
+    4f30  stur x9, [x0, #0x50]
+    4f34  cbz x8, 0x4f3c <f>
+    4f38  stp x26, x24, [x8]
+    4f3c  cbz x23, 0x4ee0 <f>
+    4f40  cbz x27, 0x4ee0 <f>
+    4f44  ldr x9, [x23]
+    4f48  and x10, x9, #0x7
+    4f4c  cmp x10, #0x7
+    4f50  b.ne 0x4ee0 <f>
+    4f54  cbz x8, 0x4ee0 <f>
+    4f58  ldr x10, [x27]
+    4f5c  and x10, x10, #0x7
+    4f60  cmp x10, #0x5
+    4f64  b.ne 0x4ee0 <f>
+    4f68  cmp x9, #0x100
+    4f6c  mov x10, x27
+    4f70  b.lo 0x4ec8 <f>
+    4f74  ldr x10, [x23, #0x8]
+    4f78  ldr x11, [x10, #0x10]
+    4f7c  ldr x10, [x11, #0x10]
+    4f80  str x27, [x11, #0x10]
+    4f84  b 0x4ec8 <f>
+    4ec8  and x11, x9, #0xffffffffffffff00
+    4ecc  str x10, [x8, #0x10]
+    4ed0  add x9, x11, w9, uxtb
+    4ed4  str x8, [x27, #0x10]
+    4ed8  add x8, x9, #0x100
+    4edc  stp x8, x27, [x23]
+    4ee0  add x24, x24, #0x1
+    4ee4  cmp x19, x24
+    4ee8  b.eq 0x5000 <f>
+
+TJSON at c5bf57c, 50 instructions:
+    5114  mul x27, x24, x23
+    5118  smulh x8, x24, x23
+    511c  cmp x8, x27, asr #63
+    5120  b.ne 0x52a0 <f>
+    5124  cbz x0, 0x51e0 <f>
+    5128  ldr x21, [x0, #0x50]
+    512c  cbz x20, 0x51ec <f>
+    5130  ldr x8, [x0, #0x58]
+    5134  cmp x8, x21
+    5138  b.eq 0x5214 <f>
+    513c  add x8, x21, #0x18
+    5140  str x8, [x0, #0x50]
+    5144  cbz x21, 0x5238 <f>
+    5148  add x8, x20, x27
+    514c  stp x25, x8, [x21]
+    5150  ldr x9, [x0, #0x50]
+    5154  ldr x8, [x0, #0x58]
+    5158  cmp x8, x9
+    515c  b.eq 0x51f8 <f>
+    5160  add x8, x9, #0x18
+    5164  str x8, [x0, #0x50]
+    5168  cbz x9, 0x5170 <f>
+    516c  stp x26, x24, [x9]
+    5170  cbz x22, 0x51d0 <f>
+    5174  cbz x21, 0x51d0 <f>
+    5178  ldr x8, [x22]
+    517c  and x10, x8, #0x7
+    5180  cmp x10, #0x7
+    5184  b.ne 0x51d0 <f>
+    5188  cbz x9, 0x51d0 <f>
+    518c  ldr x10, [x21]
+    5190  and x10, x10, #0x7
+    5194  cmp x10, #0x5
+    5198  b.ne 0x51d0 <f>
+    519c  cmp x8, #0x100
+    51a0  mov x10, x21
+    51a4  b.lo 0x51b8 <f>
+    51a8  ldr x10, [x22, #0x8]
+    51ac  ldr x11, [x10, #0x10]
+    51b0  ldr x10, [x11, #0x10]
+    51b4  str x21, [x11, #0x10]
+    51b8  and x11, x8, #0xffffffffffffff00
+    51bc  str x10, [x9, #0x10]
+    51c0  add x8, x11, w8, uxtb
+    51c4  str x9, [x21, #0x10]
+    51c8  add x8, x8, #0x100
+    51cc  stp x8, x21, [x22]
+    51d0  add x24, x24, #0x1
+    51d4  cmp x19, x24
+    51d8  b.ne 0x5114 <f>
+
+TJSON at ddbcb9d, 48 instructions:
+    50e8  mul x27, x24, x23
+    50ec  smulh x8, x24, x23
+    50f0  cmp x8, x27, asr #63
+    50f4  b.ne 0x5260 <f>
+    50f8  cbz x0, 0x51ac <f>
+    50fc  ldp x21, x8, [x0, #0x50]
+    5100  cmp x8, x21
+    5104  b.eq 0x51b8 <f>
+    5108  add x8, x21, #0x18
+    510c  str x8, [x0, #0x50]
+    5110  cbz x21, 0x51f8 <f>
+    5114  add x8, x20, x27
+    5118  stp x25, x8, [x21]
+    511c  ldr x9, [x0, #0x50]
+    5120  ldr x8, [x0, #0x58]
+    5124  cmp x8, x9
+    5128  b.eq 0x51dc <f>
+    512c  add x8, x9, #0x18
+    5130  str x8, [x0, #0x50]
+    5134  cbz x9, 0x513c <f>
+    5138  stp x26, x24, [x9]
+    513c  cbz x22, 0x519c <f>
+    5140  cbz x21, 0x519c <f>
+    5144  ldr x8, [x22]
+    5148  and x10, x8, #0x7
+    514c  cmp x10, #0x7
+    5150  b.ne 0x519c <f>
+    5154  cbz x9, 0x519c <f>
+    5158  ldr x10, [x21]
+    515c  and x10, x10, #0x7
+    5160  cmp x10, #0x5
+    5164  b.ne 0x519c <f>
+    5168  cmp x8, #0x100
+    516c  mov x10, x21
+    5170  b.lo 0x5184 <f>
+    5174  ldr x10, [x22, #0x8]
+    5178  ldr x11, [x10, #0x10]
+    517c  ldr x10, [x11, #0x10]
+    5180  str x21, [x11, #0x10]
+    5184  and x11, x8, #0xffffffffffffff00
+    5188  str x10, [x9, #0x10]
+    518c  add x8, x11, w8, uxtb
+    5190  str x9, [x21, #0x10]
+    5194  add x8, x8, #0x100
+    5198  stp x8, x21, [x22]
+    519c  add x24, x24, #0x1
+    51a0  cmp x19, x24
+    51a4  b.ne 0x50e8 <f>
+
+Until ddbcb9d `mutValOneStr` tested the string pointer with `isSome(str)`, a comparison of its
+bits, outside Linux on x86-64. The benchmark passes a pointer that is not optional; the optimizer
+cannot tell that its bits are not zero, so the test stayed in the loop (`cbz x20`), and the load
+of the pool's cursor was hoisted above it, which split the `ldp` that reads the cursor and the
+end of the pool. yyjson tests `doc && str` once before the loop and keeps the result in a
+register (`cbz w25`). With `str != nil` the test folds away for such a caller. Linux on x86-64
+takes the other branch of the `#if` and its code did not change: .text, .rodata and .data of the
+benchmark binary are byte for byte the same before and after.
+
+The row on the Neoverse-V3, `build` group and its control only, three rounds in every build,
+TJSON_BENCH_SITES=1. Before: run 48224838013 at c5bf57c, nine machines. After: run 48228146884 at
+ddbcb9d, four machines of forty ubuntu-24.04-arm jobs gated on the processor. With
+-align-all-blocks=5 both loops run at a fixed rate on this processor (each timing place reads
+100.0% of the other in every round, on both sides); in that build the row was 96.5-96.6% in all
+twenty-seven rounds before and is 100.0% in all twelve after. In the default build the median
+goes from 98.8% to 99.9%, where the control's median is 99.9%.
+
+A line gives, for one row in one build: machines, rounds, the least, median and greatest `best`
+percentage over all rounds, the rounds at 100% or more, and the machines where every round
+("all on") and where some round ("some on") is at 100% or more.
+
+Before:
+## Neoverse-V3
+   build array append 1M uint
+      default                           9 machines  27 rounds   98.4  99.8 101.3  >=100:   9 rounds, all on 0, some on 7
+      -align-all-functions=4            9 machines  27 rounds   94.6  98.0 100.3  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=7            9 machines  27 rounds   96.1  99.6 103.5  >=100:  11 rounds, all on 0, some on 8
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   98.1 101.3 104.7  >=100:  21 rounds, all on 4, some on 9
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   98.4 101.4 104.4  >=100:  22 rounds, all on 4, some on 9
+      -align-all-blocks=4               9 machines  27 rounds   97.6  99.5 102.3  >=100:  10 rounds, all on 0, some on 7
+      -align-all-blocks=5               9 machines  27 rounds  105.5 105.6 105.6  >=100:  27 rounds, all on 9, some on 9
+      -align-loops=32                   9 machines  27 rounds   94.8  98.7 101.4  >=100:   4 rounds, all on 0, some on 3
+   build object add 200k strn/uint
+      default                           9 machines  27 rounds   97.6  98.8 100.5  >=100:   3 rounds, all on 0, some on 3
+      -align-all-functions=4            9 machines  27 rounds   93.3  98.4 106.5  >=100:   5 rounds, all on 0, some on 4
+      -align-all-functions=7            9 machines  27 rounds   95.5  97.0 102.5  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   90.0  97.7 103.0  >=100:   3 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   96.0  99.1 102.9  >=100:   7 rounds, all on 0, some on 5
+      -align-all-blocks=4               9 machines  27 rounds   96.3  97.9 101.6  >=100:   2 rounds, all on 0, some on 2
+      -align-all-blocks=5               9 machines  27 rounds   96.5  96.6  96.6  >=100:   0 rounds, all on 0, some on 0
+      -align-loops=32                   9 machines  27 rounds   91.6  97.0 102.1  >=100:   3 rounds, all on 0, some on 3
+   build prepend+remove_first 200k
+      default                           9 machines  27 rounds   99.0  99.6 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=4            9 machines  27 rounds  100.6 101.4 101.9  >=100:  27 rounds, all on 9, some on 9
+      -align-all-functions=7            9 machines  27 rounds  100.6 101.4 101.9  >=100:  27 rounds, all on 9, some on 9
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   99.2  99.5 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   99.1  99.4  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-blocks=4               9 machines  27 rounds   99.9 100.4 100.8  >=100:  26 rounds, all on 8, some on 9
+      -align-all-blocks=5               9 machines  27 rounds  104.2 104.9 105.2  >=100:  27 rounds, all on 9, some on 9
+      -align-loops=32                   9 machines  27 rounds   99.1  99.6 100.7  >=100:   2 rounds, all on 0, some on 2
+   control-build array append 1M uint
+      default                           9 machines  27 rounds   99.4  99.9 101.5  >=100:  12 rounds, all on 0, some on 7
+      -align-all-functions=4            9 machines  27 rounds   96.7 100.9 104.5  >=100:  19 rounds, all on 2, some on 9
+      -align-all-functions=7            9 machines  27 rounds   96.6 100.3 103.5  >=100:  15 rounds, all on 1, some on 9
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   97.4  99.4 104.1  >=100:  11 rounds, all on 0, some on 8
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   97.9  99.9 103.0  >=100:  13 rounds, all on 1, some on 7
+      -align-all-blocks=4               9 machines  27 rounds   96.9  99.8 102.5  >=100:  13 rounds, all on 1, some on 9
+      -align-all-blocks=5               9 machines  27 rounds   99.9 100.0 100.1  >=100:  22 rounds, all on 4, some on 9
+      -align-loops=32                   9 machines  27 rounds   98.0  99.7 103.5  >=100:  11 rounds, all on 0, some on 9
+   control-build object add 200k strn/uint
+      default                           9 machines  27 rounds   98.8 100.0 101.2  >=100:  15 rounds, all on 1, some on 9
+      -align-all-functions=4            9 machines  27 rounds   98.7  99.9 101.6  >=100:  13 rounds, all on 1, some on 8
+      -align-all-functions=7            9 machines  27 rounds   99.6 100.1 102.3  >=100:  18 rounds, all on 2, some on 9
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   96.3 100.0 102.6  >=100:  15 rounds, all on 1, some on 8
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   99.2 100.0 100.4  >=100:  17 rounds, all on 2, some on 9
+      -align-all-blocks=4               9 machines  27 rounds   97.1 100.0 103.3  >=100:  15 rounds, all on 1, some on 9
+      -align-all-blocks=5               9 machines  27 rounds  100.0 100.0 100.0  >=100:  27 rounds, all on 9, some on 9
+      -align-loops=32                   9 machines  27 rounds   96.2 100.0 102.3  >=100:  16 rounds, all on 2, some on 8
+   control-build prepend+remove_first 200k
+      default                           9 machines  27 rounds   99.8 100.0 100.4  >=100:  18 rounds, all on 3, some on 9
+      -align-all-functions=4            9 machines  27 rounds   99.6 100.0 100.2  >=100:  17 rounds, all on 3, some on 8
+      -align-all-functions=7            9 machines  27 rounds   99.7 100.0 100.2  >=100:  20 rounds, all on 4, some on 9
+      -align-all-nofallthru-blocks=4    9 machines  27 rounds   99.7 100.1 100.3  >=100:  21 rounds, all on 4, some on 9
+      -align-all-nofallthru-blocks=6    9 machines  27 rounds   99.8 100.0 100.2  >=100:  16 rounds, all on 1, some on 8
+      -align-all-blocks=4               9 machines  27 rounds   99.8 100.0 100.3  >=100:  19 rounds, all on 2, some on 9
+      -align-all-blocks=5               9 machines  27 rounds   99.8 100.0 100.2  >=100:  25 rounds, all on 7, some on 9
+      -align-loops=32                   9 machines  27 rounds   99.8 100.0 100.3  >=100:  19 rounds, all on 3, some on 8
+
+After:
+## Neoverse-V3
+   build array append 1M uint
+      default                           4 machines  12 rounds   97.8 100.0 101.0  >=100:   6 rounds, all on 0, some on 4
+      -align-all-functions=5            4 machines  12 rounds   98.6 100.2 104.4  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=6            4 machines  12 rounds   96.0 100.3 102.1  >=100:   6 rounds, all on 0, some on 4
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   98.6 101.0 104.0  >=100:   8 rounds, all on 1, some on 4
+      -align-all-functions=4            4 machines  12 rounds   96.2  98.7 100.3  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=7            4 machines  12 rounds   97.1  99.9 105.1  >=100:   6 rounds, all on 0, some on 4
+      -align-all-blocks=5               4 machines  12 rounds  105.5 105.6 105.6  >=100:  12 rounds, all on 4, some on 4
+      -align-loops=32                   4 machines  12 rounds   93.5  98.9 100.4  >=100:   1 rounds, all on 0, some on 1
+   build object add 200k strn/uint
+      default                           4 machines  12 rounds   98.3  99.9 101.6  >=100:   5 rounds, all on 0, some on 4
+      -align-all-functions=5            4 machines  12 rounds   95.6  99.3 102.2  >=100:   5 rounds, all on 0, some on 4
+      -align-all-functions=6            4 machines  12 rounds   96.0  99.9 102.8  >=100:   6 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   97.0  98.0 102.8  >=100:   4 rounds, all on 0, some on 3
+      -align-all-functions=4            4 machines  12 rounds   96.0  99.4 101.6  >=100:   5 rounds, all on 0, some on 4
+      -align-all-functions=7            4 machines  12 rounds   92.3  98.2 102.3  >=100:   2 rounds, all on 0, some on 2
+      -align-all-blocks=5               4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-loops=32                   4 machines  12 rounds   96.1  98.0 100.9  >=100:   5 rounds, all on 0, some on 4
+   build prepend+remove_first 200k
+      default                           4 machines  12 rounds   99.2  99.5  99.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5            4 machines  12 rounds  100.8 101.2 101.9  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=6            4 machines  12 rounds  100.7 101.5 101.8  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   98.8  99.4  99.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=4            4 machines  12 rounds  100.2 101.5 101.9  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=7            4 machines  12 rounds  100.7 101.2 101.7  >=100:  12 rounds, all on 4, some on 4
+      -align-all-blocks=5               4 machines  12 rounds  104.7 104.8 105.4  >=100:  12 rounds, all on 4, some on 4
+      -align-loops=32                   4 machines  12 rounds   99.3  99.5  99.8  >=100:   0 rounds, all on 0, some on 0
+   control-build array append 1M uint
+      default                           4 machines  12 rounds   99.6 100.1 100.8  >=100:   6 rounds, all on 0, some on 4
+      -align-all-functions=5            4 machines  12 rounds   97.5 100.3 102.4  >=100:   8 rounds, all on 0, some on 4
+      -align-all-functions=6            4 machines  12 rounds   97.7  99.3 100.8  >=100:   3 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   98.1  99.5 100.6  >=100:   4 rounds, all on 0, some on 3
+      -align-all-functions=4            4 machines  12 rounds   96.9 100.5 101.9  >=100:   8 rounds, all on 1, some on 4
+      -align-all-functions=7            4 machines  12 rounds   97.8  99.9 103.3  >=100:   6 rounds, all on 0, some on 4
+      -align-all-blocks=5               4 machines  12 rounds   99.9 100.0 100.0  >=100:  10 rounds, all on 3, some on 4
+      -align-loops=32                   4 machines  12 rounds   95.4  99.6 102.2  >=100:   5 rounds, all on 0, some on 3
+   control-build object add 200k strn/uint
+      default                           4 machines  12 rounds   98.2  99.9 100.3  >=100:   5 rounds, all on 0, some on 4
+      -align-all-functions=5            4 machines  12 rounds   98.4 100.0 102.2  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=6            4 machines  12 rounds   97.2 100.0 100.3  >=100:   6 rounds, all on 0, some on 4
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   99.2 100.0 100.3  >=100:   7 rounds, all on 0, some on 4
+      -align-all-functions=4            4 machines  12 rounds   96.4 100.0 101.2  >=100:   9 rounds, all on 2, some on 4
+      -align-all-functions=7            4 machines  12 rounds   98.7 100.0 104.3  >=100:   6 rounds, all on 1, some on 3
+      -align-all-blocks=5               4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-loops=32                   4 machines  12 rounds   97.3 100.2 100.4  >=100:   7 rounds, all on 1, some on 4
+   control-build prepend+remove_first 200k
+      default                           4 machines  12 rounds   99.8 100.0 100.2  >=100:   6 rounds, all on 0, some on 3
+      -align-all-functions=5            4 machines  12 rounds   99.8 100.0 100.2  >=100:   8 rounds, all on 1, some on 4
+      -align-all-functions=6            4 machines  12 rounds   99.8  99.9 100.1  >=100:   4 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5    4 machines  12 rounds   99.8 100.0 100.3  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=4            4 machines  12 rounds   99.7 100.0 100.1  >=100:   7 rounds, all on 0, some on 4
+      -align-all-functions=7            4 machines  12 rounds   99.8 100.0 100.1  >=100:   7 rounds, all on 0, some on 4
+      -align-all-blocks=5               4 machines  12 rounds   99.9 100.0 100.3  >=100:  11 rounds, all on 3, some on 4
+      -align-loops=32                   4 machines  12 rounds   99.7  99.8 100.2  >=100:   5 rounds, all on 0, some on 3

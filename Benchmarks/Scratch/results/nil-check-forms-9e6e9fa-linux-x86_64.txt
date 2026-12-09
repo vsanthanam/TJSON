@@ -1,0 +1,391 @@
+The `build` group under Linux x86_64 with the two forms of the mutable API's checks for nil, at
+9e6e9fa (runs 48230400054, twelve ubuntu-24.04 jobs: one EPYC 7763, four EPYC 9V74, two EPYC 9V45
+and one Xeon 6975P-C; and 48230403479, two hundred jobs gated on the Xeon 8573C and 8370C: eighteen
+machines and three). Six builds on each machine, three rounds of the group and of its control in
+each, TJSON_BENCH_SITES=1, one copy of each closure a side (the timing function of 2466e86).
+
+Under Linux on x86-64 `mutValOne`, `mutValOneStr` and the functions that add to an array or an
+object or remove an array's first value compile a form whose likelihood hints do not reach the
+branches; every other platform compiles the form whose hints do, which gives the loops yyjson's
+order of blocks. The choice was made at 46b32d1 and 5c0a1d1 with a timing function that gave
+yyjson the better of two copies of its loop. 9e6e9fa put the choice behind
+TJSON_HINTED_NIL_CHECKS for this measurement and 9d133ea took the flag out again; "+hinted" is a
+build with the flag, which is the form of the other platforms.
+
+Medians of the `best` column, the form the platform compiles / the hinted form, in the default
+build, with -align-all-functions=5 and with -align-all-nofallthru-blocks=5:
+
+                                        default        functions=5    nofallthru-blocks=5
+EPYC 7763 (1)   array append 1M uint     94.9 /  95.0   99.7 /  94.2   99.5 / 100.3
+                object add 200k          92.7 / 101.2  102.2 /  97.7  102.6 / 101.0
+                prepend+remove_first    104.6 /  99.2  105.4 /  94.3   99.5 /  94.7
+EPYC 9V74 (4)   array append 1M uint    100.2 / 100.0  100.1 /  99.9  100.1 /  99.9
+                object add 200k         111.8 /  99.5  119.7 / 100.3  109.8 /  99.2
+                prepend+remove_first    100.0 / 100.0  100.0 / 100.0  100.0 / 100.0
+EPYC 9V45 (2)   array append 1M uint    102.0 / 103.8   78.7 / 103.8  102.3 / 101.8
+                object add 200k          99.6 / 100.7   99.6 /  99.5   99.7 / 100.9
+                prepend+remove_first     99.7 /  99.8   99.6 / 100.8  100.5 / 100.6
+Xeon 6975P-C (1) array append 1M uint   101.1 /  99.6  100.8 /  99.7   99.9 /  99.7
+                object add 200k         100.8 /  97.3  101.1 /  99.9  103.4 /  99.6
+                prepend+remove_first     99.9 / 100.2   99.9 / 100.0  100.0 / 100.1
+Xeon 8573C (18) array append 1M uint     99.1 / 100.5   99.9 / 100.0  100.0 / 100.2
+                object add 200k         102.5 / 100.1  100.2 / 103.8  101.2 /  99.8
+                prepend+remove_first     98.3 / 100.0   97.7 /  99.7   99.5 / 100.0
+Xeon 8370C (3)  array append 1M uint    100.1 / 100.8   98.9 / 101.3   97.6 /  97.2
+                object add 200k         101.6 /  93.2   97.8 /  87.5   95.8 / 104.0
+                prepend+remove_first    100.2 / 105.0  100.6 / 106.6   98.9 / 100.0
+
+Neither form is ahead on every row of any kind of machine but the EPYC 9V74, where the form the
+platform compiles is ahead by 10 to 19 points on `object add 200k strn/uint` and level elsewhere,
+and one form's lead on a row turns into the other's with a different alignment of the same
+sources (the EPYC 7763 and the Xeon 8370C, `object add`; the EPYC 9V45, `array append 1M uint`).
+So the difference between the forms under Linux on x86-64 is one of placement, as it is between
+two copies of yyjson's own loops there (race-copies-2466e86-linux-x86_64.txt), and the form that
+platform compiled stays.
+
+A line below gives, for one row in one build: machines, rounds, the least, median and greatest
+`best` percentage over all rounds, the rounds at 100% or more, and the machines where every round
+("all on") and where some round ("some on") is at 100% or more.
+
+## AMD EPYC 7763 64-Core Processor
+   build array append 1M uint
+      default                                 1 machines   3 rounds   94.4  94.9  95.8  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 1 machines   3 rounds   93.8  95.0  98.5  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5                  1 machines   3 rounds   99.6  99.7  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5 +hinted          1 machines   3 rounds   94.1  94.2  94.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   98.8  99.5  99.6  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  100.2 100.3 100.6  >=100:   3 rounds, all on 1, some on 1
+   build array append 1M strncpy
+      default                                 1 machines   3 rounds  108.4 109.5 110.9  >=100:   3 rounds, all on 1, some on 1
+      +hinted                                 1 machines   3 rounds  111.5 111.6 112.2  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5                  1 machines   3 rounds  111.4 111.6 114.2  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds  112.5 112.6 112.7  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  111.0 111.4 112.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  112.7 112.7 113.0  >=100:   3 rounds, all on 1, some on 1
+   build object add 200k strn/uint
+      default                                 1 machines   3 rounds   91.9  92.7  92.8  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 1 machines   3 rounds  100.7 101.2 102.4  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   97.3 102.2 102.9  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   95.8  97.7 102.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  101.5 102.6 103.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  101.0 101.0 103.3  >=100:   3 rounds, all on 1, some on 1
+   build prepend+remove_first 200k
+      default                                 1 machines   3 rounds  104.5 104.6 104.6  >=100:   3 rounds, all on 1, some on 1
+      +hinted                                 1 machines   3 rounds   99.0  99.2  99.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5                  1 machines   3 rounds  104.5 105.4 105.6  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   93.3  94.3  94.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.4  99.5 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   94.4  94.7  94.9  >=100:   0 rounds, all on 0, some on 0
+   control-build array append 1M uint
+      default                                 1 machines   3 rounds   99.9  99.9  99.9  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 1 machines   3 rounds  100.0 100.2 100.6  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.6  99.8 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds  100.0 100.1 100.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.9 100.0 100.2  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.9 100.2 100.2  >=100:   2 rounds, all on 0, some on 1
+   control-build array append 1M strncpy
+      default                                 1 machines   3 rounds   99.9 100.0 100.2  >=100:   2 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.8  99.9 100.3  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.8 100.2 100.4  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.9 100.1 100.5  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   97.8  99.9  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.9 100.0 100.0  >=100:   2 rounds, all on 0, some on 1
+   control-build object add 200k strn/uint
+      default                                 1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds  100.1 100.2 100.3  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5                  1 machines   3 rounds  100.0 100.0 100.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.9 100.6 100.6  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  100.1 100.3 100.4  >=100:   3 rounds, all on 1, some on 1
+   control-build prepend+remove_first 200k
+      default                                 1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.9  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.9 100.0 100.0  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.9 100.0 100.0  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.9  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+## AMD EPYC 9V74 80-Core Processor
+   build array append 1M uint
+      default                                 4 machines  12 rounds  100.0 100.2 104.5  >=100:  12 rounds, all on 4, some on 4
+      +hinted                                 4 machines  12 rounds   99.7 100.0 100.2  >=100:   7 rounds, all on 0, some on 4
+      -align-all-functions=5                  4 machines  12 rounds  100.0 100.1 100.3  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   99.5  99.9 100.0  >=100:   3 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds  100.0 100.1 100.2  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds   99.8  99.9 100.0  >=100:   2 rounds, all on 0, some on 2
+   build array append 1M strncpy
+      default                                 4 machines  12 rounds  116.4 118.3 120.8  >=100:  12 rounds, all on 4, some on 4
+      +hinted                                 4 machines  12 rounds  116.7 120.8 124.0  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5                  4 machines  12 rounds  115.3 118.9 124.1  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds  116.6 118.7 123.3  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds  115.6 117.0 120.5  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds  115.8 118.5 120.4  >=100:  12 rounds, all on 4, some on 4
+   build object add 200k strn/uint
+      default                                 4 machines  12 rounds  100.2 111.8 121.5  >=100:  12 rounds, all on 4, some on 4
+      +hinted                                 4 machines  12 rounds   98.7  99.5 101.6  >=100:   4 rounds, all on 0, some on 3
+      -align-all-functions=5                  4 machines  12 rounds  100.4 119.7 120.7  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   98.1 100.3 103.1  >=100:   8 rounds, all on 1, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds  100.2 109.8 121.3  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds   98.2  99.2 102.2  >=100:   5 rounds, all on 0, some on 4
+   build prepend+remove_first 200k
+      default                                 4 machines  12 rounds  100.0 100.0 100.1  >=100:  12 rounds, all on 4, some on 4
+      +hinted                                 4 machines  12 rounds   99.9 100.0 100.0  >=100:  10 rounds, all on 2, some on 4
+      -align-all-functions=5                  4 machines  12 rounds   99.9 100.0 100.1  >=100:  10 rounds, all on 3, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   99.9 100.0 100.0  >=100:  10 rounds, all on 2, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds   99.9 100.0 100.0  >=100:   9 rounds, all on 2, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds  100.0 100.0 100.1  >=100:  12 rounds, all on 4, some on 4
+   control-build array append 1M uint
+      default                                 4 machines  12 rounds   99.9 100.0 100.2  >=100:  10 rounds, all on 2, some on 4
+      +hinted                                 4 machines  12 rounds   99.9 100.0 100.1  >=100:  10 rounds, all on 3, some on 4
+      -align-all-functions=5                  4 machines  12 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 1, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   99.9 100.0 100.1  >=100:   9 rounds, all on 2, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds  100.0 100.0 100.1  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds   99.9 100.0 100.1  >=100:  11 rounds, all on 3, some on 4
+   control-build array append 1M strncpy
+      default                                 4 machines  12 rounds   99.2  99.8 101.3  >=100:   5 rounds, all on 0, some on 3
+      +hinted                                 4 machines  12 rounds   99.2 100.0 100.8  >=100:   9 rounds, all on 2, some on 4
+      -align-all-functions=5                  4 machines  12 rounds   99.5 100.0 101.3  >=100:   7 rounds, all on 1, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   98.9  99.7 100.4  >=100:   3 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds   97.8 100.0 100.6  >=100:   6 rounds, all on 0, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds   99.1 100.0 101.1  >=100:   6 rounds, all on 0, some on 4
+   control-build object add 200k strn/uint
+      default                                 4 machines  12 rounds   99.6  99.9 100.3  >=100:   5 rounds, all on 0, some on 4
+      +hinted                                 4 machines  12 rounds   99.9 100.1 100.3  >=100:   9 rounds, all on 2, some on 4
+      -align-all-functions=5                  4 machines  12 rounds   99.9 100.0 100.3  >=100:  10 rounds, all on 2, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds   99.6 100.0 100.3  >=100:   7 rounds, all on 1, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds   99.7 100.0 100.2  >=100:   6 rounds, all on 0, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds   99.6 100.0 100.2  >=100:   6 rounds, all on 1, some on 3
+   control-build prepend+remove_first 200k
+      default                                 4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      +hinted                                 4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5                  4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-all-functions=5 +hinted          4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5          4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+      -align-all-nofallthru-blocks=5 +hinted  4 machines  12 rounds  100.0 100.0 100.0  >=100:  12 rounds, all on 4, some on 4
+## AMD EPYC 9V45 96-Core Processor
+   build array append 1M uint
+      default                                 2 machines   6 rounds  101.8 102.0 103.0  >=100:   6 rounds, all on 2, some on 2
+      +hinted                                 2 machines   6 rounds  103.3 103.8 104.0  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   78.4  78.7  79.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5 +hinted          2 machines   6 rounds  103.4 103.8 104.1  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds  102.1 102.3 102.6  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds  101.6 101.8 102.2  >=100:   6 rounds, all on 2, some on 2
+   build array append 1M strncpy
+      default                                 2 machines   6 rounds  104.5 105.2 107.5  >=100:   6 rounds, all on 2, some on 2
+      +hinted                                 2 machines   6 rounds  107.6 107.7 109.4  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5                  2 machines   6 rounds  105.3 105.9 110.6  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5 +hinted          2 machines   6 rounds  106.6 107.5 107.8  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds  105.0 105.5 110.1  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds  106.5 106.8 111.3  >=100:   6 rounds, all on 2, some on 2
+   build object add 200k strn/uint
+      default                                 2 machines   6 rounds   99.6  99.6  99.8  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 2 machines   6 rounds   99.6 100.7 101.0  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.4  99.6  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5 +hinted          2 machines   6 rounds   99.0  99.5 100.2  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds   99.7  99.7 101.9  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds  100.3 100.9 101.0  >=100:   6 rounds, all on 2, some on 2
+   build prepend+remove_first 200k
+      default                                 2 machines   6 rounds   99.6  99.7  99.9  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 2 machines   6 rounds   99.6  99.8 100.4  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  2 machines   6 rounds   99.6  99.6 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          2 machines   6 rounds  100.6 100.8 101.1  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds   99.9 100.5 100.6  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds  100.5 100.6 101.0  >=100:   6 rounds, all on 2, some on 2
+   control-build array append 1M uint
+      default                                 2 machines   6 rounds   99.9 100.0 100.1  >=100:   5 rounds, all on 1, some on 2
+      +hinted                                 2 machines   6 rounds   99.8 100.0 100.6  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.1  99.9 100.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          2 machines   6 rounds   99.8 100.0 100.3  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds   99.5 100.0 100.3  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds   99.8 100.0 100.7  >=100:   4 rounds, all on 1, some on 2
+   control-build array append 1M strncpy
+      default                                 2 machines   6 rounds   99.4 100.1 100.5  >=100:   4 rounds, all on 0, some on 2
+      +hinted                                 2 machines   6 rounds   99.7 100.1 100.1  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.7 100.0 100.7  >=100:   4 rounds, all on 0, some on 2
+      -align-all-functions=5 +hinted          2 machines   6 rounds   99.7  99.9 100.2  >=100:   3 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds   97.6 100.0 100.1  >=100:   4 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds   99.8 100.0 100.1  >=100:   4 rounds, all on 1, some on 2
+   control-build object add 200k strn/uint
+      default                                 2 machines   6 rounds   99.9 100.0 100.0  >=100:   5 rounds, all on 1, some on 2
+      +hinted                                 2 machines   6 rounds   99.9 100.0 100.1  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.9 100.0 100.2  >=100:   4 rounds, all on 0, some on 2
+      -align-all-functions=5 +hinted          2 machines   6 rounds   99.9 100.0 100.1  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds  100.0 100.0 100.1  >=100:   6 rounds, all on 2, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds   99.9 100.0 100.3  >=100:   4 rounds, all on 0, some on 2
+   control-build prepend+remove_first 200k
+      default                                 2 machines   6 rounds   99.9 100.1 100.4  >=100:   5 rounds, all on 1, some on 2
+      +hinted                                 2 machines   6 rounds   99.5 100.0 100.0  >=100:   3 rounds, all on 0, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.8 100.0 100.1  >=100:   4 rounds, all on 1, some on 2
+      -align-all-functions=5 +hinted          2 machines   6 rounds   99.6 100.1 100.2  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5          2 machines   6 rounds   99.9 100.0 100.3  >=100:   5 rounds, all on 1, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  2 machines   6 rounds   99.5 100.0 100.0  >=100:   3 rounds, all on 0, some on 2
+## Intel(R) Xeon(R) 6975P-C
+   build array append 1M uint
+      default                                 1 machines   3 rounds  100.6 101.1 101.3  >=100:   3 rounds, all on 1, some on 1
+      +hinted                                 1 machines   3 rounds   99.1  99.6  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5                  1 machines   3 rounds  100.0 100.8 100.9  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.7  99.7  99.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.8  99.9 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.7  99.7 100.0  >=100:   1 rounds, all on 0, some on 1
+   build array append 1M strncpy
+      default                                 1 machines   3 rounds  106.3 106.6 107.5  >=100:   3 rounds, all on 1, some on 1
+      +hinted                                 1 machines   3 rounds  106.6 106.9 107.2  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5                  1 machines   3 rounds  106.7 108.3 108.4  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds  107.5 109.6 110.2  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  106.9 107.6 107.7  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  106.7 107.0 107.2  >=100:   3 rounds, all on 1, some on 1
+   build object add 200k strn/uint
+      default                                 1 machines   3 rounds  100.3 100.8 101.0  >=100:   3 rounds, all on 1, some on 1
+      +hinted                                 1 machines   3 rounds   97.0  97.3 102.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   97.2 101.1 103.8  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.8  99.9 103.5  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  102.8 103.4 103.4  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   97.2  99.6 100.9  >=100:   1 rounds, all on 0, some on 1
+   build prepend+remove_first 200k
+      default                                 1 machines   3 rounds   99.8  99.9  99.9  >=100:   0 rounds, all on 0, some on 0
+      +hinted                                 1 machines   3 rounds   99.9 100.2 100.3  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.8  99.9 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  100.0 100.0 100.0  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  100.1 100.1 100.1  >=100:   3 rounds, all on 1, some on 1
+   control-build array append 1M uint
+      default                                 1 machines   3 rounds   99.3  99.6 100.0  >=100:   1 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.4 100.1 100.8  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.3  99.7 100.2  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds  100.0 100.0 100.0  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  100.0 100.0 101.6  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.7 100.0 100.8  >=100:   2 rounds, all on 0, some on 1
+   control-build array append 1M strncpy
+      default                                 1 machines   3 rounds   99.5  99.8 100.3  >=100:   1 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.1 100.1 100.6  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds   99.5  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.6  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds  100.0 100.0 100.6  >=100:   3 rounds, all on 1, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   99.6  99.8 100.0  >=100:   1 rounds, all on 0, some on 1
+   control-build object add 200k strn/uint
+      default                                 1 machines   3 rounds   99.9 100.0 103.7  >=100:   2 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds  100.0 100.0 100.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   96.8  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   96.8  99.8 100.1  >=100:   1 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds   96.5  99.9 100.5  >=100:   1 rounds, all on 0, some on 1
+   control-build prepend+remove_first 200k
+      default                                 1 machines   3 rounds   99.9  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      +hinted                                 1 machines   3 rounds   99.8  99.9 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  1 machines   3 rounds  100.0 100.1 100.1  >=100:   3 rounds, all on 1, some on 1
+      -align-all-functions=5 +hinted          1 machines   3 rounds   99.9 100.0 100.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5          1 machines   3 rounds   99.9 100.0 100.0  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  1 machines   3 rounds  100.0 100.0 100.0  >=100:   3 rounds, all on 1, some on 1
+## INTEL(R) XEON(R) PLATINUM 8573C
+   build array append 1M uint
+      default                                18 machines  54 rounds   92.6  99.1 102.8  >=100:  12 rounds, all on 0, some on 7
+      +hinted                                18 machines  54 rounds   91.0 100.5 104.4  >=100:  38 rounds, all on 5, some on 18
+      -align-all-functions=5                 18 machines  54 rounds   92.2  99.9 105.0  >=100:  26 rounds, all on 3, some on 16
+      -align-all-functions=5 +hinted         18 machines  54 rounds   95.0 100.0 110.2  >=100:  29 rounds, all on 2, some on 16
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   90.5 100.0 104.8  >=100:  29 rounds, all on 1, some on 17
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   89.1 100.2 104.2  >=100:  33 rounds, all on 7, some on 15
+   build array append 1M strncpy
+      default                                18 machines  54 rounds  105.5 109.4 118.4  >=100:  54 rounds, all on 18, some on 18
+      +hinted                                18 machines  54 rounds  107.4 110.8 117.7  >=100:  54 rounds, all on 18, some on 18
+      -align-all-functions=5                 18 machines  54 rounds  105.1 108.2 118.7  >=100:  54 rounds, all on 18, some on 18
+      -align-all-functions=5 +hinted         18 machines  54 rounds  101.4 109.0 117.7  >=100:  54 rounds, all on 18, some on 18
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds  108.8 113.2 118.4  >=100:  54 rounds, all on 18, some on 18
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds  109.4 113.7 120.2  >=100:  54 rounds, all on 18, some on 18
+   build object add 200k strn/uint
+      default                                18 machines  54 rounds   71.8 102.5 139.5  >=100:  45 rounds, all on 10, some on 18
+      +hinted                                18 machines  54 rounds   70.4 100.1 142.7  >=100:  30 rounds, all on 3, some on 17
+      -align-all-functions=5                 18 machines  54 rounds   71.7 100.2 143.8  >=100:  31 rounds, all on 5, some on 16
+      -align-all-functions=5 +hinted         18 machines  54 rounds   69.9 103.8 140.1  >=100:  30 rounds, all on 3, some on 17
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   69.7 101.2 140.0  >=100:  37 rounds, all on 6, some on 17
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   70.5  99.8 142.1  >=100:  23 rounds, all on 0, some on 16
+   build prepend+remove_first 200k
+      default                                18 machines  54 rounds   95.4  98.3 103.4  >=100:   5 rounds, all on 0, some on 5
+      +hinted                                18 machines  54 rounds   91.7 100.0 103.3  >=100:  27 rounds, all on 1, some on 17
+      -align-all-functions=5                 18 machines  54 rounds   96.0  97.7 100.8  >=100:   5 rounds, all on 0, some on 3
+      -align-all-functions=5 +hinted         18 machines  54 rounds   95.4  99.7 103.1  >=100:  12 rounds, all on 0, some on 10
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   96.2  99.5 101.8  >=100:  16 rounds, all on 0, some on 13
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   96.2 100.0 102.3  >=100:  32 rounds, all on 5, some on 16
+   control-build array append 1M uint
+      default                                18 machines  54 rounds   94.7 100.3 108.6  >=100:  37 rounds, all on 7, some on 17
+      +hinted                                18 machines  54 rounds   95.1 100.1 106.7  >=100:  32 rounds, all on 3, some on 17
+      -align-all-functions=5                 18 machines  54 rounds   89.9  99.7 110.8  >=100:  23 rounds, all on 1, some on 14
+      -align-all-functions=5 +hinted         18 machines  54 rounds   92.2 100.0 108.9  >=100:  27 rounds, all on 2, some on 16
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   91.5 100.0 110.7  >=100:  27 rounds, all on 1, some on 15
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   96.3 100.1 107.1  >=100:  31 rounds, all on 3, some on 17
+   control-build array append 1M strncpy
+      default                                18 machines  54 rounds   98.2  99.9 102.1  >=100:  25 rounds, all on 3, some on 15
+      +hinted                                18 machines  54 rounds   96.1 100.0 101.3  >=100:  27 rounds, all on 3, some on 16
+      -align-all-functions=5                 18 machines  54 rounds   95.3 100.0 103.2  >=100:  28 rounds, all on 3, some on 16
+      -align-all-functions=5 +hinted         18 machines  54 rounds   97.4 100.0 103.1  >=100:  31 rounds, all on 1, some on 17
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   94.1 100.0 103.1  >=100:  27 rounds, all on 0, some on 17
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   92.7 100.1 104.1  >=100:  32 rounds, all on 4, some on 17
+   control-build object add 200k strn/uint
+      default                                18 machines  54 rounds   70.9 100.1 131.3  >=100:  36 rounds, all on 6, some on 17
+      +hinted                                18 machines  54 rounds   72.9 100.0 130.0  >=100:  30 rounds, all on 4, some on 16
+      -align-all-functions=5                 18 machines  54 rounds   71.2 100.0 133.8  >=100:  32 rounds, all on 4, some on 17
+      -align-all-functions=5 +hinted         18 machines  54 rounds   70.5  99.9 136.1  >=100:  23 rounds, all on 2, some on 14
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   72.2 100.0 132.4  >=100:  28 rounds, all on 2, some on 16
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   70.9 100.0 140.3  >=100:  34 rounds, all on 4, some on 17
+   control-build prepend+remove_first 200k
+      default                                18 machines  54 rounds   97.2 100.1 104.5  >=100:  39 rounds, all on 7, some on 18
+      +hinted                                18 machines  54 rounds   98.3 100.1 105.1  >=100:  36 rounds, all on 6, some on 18
+      -align-all-functions=5                 18 machines  54 rounds   96.3 100.0 101.5  >=100:  27 rounds, all on 2, some on 16
+      -align-all-functions=5 +hinted         18 machines  54 rounds   94.9 100.0 102.2  >=100:  35 rounds, all on 2, some on 18
+      -align-all-nofallthru-blocks=5         18 machines  54 rounds   98.0 100.1 107.1  >=100:  36 rounds, all on 5, some on 18
+      -align-all-nofallthru-blocks=5 +hinted 18 machines  54 rounds   96.4 100.0 102.6  >=100:  27 rounds, all on 4, some on 16
+## Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+   build array append 1M uint
+      default                                 3 machines   9 rounds   99.2 100.1 101.3  >=100:   6 rounds, all on 1, some on 3
+      +hinted                                 3 machines   9 rounds   99.6 100.8 102.0  >=100:   7 rounds, all on 2, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   96.0  98.9 102.2  >=100:   3 rounds, all on 0, some on 2
+      -align-all-functions=5 +hinted          3 machines   9 rounds   99.9 101.3 102.5  >=100:   8 rounds, all on 2, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   94.7  97.6 101.1  >=100:   2 rounds, all on 0, some on 1
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   93.4  97.2  99.8  >=100:   0 rounds, all on 0, some on 0
+   build array append 1M strncpy
+      default                                 3 machines   9 rounds  106.2 107.2 108.6  >=100:   9 rounds, all on 3, some on 3
+      +hinted                                 3 machines   9 rounds  107.6 110.1 111.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  105.9 107.6 108.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds  107.4 108.9 112.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds  107.0 108.0 110.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds  107.8 109.4 110.5  >=100:   9 rounds, all on 3, some on 3
+   build object add 200k strn/uint
+      default                                 3 machines   9 rounds  100.0 101.6 107.9  >=100:   9 rounds, all on 3, some on 3
+      +hinted                                 3 machines   9 rounds   88.5  93.2 100.0  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                  3 machines   9 rounds   96.7  97.8  99.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5 +hinted          3 machines   9 rounds   75.9  87.5  96.8  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   90.3  95.8  97.9  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   99.1 104.0 105.7  >=100:   8 rounds, all on 2, some on 3
+   build prepend+remove_first 200k
+      default                                 3 machines   9 rounds   99.3 100.2 100.7  >=100:   7 rounds, all on 1, some on 3
+      +hinted                                 3 machines   9 rounds  104.1 105.0 106.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  100.1 100.6 101.3  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds  105.4 106.6 107.9  >=100:   9 rounds, all on 3, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   93.6  98.9  99.7  >=100:   0 rounds, all on 0, some on 0
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   99.5 100.0 102.0  >=100:   6 rounds, all on 0, some on 3
+   control-build array append 1M uint
+      default                                 3 machines   9 rounds   98.0  99.9 100.5  >=100:   3 rounds, all on 0, some on 2
+      +hinted                                 3 machines   9 rounds   99.7 100.1 103.3  >=100:   7 rounds, all on 2, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   98.5 100.0 100.7  >=100:   5 rounds, all on 0, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds   99.4 100.1 101.6  >=100:   5 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   98.6 100.0 101.0  >=100:   5 rounds, all on 0, some on 3
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   98.9 100.1 101.7  >=100:   7 rounds, all on 1, some on 3
+   control-build array append 1M strncpy
+      default                                 3 machines   9 rounds   99.4  99.7 101.8  >=100:   3 rounds, all on 0, some on 2
+      +hinted                                 3 machines   9 rounds   99.1  99.9 100.5  >=100:   4 rounds, all on 1, some on 2
+      -align-all-functions=5                  3 machines   9 rounds   99.0  99.9 100.9  >=100:   4 rounds, all on 0, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds   97.6  99.5 100.5  >=100:   2 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   98.9  99.6 101.8  >=100:   3 rounds, all on 0, some on 2
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   99.3 100.1 102.6  >=100:   7 rounds, all on 1, some on 3
+   control-build object add 200k strn/uint
+      default                                 3 machines   9 rounds   96.3 101.3 109.9  >=100:   7 rounds, all on 1, some on 3
+      +hinted                                 3 machines   9 rounds   98.9 100.1 102.8  >=100:   5 rounds, all on 1, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   99.9 100.1 101.2  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds   99.8 100.0 101.9  >=100:   6 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   99.5 100.0 107.6  >=100:   7 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   99.2 100.1 104.5  >=100:   7 rounds, all on 2, some on 3
+   control-build prepend+remove_first 200k
+      default                                 3 machines   9 rounds   98.2  99.6 100.5  >=100:   3 rounds, all on 0, some on 2
+      +hinted                                 3 machines   9 rounds   99.2 100.5 101.9  >=100:   7 rounds, all on 2, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   99.5 100.1 100.8  >=100:   6 rounds, all on 0, some on 3
+      -align-all-functions=5 +hinted          3 machines   9 rounds   99.8 100.1 100.5  >=100:   7 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=5          3 machines   9 rounds   99.5 100.2 103.0  >=100:   6 rounds, all on 1, some on 3
+      -align-all-nofallthru-blocks=5 +hinted  3 machines   9 rounds   99.6 100.2 105.5  >=100:   8 rounds, all on 2, some on 3
