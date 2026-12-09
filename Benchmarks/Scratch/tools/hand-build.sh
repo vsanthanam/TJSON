@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [editNAME] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [editNAME] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX] [teditNAME] [ceditNAME]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -77,6 +77,14 @@
 # about three cycles when the instruction is decoded and costs nothing when it comes from the
 # decoded cache, and a8126690 is `test al, 0x12` and a two-byte no-op, the same four bytes and
 # the same flags without such a prefix. Both are harmless where the flags are dead.
+# With teditNAME the program edits/NAME.py rewrites each file of TJSON's assembly before any
+# padding option is applied, and with ceditNAME it rewrites yyjson's assembly and leaves the
+# control copy alone, so the control group then sets yyjson as built against yyjson with the
+# edit. swift-f32-val-xmm and c-f32-val-xmm keep a copy of the value pointer in xmm7 across the
+# minifying writer's call of the 32-bit float writer and take it back from there, where the
+# compiler has it come back through the callee's push and pop of a callee-saved register;
+# swift-f32-val-nop and c-f32-val-nop put two no-ops of the same lengths in the same places.
+# Used to test whether a row answers to the next number's pointer waiting on that pop.
 set -eu
 out="$1"
 shift
@@ -90,6 +98,8 @@ bench_align=""
 bench_unalign=""
 bench_place=""
 bench_edits=""
+tjson_edits=""
+c_edits=""
 shift_by=""
 base_by=""
 defines=""
@@ -106,6 +116,8 @@ for arg in "$@"; do
         benchalign) bench_align=1 ;;
         benchunalign) bench_unalign=1 ;;
         place*) bench_place="$bench_place ${arg#place}" ;;
+        tedit*) tjson_edits="$tjson_edits ${arg#tedit}" ;;
+        cedit*) c_edits="$c_edits ${arg#cedit}" ;;
         edit*) bench_edits="$bench_edits ${arg#edit}" ;;
         benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
@@ -251,6 +263,11 @@ insert_bytes() {
         mv "$file.inserted" "$file"
     done
 }
+for edit in $tjson_edits; do
+    for file in "$out"/asm/*.s; do
+        python3 "Benchmarks/Scratch/tools/edits/$edit.py" "$file"
+    done
+done
 for spec in $insert_specs; do
     index="${spec%%-*}"
     rest="${spec#*-}"
@@ -289,6 +306,9 @@ if [ -n "$base_by" ]; then
     { printf '\t.text\n\t.skip\t%s, 0x90\n' "$base_by"; cat "$out/yyjson.s"; } > "$out/yyjson.s.based"
     mv "$out/yyjson.s.based" "$out/yyjson.s"
 fi
+for edit in $c_edits; do
+    python3 "Benchmarks/Scratch/tools/edits/$edit.py" "$out/yyjson.s"
+done
 for spec in $c_insert_specs; do
     insert_bytes "$out/yyjson_control.s" "${C_ALIGN_FUNCTION:-write_f32_raw}:" "${spec%-*}" "${spec#*-}"
 done

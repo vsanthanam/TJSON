@@ -1,8 +1,10 @@
 import re, sys, collections, os, statistics
-# usage: twoheads.py <logs of commit A> -- <logs of commit B> : the default build's ratio (best round) of each row per kind
-# of processor at each commit, for the rows whose median over machines is under 100 at either. Written for 1a1680c and
-# 0d2ac2a, between which only the TJSON side of three rows of the build group and of the patch group changed (fndiff.py on the
-# two binaries).
+# usage: twoheads.py [-c regex] <logs of commit A> -- <logs of commit B> : the default build's ratio (best round) of each
+# row per kind of processor at each commit, for the rows whose median over machines is under 100 at either. A row whose
+# "group name" matches the regex is marked as one whose TJSON side changed between the two (fndiff.py on the two binaries
+# says which functions did); the default is the rows 0d2ac2a changed against 1a1680c.
+changed = r'^patch |^build (array append|prepend)'
+if sys.argv[1] == '-c': changed = sys.argv[2]; del sys.argv[1:3]
 def load(logs):
     d=collections.defaultdict(lambda: collections.defaultdict(list))
     for log in logs:
@@ -25,11 +27,10 @@ def load(logs):
             d[cpu][k].append(max(v))
     return d
 i=sys.argv.index('--'); A=load(sys.argv[1:i]); B=load(sys.argv[i+1:])
-changed=('array append','strncpy','prepend')
 for cpu in sorted(set(A)&set(B)):
     print('## %s | machines %d and %d'%(cpu,max(len(v) for v in A[cpu].values()),max(len(v) for v in B[cpu].values())))
     for k in A[cpu]:
         if k not in B[cpu]: continue
         a=A[cpu][k]; b=B[cpu][k]; ma=statistics.median(a); mb=statistics.median(b)
         if ma<100 or mb<100:
-            print('  %-18s %-30s A %5.1f..%5.1f median %5.1f | B %5.1f..%5.1f median %5.1f | %s'%(k[0],k[1],min(a),max(a),ma,min(b),max(b),mb,'TJSON side changed' if k[0]=='patch' or (k[0]=='build' and any(c in k[1] for c in changed)) else 'same instructions at both'))
+            print('  %-18s %-30s A %5.1f..%5.1f median %5.1f | B %5.1f..%5.1f median %5.1f | %s'%(k[0],k[1],min(a),max(a),ma,min(b),max(b),mb,'TJSON side changed' if re.search(changed, k[0]+' '+k[1]) else 'same instructions at both'))
