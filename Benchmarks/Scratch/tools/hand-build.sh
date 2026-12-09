@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [editNAME] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX] [teditNAME] [ceditNAME]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [placeSUFFIX@BYTES] [editNAME] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI] [insertF-B-HEX] [cinsert-B-HEX] [teditNAME] [ceditNAME] [benchfalignN]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -85,6 +85,9 @@
 # compiler has it come back through the callee's push and pop of a callee-saved register;
 # swift-f32-val-nop and c-f32-val-nop put two no-ops of the same lengths in the same places.
 # Used to test whether a row answers to the next number's pointer waiting on that pop.
+# With benchfalignN the benchmark is compiled with -align-all-functions=N, which puts its
+# closures where the SwiftPM build with that option has them, so that an edit can be tried at the
+# placement one of the standard builds measured.
 set -eu
 out="$1"
 shift
@@ -100,6 +103,7 @@ bench_place=""
 bench_edits=""
 tjson_edits=""
 c_edits=""
+bench_falign=""
 shift_by=""
 base_by=""
 defines=""
@@ -119,6 +123,7 @@ for arg in "$@"; do
         tedit*) tjson_edits="$tjson_edits ${arg#tedit}" ;;
         cedit*) c_edits="$c_edits ${arg#cedit}" ;;
         edit*) bench_edits="$bench_edits ${arg#edit}" ;;
+        benchfalign*) bench_falign="${arg#benchfalign}" ;;
         benchphase*) bench_phase="${arg#benchphase}" ;;
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
@@ -322,6 +327,7 @@ printf 'module CYYJSON {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJS
 printf 'module CYYJSONControl {\n    umbrella "%s"\n    export *\n}\n' "$PWD/$src/CYYJSONControl/include" > "$out/maps/CYYJSONControl/module.modulemap"
 find "$src/tjson-bench" -name '*.swift' | LC_ALL=C sort > "$out/bench.files"
 bench_flags="$common -swift-version 5 -module-name tjson_bench -I $out -I $out/maps/CYYJSON -I $out/maps/CYYJSONControl"
+if [ -n "$bench_falign" ]; then bench_flags="$bench_flags -Xllvm -align-all-functions=$bench_falign"; fi
 if [ -n "$bench_phase$bench_align$bench_unalign$bench_place$bench_edits" ]; then
     file_map "$out/bench.files" assembly "$out/bench" s > "$out/bench.map"
     swiftc $bench_flags @"$out/bench.files" -emit-assembly -output-file-map "$out/bench.map"
