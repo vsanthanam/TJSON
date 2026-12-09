@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI]
+# usage: hand-build.sh <out-dir> [pad-swift] [pad-c] [swap-base] [table-base] [phaseN] [benchphaseN] [benchalign] [benchunalign] [shiftN] [baseN] [defineNAME] [blocksF-LO-HI] [cblocks-LO-HI]
 # Builds tjson-bench without SwiftPM, through assembly, so that the assembly can be edited and an
 # assembler of our choosing lays the code out. It passes the options SwiftPM passes for a release
 # build (debug information, frame pointers, one object per source file, the same order of files and
@@ -51,6 +51,11 @@
 # ALIGN_FUNCTIONS (writeF32Raw and writeRootMinify by default) start on 16-byte
 # boundaries, as -align-all-blocks=4 would start them, and nothing else changes. It can be given
 # several times. Used to find which blocks a row that answers to -align-all-blocks answers to.
+# With cblocks-LO-HI (ELF only), the same is done to the basic blocks LO to HI of the function
+# named in C_ALIGN_FUNCTION (write_f32_raw by default) in yyjson's control copy, and yyjson itself
+# stays as it is. The control group of a row then sets yyjson's code against the same code with
+# that padding, which is the test of whether a row that answers to padding in TJSON answers to it
+# in C as well.
 set -eu
 out="$1"
 shift
@@ -66,6 +71,7 @@ shift_by=""
 base_by=""
 defines=""
 block_specs=""
+c_block_specs=""
 for arg in "$@"; do
     case "$arg" in
         pad-swift) pad_swift=1 ;;
@@ -78,6 +84,7 @@ for arg in "$@"; do
         phase*) phase="${arg#phase}" ;;
         shift*) shift_by="${arg#shift}" ;;
         base*) base_by="${arg#base}" ;;
+        cblocks-*) c_block_specs="$c_block_specs ${arg#cblocks-}" ;;
         blocks*) block_specs="$block_specs ${arg#blocks}" ;;
         define*) defines="$defines -D ${arg#define}" ;;
     esac
@@ -163,7 +170,8 @@ align_block() {
     done
 }
 align_blocks() {
-    for file in "$1"/*.s; do
+    if [ -d "$1" ]; then set -- "$1/*.s" "$2" "$3" "$4"; fi
+    for file in $1; do
         awk -v name="$2" -v lo="$3" -v hi="$4" '
             /^[^ \t.#][^ \t]*:/ { inside = index($0, name) == 1; ordinal = 0 }
             inside && (/^\.LBB[0-9]+_[0-9]+:/ || /^# %bb\.[0-9]+:/) {
@@ -208,6 +216,9 @@ if [ -n "$base_by" ]; then
     { printf '\t.text\n\t.skip\t%s, 0x90\n' "$base_by"; cat "$out/yyjson.s"; } > "$out/yyjson.s.based"
     mv "$out/yyjson.s.based" "$out/yyjson.s"
 fi
+for spec in $c_block_specs; do
+    align_blocks "$out/yyjson_control.s" "${C_ALIGN_FUNCTION:-write_f32_raw}:" "${spec%-*}" "${spec#*-}"
+done
 assemble "$out/yyjson" "$pad_c"
 assemble "$out/yyjson_control" "$pad_c"
 
