@@ -199,10 +199,15 @@ gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs
 gh api repos/<owner>/<repo>/actions/jobs/<job-id>/logs
 ```
 
-Latest result: run 48179637565 on `main` at 6ccf61c (2026-12-08), all nine jobs passed
-(the lines in `ci-*.txt` are from that run). d237e14 is the last commit that changes the
+Latest result: run 48252752698 on `main` at 4dcb224 (2026-12-09), all nine jobs passed
+(the lines in `ci-*.txt` are from that run). ddbcb9d is the last commit that changes the
 library and cffe7ac the last that changes the differential harness; the commits after
-them are results and this file. The run before it, 48164885568 at f95f3c2, was the first
+them are results and this file. Its Windows x86_64 job took 80 minutes where the run
+before took 12: the steps that install or build were seven to eleven times slower on
+that machine (the toolchain's installation 9 minutes for 1, the unit tests 9.5 for 1,
+the differential suites 56 for 5), and the benchmark step, whose length is set in
+seconds, took 5 for 4. The run before it, 48179637565 at 6ccf61c
+(2026-12-08), passed all nine with d237e14 as the library. Before that, 48164885568 at f95f3c2 was the first
 after the sixteen commits that followed 4f3ed7b, among them the second writers, the hints
 and their two forms: eight jobs passed, and wasm32 passed its unit tests and eight
 suites and trapped in the ninth, in the harness's byte counter (the list below). Before
