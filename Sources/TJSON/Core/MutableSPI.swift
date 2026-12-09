@@ -363,7 +363,8 @@ public func spiStrPoolGrow(_ doc: UnsafeMutableRawPointer?, _ len: Int) -> Bool 
 
 @_spi(Testing) @inlinable @inline(__always)
 public func spiValPoolGrow(_ doc: UnsafeMutableRawPointer?, _ count: Int) -> Bool {
-    valPoolGrow(spiDoc(doc).unsafelyUnwrapped, count)
+    let doc = spiDoc(doc).unsafelyUnwrapped
+    return valPoolGrow(valPoolPtr(doc), alcPtr(doc), count)
 }
 
 @_spi(Testing)

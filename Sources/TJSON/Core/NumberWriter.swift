@@ -575,11 +575,7 @@ func writeF32Raw(_ t: Tables, _ buf: BytePtr, _ rawF64: UInt64, _ flg: UInt32) -
             var numEnd = writeU32Len7To9Trim(t, sigDec, numHdr)
             let numSepPos = noPreZero ? dotOfs : 0
             let numSep = numHdr + numSepPos
-            #if ProbeNoReload
-            store64(numSep + (noPreZero ? 1 : 0), UInt64(sigDec))
-            #else
             move8(numSep + (noPreZero ? 1 : 0), numSep)
-            #endif
             numEnd += noPreZero ? 1 : 0
             let dotSetPos = dotOfs > 1 ? dotOfs : 1
             buf[dotSetPos] = 0x2E
@@ -700,12 +696,7 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
             var numEnd = writeU64Len16To17Trim(t, sigDec, numHdr)
             let numSepPos = noPreZero ? dotOfs : 0
             let numSep = numHdr + numSepPos
-            #if ProbeNoReload
-            store64(numSep + (noPreZero ? 1 : 0), sigDec)
-            store64(numSep + (noPreZero ? 1 : 0) + 8, sigDec)
-            #else
             move16(numSep + (noPreZero ? 1 : 0), numSep)
-            #endif
             numEnd += noPreZero ? 1 : 0
             let dotSetPos = dotOfs > 1 ? dotOfs : 1
             buf[dotSetPos] = 0x2E

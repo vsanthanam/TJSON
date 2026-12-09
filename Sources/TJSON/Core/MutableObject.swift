@@ -363,6 +363,20 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
     obj.child = key
 }
 
+#if TJSON_OBJ_ADD_ALL_HINTS
+@inlinable @inline(__always)
+@discardableResult
+func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
+    if mutIsLikelyObj(obj), mutIsLikelyStr(key), _fastPath(isSome(val)) {
+        let obj = obj.unsafelyUnwrapped
+        let key = key.unsafelyUnwrapped
+        let val = val.unsafelyUnwrapped
+        unsafeMutObjAdd(obj, key, val, obj.len)
+        return true
+    }
+    return false
+}
+#else
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
@@ -380,6 +394,7 @@ func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool 
     }
     return false
 }
+#endif
 
 @inlinable @inline(__always)
 @discardableResult
