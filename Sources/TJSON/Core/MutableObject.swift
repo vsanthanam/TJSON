@@ -366,7 +366,7 @@ func unsafeMutObjRotate(_ obj: MutValPtr, _ idx: Int) {
 @inlinable @inline(__always)
 @discardableResult
 func mutObjAdd(_ obj: MutValPtr?, _ key: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if arch(x86_64) && os(Linux) && !TJSON_HINTED_NIL_CHECKS
+    #if arch(x86_64) && os(Linux)
         if _fastPath(mutIsObj(obj) && mutIsStr(key) && val != nil), let obj, let key, let val {
             unsafeMutObjAdd(obj, key, val, obj.len)
             return true
