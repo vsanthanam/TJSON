@@ -23,6 +23,8 @@
 # A job "object <file>" prints the whole disassembly of the object file of that name, with its
 # relocations, which is what is left on Windows for the benchmark's private functions: they have
 # no symbols there.
+# A job "micro <name>" (Linux on x86-64) compiles tools/micro/<name>.c with <name>.S and runs it:
+# a loop that stands by itself, for asking a processor a question without either library.
 set -eu
 cd "$(dirname "$0")/../../.."
 top="${PROF_TOP:-25}"
@@ -49,6 +51,11 @@ sampler() {
 echo "$PROF_JOBS" | tr ';' '\n' | while read -r job; do
     [ -n "$job" ] || continue
     echo "==== $job"
+    if [ "${job#micro }" != "$job" ]; then
+        clang -O2 -o "$tmp/${job#micro }" "Benchmarks/Scratch/tools/micro/${job#micro }.c" "Benchmarks/Scratch/tools/micro/${job#micro }.S"
+        "$tmp/${job#micro }"
+        continue
+    fi
     if [ "${job#jcc }" != "$job" ]; then
         if [ ! -f "$tmp/raw.s" ]; then $objdump -d $syntax "$bin/tjson-bench" > "$tmp/raw.s" 2> /dev/null; fi
         $python Benchmarks/Scratch/linuxprof/jcc.py "$tmp/raw.s" ${job#jcc }
