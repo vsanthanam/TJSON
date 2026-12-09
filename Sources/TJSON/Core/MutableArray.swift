@@ -398,7 +398,7 @@ func unsafeMutArrAppend(_ arr: MutValPtr, _ val: MutValPtr) {
 @inlinable @inline(__always)
 @discardableResult
 func mutArrAppend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if arch(x86_64) && os(Linux)
+    #if arch(x86_64) && os(Linux) && !TJSON_HINTED_NIL_CHECKS
         if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
             unsafeMutArrAppend(arr, val)
             return true
@@ -429,7 +429,7 @@ func unsafeMutArrPrepend(_ arr: MutValPtr, _ val: MutValPtr) {
 
 @inlinable @inline(__always)
 func mutArrPrepend(_ arr: MutValPtr?, _ val: MutValPtr?) -> Bool {
-    #if arch(x86_64) && os(Linux)
+    #if arch(x86_64) && os(Linux) && !TJSON_HINTED_NIL_CHECKS
         if _fastPath(mutIsArr(arr) && val != nil), let arr, let val {
             unsafeMutArrPrepend(arr, val)
             return true
@@ -532,7 +532,7 @@ func unsafeMutArrRemoveFirst(_ arr: MutValPtr) -> MutValPtr? {
 
 @inlinable @inline(__always)
 func mutArrRemoveFirst(_ arr: MutValPtr?) -> MutValPtr? {
-    #if arch(x86_64) && os(Linux)
+    #if arch(x86_64) && os(Linux) && !TJSON_HINTED_NIL_CHECKS
         if _fastPath(mutIsArr(arr)), let arr {
             return unsafeMutArrRemoveFirst(arr)
         }
