@@ -177,3 +177,19 @@ bytes no build changes, reads the document at several speeds. Each number of sec
    113 places in the function's IR, so the eight get their order after it. LLVM's code generator rebuilds
    an address whose parts lie in other blocks than the load with the pointer first, which would give this;
    that it is what happens here was not confirmed.
+
+8. What the unfused form costs a row (run 48478733303 at 176e10b, same library; twelve jobs gated on the EPYC
+   7763 and 9V74, three machines of each). Hand builds `plain` and `swap-base`, each built and measured twice
+   on a machine, three rounds of the `incr` groups each time; `swap-base` rewrites every byte test or compare
+   of TJSON that has r13 as base and no displacement so that the index is the base (42 instructions). Median
+   of TJSON's GB/s over the eighteen rounds of a kind, plain then swap-base.
+   incr-64k    citm_catalog.json   EPYC 7763 1.79 1.79   EPYC 9V74 2.29 2.29
+   incr-whole  citm_catalog.json   EPYC 7763 1.83 1.81   EPYC 9V74 2.32 2.32
+   incr-64k    canada.json         EPYC 7763 1.03 1.05   EPYC 9V74 1.29 1.31
+   incr-64k    marine_ik.json      EPYC 7763 0.97 0.99   EPYC 9V74 1.19 1.21
+   incr-64k    mesh.json           EPYC 7763 0.93 0.95   EPYC 9V74 1.15 1.18
+   incr-64k    numbers.json        EPYC 7763 1.15 1.17   EPYC 9V74 (under 0.8% apart)
+   incr-64k    gsoc-2018.json      EPYC 7763 3.05 3.12   EPYC 9V74 4.22 4.26
+   The form costs this document's rows nothing that the rounds resolve. It costs the documents of numbers and
+   `gsoc-2018.json` 0.8 to 2.7%, on rows that read 107% to 217% of yyjson as built. The other documents are
+   within 0.8% in both groups on both kinds.
