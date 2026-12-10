@@ -138,8 +138,20 @@ bytes no build changes, reads the document at several speeds. Each number of sec
    - On the development container the hand build of c4a36a5 has it at 50273-50284 and the hand build of
      1a1680c at 501c3-501d4, in one line: 1.33-1.34 GB/s for 1.51-1.56, with 3,976 samples of 31,193 in
      the loop for 2,926 of 32,678.
-   The row's three levels for yyjson in section 1 were not each traced to a loop: its reader has two more
-   such loops (lines 7054 and 7217), and where they lie in the builds with aligned functions was not read.
+   The three levels of section 1 follow from where the function starts. `yyjson_incr_read` has three such
+   loops, at 0x5df3 (line 7136, 18 bytes), 0x6a20 (line 7054, 19 bytes) and 0xa670 (line 7217, 18 bytes) from
+   its start, and the function starts on a multiple of 16:
+
+      start within its line   loops across two lines   build on the runners (job `addr`)          EPYC 7763
+      0 bytes                 7136 and 7217            the `phase` hand builds                    1.45-1.49 GB/s
+      16 bytes                7054                     -align-all-functions=5 (0x4b750, run       1.73-1.80
+                                                       48463635099) and =6 (0x4e290, 48463649868)
+      32 bytes                none                     -align-all-nofallthru-blocks=5 (0x508e0,   1.87-1.93
+                                                       run 48463664562)
+      48 bytes                none                     default (0x4a470, run 48461858177)         1.82-1.89
+
+   The same runs give `incrRead` at 0xae140 and 0xb1000 with aligned functions, 0 bytes into a line, where
+   section 3 has it fastest, and TJSON reads 1.88-1.97 GB/s in those two builds.
 
 6. Reading. The default build's 95.4-98.4% on this row is the place of two functions: `incrRead` starts 48
    bytes into a line, where one of its white-space loops lies across two lines and the function reads
