@@ -570,24 +570,25 @@ instructions at 1a1680c and at c4a36a5 (`tools/fndiff.py` on hand builds of the 
 readers, the writers and the incremental reader among them; the 32 that differ are the
 `build` closures and the mutable API.
 
-**The runs.** Seventy machines of fourteen kinds, four builds of the same sources and two
-rounds of every group and control on each (three builds under Windows arm64):
+**The runs.** Seventy-eight machines of sixteen kinds, four builds of the same sources and
+two rounds of every group and control on each (three builds under Windows arm64):
 48427242509 (Linux arm64, macOS and Windows), 48427259394 (Linux on x86-64, any
 processor), 48427307257 (gated on the EPYC 7763 and 9V74: thirteen), 48427276888 and
-48447916059 (gated on the Xeon 8573C and the Xeon 8370C: three and two of a hundred jobs)
-and 48427292744 and 48447919526 (gated on the EPYC 9V45: seven).
+48447916059 (gated on the Xeon 8573C and the Xeon 8370C: three and two of a hundred jobs),
+48427292744 and 48447919526 (gated on the EPYC 9V45: seven), and three runs gated on the
+kinds the first ones had not drawn: 48457329091 (Neoverse-V3 under Linux: one of twenty
+jobs), 48457335043 (Cobalt 200: two) and 48457332097 (EPYC 9V45, Xeon 6973P-C and Xeon
+8370C under Windows: five EPYC 9V45 of thirty jobs and neither Xeon).
 `bench-c4a36a5-*.txt` has one machine of each kind and `bench-c4a36a5-under-100.txt` is
-`evidence.py -v` over all seventy. The runners handed out no Neoverse-V3 under Linux and
-no EPYC 9V45, Xeon 6973P-C or Xeon 8370C under Windows in these runs, and one Cobalt 200;
-`bench-f5bea5f-under-100.txt` and `bench-0d2ac2a-under-100.txt` have those kinds at the
-two commits before (no row under 100% in every build on any of them but `build object add
-200k strn/uint` on two Neoverse-V3 of three at f5bea5f, which is what c4a36a5 changed for
-arm64); runs gated on them were dispatched at the head and are recorded below when they
-return.
+`evidence.py -v` over all seventy-eight. The runners handed out no Xeon 6973P-C and no
+Xeon 8370C under Windows at the head; `bench-f5bea5f-under-100.txt` and
+`bench-0d2ac2a-under-100.txt` have those two kinds at the two commits before, with no row
+under 100% in every build on either.
 
 | System | CPU (machines) | lowest group, default build | rows under 100% in every round of the default build | of those under 100% in every build |
 | --- | --- | --- | --- | --- |
 | Linux arm64 | Neoverse-N2 (8) | `obj-iter` 100.0–100.7% | 0 to 2 | 0 |
+| Linux arm64 | Neoverse-V3 (1) | `obj-iter` 99.9% | 3 | 0 |
 | Linux x86_64 | EPYC 7763, Zen 3 (6) | `obj-iter` 97.2–98.4% | 10 to 11 | 2 on five, 1 on one |
 | Linux x86_64 | EPYC 9V45, Zen 5 (9) | `obj-iter` 99.9–100.2% on six, `build` 101.8–102.0% on two, `write-float` 102.0% on one | 1 to 5 | 1 on one |
 | Linux x86_64 | EPYC 9V74, Zen 4 (10) | `obj-iter` 98.7–102.8% | 4 to 7 | 1 on five |
@@ -595,17 +596,18 @@ return.
 | Linux x86_64 | Xeon 6975P-C (7) | `obj-iter` 99.9–100.5% | 3 to 5 | 1 on one |
 | Linux x86_64 | Xeon 8370C (2) | `obj-iter` 99.6–99.7% | 4 | 1 on each |
 | Windows arm64 | Cobalt 100, Neoverse-N2 (5) | `obj-iter` 99.3–99.9% on two, `build` 98.6–100.7% on three | 2 to 4 | 1 on two |
-| Windows arm64 | Cobalt 200, Neoverse-V3 (1) | `obj-iter` 100.0% | 0 | 0 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (3) | `obj-iter` 100.0–100.2% | 0 | 0 |
 | Windows x86_64 | EPYC 7763, Zen 3 (4) | `obj-iter` 100.2–100.6% | 0 to 1 | 0 |
+| Windows x86_64 | EPYC 9V45, Zen 5 (5) | `obj-iter` 100.0–100.9% | 2 to 4 | 1 on one |
 | Windows x86_64 | EPYC 9V74, Zen 4 (4) | `obj-iter` 99.0–104.1% | 2 to 3 | 0 |
 | Windows x86_64 | Xeon 8573C (2) | `obj-iter` 100.0–100.1% | 5 to 7 | 0 |
 | macOS arm64 | Apple M1 (4) | `obj-iter` 100.1–103.6% on three, `write-float` 106.8% on one | 1 to 2 | 0 |
 | macOS x86_64 | i7-8700B (5) | `obj-iter` 99.5–100.6% | 0 to 3 | 0 |
 
-**Rows under 100% in every build on some machine at the head.** Five rows, on seventeen
-machines of the seventy; none on eight of the fourteen kinds. For comparison, yyjson's
-second copy set against yyjson is under 100% in every build in 806 cases of a row on a
-machine where TJSON is in 22 (`tools/ctlrate.py -q` over the same logs). Each of the five
+**Rows under 100% in every build on some machine at the head.** Six rows, on eighteen
+machines of the seventy-eight; none on nine of the sixteen kinds. For comparison, yyjson's
+second copy set against yyjson is under 100% in every build in 846 cases of a row on a
+machine where TJSON is in 23 (`tools/ctlrate.py -q` over the same logs). Each of the six
 has been taken apart since the runs, and for each the instructions are shown to run at
 C's speed or better on that processor once they stand elsewhere, or yyjson's own code is
 shown to move as far.
@@ -668,6 +670,10 @@ shown to move as far.
   one of its two rounds, and 100.1–100.3% in the best of the others: the row is level
   to within a few tenths on every machine, and that one did not reach 100.0% in eight
   rounds.
+- **`build array append 1M uint`** on one EPYC 9V45 of five under Windows: 99.8% in the
+  default build and 99.8% at best in the others, and on that machine yyjson's second
+  copy of the loop reads 99.1% of yyjson. The four other machines read 98.5–102.9% in
+  the default build and 100.4–109.2% in the best of the others.
 
 **Rows under 100% in the default build that another build of the same sources clears.**
 The rule does not hold these against parity. The larger ones:
