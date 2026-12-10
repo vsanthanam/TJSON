@@ -1,0 +1,324 @@
+The rows that some machine holds under 100% in every round of every build at ce4c30a, each taken apart, and
+one row that only the default build has lower than at c4a36a5. The runs of the head are listed in RESUME.md,
+section 5; `bench-ce4c30a-under-100.txt` is `evidence.py -v` over their eighty-eight machines. Each number
+is the `best` column of one round, TJSON against yyjson unless the control is named; the control is yyjson's
+second copy against yyjson in the same job. In the tables a cell is the least, the median and the greatest
+round of a machine in a build, then how many rounds are at 100.0% or more.
+
+What the head's runs hold, two rounds a build: `write-minify canada.json` on two EPYC 9V45 of seven under
+Linux (99.5-99.9% in the four builds), `write-float canada.json` on two Xeon 8370C of three under Linux
+(98.3-99.0%), and on the Xeon 6973P-C under Windows `incr-64k citm_catalog.json` on two machines of four
+(94.1-99.2%) and `incr-whole citm_catalog.json` on one (95.8-99.6%). No other row on any of the
+eighty-eight machines.
+
+1. `write-minify canada.json`, Linux, EPYC 9V45
+
+   Run 48530864591 (forty ubuntu-24.04 jobs gated on the processor, four machines; the SwiftPM build and four
+   variants, eight rounds each).
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64               
+   1          99.5  99.7 100.2  1 of 8        99.5  99.8 100.3  1 of 8        99.1  99.6  99.9  0 of 8        99.6  99.8 106.9  2 of 8        99.3  99.6 100.0  1 of 8     
+   2          99.3  99.5 100.4  1 of 8        99.7  99.8 100.1  3 of 8        98.9  99.6  99.7  0 of 8        99.8  99.9 100.0  2 of 8        99.0  99.6  99.7  0 of 8     
+   3          99.1  99.5  99.7  0 of 8        99.7  99.9 100.4  3 of 8        98.8  99.5  99.9  0 of 8        99.7  99.8 100.1  3 of 8        99.1  99.4 100.0  1 of 8     
+   4          99.5  99.7 100.3  1 of 8        99.1  99.9 100.3  3 of 8        99.4  99.6 104.1  1 of 8        99.8  99.9 100.0  1 of 8        99.4  99.5  99.7  0 of 8     
+   all        99.1  99.6 100.4  3 of 32       99.1  99.9 100.4  10 of 32      98.8  99.5 104.1  1 of 32       99.6  99.9 106.9  8 of 32       99.0  99.6 100.0  2 of 32    
+
+   The control:
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64               
+   1          96.7 100.0 100.4  4 of 8       100.0 100.2 100.7  8 of 8        99.7  99.9 100.3  3 of 8        99.8 100.2 100.6  7 of 8        99.9 100.2 100.4  7 of 8     
+   2          99.9 100.2 100.3  7 of 8        99.5 100.1 100.6  6 of 8        99.3 100.0 100.0  4 of 8        99.7 100.1 100.3  7 of 8       100.0 100.2 100.8  8 of 8     
+   3          99.9 100.2 100.4  7 of 8        99.9 100.3 100.7  7 of 8        99.8 100.0 100.4  6 of 8        99.7 100.2 100.6  7 of 8        99.9 100.0 100.3  5 of 8     
+   4          95.8 100.2 100.9  7 of 8       100.1 100.3 100.7  8 of 8        99.8 100.0 100.1  6 of 8       100.0 100.0 100.1  8 of 8       100.1 100.2 100.5  8 of 8     
+   all        95.8 100.2 100.9  25 of 32      99.5 100.3 100.7  29 of 32      99.3 100.0 100.4  19 of 32      99.7 100.1 100.6  29 of 32      99.9 100.2 100.8  28 of 32   
+
+   No machine holds the row with eight rounds: each has a round at 100.0% or more in three or four of the
+   five builds. The medians are 99.5 to 99.9%, the control's 100.0 to 100.3%, so on this processor under Linux
+   the writer is 0.1 to 0.5% slower than yyjson's on this document in these five builds. It is the only
+   kind where it is: in the head's runs the default build reads a median of 100.7% or more on every other
+   kind, and every other build 100.3% or more but for one on the Intel Macs (99.7% with
+   `-align-all-functions=5`, 100.8-102.2% in the three others). On the same processor under Windows the
+   four builds read 101.0-101.9%; under Linux the EPYC 9V74 reads 100.3-101.6%, the EPYC 7763 102.5-107.1%
+   and the Xeon 8370C 100.5-100.7%.
+
+   The writer is the same instructions as at c4a36a5 (`fndiff.py` on hand builds of the two heads:
+   1,576 of the 1,602 functions are the same instructions, `writeRootMinify` and `writeF64Raw` among them).
+   There the same five builds read medians of 100.0, 100.0, 99.7, 99.8 and 100.0% on five machines of this
+   kind with eight rounds (three-rows-eight-rounds-c4a36a5.txt). What differs between the heads is where
+   the code stands: in the plain build `writeRootMinify` is 128 bytes later, `writeF64Raw` 112 bytes later
+   and yyjson's `yyjson_write_opts` and `write_f64_raw` 48 bytes later (`nm` on the two builds). So the same instructions read 0.1 to 0.4 points apart at two sets of addresses, which is the
+   size of the gap.
+
+   Moving one function at the head (hand builds, five rounds each; the builds of one family differ only
+   in where the named function starts within a 64-byte line, so compare them with each other and not with
+   `plain`). `writeRootMinify`, run 48531016616, three machines:
+
+   machine   plain                           phase0                          phase16                         phase32                         phase48                       
+   1          99.3  99.6  99.8  0 of 5        99.5  99.9 100.2  2 of 5        99.7 100.0 100.0  3 of 5        99.5 100.0 103.7  3 of 5        99.3  99.6  99.8  0 of 5     
+   2          99.0  99.8 100.2  2 of 5        99.6  99.8 100.6  2 of 5        99.3  99.6 100.4  2 of 5        99.9 100.1 100.5  4 of 5        99.6  99.8  99.9  0 of 5     
+   3          99.5  99.6  99.7  0 of 5        99.7  99.9 100.0  1 of 5        92.4  99.9 100.6  1 of 5        99.7  99.9 100.3  2 of 5        99.6  99.8  99.9  0 of 5     
+   all        99.0  99.6 100.2  2 of 15       99.5  99.9 100.6  5 of 15       92.4  99.9 100.6  6 of 15       99.5 100.0 103.7  9 of 15       99.3  99.7  99.9  0 of 15    
+
+   The control in the same builds:
+
+   machine   plain                           phase0                          phase16                         phase32                         phase48                       
+   1         100.1 100.3 100.5  5 of 5        99.7  99.8 100.1  2 of 5        99.8 100.0 100.1  3 of 5        99.9 100.1 100.2  4 of 5        99.8  99.9 100.3  2 of 5     
+   2          99.6 100.2 100.5  3 of 5        99.5  99.8 100.2  1 of 5        99.6  99.9 100.1  1 of 5       100.0 100.1 101.2  5 of 5        99.7 100.2 100.3  3 of 5     
+   3         100.1 100.2 100.2  5 of 5        99.6  99.8 100.2  2 of 5        99.9 100.0 100.2  3 of 5        99.9  99.9 100.1  1 of 5        99.9 100.0 100.2  4 of 5     
+   all        99.6 100.2 100.5  13 of 15      99.5  99.8 100.2  5 of 15       99.6  99.9 100.2  7 of 15       99.9 100.1 101.2  10 of 15      99.7 100.0 100.3  9 of 15    
+
+   `writeF64Raw`, run 48531036962, six machines:
+
+   machine   plain                           phase0                          phase16                         phase32                         phase48                       
+   1          99.4  99.6  99.7  0 of 5        98.5  99.3  99.4  0 of 5        99.2  99.3  99.9  0 of 5        99.6  99.7 100.2  1 of 5        99.7  99.8  99.9  0 of 5     
+   2          99.1  99.4  99.7  0 of 5        99.3  99.5 100.1  1 of 5        99.4  99.6 100.0  1 of 5        99.6  99.7 100.2  2 of 5        80.1  82.1  84.9  0 of 5     
+   3          99.5  99.6  99.6  0 of 5        99.4  99.5  99.6  0 of 5        99.5  99.5  99.7  0 of 5        99.7  99.7  99.8  0 of 5        99.6  99.9 103.6  1 of 5     
+   4          99.6  99.6 100.1  1 of 5        99.5  99.5  99.6  0 of 5        99.5  99.6  99.6  0 of 5        99.5  99.7  99.8  0 of 5        99.2  99.8 100.3  1 of 5     
+   5          99.6  99.7  99.7  0 of 5        96.5  99.5  99.6  0 of 5        99.5  99.6  99.7  0 of 5        98.1  99.7 100.2  1 of 5        99.7  99.8  99.8  0 of 5     
+   6          99.2  99.3 100.6  1 of 5        98.7  99.2  99.8  0 of 5        99.2  99.5 100.0  1 of 5        99.4  99.7  99.8  0 of 5        92.2  99.9 100.2  2 of 5     
+   all        99.1  99.6 100.6  2 of 30       96.5  99.5 100.1  1 of 30       99.2  99.5 100.0  2 of 30       98.1  99.7 100.2  4 of 30       80.1  99.8 103.6  4 of 30    
+
+   (Machine 2 at `phase48` ran its five rounds at 80-85% with its control at 99.4-100.1%; it is the one
+   build of the thirty in which that happened and is left as it is.)
+
+   With `writeRootMinify` started 32 bytes into a line the row reads a median of 100.0% and each of the
+   three machines has two to four rounds of five at 100.0% or more; at 48 bytes no round of fifteen is.
+   The four places of that one function span medians of 99.7 to 100.0%, and the four places of
+   `writeF64Raw` 99.5 to 99.8%. So on these machines the same instructions do reach yyjson's speed at one
+   place of the main loop, and no place tried puts them above it.
+
+   Instructions executed for the row, counted by callgrind on the development machine at the head:
+   `yyjson_write_opts` 197,920,765 with the float writer's 147,065,208 inside, `writeRootMinify`
+   195,949,253 with the float writer's 146,398,728, which is 99.0% of yyjson's. The main loop keeps the
+   value pointer in a register across the call of the float writer, as yyjson's does (RESUME.md, section
+   10, "Which value waits on a load"; read again from the head's binary).
+
+   What is not known: why this processor, and under Linux only, has the two main loops this close. No
+   counters can be read on the hosted runners.
+
+2. `write-float canada.json`, Linux, Xeon 8370C
+
+   Run 48536836079 (a hundred ubuntu-24.04 jobs gated on the processor, five machines; hand builds, six
+   rounds each). `insert0-5-0f1f4000` puts one no-op of four bytes at the top of the block of TJSON's
+   float writer that holds `tzcnt`, as an instruction that runs when the block does; `insert0-5-66906690`
+   puts two no-ops of two bytes there. Nothing else differs from `plain`. Left of the bar TJSON against yyjson,
+   right of it the control.
+
+   machine 1
+     plain                 99.1  98.7  98.9  99.0  99.0  99.0 |  92.4  99.8  99.9  99.7 100.1 100.0
+     insert0-5-0f1f4000   100.5 100.5 100.6 100.5 100.6 100.7 |  99.9  99.9 100.0 100.0 100.1 100.0
+     insert0-5-66906690   101.1 100.7 100.9 101.1 101.1 100.9 | 100.2 100.1 100.1 100.1 100.1 100.0
+   machine 2
+     plain                 99.3  99.2  99.2  98.7  98.7  99.3 | 100.2  99.7 100.2  99.9  99.9  99.9
+     insert0-5-0f1f4000   100.7 100.9 100.9 100.6 100.4 100.7 | 100.0 100.3  99.9  99.9 100.0  99.8
+     insert0-5-66906690   101.3 101.1 101.3 101.1 100.9 101.5 | 100.1  99.9  99.9  99.7  99.8 100.0
+   machine 3
+     plain                 99.2  98.9  98.9  99.3  91.9  98.9 |  99.8 100.0 100.2 100.2  99.9  99.9
+     insert0-5-0f1f4000   100.5 100.5 100.7 100.7 100.6 100.4 | 100.1  99.9  99.9  99.8 100.1  99.9
+     insert0-5-66906690   101.1 101.0 100.8 100.9 101.2 101.1 | 100.0 100.2 100.0 100.0 100.2  99.9
+   machine 4
+     plain                 98.9  98.9  98.8  98.9  99.0  98.9 | 100.1  99.8 100.0  99.9 100.2 100.7
+     insert0-5-0f1f4000   100.6 100.7 100.8 100.7 100.5 100.6 | 100.1 100.3 100.4 100.1 100.0 100.0
+     insert0-5-66906690   101.2  92.6 101.0 100.8 101.3 101.0 | 100.0 100.0 100.2 100.0  99.8 100.3
+   machine 5
+     plain                 99.0  99.2  99.0  99.2  98.8  98.9 | 100.0 100.0  99.9 100.0 100.1 100.1
+     insert0-5-0f1f4000   100.4 100.0 100.7 100.7 100.7 100.6 |  99.9 100.1  99.9  99.9 100.0  99.8
+     insert0-5-66906690   101.3 100.9 101.1 101.1 101.0 101.1 |  99.8 100.1 100.0 100.0  99.9 100.1
+
+   As compiled the row is under 100% in thirty rounds of thirty (98.7-99.3%, and one round of 91.9%). With one
+   no-op it reads 100.0-100.9% in thirty of thirty, and with two 100.7-101.5% in twenty-nine of thirty
+   (one round of 92.6%). The control stays at 99.7-100.7% in all three (one round of 92.4% aside). So on
+   each of the five machines the float writer's instructions run at yyjson's speed or above it once one
+   instruction that does nothing is executed before them, which is what c4a36a5 measured on one machine
+   with the same bytes at the same block (write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt:
+   101.1-101.4% and 100.4-100.9%), and the float writer is the same instructions at both heads. Why a no-op helps is in
+   write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt and groups-alone-linux-x86_64.txt: with
+   every address held the row repeats with the number of no-ops with a period of five, the number of
+   instructions the core takes in a cycle, in TJSON's writer and in yyjson's own.
+
+3. `incr-64k citm_catalog.json` and `incr-whole citm_catalog.json`, Windows, Xeon 6973P-C
+
+   Run 48542048842 (sixty windows-2025 jobs gated on the processor, one machine; the SwiftPM build and four
+   variants, six rounds each; run 48541307004 before it drew no machine of the kind). Each line is the
+   six rounds of a build, then how many are at 100.0% or more.
+
+   incr-64k    default                           96.9  99.1  97.3  97.3 101.0  97.5 | 1 of 6
+   incr-64k    -align-all-blocks=4               95.9  98.4  97.3  97.9  96.1  97.9 | 0 of 6
+   incr-64k    -align-all-functions=5           100.1  95.7  97.5  95.6 100.9  98.9 | 2 of 6
+   incr-64k    -align-all-functions=6            95.0  97.5  98.2  97.3  95.9 100.5 | 1 of 6
+   incr-64k    -align-all-nofallthru-blocks=5    95.3  95.5  90.9  93.5  95.3  92.5 | 0 of 6
+   incr-whole  default                           94.8  99.1  97.2 101.7 104.0  99.0 | 2 of 6
+   incr-whole  -align-all-blocks=4               98.0  99.0  94.5  97.2  94.2  97.3 | 0 of 6
+   incr-whole  -align-all-functions=5            98.6  95.4  96.5  94.4 100.4  94.9 | 1 of 6
+   incr-whole  -align-all-functions=6            96.3  96.7 100.0  96.5  99.5  98.4 | 1 of 6
+   incr-whole  -align-all-nofallthru-blocks=5    95.7  98.2  92.6  93.1  95.2  91.2 | 0 of 6
+
+   The incremental reader's rows have no control. No build of the five has the rows at 100%: the medians
+   are 94.2 to 99.1%, and a round at 100.0% or more turns up in six builds of ten, never more than twice
+   in six.
+   At d237e14 `-align-all-blocks=4` had read 102-104.5% on this kind (RESUME.md, "Earlier runs"); at this
+   head it does not, so that build no longer answers for the rows. The other eleven documents of the two
+   groups read a median of 100.3% or more in the default build on this machine (the least single round
+   is 98.8%, `incr-whole random.json`).
+
+   This was a gap in the port and not a place in memory. `citm_catalog.json` is the document of the
+   twelve with the most white space: 1,227,563 of its 1,727,204 bytes, 71%, in runs of up to
+   twenty-eight spaces (`instruments.json` is next with 51%). The reader of whole indented documents
+   steps over that two spaces at a time, which yyjson's does as well; the incremental reader, like
+   `yyjson_incr_read`, stepped over it a byte at a time, so on this document both libraries spend their
+   time in the same small loop, and on this kind TJSON's read 1 to 6% behind yyjson's by the medians. Commit 4b21981 has the incremental reader take
+   indentation in pairs before a value, a key and a closing bracket (RESUME.md, section 6). On the
+   development machine the two rows read 124-141% with it; the runs of 4b21981 in section 5 have the
+   runners' numbers.
+
+4. `ptr-get` in the default build, Linux, Xeon 6975P-C, Xeon 8573C and Xeon 8370C
+
+   Not held: the three other builds of the head's runs read 101.6-137.0% on these rows in every round on
+   every machine of the three kinds. But the default build of the head has `ptr-get` lower than any build
+   of c4a36a5 had it. On the Xeon 6975P-C: `marine_ik.json` 87.1-88.9% (128.3-132.7% in c4a36a5's default
+   build), `nested depth 48` 92.4-93.9% (134.4-142.3%), `canada.json` 96.5-97.4% (107.3-108.9%) and
+   `apache_builds.json` 96.7-97.9% (113.0-114.8%). On the Xeon 8573C `marine_ik.json` 91.8-95.6%
+   (136.8-139.0%), and on the Xeon 8370C `marine_ik.json` 93.7-94.3% (129.2-133.5%) and `nested depth 48`
+   87.5-95.4% (128.0-129.1%). `unsafePtrGetx` is the same instructions at the two
+   heads. What changed is its place: 1,184 bytes later, which on a runner is 48 bytes into a 64-byte line
+   where c4a36a5 had it 16 bytes in. The loop that scans a token for `/` and `~` is 22 bytes and begins 64
+   bytes after the function's start, so at the head it lies across two lines (bytes 48 to 69) and at
+   c4a36a5 it lay within one (16 to 37). yyjson's `unsafe_yyjson_ptr_getx` has the same loop in 23 bytes,
+   also 64 bytes after its start; in the head's default build it lies within a line (32 to 54).
+
+   Run 48542780790 (sixteen ubuntu-24.04 jobs gated on the three processors: nine Xeon 6975P-C, one Xeon
+   8573C, one Xeon 8370C; hand builds, three rounds each) starts `unsafePtrGetx` 0, 16, 32 and 48 bytes
+   into a line (`PHASE_FUNCTIONS=$s5TJSON13unsafePtrGetx`). In those four builds everything else stands 16
+   bytes later than in `plain`, yyjson's lookup with it, whose loop then lies across two lines (48 to 70).
+   Speeds are the least and the greatest round of the machines of the kind.
+
+   Xeon 6975P-C (9), apache_builds
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      39.56- 39.80     40.50- 40.72     97.2  97.6  98.0            0 of 27          98.2-100.0
+     phase0     42.97- 43.47     37.50- 37.72    114.4 114.8 115.5           27 of 27         103.5-106.1
+     phase16    43.01- 43.48     37.82- 38.36    112.5 113.6 114.3           27 of 27         104.3-105.8
+     phase32    43.04- 43.52     39.01- 39.28    109.8 110.5 111.1           27 of 27         103.9-106.7
+     phase48    42.99- 43.55     40.83- 41.18    104.5 105.3 106.2           27 of 27         103.7-105.9
+
+   Xeon 6975P-C (9), canada
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      36.74- 37.74     38.06- 38.94     96.4  97.0  98.1            0 of 27          95.0- 97.4
+     phase0     39.08- 39.84     36.02- 37.13    106.9 108.4 109.6           27 of 27         102.0-104.0
+     phase16    38.97- 40.04     36.00- 36.72    107.5 108.5 109.5           27 of 27         101.9-103.8
+     phase32    39.05- 40.13     35.61- 36.38    109.0 109.7 110.6           27 of 27         102.1-103.8
+     phase48    39.13- 40.13     38.03- 38.92    101.1 102.2 103.6           27 of 27         101.6-103.9
+
+   Xeon 6975P-C (9), marine_ik
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      21.30- 21.77     24.15- 24.78     86.0  88.5  89.6            0 of 27          90.3- 94.4
+     phase0     24.84- 25.61     19.24- 19.52    128.2 130.4 132.8           27 of 27         110.9-113.5
+     phase16    24.93- 25.56     19.15- 19.62    128.2 131.3 133.2           27 of 27         110.1-115.1
+     phase32    25.08- 25.55     20.31- 20.51    122.7 123.8 125.4           27 of 27         110.8-115.4
+     phase48    24.96- 25.67     24.29- 25.05    100.8 103.1 104.7           27 of 27         110.3-113.6
+
+   Xeon 6975P-C (9), nested depth 48
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain     306.98-319.75    332.08-340.57     91.1  93.8  95.8            0 of 27         none
+     phase0    362.29-392.12    270.23-276.31    132.1 137.5 144.9           27 of 27         none
+     phase16   369.61-405.62    276.42-283.94    133.4 138.6 146.2           27 of 27         none
+     phase32   361.91-397.09    283.09-297.30    122.0 131.1 137.9           27 of 27         none
+     phase48   355.06-391.77    338.19-344.37    105.0 111.5 115.0           27 of 27         none
+
+   Xeon 8573C (1), apache_builds
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      51.98- 52.15     51.77- 51.82    100.4 100.4 100.6            3 of  3          98.3- 99.2
+     phase0     55.78- 56.43     47.77- 47.89    116.5 117.7 118.0            3 of  3         102.7-103.8
+     phase16    55.92- 56.20     48.09- 48.45    115.5 115.7 116.9            3 of  3         102.7-103.1
+     phase32    55.80- 56.35     50.49- 50.64    110.5 111.3 111.3            3 of  3         103.2-104.0
+     phase48    55.73- 56.18     52.04- 52.32    107.1 107.1 107.7            3 of  3         102.8-103.6
+
+   Xeon 8573C (1), canada
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      48.65- 49.33     49.05- 49.73     98.6  99.2  99.2            0 of  3          96.2- 96.5
+     phase0     51.41- 52.20     46.46- 47.11    109.1 111.2 111.6            3 of  3         102.0-102.9
+     phase16    50.84- 51.86     45.68- 46.50    111.3 111.5 111.8            3 of  3         101.8-102.6
+     phase32    51.70- 52.37     45.50- 46.98    111.5 113.6 114.1            3 of  3         102.1-104.0
+     phase48    51.56- 51.89     49.00- 49.61    104.6 105.2 105.2            3 of  3         101.9-103.2
+
+   Xeon 8573C (1), marine_ik
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      29.60- 29.88     31.66- 31.68     93.5  93.7  94.3            0 of  3          91.8- 92.2
+     phase0     34.52- 34.68     25.14- 25.41    135.9 136.8 137.3            3 of  3         109.9-110.8
+     phase16    34.58- 35.19     25.14- 25.17    137.5 138.2 140.0            3 of  3         110.6-110.9
+     phase32    34.50- 34.60     26.63- 26.77    128.9 129.7 129.9            3 of  3         110.1-110.7
+     phase48    34.47- 34.65     31.89- 32.07    107.6 108.0 108.5            3 of  3         109.7-110.5
+
+   Xeon 8573C (1), nested depth 48
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain     468.27-471.45    457.67-462.91    101.5 101.8 103.0            3 of  3         none
+     phase0    547.05-568.24    351.61-389.45    141.2 145.9 158.4            3 of  3         none
+     phase16   553.28-574.32    377.31-382.60    146.6 150.1 150.8            3 of  3         none
+     phase32   564.73-577.11    410.29-428.71    132.2 135.3 137.6            3 of  3         none
+     phase48   540.19-563.58    451.47-455.51    119.6 120.5 124.5            3 of  3         none
+
+   Xeon 8370C (1), apache_builds
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      47.47- 47.66     47.97- 48.10     99.0  99.1  99.2            0 of  3          98.9- 99.2
+     phase0     50.94- 51.02     44.52- 44.57    114.4 114.4 114.6            3 of  3         104.6-105.3
+     phase16    50.84- 50.93     45.22- 45.50    111.8 112.1 112.4            3 of  3         104.8-104.9
+     phase32    50.93- 51.24     46.13- 46.35    109.9 109.9 111.1            3 of  3         104.8-105.3
+     phase48    50.86- 51.09     48.11- 48.21    105.5 106.0 106.2            3 of  3         104.7-105.1
+
+   Xeon 8370C (1), canada
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      49.27- 49.62     50.59- 50.79     97.0  97.5  97.9            0 of  3          95.5- 97.0
+     phase0     52.39- 52.95     47.63- 48.70    107.7 109.9 111.2            3 of  3         101.9-103.5
+     phase16    51.90- 52.93     48.63- 49.23    106.7 106.8 107.5            3 of  3         101.9-104.5
+     phase32    52.29- 52.76     47.46- 47.64    110.0 110.2 110.8            3 of  3         103.0-103.9
+     phase48    51.79- 52.40     50.41- 50.70    102.5 103.3 104.0            3 of  3         103.2-103.8
+
+   Xeon 8370C (1), marine_ik
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain      27.61- 27.63     29.43- 29.88     92.5  93.6  93.9            0 of  3          93.7- 94.8
+     phase0     32.31- 32.37     23.71- 24.46    132.2 135.4 136.5            3 of  3         111.0-111.6
+     phase16    32.32- 32.35     24.51- 24.79    130.5 131.0 131.8            3 of  3         111.1-111.5
+     phase32    32.32- 32.35     24.71- 25.73    125.7 130.6 130.8            3 of  3         110.3-111.0
+     phase48    32.37- 32.46     29.56- 29.76    108.9 109.1 109.8            3 of  3         110.6-111.5
+
+   Xeon 8370C (1), nested depth 48
+     build     yyjson ns        TJSON ns         row, least median greatest   at 100% or more   control
+     plain     389.42-394.60    429.23-445.71     87.4  88.2  91.9            0 of  3         none
+     phase0    479.14-480.72    350.17-353.06    136.2 136.3 136.8            3 of  3         none
+     phase16   475.39-480.58    362.29-366.33    131.0 131.0 132.7            3 of  3         none
+     phase32   469.62-480.02    348.09-364.49    131.7 134.9 136.6            3 of  3         none
+     phase48   465.98-475.50    446.76-447.74    104.1 104.6 106.4            3 of  3         none
+
+   TJSON's lookup follows the place of that loop on all three processors: on the Xeon 6975P-C
+   `marine_ik.json` takes 19.2-19.6 ns with the loop within a line at 0 or 16 bytes, 20.3-20.5 at 32, and
+   24.3-25.1 with the loop across two lines at 48, which is the 24.2-24.8 of `plain`, where the compiler's
+   build has it across two lines too. yyjson's lookup does the same: 21.3-21.8 ns in `plain`, where its
+   loop is within a line, and 24.8-25.7 in the four builds that put it across two. So the row is 86-90%
+   when only TJSON's loop is across two lines (the head's default build), 101-105% when both are, and
+   123-133% when only yyjson's is; with neither across, 19.2-19.6 ns against 21.3-21.8 would be about
+   111%, a pair of places that no build of this run has. The control, yyjson's second copy against
+   yyjson, moves from 90-94% to 110-115% between `plain` and the others in the same way.
+
+   This is the effect measured in incr-citm-catalog-loops-c4a36a5-linux-x86_64.txt for a white-space loop
+   of the incremental reader: a loop of a few instructions costs more when its bytes lie across two 64-byte
+   lines, in either library. Nothing in the source decides where the linker puts a function, so nothing was
+   changed.
+
+5. `read-pretty numbers.json` in the default build, Linux, EPYC 7763
+
+   Not held: `-align-all-nofallthru-blocks=5` reads 99.8-101.5% on the sixteen machines of the head's runs,
+   with thirty-one rounds of thirty-two at 100.0% or more. But the default build reads a median of 93.2%
+   where c4a36a5's read 97.3%. Both readers by the build, GB/s, the median of the rounds of all machines
+   of the kind (six at c4a36a5, sixteen at ce4c30a):
+
+   build                             c4a36a5: yyjson  TJSON   row    | ce4c30a: yyjson  TJSON   row
+   default                                    1.460   1.420   97.3%  |          1.530   1.420   93.2%
+   -align-all-functions=5                     1.520   1.510   99.5%  |          1.470   1.430   97.5%
+   -align-all-functions=6                     1.520   1.430   94.0%  |          1.520   1.430   94.0%
+   -align-all-nofallthru-blocks=5             1.530   1.500   97.8%  |          1.530   1.540  100.7%
+
+   TJSON's reader runs at 1.42 GB/s in the default build of both heads: `readRootPretty` is the same
+   instructions and starts on a line's first byte in both (it moved by 128 bytes). What moved the row is
+   yyjson's reader, the same C at both heads, which stands 48 bytes later at ce4c30a and reads the document
+   4.8% faster there. Over the eight builds yyjson's reader spans 1.46 to 1.53 GB/s and TJSON's 1.42 to
+   1.54; in the one build where each is at its fastest the row reads 100.7%. Why the reader answers to its
+   start within a line on this processor is in read-pretty-numbers-phase-c4a36a5-linux-x86_64-epyc-7763.txt.

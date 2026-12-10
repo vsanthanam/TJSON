@@ -25,7 +25,7 @@ Status of each:
 | Criterion | Status |
 | --- | --- |
 | Correctness | Met on nine CI jobs (section 4): Linux x86_64 and aarch64, macOS arm64 and x86_64, Windows x86_64 and arm64, AddressSanitizer, wasm32, and a watchOS arm64_32 compile check. |
-| Performance | At the head, c4a36a5 (section 5, "Latest numbers"), on seventy-eight machines of sixteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 97.2% of C (`obj-iter` on the EPYC 7763 under Linux, 97.2–98.4% on six machines) and none is under 98.6% on any other kind (`build` on one Cobalt 100 under Windows, `obj-iter` 98.7% on one EPYC 9V74). A row is held against parity when it is under 100% in every round of every build on some machine. Six rows are, on eighteen machines, and none on nine of the sixteen kinds; each was taken apart afterwards, and on each of the eighteen machines the same test holds more rows of yyjson's own second copy against yyjson (3 to 19 of 179) than of TJSON's (1 or 2): `obj-iter mut_obj_iter 64 keys` on the EPYC 7763 and the EPYC 9V74 under Linux (96.7–99.9%) and `obj-iter mut_obj_iter 8 keys` on one Xeon 6975P-C under Linux (99.6–99.9%) are one alignment directive in the benchmark: the two closures are the same instructions, the compiler aligns one block of the loop in the closure that calls yyjson and not in the one that calls TJSON, and with either closure given the other's directive and both loops at the same offsets within their lines the row reads a median of 100.0% on each of the three processors in four builds, for 97.2%, 97.2% and 99.6% in the build as compiled on the same machines (four EPYC 7763, eleven EPYC 9V74, nine Xeon 6975P-C); `read-pretty numbers.json` on the EPYC 7763 under Linux (96.8–99.8%; the reader is the instructions that read 102.9–105.9% one measured commit earlier, and the row follows how far into a 64-byte line the function starts: 94.8–97.7% at 0 bytes, where the head's build has it, and 104.2–110.7% at 16; with every address held it follows the number of instructions before a number's digits with a period of six, the core's dispatch width), `write-float canada.json` on the Xeon 8370C under Linux (98.3–99.1%; TJSON executes fewer instructions there than yyjson; with every address held the row repeats with a period of five no-ops, the core's allocation width, in TJSON's writer over 2.0 points and in yyjson's against itself over 1.1, and one no-op puts TJSON's at 101.1–101.4%), and three rows that one or two machines of a kind held with two rounds a build and none holds with eight: `obj-iter mut_obj_iter 8 keys` on the Cobalt 100 under Windows (97.8–99.9% on two of five; on eleven, every machine at 100.0% or more in three to seven rounds of eight in the default build, median 100.0%), `write-minify canada.json` on the EPYC 9V45 under Linux (99.9% on one of nine; on five, every machine at 100.0% or more in the default build, median 100.0%) and `build array append 1M uint` on the EPYC 9V45 under Windows (99.8% on one of five; on two, both at 100.0% or more in each of five builds, medians 99.6–100.3%). The largest gap that only the default build has is the incremental reader on `citm_catalog.json` under Linux on four x86-64 kinds, 95.0–99.1% for 107–114% in another build: the reader is unchanged since a commit whose default build read 124–150%. There `incrRead` starts 48 bytes into a line, where one of its white-space loops lies across two 64-byte lines, and the same instructions started at 0 bytes read the document 4–9% faster on three kinds; yyjson's reader has none of its three such loops across a line in that build, one in the builds with aligned functions and two in others, which are its three speeds; and such a loop by itself takes about twice the cycles across two lines on every processor measured (section 5). Causes that were not placement were found on the way and removed: the timing function gave yyjson the better of two copies of its loop in three groups (2466e86), a nil check that the optimizer could not drop cost one row up to 3.5% on the Neoverse-V3 (ddbcb9d), a form of the nil checks that only Linux on x86-64 compiled took one or two more taken jumps a pass in the `build` loops (1a1680c), and hints on checks that carry no weight in yyjson's compiled code gave three `build` loops another order of blocks (0d2ac2a, f5bea5f). `build object add 200k strn/uint` on the Xeon 8370C and 8573C, the row with the longest history, is accounted for: the chain of stores and reloads through the pool's cursor that both loops carry costs those two processors an amount that depends on timing, and was measured by itself (section 5). The two rows whose cause inside the processor was open are traced to the groups in which a core takes instructions in, five a cycle on the Xeon 8370C and six on the EPYC 7763, by tests that hold every address and vary only the number of instructions, and what a place in its group does to an instruction was then read from both processors with a loop of nothing but additions and no-ops: on the Xeon 8370C additions that are ready wait while a unit is idle, by an amount that follows their place in the groups of five, and on the EPYC 7763 a pass is a third or a half of a cycle slower or faster by the place with a period of exactly six. Which instructions of the float writer and of the number reader wait in that way was not read, because the hosted runners expose no counters (sections 5 and 7). A mistake of this work is corrected in section 5: the development container's build has every function 16 bytes above the runners', addresses were read from it, and three conclusions drawn from them or beside them, that the EPYC 7763 answers to address bits above the offset within a line, are withdrawn; the last, on the `build` loop, was measured again at the head with addresses read on the runners, and the loop's time follows its offset within a line at every address tried. |
+| Performance | **Not measured in full at the head of the development branch, 8dd91e4, which is three code commits past the last full matrix (ce4c30a) and not on `main`; section 5, "Latest numbers", says what was and was not measured. What follows describes c4a36a5 and is superseded in part by the blocks for ce4c30a and 8dd91e4 there.** At c4a36a5 (section 5, "Earlier runs"), on seventy-eight machines of sixteen kinds, four builds of the same sources on each (three under Windows arm64): no group of the default build is under 97.2% of C (`obj-iter` on the EPYC 7763 under Linux, 97.2–98.4% on six machines) and none is under 98.6% on any other kind (`build` on one Cobalt 100 under Windows, `obj-iter` 98.7% on one EPYC 9V74). A row is held against parity when it is under 100% in every round of every build on some machine. Six rows are, on eighteen machines, and none on nine of the sixteen kinds; each was taken apart afterwards, and on each of the eighteen machines the same test holds more rows of yyjson's own second copy against yyjson (3 to 19 of 179) than of TJSON's (1 or 2): `obj-iter mut_obj_iter 64 keys` on the EPYC 7763 and the EPYC 9V74 under Linux (96.7–99.9%) and `obj-iter mut_obj_iter 8 keys` on one Xeon 6975P-C under Linux (99.6–99.9%) are one alignment directive in the benchmark: the two closures are the same instructions, the compiler aligns one block of the loop in the closure that calls yyjson and not in the one that calls TJSON, and with either closure given the other's directive and both loops at the same offsets within their lines the row reads a median of 100.0% on each of the three processors in four builds, for 97.2%, 97.2% and 99.6% in the build as compiled on the same machines (four EPYC 7763, eleven EPYC 9V74, nine Xeon 6975P-C); `read-pretty numbers.json` on the EPYC 7763 under Linux (96.8–99.8%; the reader is the instructions that read 102.9–105.9% one measured commit earlier, and the row follows how far into a 64-byte line the function starts: 94.8–97.7% at 0 bytes, where the head's build has it, and 104.2–110.7% at 16; with every address held it follows the number of instructions before a number's digits with a period of six, the core's dispatch width), `write-float canada.json` on the Xeon 8370C under Linux (98.3–99.1%; TJSON executes fewer instructions there than yyjson; with every address held the row repeats with a period of five no-ops, the core's allocation width, in TJSON's writer over 2.0 points and in yyjson's against itself over 1.1, and one no-op puts TJSON's at 101.1–101.4%), and three rows that one or two machines of a kind held with two rounds a build and none holds with eight: `obj-iter mut_obj_iter 8 keys` on the Cobalt 100 under Windows (97.8–99.9% on two of five; on eleven, every machine at 100.0% or more in three to seven rounds of eight in the default build, median 100.0%), `write-minify canada.json` on the EPYC 9V45 under Linux (99.9% on one of nine; on five, every machine at 100.0% or more in the default build, median 100.0%) and `build array append 1M uint` on the EPYC 9V45 under Windows (99.8% on one of five; on two, both at 100.0% or more in each of five builds, medians 99.6–100.3%). The largest gap that only the default build has is the incremental reader on `citm_catalog.json` under Linux on four x86-64 kinds, 95.0–99.1% for 107–114% in another build: the reader is unchanged since a commit whose default build read 124–150%. There `incrRead` starts 48 bytes into a line, where one of its white-space loops lies across two 64-byte lines, and the same instructions started at 0 bytes read the document 4–9% faster on three kinds; yyjson's reader has none of its three such loops across a line in that build, one in the builds with aligned functions and two in others, which are its three speeds; and such a loop by itself takes about twice the cycles across two lines on every processor measured (section 5). Causes that were not placement were found on the way and removed: the timing function gave yyjson the better of two copies of its loop in three groups (2466e86), a nil check that the optimizer could not drop cost one row up to 3.5% on the Neoverse-V3 (ddbcb9d), a form of the nil checks that only Linux on x86-64 compiled took one or two more taken jumps a pass in the `build` loops (1a1680c), and hints on checks that carry no weight in yyjson's compiled code gave three `build` loops another order of blocks (0d2ac2a, f5bea5f). `build object add 200k strn/uint` on the Xeon 8370C and 8573C, the row with the longest history, is accounted for: the chain of stores and reloads through the pool's cursor that both loops carry costs those two processors an amount that depends on timing, and was measured by itself (section 5). The two rows whose cause inside the processor was open are traced to the groups in which a core takes instructions in, five a cycle on the Xeon 8370C and six on the EPYC 7763, by tests that hold every address and vary only the number of instructions, and what a place in its group does to an instruction was then read from both processors with a loop of nothing but additions and no-ops: on the Xeon 8370C additions that are ready wait while a unit is idle, by an amount that follows their place in the groups of five, and on the EPYC 7763 a pass is a third or a half of a cycle slower or faster by the place with a period of exactly six. Which instructions of the float writer and of the number reader wait in that way was not read, because the hosted runners expose no counters (sections 5 and 7). A mistake of this work is corrected in section 5: the development container's build has every function 16 bytes above the runners', addresses were read from it, and three conclusions drawn from them or beside them, that the EPYC 7763 answers to address bits above the offset within a line, are withdrawn; the last, on the `build` loop, was measured again at the head with addresses read on the runners, and the loop's time follows its offset within a line at every address tried. |
 | Completeness | `audit.tsv` has no MISSING row (section 9). |
 
 ## 2. Rules from the repository owner
@@ -561,6 +561,227 @@ instructions run at C's speed there and that what the default build lost it lost
 they sit; the same instructions on both sides; or a cause. `tools/evidence.py` applies the
 first test to a set of job logs and lists what is left.
 
+**The head of the development branch, 8dd91e4. Not measured in full.** Three commits
+since ce4c30a change code (section 6): 4b21981 and 12aa1d3 (the incremental reader takes
+indentation in pairs) and 8dd91e4 (the float writers compute nothing twice). They are on
+`claude/gallant-cori-hewy51` only: `main` is at e12efe6, whose library is c4a36a5's, and
+the CI workflow has not run on any of the three. Locally at 8dd91e4 the 96 unit tests
+pass and the nine suites report 0 failures.
+
+The matrix of every group on every kind was started at 8dd91e4 and the work was stopped
+before it finished: runs 48575925337 (Linux arm64, macOS, Windows) and 48575951878 (Linux
+on x86-64, any processor) were left to complete and were not read; the six runs gated on
+a processor were cancelled. So there is no table for this head, `evidence.py` has not
+been run over it, and which rows a machine holds under 100% at this head is not known.
+What was measured:
+
+- The incremental reader at 12aa1d3, `incr` groups only (runs 48564427014 and
+  48564462780): section 6 has the numbers. The two rows of `citm_catalog.json` that the
+  Xeon 6973P-C under Windows held at ce4c30a read 101.1–108.2% there in forty-seven
+  rounds of forty-eight.
+- The writers at 8dd91e4, `write` groups only, three rounds a build (run 48575895006,
+  read when fifteen of its jobs had finished: two EPYC 9V45, two EPYC 9V74, one Xeon
+  6973P-C and eight Xeon 6975P-C under Linux, two Cobalt 100 under Windows).
+  `write-minify canada.json` on the two EPYC 9V45, the row ce4c30a had at 99.5–99.9%
+  there, reads at least 100.4% in every round of the four builds (medians 100.7–101.0%).
+  On the two EPYC 9V74 `write-float canada.json` is under 100% in every round of three
+  builds (95.7–99.9%) and 100.8–101.0% in the fourth; it was not looked at further.
+- `write-float canada.json` on the Xeon 8370C, the other row ce4c30a held, was not
+  measured at this head. 8dd91e4 takes one instruction off the 32-bit writer, and that
+  row answers to the count of instructions, so its reading there may have moved either
+  way.
+
+The next step is the matrix as section 5 describes it for ce4c30a, then `evidence.py`.
+
+### Earlier runs
+
+**At ce4c30a, the head before 4b21981.** Written when 4b21981 already existed, from the runs of ce4c30a alone; "the head" in it is
+ce4c30a, and the incremental reader it describes is the one before 4b21981.
+
+**The head, ce4c30a.** One commit since c4a36a5 changes code (section 6): `mutObjIterInit`
+and `mutArrIterInit` test their arguments under the hint that yyjson's
+`yyjson_mut_obj_iter_init` and `yyjson_mut_arr_iter_init` carry as `yyjson_likely`. That
+was the cause of the `obj-iter` rows, and it was in the port: without the hint the
+compiler had no weights on the set-up's branches where yyjson's closure has them, and so
+it aligned one block of the walk in the closure that calls yyjson and not in the one that
+calls TJSON (`obj-iter-loop-alone-c4a36a5-linux-x86_64.txt`, section 7). With it the two
+closures of `obj-iter` are the same 89 instructions at the same offsets. Of the 1,602
+functions that the benchmark binary has at both commits 1,576 are the same instructions
+(`tools/fndiff.py` on hand builds of the two), the readers, the writers, the incremental
+reader and `unsafePtrGetx` among them; the 26 that differ are the two `obj-iter` closures
+and functions of the mutable API that walk an array or an object (`mutEqualsImpl`,
+`mutPatch`, `mutObjPut`, `unsafeMutPtrReplacex`, `unsafeMutPtrRemovex`, and the `Sequence`
+conformances of the four mutable array and object types with the standard library's
+specializations over them).
+
+**The runs.** Eighty-eight machines of eighteen kinds, four builds of the same sources and
+two rounds of every group and control on each (three builds under Windows arm64):
+48508071547 (Linux arm64, macOS and Windows), 48508090253 (Linux on x86-64, any
+processor), 48508108044 (gated on the EPYC 7763 and 9V74: fifteen), 48508126480 (gated on
+the EPYC 9V45: six), 48508144839 (gated on the Xeon 8573C and the Xeon 8370C: seven and
+three of a hundred jobs), 48523067715 (Neoverse-V3 under Linux: four of twenty jobs),
+48523088552 (Cobalt 200: two of ten) and 48523110033 (EPYC 9V45, Xeon 6973P-C and Xeon
+8370C under Windows: two, four and one of thirty). `bench-ce4c30a-*.txt` has one machine
+of each kind and `bench-ce4c30a-under-100.txt` is `evidence.py -v` over all eighty-eight.
+
+| System | CPU (machines) | lowest group, default build | rows under 100% in every round of the default build | of those under 100% in every build |
+| --- | --- | --- | --- | --- |
+| Linux arm64 | Neoverse-N2 (8) | `obj-iter` 99.4–100.4% on seven, `build` 101.3% on one | 0 to 3 | 0 |
+| Linux arm64 | Neoverse-V3 (4) | `obj-iter` 100.1–100.2% on two, `build` 100.0–100.2% on two | 1 to 2 | 0 |
+| Linux x86_64 | EPYC 7763, Zen 3 (16) | `obj-iter` 99.9–101.9% on fifteen, `build` 101.6% on one | 9 to 14 | 0 |
+| Linux x86_64 | EPYC 9V45, Zen 5 (7) | `obj-iter` 99.9–100.2% on six, `build` 101.8% on one | 7 to 13 | 1 on two |
+| Linux x86_64 | EPYC 9V74, Zen 4 (6) | `obj-iter` 99.9–101.2% on five, `write-float` 104.0% on one | 7 to 8 | 0 |
+| Linux x86_64 | Xeon 8573C (7) | `obj-iter` 99.9–100.3% on six, `build` 94.8% on one | 7 to 9 | 0 |
+| Linux x86_64 | Xeon 6975P-C (4) | `obj-iter` 100.1–100.5% | 5 to 9 | 0 |
+| Linux x86_64 | Xeon 8370C (3) | `obj-iter` 99.9–100.2% on two, `write-float` 99.3% on one | 9 to 13 | 1 on two |
+| Windows arm64 | Cobalt 100, Neoverse-N2 (5) | `build` 100.2–100.3% on three, `obj-iter` 99.7–100.1% on two | 0 to 2 | 0 |
+| Windows arm64 | Cobalt 200, Neoverse-V3 (3) | `obj-iter` 100.2% on two, `build` 100.8% on one | 1 | 0 |
+| Windows x86_64 | EPYC 7763, Zen 3 (5) | `obj-iter` 99.9–100.2% | 0 to 2 | 0 |
+| Windows x86_64 | EPYC 9V45, Zen 5 (3) | `obj-iter` 100.1% on one, `write-float` 101.8–102.8% on two | 0 | 0 |
+| Windows x86_64 | EPYC 9V74, Zen 4 (2) | `obj-iter` 100.2–100.3% | 0 to 1 | 0 |
+| Windows x86_64 | Xeon 8573C (1) | `obj-iter` 99.9% | 1 | 0 |
+| Windows x86_64 | Xeon 6973P-C (4) | `obj-iter` 100.0–100.3% | 0 to 6 | 1 on one, 2 on one |
+| Windows x86_64 | Xeon 8370C (2) | `obj-iter` 100.1–100.2% | 0 | 0 |
+| macOS arm64 | Apple M1 (4) | `obj-iter` 97.5–103.6% | 0 to 2 | 0 |
+| macOS x86_64 | i7-8700B (4) | `obj-iter` 100.0–103.0% | 1 to 2 | 0 |
+
+The `build` group at 94.8% on one Xeon 8573C is `object add 200k strn/uint` at 70.0% in
+both rounds of the default build there and 121.7% in another build; the six other
+machines of the kind read 99.4–136.9% in the default build. That row's swing on this
+processor is accounted for below ("Earlier runs", the chain of stores and reloads through
+the pool's cursor). `obj-iter` at 97.5% on one Apple M1 is `mut_obj_iter 1024 keys` at
+91.1% in the default build and 100.9% in another; the three other machines read 110.0–110.7%.
+
+**What the hint did to `obj-iter`.** No `obj-iter` row is under 100% in every build on
+any of the eighty-eight machines. Where c4a36a5 had the group at 97.2–98.4% on six EPYC
+7763 of six, it reads 99.9% or more on sixteen of sixteen. Run 48506158972 measured the
+group alone with six rounds a build on the three kinds that had held it: in the default
+build `mut_obj_iter 64 keys` reads 100.0% in forty-two rounds of forty-two on seven EPYC
+7763, both loops at 2.10 ns a key (2.10 and 2.16 before); a median of 100.0% on three
+EPYC 9V74, both at 1.82 ns (1.82 and 1.88 before); and `mut_obj_iter 8 keys` a median of
+100.0% on twenty-one Xeon 6975P-C, 103 rounds of 126 at 100% or more.
+
+**Rows under 100% in every build on some machine at the head.** Four rows, on six
+machines of the eighty-eight; none on fifteen of the eighteen kinds. Among the 179 rows
+that have a control, yyjson's second copy set against yyjson is under 100% in every build
+in 1,027 cases of a row on a machine where TJSON is in 4 (`tools/ctlrate.py -q` over the
+same logs); the incremental reader's rows have no control. Each of the four was measured
+again by itself (`rows-under-100-ce4c30a.txt`):
+
+- **`write-float canada.json`** on two Xeon 8370C of three under Linux (at most 98.3–99.0% in
+  each of the four builds). The float writer is the same instructions as at c4a36a5, and the account
+  there holds ("Earlier runs"): the row answers to the number of instructions that run,
+  with a period of five, the number the core takes in a cycle, in yyjson's writer as in
+  TJSON's. It was measured again at the head on five machines (run 48536836079): as
+  compiled, under 100% in thirty rounds of thirty (98.7–99.3%); with one no-op of four
+  bytes executed at the top of one block of the writer, 100.0–100.9% in thirty rounds of
+  thirty; with two no-ops of two bytes there, 100.7–101.5% in twenty-nine of thirty. So
+  on each of the five machines these instructions run at yyjson's speed or above it once
+  the count before them is one or two more. Nothing in the source can add an instruction
+  for one processor, and no change was made.
+- **`write-minify canada.json`** on two EPYC 9V45 of seven under Linux (at most 99.5–99.9% in
+  each of the four builds). This one is not at 100%: with eight rounds a build on four machines (run
+  48530864591) no machine holds it, each having a round at 100.0% or more in three or
+  four of five builds, but the medians of the five builds are 99.5–99.9% where the
+  control's are 100.0–100.3%. On this processor under Linux the minifying writer is 0.1
+  to 0.5% slower than yyjson's on this document. It is the only kind where it is: the
+  default build reads a median of 100.7% or more on every other kind, 101.2% on the same
+  processor under Windows. What is known: the writer is the same instructions as at
+  c4a36a5, where the same five builds read medians of 100.0, 100.0, 99.7, 99.8 and 100.0%
+  on five machines of the kind (`three-rows-eight-rounds-c4a36a5.txt`), and between the
+  heads only addresses differ (`writeRootMinify` 128 bytes later, `writeF64Raw` 112,
+  yyjson's writer 48); hand builds that move `writeRootMinify` alone read medians of
+  99.7–100.0% at four starts within a line, 100.0% with two to four rounds of five at
+  100% or more on each of three machines at one of them (run 48531016616), and moving
+  `writeF64Raw` alone 99.5–99.8% (run 48531036962); TJSON executes 99.0% of yyjson's
+  instructions on the row and keeps the value pointer in a register across the float
+  writer's call as yyjson does. What is not known: why the two main loops are this close
+  on Zen 5 under Linux and nowhere else. The row is level with yyjson at one place of the
+  loop and 0.3 to 0.5% short at the others measured.
+- **`incr-64k citm_catalog.json`** on two Xeon 6973P-C of four under Windows (at most
+  94.1–99.2% in each of the four builds) and **`incr-whole citm_catalog.json`** on one of
+  the two (95.8–99.6%). Measured again on one machine of the kind with six rounds a build
+  (run 48542048842): the medians of five builds are 94.2–99.1%, and a round at 100% or
+  more turns up in six builds of ten, never more than twice in six. No build answers for
+  these rows: `-align-all-blocks=4`, which read 102–104.5% on this kind at d237e14, reads
+  95.9–98.4% and 94.2–99.0%. The eleven other documents of the two groups read a median
+  of 100.3% or more in the default build there. This was a gap in the port and not a
+  place in memory: 71% of the document is white space, and the incremental reader stepped
+  over it a byte at a time, as `yyjson_incr_read` does, where the readers of whole
+  documents take indentation two spaces at a time. 4b21981 has the incremental reader do
+  the same (section 6).
+
+**Rows that only the default build has under 100%.** The default build is one place for
+every function, and the commit moved them: the two closures and the 24 functions it
+changed have other lengths, so in the plain build all but two of TJSON's functions stand
+32 to 1,616 bytes later and half of yyjson's 48 (`nm` on the two). The same instructions therefore read differently in the default build of the
+two heads, in both directions, and three such rows were taken apart
+(`rows-under-100-ce4c30a.txt`, sections 4 and 5):
+
+- **`ptr-get`** under Linux on the three Intel kinds: on the Xeon 6975P-C `marine_ik.json`
+  87.1–88.9% (128.3–132.7% in c4a36a5's default build), `nested depth 48` 92.4–93.9%,
+  `canada.json` 96.5–97.4% and `apache_builds.json` 96.7–97.9%; `marine_ik.json` 91.8–95.6%
+  on the Xeon 8573C, and 93.7–94.3% with `nested depth 48` at 87.5–95.4% on the Xeon
+  8370C. The three other builds read
+  101.6–137.0% on these rows in every round on every machine. The cause is where one loop
+  falls. `unsafePtrGetx`, the same instructions at both heads, scans a token for `/` and
+  `~` in a loop of 22 bytes that begins 64 bytes after the function's start; at the head
+  the function starts 48 bytes into a 64-byte line and the loop lies across two lines,
+  where c4a36a5 had it within one. Run 48542780790 started the function at each of four
+  offsets on nine Xeon 6975P-C, one Xeon 8573C and one Xeon 8370C: on the first,
+  `marine_ik.json` takes 19.2–19.6 ns with the loop within a line at 0 or 16 bytes,
+  20.3–20.5 at 32 and 24.3–25.1 across two lines at 48, which is the 24.2–24.8 of the
+  build as compiled; the two other kinds agree. yyjson's `unsafe_yyjson_ptr_getx` has the
+  same loop in 23 bytes and does the same: 21.3–21.8 ns with it within a line and
+  24.8–25.7 with it across two. So the row is 86–90% when only TJSON's loop is across two
+  lines, 101–105% when both are and 123–133% when only yyjson's is, and yyjson's second
+  copy against yyjson moves from 90–94% to 110–115% with it.
+- **`read-pretty numbers.json`** on the EPYC 7763 under Linux: a median of 93.2% in the
+  default build on sixteen machines, 97.3% at c4a36a5, and 99.8–101.5% with
+  `-align-all-nofallthru-blocks=5` (thirty-one rounds of thirty-two at 100% or more).
+  TJSON's reader runs at 1.42 GB/s in the default build of both heads, the same
+  instructions started on a line's first byte in both. What moved is yyjson's reader, the
+  same C 48 bytes later, which reads the document at 1.53 GB/s where it read 1.46. Over
+  the eight builds of the two heads yyjson's reader spans 1.46–1.53 GB/s and TJSON's
+  1.42–1.54.
+- **The incremental reader on `citm_catalog.json`** on the EPYC 7763 under Linux:
+  95.2–97.3% in the default build and 108.2–111.6% in another on sixteen machines, the
+  account of c4a36a5 ("Earlier runs": one white-space loop of `incrRead` across two
+  lines). On the Xeon 6975P-C under Linux `incr-64k citm_catalog.json` reads
+  102.7–103.7% in the default build at this head, for 96.7–98.4% at c4a36a5.
+
+Other rows that the default build has under 100% on every machine of a kind and under
+99% on one of them, each at 101.3% or more in another build there: on the EPYC 7763 `write-pretty numbers.json`
+(96.7–97.9%, 103.4–104.4% in another), `write-escape canada.json` (98.7–99.3%,
+101.3–102.2%) and `ptr-get apache_builds.json` (95.7–99.8%, 107.7–112.8%); on the EPYC
+9V74 `read random.json` and `read-in-place random.json` (97.9–99.4%, 103.1–105.1%) and
+`ptr-get` of `marine_ik.json` and `nested depth 48` (96.2–99.1%, 124.9–147.2%); on the
+EPYC 9V45 `read-in-place random.json` (97.9–99.8%, 101.7–104.1%); on the Xeon 8573C
+`read-in-place random.json` (98.9–99.9%, 106.3–107.6%) and `ptr-get` of `canada.json` and
+`numbers.json` (96.5–99.7%, 112.5–131.3%); on the Xeon 8370C `build object add 200k
+strn/uint` (98.2–99.7%, 101.3–105.4%) and `ptr-get` of `apache_builds.json`,
+`canada.json` and `github_events.json` (97.5–99.4%, 105.8–111.3%). These were not taken
+apart one by one; `bench-ce4c30a-under-100.txt` lists every one with its best other
+build.
+
+**What is known and what is not, at ce4c30a.** Known: the `obj-iter` rows had a cause in
+the port and it is removed. Of the four rows that a machine still holds,
+`write-float canada.json` reaches 100% or more on the same machines in a build of the
+same sources with one no-op added; `write-minify canada.json` on Zen 5 under Linux
+reaches a median of exactly 100.0% at one place of its main loop and is 0.3 to 0.5% short
+at the others; and the two incremental rows on the Xeon 6973P-C under Windows reach 100%
+in no build, which 4b21981 answers with a change to the reader. Not known: what inside
+the Xeon 8370C makes the float writer answer to one instruction more (the tests that hold
+every address show the period of five and stop there, because the hosted runners expose
+no counters); why the two minifying loops are within half a percent of each other on Zen
+5 under Linux only; and, as before, why a loop across two lines costs what it does on
+each processor. The default build at ce4c30a is a worse draw for TJSON than c4a36a5's
+was for `ptr-get` on the Intel machines under Linux, and a better one for the incremental
+reader on `citm_catalog.json` on the Xeon 6975P-C (a median of 103.2% for 97.5%); neither
+is a property of the sources.
+
+**At c4a36a5, the head before ce4c30a.** Kept as it was written then; "the head" in it is c4a36a5, and what it says of `obj-iter` (an alignment directive in the benchmark) was superseded by the cause found at ce4c30a.
+
 **The head, c4a36a5.** Four commits since 1a1680c change code, all of them in the mutable
 API (section 6): 0d2ac2a and f5bea5f take hints off checks whose branches carry no weight
 in yyjson's compiled code, dcef592 gives `valPoolGrow` yyjson's parameters, and c4a36a5
@@ -897,8 +1118,6 @@ the plain build, because those options raise the text's alignment, so yyjson and
 benchmark move by 16 bytes in every such build. The builds of one such family differ
 from each other only in the function named, and that is the comparison that holds;
 comparing them with the plain build compares two things at once.
-
-### Earlier runs
 
 **At 1a1680c, the head before c4a36a5.** Kept as it was written then; "the head" in it is 1a1680c.
 
@@ -3231,6 +3450,48 @@ Harness, benchmark and CI:
   four mutable array and object types. Measured on thirty-one machines of three kinds
   under Linux before it went to `main` (the same file) and on every platform after
   (section 5).
+- `Core/IncrementalReader.swift`, `incrSkipIndentation` (4b21981, 12aa1d3): the
+  incremental reader takes a run of white space in pairs of spaces from its second byte
+  on, before a value, a key and a closing bracket, as the reader of whole indented
+  documents does. `yyjson_incr_read` steps over white space a byte at a time everywhere,
+  and so did the port, so on a document that is mostly indentation the two libraries ran
+  the same small loop and the row was whichever loop lay better: `incr-64k` and
+  `incr-whole` of `citm_catalog.json`, which is 71% white space, read 94–99% by the
+  median of every build on the Xeon 6973P-C under Windows and 95–97% in the default build
+  on the EPYC 7763 under Linux (`rows-under-100-ce4c30a.txt`, section 3). The input that
+  is there ends in a zero byte the reader writes, with the buffer's padding after it, so a
+  pair that would run past the end fails its test; the white space after a key and after
+  a colon stays a byte loop. Two forms were measured. With the pair test first (4b21981)
+  a run of one space cost a test more than the byte loop had, and on three kinds under
+  Linux `incr-64k random.json` and `mesh.json`, whose values are one space apart, read 1.3
+  to 11.5 points lower by the median in twenty-three of twenty-four builds (run
+  48550218936, eleven machines, against the runs of ce4c30a: `mesh.json` 118.2% to
+  114.5% and `random.json` 99.0% to 97.2% in the default build on the EPYC 7763). With the second byte of the run tested as before and pairs from there (12aa1d3)
+  a run of one byte costs what it did. Runs 48564427014 (twenty-seven machines, three
+  rounds a build) and 48564462780 (the Xeon 6973P-C under Windows, six rounds a build)
+  at 12aa1d3: the two rows of `citm_catalog.json` read 122–157% in every round of every
+  build on the seven kinds under Linux, on two Apple M1 and on three machines under
+  Windows on arm64, 115–124% on three of four machines under Windows on x86-64, and on
+  the Xeon 6973P-C under Windows 101.1–108.2% in forty-seven rounds of forty-eight
+  (98.3% in the other), where they had read 90.9–104.0% (section 5 has the matrix).
+  `incrRead` and `incrReadLongStrings` both call it (`tools/incrsync.py`).
+- `Core/NumberWriter.swift`, `f64BinToDec`, `f32BinToDec`, `writeF64RawInline` and
+  `writeF64RawFixed` (8dd91e4): two values were computed twice on the way to every
+  number's digits. The exponent field was masked once for the tests on it, as a `UInt32`,
+  and once more for the arithmetic, as `Int(expRaw)`; it is now one 64-bit field. And the
+  conversions had yyjson's `mod = s_hi % 10; dec = s_hi - mod`, from which clang takes
+  `dec` as ten times the quotient it already holds and swiftc does not; `dec` is now
+  written from the quotient. Found by setting the executed instructions of one number
+  side by side (`linuxprof/trace.py` on both libraries from the minifying writer's call
+  of the float writer, section 10): of 279 aligned steps 232 are the same operation in
+  both, and the four instructions these two edits remove were among TJSON's own.
+  Counted by callgrind on `canada.json`: the 64-bit writer runs 215.7 instructions a
+  number where it ran 219.7 (yyjson's 220.7), the 32-bit writer 184.9 for 185.9 (186.9)
+  and the fixed-precision writer one fewer. The nine suites pass (`numbers`: 115 million
+  checks). On the development machine `write-minify` read, best of a second, four rounds
+  of each build in turn: `canada.json` 101.9–103.8% before and 103.7–104.7% after,
+  `mesh.json` 107.3–109.8% and 109.9–110.7%, `numbers.json` 106.1–106.8% and
+  110.3–111.5%. Section 5 has the runners.
 - `Core/MutableValue.swift` and `Core/MutableDocument.swift`, `mutVal` and
   `valPoolGrow` (dcef592): `valPoolGrow` takes the pool's address and the allocator's,
   as `unsafe_yyjson_val_pool_grow` does, where it took the document; `mutVal` reads and
@@ -3403,10 +3664,12 @@ Nothing is known to be broken. In order of value:
    yyjson's second copy differs from yyjson by as much as TJSON does. What distinguishes a
    slow copy from a fast one is not known in either case. On three other kinds the
    `obj-iter` rows turned out to be one alignment directive of the benchmark together
-   with the loops' offsets within their lines (section 5, the head); the exchange of the
-   directive with the closures placed to match (`benchalign` or `benchunalign` with
-   `placeSUFFIX@BYTES`) has not been run on the Xeon 8573C, where the directive was
-   exchanged without the placement.
+   with the loops' offsets within their lines, and the directive came from hints that
+   yyjson's iterator set-up has and the port's lacked (ce4c30a, section 6). Since then
+   the two closures are the same instructions at the same offsets and no machine holds
+   an `obj-iter` row, the Xeon 8573C's included; the exchange of the directive with the
+   closures placed to match was never run on that kind, and with one layout for both
+   closures there is nothing left to exchange.
 3. **The loads through `rbp` on Intel's Golden Cove family** (section 5, the Xeon 6973P-C;
    section 10). The effect is measured and reproduced with hand-written loops on Granite
    Rapids and Emerald Rapids, under Windows and Linux, and its mechanism inside the core is
@@ -3434,13 +3697,22 @@ Nothing is known to be broken. In order of value:
    between the two numbers than yyjson's loops do; every row of them is at 100% or above
    since 8947cc7 and 2f84692, and a float writer inlined into the main loop for the default
    format only, which is what the number loops do, has not been tried.
-5. **Which part of each processor answers to the place of the code.** Three causes that
-   were in the code or the harness have been found under Linux on x86-64 and removed: the
+5. **Which part of each processor answers to the place of the code.** Six causes that
+   were in the code or the harness have been found and removed, the first three under
+   Linux on x86-64: the
    timing function gave yyjson the better of two copies of its loop (2466e86, section 8),
    the form of the nil checks that only this platform compiled put the paths for `nil`
    inside the `build` loops (1a1680c, section 6), and hints on checks whose branches carry
    no weight in yyjson's compiled code gave the `array append`, `prepend` and `object add`
-   loops another order of blocks than yyjson's (0d2ac2a and f5bea5f, section 6). What is left is where the
+   loops another order of blocks than yyjson's (0d2ac2a and f5bea5f, section 6); the
+   iterator set-up lacked the hints yyjson's has, which left one block of the `obj-iter`
+   loop unaligned (ce4c30a); the incremental reader stepped over indentation a byte at a
+   time (12aa1d3); and the float writers computed two values twice on the way to every
+   number's digits (8dd91e4). Of these last three, the first two had been put down to
+   placement in an earlier version of this file, with measurements that were right about
+   the placement and wrong that nothing else was there, and the row the third lifted
+   (`write-minify canada.json` on Zen 5 under Linux) had been recorded as half a percent
+   short for no known reason. What is left is where the
    code sits, and that it is the place and not the instructions is measured four ways
    (section 5, "Latest numbers"): the commit before the head and the head share 1,598
    of 1,604 functions and the rows that run only those move by up to twenty points
@@ -3469,7 +3741,9 @@ Nothing is known to be broken. In order of value:
      in the one that calls TJSON, so the two inner loops, the same instructions, lie
      differently in their lines. With either closure given the other's directive and
      the two loops at the same offsets the row reads a median of 100.0% on each of the
-     three, in four builds, for 97.2%, 97.2% and 99.6% as built. On the EPYC 7763 both
+     three, in four builds, for 97.2%, 97.2% and 99.6% as built. Why the compiler
+     aligned one and not the other was found afterwards and was in the port: hints
+     missing from the iterator's set-up (ce4c30a, section 6). On the EPYC 7763 both
      loops, byte for byte, take 438 to 469 cycles for a walk of 64 keys by where the
      inner loop falls in its line, on one map for the two
      (`obj-iter-loop-alone-c4a36a5-linux-x86_64.txt`).
@@ -3485,8 +3759,10 @@ Nothing is known to be broken. In order of value:
    - The incremental reader on `citm_catalog.json` on four x86-64 kinds. A loop of four
      instructions that skips white space takes about twice the cycles when its 16 or 18
      bytes lie across two 64-byte lines, on every processor measured and for yyjson's
-     loop as for TJSON's; the default build has one of TJSON's across two lines and
+     loop as for TJSON's; the default build had one of TJSON's across two lines and
      yyjson's hottest within one (`incr-citm-catalog-loops-c4a36a5-linux-x86_64.txt`).
+     Since 12aa1d3 the reader takes that white space in pairs and the rows no longer
+     rest on where a byte loop lies (section 6).
    - `write-float canada.json` on the Xeon 8370C. The row answers to the count of
      instructions that run between two points and not only to addresses, in yyjson's
      writer as in TJSON's (`write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`),
@@ -4076,6 +4352,31 @@ the others, a name without a commit is from the head code commit of its time:
   writer stays as it is. `mut-write-pretty` keeps the
   pointer on the stack too and reads 100–108% on the x86-64 Linux machines: yyjson's loop does
   thirteen stack loads there.
+- **Set the two traces side by side.** `linuxprof/trace.py` records the instructions that
+  run from one visit of an address to the next; taken from the minifying writer's call of
+  the float writer in each library, on the same numbers, and aligned by mnemonic, the
+  two float writers are the same operation in 232 of 279 steps for a number of
+  `canada.json`. The steps only TJSON has are the ones to read: the exponent field masked
+  a second time (`mov`, `and`) and the rounded-down significand taken as `hi - mod`
+  (`mov`, `sub`) where yyjson's compiler has it from the quotient. Both compilers share a
+  back end, but the fold of `hi - hi % 10` happened for C and not for Swift, and a value
+  used once as `UInt32` and once as `Int` was computed for each. Writing what the C
+  compiles to, and not what the C says, took four instructions off every number
+  (section 6, 8dd91e4). An instruction count that is level with yyjson's says nothing
+  about this: the port was one instruction under yyjson with the four in it.
+- **A test put first is paid by the input that fails it.** Pairs of spaces in the
+  incremental reader's white space, tested before the byte test, made a run of one space
+  one test longer, and the documents whose values are one space apart lost 1 to 11 points
+  on three kinds while `citm_catalog.json` gained 30 (section 6). The byte test the
+  common short case needs goes first, and the pair loop starts behind it.
+- **Writing a float's digits where they end up was slower than moving them.** yyjson
+  writes the digits and then moves sixteen bytes up by one for the point, a load that
+  cannot be forwarded from the two-byte stores under it. With the move taken out and
+  nothing in its place (wrong output, timing only) `write-minify canada.json` read about
+  3 points higher on the development machine; with the first two pairs written twice at
+  places chosen from where the point falls, which needs no load, it read 98–102% against
+  103–107% for the build with the move in the same session, ten instructions a number
+  more. Measured on the development machine only, and not kept.
 - **`@inline(__always)` is a request.** `ptrMutObjGet` carried the attribute and was a called
   function all the same, with its own prologue, for every token of every mutable pointer
   lookup; nothing in the build says so. `@_transparent` inlines it. To check the rest:
