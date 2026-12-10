@@ -4,7 +4,7 @@
 # b: eight additions a chain in a pass, ten for E and A, six for b), padded with three-byte no-ops to a
 # pass of 30 to 48 instructions, with 0 to 15 of the no-ops before the additions and the rest after them.
 chains = [('c', ['rax'], 8), ('e', ['rax', 'rbx'], 8), ('E', ['rax', 'rbx'], 10), ('a', ['rax', 'rbx', 'rcx'], 8), ('A', ['rax', 'rbx', 'rcx'], 10), ('b', ['rax', 'rbx', 'rcx', 'rdx'], 6)]
-lengths = [30, 31, 32, 35, 36, 37, 40, 42, 45, 48]
+lengths = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 45, 48]
 nop = '    .byte 0x0f, 0x1f, 0x00'
 out = ['# Written by groups-gen.py. What does an instruction\'s place in the group it enters the out-of-order',
        '# engine with do to it? Each loop is chains of additions, every one able to run on any arithmetic',

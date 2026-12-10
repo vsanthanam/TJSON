@@ -2935,6 +2935,2038 @@ g_c_32_15:
     .pushsection .rodata
 2:  .asciz "c"
     .popsection
+    .globl g_c_33_0
+    .type g_c_33_0, @function
+    .p2align 6
+g_c_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_0, .-g_c_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_0
+    .quad 33
+    .quad 0
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_1
+    .type g_c_33_1, @function
+    .p2align 6
+g_c_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_1, .-g_c_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_1
+    .quad 33
+    .quad 1
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_2
+    .type g_c_33_2, @function
+    .p2align 6
+g_c_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_2, .-g_c_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_2
+    .quad 33
+    .quad 2
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_3
+    .type g_c_33_3, @function
+    .p2align 6
+g_c_33_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_3, .-g_c_33_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_3
+    .quad 33
+    .quad 3
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_4
+    .type g_c_33_4, @function
+    .p2align 6
+g_c_33_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_4, .-g_c_33_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_4
+    .quad 33
+    .quad 4
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_5
+    .type g_c_33_5, @function
+    .p2align 6
+g_c_33_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_5, .-g_c_33_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_5
+    .quad 33
+    .quad 5
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_6
+    .type g_c_33_6, @function
+    .p2align 6
+g_c_33_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_6, .-g_c_33_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_6
+    .quad 33
+    .quad 6
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_7
+    .type g_c_33_7, @function
+    .p2align 6
+g_c_33_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_7, .-g_c_33_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_7
+    .quad 33
+    .quad 7
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_8
+    .type g_c_33_8, @function
+    .p2align 6
+g_c_33_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_8, .-g_c_33_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_8
+    .quad 33
+    .quad 8
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_9
+    .type g_c_33_9, @function
+    .p2align 6
+g_c_33_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_9, .-g_c_33_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_9
+    .quad 33
+    .quad 9
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_10
+    .type g_c_33_10, @function
+    .p2align 6
+g_c_33_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_10, .-g_c_33_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_10
+    .quad 33
+    .quad 10
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_11
+    .type g_c_33_11, @function
+    .p2align 6
+g_c_33_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_11, .-g_c_33_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_11
+    .quad 33
+    .quad 11
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_12
+    .type g_c_33_12, @function
+    .p2align 6
+g_c_33_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_12, .-g_c_33_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_12
+    .quad 33
+    .quad 12
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_13
+    .type g_c_33_13, @function
+    .p2align 6
+g_c_33_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_13, .-g_c_33_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_13
+    .quad 33
+    .quad 13
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_14
+    .type g_c_33_14, @function
+    .p2align 6
+g_c_33_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_14, .-g_c_33_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_14
+    .quad 33
+    .quad 14
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_33_15
+    .type g_c_33_15, @function
+    .p2align 6
+g_c_33_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_33_15, .-g_c_33_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_33_15
+    .quad 33
+    .quad 15
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_0
+    .type g_c_34_0, @function
+    .p2align 6
+g_c_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_0, .-g_c_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_0
+    .quad 34
+    .quad 0
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_1
+    .type g_c_34_1, @function
+    .p2align 6
+g_c_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_1, .-g_c_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_1
+    .quad 34
+    .quad 1
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_2
+    .type g_c_34_2, @function
+    .p2align 6
+g_c_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_2, .-g_c_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_2
+    .quad 34
+    .quad 2
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_3
+    .type g_c_34_3, @function
+    .p2align 6
+g_c_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_3, .-g_c_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_3
+    .quad 34
+    .quad 3
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_4
+    .type g_c_34_4, @function
+    .p2align 6
+g_c_34_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_4, .-g_c_34_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_4
+    .quad 34
+    .quad 4
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_5
+    .type g_c_34_5, @function
+    .p2align 6
+g_c_34_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_5, .-g_c_34_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_5
+    .quad 34
+    .quad 5
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_6
+    .type g_c_34_6, @function
+    .p2align 6
+g_c_34_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_6, .-g_c_34_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_6
+    .quad 34
+    .quad 6
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_7
+    .type g_c_34_7, @function
+    .p2align 6
+g_c_34_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_7, .-g_c_34_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_7
+    .quad 34
+    .quad 7
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_8
+    .type g_c_34_8, @function
+    .p2align 6
+g_c_34_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_8, .-g_c_34_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_8
+    .quad 34
+    .quad 8
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_9
+    .type g_c_34_9, @function
+    .p2align 6
+g_c_34_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_9, .-g_c_34_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_9
+    .quad 34
+    .quad 9
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_10
+    .type g_c_34_10, @function
+    .p2align 6
+g_c_34_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_10, .-g_c_34_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_10
+    .quad 34
+    .quad 10
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_11
+    .type g_c_34_11, @function
+    .p2align 6
+g_c_34_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_11, .-g_c_34_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_11
+    .quad 34
+    .quad 11
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_12
+    .type g_c_34_12, @function
+    .p2align 6
+g_c_34_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_12, .-g_c_34_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_12
+    .quad 34
+    .quad 12
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_13
+    .type g_c_34_13, @function
+    .p2align 6
+g_c_34_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_13, .-g_c_34_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_13
+    .quad 34
+    .quad 13
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_14
+    .type g_c_34_14, @function
+    .p2align 6
+g_c_34_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_14, .-g_c_34_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_14
+    .quad 34
+    .quad 14
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_34_15
+    .type g_c_34_15, @function
+    .p2align 6
+g_c_34_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_34_15, .-g_c_34_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_34_15
+    .quad 34
+    .quad 15
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
     .globl g_c_35_0
     .type g_c_35_0, @function
     .p2align 6
@@ -6097,6 +8129,2198 @@ g_c_37_15:
     .quad 2f
     .quad g_c_37_15
     .quad 37
+    .quad 15
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_0
+    .type g_c_38_0, @function
+    .p2align 6
+g_c_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_0, .-g_c_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_0
+    .quad 38
+    .quad 0
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_1
+    .type g_c_38_1, @function
+    .p2align 6
+g_c_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_1, .-g_c_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_1
+    .quad 38
+    .quad 1
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_2
+    .type g_c_38_2, @function
+    .p2align 6
+g_c_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_2, .-g_c_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_2
+    .quad 38
+    .quad 2
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_3
+    .type g_c_38_3, @function
+    .p2align 6
+g_c_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_3, .-g_c_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_3
+    .quad 38
+    .quad 3
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_4
+    .type g_c_38_4, @function
+    .p2align 6
+g_c_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_4, .-g_c_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_4
+    .quad 38
+    .quad 4
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_5
+    .type g_c_38_5, @function
+    .p2align 6
+g_c_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_5, .-g_c_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_5
+    .quad 38
+    .quad 5
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_6
+    .type g_c_38_6, @function
+    .p2align 6
+g_c_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_6, .-g_c_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_6
+    .quad 38
+    .quad 6
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_7
+    .type g_c_38_7, @function
+    .p2align 6
+g_c_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_7, .-g_c_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_7
+    .quad 38
+    .quad 7
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_8
+    .type g_c_38_8, @function
+    .p2align 6
+g_c_38_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_8, .-g_c_38_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_8
+    .quad 38
+    .quad 8
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_9
+    .type g_c_38_9, @function
+    .p2align 6
+g_c_38_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_9, .-g_c_38_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_9
+    .quad 38
+    .quad 9
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_10
+    .type g_c_38_10, @function
+    .p2align 6
+g_c_38_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_10, .-g_c_38_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_10
+    .quad 38
+    .quad 10
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_11
+    .type g_c_38_11, @function
+    .p2align 6
+g_c_38_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_11, .-g_c_38_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_11
+    .quad 38
+    .quad 11
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_12
+    .type g_c_38_12, @function
+    .p2align 6
+g_c_38_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_12, .-g_c_38_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_12
+    .quad 38
+    .quad 12
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_13
+    .type g_c_38_13, @function
+    .p2align 6
+g_c_38_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_13, .-g_c_38_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_13
+    .quad 38
+    .quad 13
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_14
+    .type g_c_38_14, @function
+    .p2align 6
+g_c_38_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_14, .-g_c_38_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_14
+    .quad 38
+    .quad 14
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_38_15
+    .type g_c_38_15, @function
+    .p2align 6
+g_c_38_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_38_15, .-g_c_38_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_38_15
+    .quad 38
+    .quad 15
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_0
+    .type g_c_39_0, @function
+    .p2align 6
+g_c_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_0, .-g_c_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_0
+    .quad 39
+    .quad 0
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_1
+    .type g_c_39_1, @function
+    .p2align 6
+g_c_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_1, .-g_c_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_1
+    .quad 39
+    .quad 1
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_2
+    .type g_c_39_2, @function
+    .p2align 6
+g_c_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_2, .-g_c_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_2
+    .quad 39
+    .quad 2
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_3
+    .type g_c_39_3, @function
+    .p2align 6
+g_c_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_3, .-g_c_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_3
+    .quad 39
+    .quad 3
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_4
+    .type g_c_39_4, @function
+    .p2align 6
+g_c_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_4, .-g_c_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_4
+    .quad 39
+    .quad 4
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_5
+    .type g_c_39_5, @function
+    .p2align 6
+g_c_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_5, .-g_c_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_5
+    .quad 39
+    .quad 5
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_6
+    .type g_c_39_6, @function
+    .p2align 6
+g_c_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_6, .-g_c_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_6
+    .quad 39
+    .quad 6
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_7
+    .type g_c_39_7, @function
+    .p2align 6
+g_c_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_7, .-g_c_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_7
+    .quad 39
+    .quad 7
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_8
+    .type g_c_39_8, @function
+    .p2align 6
+g_c_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_8, .-g_c_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_8
+    .quad 39
+    .quad 8
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_9
+    .type g_c_39_9, @function
+    .p2align 6
+g_c_39_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_9, .-g_c_39_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_9
+    .quad 39
+    .quad 9
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_10
+    .type g_c_39_10, @function
+    .p2align 6
+g_c_39_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_10, .-g_c_39_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_10
+    .quad 39
+    .quad 10
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_11
+    .type g_c_39_11, @function
+    .p2align 6
+g_c_39_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_11, .-g_c_39_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_11
+    .quad 39
+    .quad 11
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_12
+    .type g_c_39_12, @function
+    .p2align 6
+g_c_39_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_12, .-g_c_39_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_12
+    .quad 39
+    .quad 12
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_13
+    .type g_c_39_13, @function
+    .p2align 6
+g_c_39_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_13, .-g_c_39_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_13
+    .quad 39
+    .quad 13
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_14
+    .type g_c_39_14, @function
+    .p2align 6
+g_c_39_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_14, .-g_c_39_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_14
+    .quad 39
+    .quad 14
+    .quad 8
+    .popsection
+    .pushsection .rodata
+2:  .asciz "c"
+    .popsection
+    .globl g_c_39_15
+    .type g_c_39_15, @function
+    .p2align 6
+g_c_39_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    add rax, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_c_39_15, .-g_c_39_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_c_39_15
+    .quad 39
     .quad 15
     .quad 8
     .popsection
@@ -13570,6 +17794,2038 @@ g_e_32_15:
     .pushsection .rodata
 2:  .asciz "e"
     .popsection
+    .globl g_e_33_0
+    .type g_e_33_0, @function
+    .p2align 6
+g_e_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_0, .-g_e_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_0
+    .quad 33
+    .quad 0
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_1
+    .type g_e_33_1, @function
+    .p2align 6
+g_e_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_1, .-g_e_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_1
+    .quad 33
+    .quad 1
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_2
+    .type g_e_33_2, @function
+    .p2align 6
+g_e_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_2, .-g_e_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_2
+    .quad 33
+    .quad 2
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_3
+    .type g_e_33_3, @function
+    .p2align 6
+g_e_33_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_3, .-g_e_33_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_3
+    .quad 33
+    .quad 3
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_4
+    .type g_e_33_4, @function
+    .p2align 6
+g_e_33_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_4, .-g_e_33_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_4
+    .quad 33
+    .quad 4
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_5
+    .type g_e_33_5, @function
+    .p2align 6
+g_e_33_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_5, .-g_e_33_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_5
+    .quad 33
+    .quad 5
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_6
+    .type g_e_33_6, @function
+    .p2align 6
+g_e_33_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_6, .-g_e_33_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_6
+    .quad 33
+    .quad 6
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_7
+    .type g_e_33_7, @function
+    .p2align 6
+g_e_33_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_7, .-g_e_33_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_7
+    .quad 33
+    .quad 7
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_8
+    .type g_e_33_8, @function
+    .p2align 6
+g_e_33_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_8, .-g_e_33_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_8
+    .quad 33
+    .quad 8
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_9
+    .type g_e_33_9, @function
+    .p2align 6
+g_e_33_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_9, .-g_e_33_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_9
+    .quad 33
+    .quad 9
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_10
+    .type g_e_33_10, @function
+    .p2align 6
+g_e_33_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_10, .-g_e_33_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_10
+    .quad 33
+    .quad 10
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_11
+    .type g_e_33_11, @function
+    .p2align 6
+g_e_33_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_11, .-g_e_33_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_11
+    .quad 33
+    .quad 11
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_12
+    .type g_e_33_12, @function
+    .p2align 6
+g_e_33_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_12, .-g_e_33_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_12
+    .quad 33
+    .quad 12
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_13
+    .type g_e_33_13, @function
+    .p2align 6
+g_e_33_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_13, .-g_e_33_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_13
+    .quad 33
+    .quad 13
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_14
+    .type g_e_33_14, @function
+    .p2align 6
+g_e_33_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_14, .-g_e_33_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_14
+    .quad 33
+    .quad 14
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_33_15
+    .type g_e_33_15, @function
+    .p2align 6
+g_e_33_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_33_15, .-g_e_33_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_33_15
+    .quad 33
+    .quad 15
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_0
+    .type g_e_34_0, @function
+    .p2align 6
+g_e_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_0, .-g_e_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_0
+    .quad 34
+    .quad 0
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_1
+    .type g_e_34_1, @function
+    .p2align 6
+g_e_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_1, .-g_e_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_1
+    .quad 34
+    .quad 1
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_2
+    .type g_e_34_2, @function
+    .p2align 6
+g_e_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_2, .-g_e_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_2
+    .quad 34
+    .quad 2
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_3
+    .type g_e_34_3, @function
+    .p2align 6
+g_e_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_3, .-g_e_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_3
+    .quad 34
+    .quad 3
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_4
+    .type g_e_34_4, @function
+    .p2align 6
+g_e_34_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_4, .-g_e_34_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_4
+    .quad 34
+    .quad 4
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_5
+    .type g_e_34_5, @function
+    .p2align 6
+g_e_34_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_5, .-g_e_34_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_5
+    .quad 34
+    .quad 5
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_6
+    .type g_e_34_6, @function
+    .p2align 6
+g_e_34_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_6, .-g_e_34_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_6
+    .quad 34
+    .quad 6
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_7
+    .type g_e_34_7, @function
+    .p2align 6
+g_e_34_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_7, .-g_e_34_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_7
+    .quad 34
+    .quad 7
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_8
+    .type g_e_34_8, @function
+    .p2align 6
+g_e_34_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_8, .-g_e_34_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_8
+    .quad 34
+    .quad 8
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_9
+    .type g_e_34_9, @function
+    .p2align 6
+g_e_34_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_9, .-g_e_34_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_9
+    .quad 34
+    .quad 9
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_10
+    .type g_e_34_10, @function
+    .p2align 6
+g_e_34_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_10, .-g_e_34_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_10
+    .quad 34
+    .quad 10
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_11
+    .type g_e_34_11, @function
+    .p2align 6
+g_e_34_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_11, .-g_e_34_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_11
+    .quad 34
+    .quad 11
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_12
+    .type g_e_34_12, @function
+    .p2align 6
+g_e_34_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_12, .-g_e_34_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_12
+    .quad 34
+    .quad 12
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_13
+    .type g_e_34_13, @function
+    .p2align 6
+g_e_34_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_13, .-g_e_34_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_13
+    .quad 34
+    .quad 13
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_14
+    .type g_e_34_14, @function
+    .p2align 6
+g_e_34_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_14, .-g_e_34_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_14
+    .quad 34
+    .quad 14
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_34_15
+    .type g_e_34_15, @function
+    .p2align 6
+g_e_34_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_34_15, .-g_e_34_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_34_15
+    .quad 34
+    .quad 15
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
     .globl g_e_35_0
     .type g_e_35_0, @function
     .p2align 6
@@ -16732,6 +22988,2198 @@ g_e_37_15:
     .quad 2f
     .quad g_e_37_15
     .quad 37
+    .quad 15
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_0
+    .type g_e_38_0, @function
+    .p2align 6
+g_e_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_0, .-g_e_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_0
+    .quad 38
+    .quad 0
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_1
+    .type g_e_38_1, @function
+    .p2align 6
+g_e_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_1, .-g_e_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_1
+    .quad 38
+    .quad 1
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_2
+    .type g_e_38_2, @function
+    .p2align 6
+g_e_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_2, .-g_e_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_2
+    .quad 38
+    .quad 2
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_3
+    .type g_e_38_3, @function
+    .p2align 6
+g_e_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_3, .-g_e_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_3
+    .quad 38
+    .quad 3
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_4
+    .type g_e_38_4, @function
+    .p2align 6
+g_e_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_4, .-g_e_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_4
+    .quad 38
+    .quad 4
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_5
+    .type g_e_38_5, @function
+    .p2align 6
+g_e_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_5, .-g_e_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_5
+    .quad 38
+    .quad 5
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_6
+    .type g_e_38_6, @function
+    .p2align 6
+g_e_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_6, .-g_e_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_6
+    .quad 38
+    .quad 6
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_7
+    .type g_e_38_7, @function
+    .p2align 6
+g_e_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_7, .-g_e_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_7
+    .quad 38
+    .quad 7
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_8
+    .type g_e_38_8, @function
+    .p2align 6
+g_e_38_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_8, .-g_e_38_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_8
+    .quad 38
+    .quad 8
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_9
+    .type g_e_38_9, @function
+    .p2align 6
+g_e_38_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_9, .-g_e_38_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_9
+    .quad 38
+    .quad 9
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_10
+    .type g_e_38_10, @function
+    .p2align 6
+g_e_38_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_10, .-g_e_38_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_10
+    .quad 38
+    .quad 10
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_11
+    .type g_e_38_11, @function
+    .p2align 6
+g_e_38_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_11, .-g_e_38_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_11
+    .quad 38
+    .quad 11
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_12
+    .type g_e_38_12, @function
+    .p2align 6
+g_e_38_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_12, .-g_e_38_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_12
+    .quad 38
+    .quad 12
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_13
+    .type g_e_38_13, @function
+    .p2align 6
+g_e_38_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_13, .-g_e_38_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_13
+    .quad 38
+    .quad 13
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_14
+    .type g_e_38_14, @function
+    .p2align 6
+g_e_38_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_14, .-g_e_38_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_14
+    .quad 38
+    .quad 14
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_38_15
+    .type g_e_38_15, @function
+    .p2align 6
+g_e_38_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_38_15, .-g_e_38_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_38_15
+    .quad 38
+    .quad 15
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_0
+    .type g_e_39_0, @function
+    .p2align 6
+g_e_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_0, .-g_e_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_0
+    .quad 39
+    .quad 0
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_1
+    .type g_e_39_1, @function
+    .p2align 6
+g_e_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_1, .-g_e_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_1
+    .quad 39
+    .quad 1
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_2
+    .type g_e_39_2, @function
+    .p2align 6
+g_e_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_2, .-g_e_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_2
+    .quad 39
+    .quad 2
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_3
+    .type g_e_39_3, @function
+    .p2align 6
+g_e_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_3, .-g_e_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_3
+    .quad 39
+    .quad 3
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_4
+    .type g_e_39_4, @function
+    .p2align 6
+g_e_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_4, .-g_e_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_4
+    .quad 39
+    .quad 4
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_5
+    .type g_e_39_5, @function
+    .p2align 6
+g_e_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_5, .-g_e_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_5
+    .quad 39
+    .quad 5
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_6
+    .type g_e_39_6, @function
+    .p2align 6
+g_e_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_6, .-g_e_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_6
+    .quad 39
+    .quad 6
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_7
+    .type g_e_39_7, @function
+    .p2align 6
+g_e_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_7, .-g_e_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_7
+    .quad 39
+    .quad 7
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_8
+    .type g_e_39_8, @function
+    .p2align 6
+g_e_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_8, .-g_e_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_8
+    .quad 39
+    .quad 8
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_9
+    .type g_e_39_9, @function
+    .p2align 6
+g_e_39_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_9, .-g_e_39_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_9
+    .quad 39
+    .quad 9
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_10
+    .type g_e_39_10, @function
+    .p2align 6
+g_e_39_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_10, .-g_e_39_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_10
+    .quad 39
+    .quad 10
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_11
+    .type g_e_39_11, @function
+    .p2align 6
+g_e_39_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_11, .-g_e_39_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_11
+    .quad 39
+    .quad 11
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_12
+    .type g_e_39_12, @function
+    .p2align 6
+g_e_39_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_12, .-g_e_39_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_12
+    .quad 39
+    .quad 12
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_13
+    .type g_e_39_13, @function
+    .p2align 6
+g_e_39_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_13, .-g_e_39_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_13
+    .quad 39
+    .quad 13
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_14
+    .type g_e_39_14, @function
+    .p2align 6
+g_e_39_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_14, .-g_e_39_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_14
+    .quad 39
+    .quad 14
+    .quad 16
+    .popsection
+    .pushsection .rodata
+2:  .asciz "e"
+    .popsection
+    .globl g_e_39_15
+    .type g_e_39_15, @function
+    .p2align 6
+g_e_39_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_e_39_15, .-g_e_39_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_e_39_15
+    .quad 39
     .quad 15
     .quad 16
     .popsection
@@ -23473,6 +31921,1721 @@ g_E_32_11:
     .pushsection .rodata
 2:  .asciz "E"
     .popsection
+    .globl g_E_33_0
+    .type g_E_33_0, @function
+    .p2align 6
+g_E_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_0, .-g_E_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_0
+    .quad 33
+    .quad 0
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_1
+    .type g_E_33_1, @function
+    .p2align 6
+g_E_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_1, .-g_E_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_1
+    .quad 33
+    .quad 1
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_2
+    .type g_E_33_2, @function
+    .p2align 6
+g_E_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_2, .-g_E_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_2
+    .quad 33
+    .quad 2
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_3
+    .type g_E_33_3, @function
+    .p2align 6
+g_E_33_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_3, .-g_E_33_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_3
+    .quad 33
+    .quad 3
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_4
+    .type g_E_33_4, @function
+    .p2align 6
+g_E_33_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_4, .-g_E_33_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_4
+    .quad 33
+    .quad 4
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_5
+    .type g_E_33_5, @function
+    .p2align 6
+g_E_33_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_5, .-g_E_33_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_5
+    .quad 33
+    .quad 5
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_6
+    .type g_E_33_6, @function
+    .p2align 6
+g_E_33_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_6, .-g_E_33_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_6
+    .quad 33
+    .quad 6
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_7
+    .type g_E_33_7, @function
+    .p2align 6
+g_E_33_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_7, .-g_E_33_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_7
+    .quad 33
+    .quad 7
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_8
+    .type g_E_33_8, @function
+    .p2align 6
+g_E_33_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_8, .-g_E_33_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_8
+    .quad 33
+    .quad 8
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_9
+    .type g_E_33_9, @function
+    .p2align 6
+g_E_33_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_9, .-g_E_33_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_9
+    .quad 33
+    .quad 9
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_10
+    .type g_E_33_10, @function
+    .p2align 6
+g_E_33_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_10, .-g_E_33_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_10
+    .quad 33
+    .quad 10
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_11
+    .type g_E_33_11, @function
+    .p2align 6
+g_E_33_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_11, .-g_E_33_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_11
+    .quad 33
+    .quad 11
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_33_12
+    .type g_E_33_12, @function
+    .p2align 6
+g_E_33_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_33_12, .-g_E_33_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_33_12
+    .quad 33
+    .quad 12
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_0
+    .type g_E_34_0, @function
+    .p2align 6
+g_E_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_0, .-g_E_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_0
+    .quad 34
+    .quad 0
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_1
+    .type g_E_34_1, @function
+    .p2align 6
+g_E_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_1, .-g_E_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_1
+    .quad 34
+    .quad 1
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_2
+    .type g_E_34_2, @function
+    .p2align 6
+g_E_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_2, .-g_E_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_2
+    .quad 34
+    .quad 2
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_3
+    .type g_E_34_3, @function
+    .p2align 6
+g_E_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_3, .-g_E_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_3
+    .quad 34
+    .quad 3
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_4
+    .type g_E_34_4, @function
+    .p2align 6
+g_E_34_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_4, .-g_E_34_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_4
+    .quad 34
+    .quad 4
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_5
+    .type g_E_34_5, @function
+    .p2align 6
+g_E_34_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_5, .-g_E_34_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_5
+    .quad 34
+    .quad 5
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_6
+    .type g_E_34_6, @function
+    .p2align 6
+g_E_34_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_6, .-g_E_34_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_6
+    .quad 34
+    .quad 6
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_7
+    .type g_E_34_7, @function
+    .p2align 6
+g_E_34_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_7, .-g_E_34_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_7
+    .quad 34
+    .quad 7
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_8
+    .type g_E_34_8, @function
+    .p2align 6
+g_E_34_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_8, .-g_E_34_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_8
+    .quad 34
+    .quad 8
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_9
+    .type g_E_34_9, @function
+    .p2align 6
+g_E_34_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_9, .-g_E_34_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_9
+    .quad 34
+    .quad 9
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_10
+    .type g_E_34_10, @function
+    .p2align 6
+g_E_34_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_10, .-g_E_34_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_10
+    .quad 34
+    .quad 10
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_11
+    .type g_E_34_11, @function
+    .p2align 6
+g_E_34_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_11, .-g_E_34_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_11
+    .quad 34
+    .quad 11
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_12
+    .type g_E_34_12, @function
+    .p2align 6
+g_E_34_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_12, .-g_E_34_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_12
+    .quad 34
+    .quad 12
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_34_13
+    .type g_E_34_13, @function
+    .p2align 6
+g_E_34_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_34_13, .-g_E_34_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_34_13
+    .quad 34
+    .quad 13
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
     .globl g_E_35_0
     .type g_E_35_0, @function
     .p2align 6
@@ -26570,6 +36733,2198 @@ g_E_37_15:
     .quad 2f
     .quad g_E_37_15
     .quad 37
+    .quad 15
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_0
+    .type g_E_38_0, @function
+    .p2align 6
+g_E_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_0, .-g_E_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_0
+    .quad 38
+    .quad 0
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_1
+    .type g_E_38_1, @function
+    .p2align 6
+g_E_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_1, .-g_E_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_1
+    .quad 38
+    .quad 1
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_2
+    .type g_E_38_2, @function
+    .p2align 6
+g_E_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_2, .-g_E_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_2
+    .quad 38
+    .quad 2
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_3
+    .type g_E_38_3, @function
+    .p2align 6
+g_E_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_3, .-g_E_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_3
+    .quad 38
+    .quad 3
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_4
+    .type g_E_38_4, @function
+    .p2align 6
+g_E_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_4, .-g_E_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_4
+    .quad 38
+    .quad 4
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_5
+    .type g_E_38_5, @function
+    .p2align 6
+g_E_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_5, .-g_E_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_5
+    .quad 38
+    .quad 5
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_6
+    .type g_E_38_6, @function
+    .p2align 6
+g_E_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_6, .-g_E_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_6
+    .quad 38
+    .quad 6
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_7
+    .type g_E_38_7, @function
+    .p2align 6
+g_E_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_7, .-g_E_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_7
+    .quad 38
+    .quad 7
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_8
+    .type g_E_38_8, @function
+    .p2align 6
+g_E_38_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_8, .-g_E_38_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_8
+    .quad 38
+    .quad 8
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_9
+    .type g_E_38_9, @function
+    .p2align 6
+g_E_38_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_9, .-g_E_38_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_9
+    .quad 38
+    .quad 9
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_10
+    .type g_E_38_10, @function
+    .p2align 6
+g_E_38_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_10, .-g_E_38_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_10
+    .quad 38
+    .quad 10
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_11
+    .type g_E_38_11, @function
+    .p2align 6
+g_E_38_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_11, .-g_E_38_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_11
+    .quad 38
+    .quad 11
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_12
+    .type g_E_38_12, @function
+    .p2align 6
+g_E_38_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_12, .-g_E_38_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_12
+    .quad 38
+    .quad 12
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_13
+    .type g_E_38_13, @function
+    .p2align 6
+g_E_38_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_13, .-g_E_38_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_13
+    .quad 38
+    .quad 13
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_14
+    .type g_E_38_14, @function
+    .p2align 6
+g_E_38_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_14, .-g_E_38_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_14
+    .quad 38
+    .quad 14
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_38_15
+    .type g_E_38_15, @function
+    .p2align 6
+g_E_38_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_38_15, .-g_E_38_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_38_15
+    .quad 38
+    .quad 15
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_0
+    .type g_E_39_0, @function
+    .p2align 6
+g_E_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_0, .-g_E_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_0
+    .quad 39
+    .quad 0
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_1
+    .type g_E_39_1, @function
+    .p2align 6
+g_E_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_1, .-g_E_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_1
+    .quad 39
+    .quad 1
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_2
+    .type g_E_39_2, @function
+    .p2align 6
+g_E_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_2, .-g_E_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_2
+    .quad 39
+    .quad 2
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_3
+    .type g_E_39_3, @function
+    .p2align 6
+g_E_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_3, .-g_E_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_3
+    .quad 39
+    .quad 3
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_4
+    .type g_E_39_4, @function
+    .p2align 6
+g_E_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_4, .-g_E_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_4
+    .quad 39
+    .quad 4
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_5
+    .type g_E_39_5, @function
+    .p2align 6
+g_E_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_5, .-g_E_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_5
+    .quad 39
+    .quad 5
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_6
+    .type g_E_39_6, @function
+    .p2align 6
+g_E_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_6, .-g_E_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_6
+    .quad 39
+    .quad 6
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_7
+    .type g_E_39_7, @function
+    .p2align 6
+g_E_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_7, .-g_E_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_7
+    .quad 39
+    .quad 7
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_8
+    .type g_E_39_8, @function
+    .p2align 6
+g_E_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_8, .-g_E_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_8
+    .quad 39
+    .quad 8
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_9
+    .type g_E_39_9, @function
+    .p2align 6
+g_E_39_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_9, .-g_E_39_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_9
+    .quad 39
+    .quad 9
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_10
+    .type g_E_39_10, @function
+    .p2align 6
+g_E_39_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_10, .-g_E_39_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_10
+    .quad 39
+    .quad 10
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_11
+    .type g_E_39_11, @function
+    .p2align 6
+g_E_39_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_11, .-g_E_39_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_11
+    .quad 39
+    .quad 11
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_12
+    .type g_E_39_12, @function
+    .p2align 6
+g_E_39_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_12, .-g_E_39_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_12
+    .quad 39
+    .quad 12
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_13
+    .type g_E_39_13, @function
+    .p2align 6
+g_E_39_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_13, .-g_E_39_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_13
+    .quad 39
+    .quad 13
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_14
+    .type g_E_39_14, @function
+    .p2align 6
+g_E_39_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_14, .-g_E_39_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_14
+    .quad 39
+    .quad 14
+    .quad 20
+    .popsection
+    .pushsection .rodata
+2:  .asciz "E"
+    .popsection
+    .globl g_E_39_15
+    .type g_E_39_15, @function
+    .p2align 6
+g_E_39_15:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    add rax, r8
+    add rbx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_E_39_15, .-g_E_39_15
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_E_39_15
+    .quad 39
     .quad 15
     .quad 20
     .popsection
@@ -32579,6 +44934,1213 @@ g_a_32_7:
     .pushsection .rodata
 2:  .asciz "a"
     .popsection
+    .globl g_a_33_0
+    .type g_a_33_0, @function
+    .p2align 6
+g_a_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_0, .-g_a_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_0
+    .quad 33
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_1
+    .type g_a_33_1, @function
+    .p2align 6
+g_a_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_1, .-g_a_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_1
+    .quad 33
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_2
+    .type g_a_33_2, @function
+    .p2align 6
+g_a_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_2, .-g_a_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_2
+    .quad 33
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_3
+    .type g_a_33_3, @function
+    .p2align 6
+g_a_33_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_3, .-g_a_33_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_3
+    .quad 33
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_4
+    .type g_a_33_4, @function
+    .p2align 6
+g_a_33_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_4, .-g_a_33_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_4
+    .quad 33
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_5
+    .type g_a_33_5, @function
+    .p2align 6
+g_a_33_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_5, .-g_a_33_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_5
+    .quad 33
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_6
+    .type g_a_33_6, @function
+    .p2align 6
+g_a_33_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_6, .-g_a_33_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_6
+    .quad 33
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_7
+    .type g_a_33_7, @function
+    .p2align 6
+g_a_33_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_7, .-g_a_33_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_7
+    .quad 33
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_33_8
+    .type g_a_33_8, @function
+    .p2align 6
+g_a_33_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_33_8, .-g_a_33_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_33_8
+    .quad 33
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_0
+    .type g_a_34_0, @function
+    .p2align 6
+g_a_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_0, .-g_a_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_0
+    .quad 34
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_1
+    .type g_a_34_1, @function
+    .p2align 6
+g_a_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_1, .-g_a_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_1
+    .quad 34
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_2
+    .type g_a_34_2, @function
+    .p2align 6
+g_a_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_2, .-g_a_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_2
+    .quad 34
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_3
+    .type g_a_34_3, @function
+    .p2align 6
+g_a_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_3, .-g_a_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_3
+    .quad 34
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_4
+    .type g_a_34_4, @function
+    .p2align 6
+g_a_34_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_4, .-g_a_34_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_4
+    .quad 34
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_5
+    .type g_a_34_5, @function
+    .p2align 6
+g_a_34_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_5, .-g_a_34_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_5
+    .quad 34
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_6
+    .type g_a_34_6, @function
+    .p2align 6
+g_a_34_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_6, .-g_a_34_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_6
+    .quad 34
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_7
+    .type g_a_34_7, @function
+    .p2align 6
+g_a_34_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_7, .-g_a_34_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_7
+    .quad 34
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_8
+    .type g_a_34_8, @function
+    .p2align 6
+g_a_34_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_8, .-g_a_34_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_8
+    .quad 34
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_34_9
+    .type g_a_34_9, @function
+    .p2align 6
+g_a_34_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_34_9, .-g_a_34_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_34_9
+    .quad 34
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
     .globl g_a_35_0
     .type g_a_35_0, @function
     .p2align 6
@@ -34952,6 +48514,1993 @@ g_a_37_12:
     .quad g_a_37_12
     .quad 37
     .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_0
+    .type g_a_38_0, @function
+    .p2align 6
+g_a_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_0, .-g_a_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_0
+    .quad 38
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_1
+    .type g_a_38_1, @function
+    .p2align 6
+g_a_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_1, .-g_a_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_1
+    .quad 38
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_2
+    .type g_a_38_2, @function
+    .p2align 6
+g_a_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_2, .-g_a_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_2
+    .quad 38
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_3
+    .type g_a_38_3, @function
+    .p2align 6
+g_a_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_3, .-g_a_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_3
+    .quad 38
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_4
+    .type g_a_38_4, @function
+    .p2align 6
+g_a_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_4, .-g_a_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_4
+    .quad 38
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_5
+    .type g_a_38_5, @function
+    .p2align 6
+g_a_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_5, .-g_a_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_5
+    .quad 38
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_6
+    .type g_a_38_6, @function
+    .p2align 6
+g_a_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_6, .-g_a_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_6
+    .quad 38
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_7
+    .type g_a_38_7, @function
+    .p2align 6
+g_a_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_7, .-g_a_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_7
+    .quad 38
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_8
+    .type g_a_38_8, @function
+    .p2align 6
+g_a_38_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_8, .-g_a_38_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_8
+    .quad 38
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_9
+    .type g_a_38_9, @function
+    .p2align 6
+g_a_38_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_9, .-g_a_38_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_9
+    .quad 38
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_10
+    .type g_a_38_10, @function
+    .p2align 6
+g_a_38_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_10, .-g_a_38_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_10
+    .quad 38
+    .quad 10
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_11
+    .type g_a_38_11, @function
+    .p2align 6
+g_a_38_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_11, .-g_a_38_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_11
+    .quad 38
+    .quad 11
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_12
+    .type g_a_38_12, @function
+    .p2align 6
+g_a_38_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_12, .-g_a_38_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_12
+    .quad 38
+    .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_38_13
+    .type g_a_38_13, @function
+    .p2align 6
+g_a_38_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_38_13, .-g_a_38_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_38_13
+    .quad 38
+    .quad 13
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_0
+    .type g_a_39_0, @function
+    .p2align 6
+g_a_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_0, .-g_a_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_0
+    .quad 39
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_1
+    .type g_a_39_1, @function
+    .p2align 6
+g_a_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_1, .-g_a_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_1
+    .quad 39
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_2
+    .type g_a_39_2, @function
+    .p2align 6
+g_a_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_2, .-g_a_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_2
+    .quad 39
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_3
+    .type g_a_39_3, @function
+    .p2align 6
+g_a_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_3, .-g_a_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_3
+    .quad 39
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_4
+    .type g_a_39_4, @function
+    .p2align 6
+g_a_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_4, .-g_a_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_4
+    .quad 39
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_5
+    .type g_a_39_5, @function
+    .p2align 6
+g_a_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_5, .-g_a_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_5
+    .quad 39
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_6
+    .type g_a_39_6, @function
+    .p2align 6
+g_a_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_6, .-g_a_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_6
+    .quad 39
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_7
+    .type g_a_39_7, @function
+    .p2align 6
+g_a_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_7, .-g_a_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_7
+    .quad 39
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_8
+    .type g_a_39_8, @function
+    .p2align 6
+g_a_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_8, .-g_a_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_8
+    .quad 39
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_9
+    .type g_a_39_9, @function
+    .p2align 6
+g_a_39_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_9, .-g_a_39_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_9
+    .quad 39
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_10
+    .type g_a_39_10, @function
+    .p2align 6
+g_a_39_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_10, .-g_a_39_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_10
+    .quad 39
+    .quad 10
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_11
+    .type g_a_39_11, @function
+    .p2align 6
+g_a_39_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_11, .-g_a_39_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_11
+    .quad 39
+    .quad 11
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_12
+    .type g_a_39_12, @function
+    .p2align 6
+g_a_39_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_12, .-g_a_39_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_12
+    .quad 39
+    .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_13
+    .type g_a_39_13, @function
+    .p2align 6
+g_a_39_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_13, .-g_a_39_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_13
+    .quad 39
+    .quad 13
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "a"
+    .popsection
+    .globl g_a_39_14
+    .type g_a_39_14, @function
+    .p2align 6
+g_a_39_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_a_39_14, .-g_a_39_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_a_39_14
+    .quad 39
+    .quad 14
     .quad 24
     .popsection
     .pushsection .rodata
@@ -39801,6 +55350,451 @@ g_A_32_1:
     .pushsection .rodata
 2:  .asciz "A"
     .popsection
+    .globl g_A_33_0
+    .type g_A_33_0, @function
+    .p2align 6
+g_A_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_33_0, .-g_A_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_33_0
+    .quad 33
+    .quad 0
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_33_1
+    .type g_A_33_1, @function
+    .p2align 6
+g_A_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_33_1, .-g_A_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_33_1
+    .quad 33
+    .quad 1
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_33_2
+    .type g_A_33_2, @function
+    .p2align 6
+g_A_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_33_2, .-g_A_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_33_2
+    .quad 33
+    .quad 2
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_34_0
+    .type g_A_34_0, @function
+    .p2align 6
+g_A_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_34_0, .-g_A_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_34_0
+    .quad 34
+    .quad 0
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_34_1
+    .type g_A_34_1, @function
+    .p2align 6
+g_A_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_34_1, .-g_A_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_34_1
+    .quad 34
+    .quad 1
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_34_2
+    .type g_A_34_2, @function
+    .p2align 6
+g_A_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_34_2, .-g_A_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_34_2
+    .quad 34
+    .quad 2
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_34_3
+    .type g_A_34_3, @function
+    .p2align 6
+g_A_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_34_3, .-g_A_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_34_3
+    .quad 34
+    .quad 3
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
     .globl g_A_35_0
     .type g_A_35_0, @function
     .p2align 6
@@ -40986,6 +56980,1171 @@ g_A_37_6:
     .quad g_A_37_6
     .quad 37
     .quad 6
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_0
+    .type g_A_38_0, @function
+    .p2align 6
+g_A_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_0, .-g_A_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_0
+    .quad 38
+    .quad 0
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_1
+    .type g_A_38_1, @function
+    .p2align 6
+g_A_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_1, .-g_A_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_1
+    .quad 38
+    .quad 1
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_2
+    .type g_A_38_2, @function
+    .p2align 6
+g_A_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_2, .-g_A_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_2
+    .quad 38
+    .quad 2
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_3
+    .type g_A_38_3, @function
+    .p2align 6
+g_A_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_3, .-g_A_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_3
+    .quad 38
+    .quad 3
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_4
+    .type g_A_38_4, @function
+    .p2align 6
+g_A_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_4, .-g_A_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_4
+    .quad 38
+    .quad 4
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_5
+    .type g_A_38_5, @function
+    .p2align 6
+g_A_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_5, .-g_A_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_5
+    .quad 38
+    .quad 5
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_6
+    .type g_A_38_6, @function
+    .p2align 6
+g_A_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_6, .-g_A_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_6
+    .quad 38
+    .quad 6
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_38_7
+    .type g_A_38_7, @function
+    .p2align 6
+g_A_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_38_7, .-g_A_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_38_7
+    .quad 38
+    .quad 7
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_0
+    .type g_A_39_0, @function
+    .p2align 6
+g_A_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_0, .-g_A_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_0
+    .quad 39
+    .quad 0
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_1
+    .type g_A_39_1, @function
+    .p2align 6
+g_A_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_1, .-g_A_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_1
+    .quad 39
+    .quad 1
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_2
+    .type g_A_39_2, @function
+    .p2align 6
+g_A_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_2, .-g_A_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_2
+    .quad 39
+    .quad 2
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_3
+    .type g_A_39_3, @function
+    .p2align 6
+g_A_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_3, .-g_A_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_3
+    .quad 39
+    .quad 3
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_4
+    .type g_A_39_4, @function
+    .p2align 6
+g_A_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_4, .-g_A_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_4
+    .quad 39
+    .quad 4
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_5
+    .type g_A_39_5, @function
+    .p2align 6
+g_A_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_5, .-g_A_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_5
+    .quad 39
+    .quad 5
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_6
+    .type g_A_39_6, @function
+    .p2align 6
+g_A_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_6, .-g_A_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_6
+    .quad 39
+    .quad 6
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_7
+    .type g_A_39_7, @function
+    .p2align 6
+g_A_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_7, .-g_A_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_7
+    .quad 39
+    .quad 7
+    .quad 30
+    .popsection
+    .pushsection .rodata
+2:  .asciz "A"
+    .popsection
+    .globl g_A_39_8
+    .type g_A_39_8, @function
+    .p2align 6
+g_A_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_A_39_8, .-g_A_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_A_39_8
+    .quad 39
+    .quad 8
     .quad 30
     .popsection
     .pushsection .rodata
@@ -46211,6 +63370,1213 @@ g_b_32_7:
     .pushsection .rodata
 2:  .asciz "b"
     .popsection
+    .globl g_b_33_0
+    .type g_b_33_0, @function
+    .p2align 6
+g_b_33_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_0, .-g_b_33_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_0
+    .quad 33
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_1
+    .type g_b_33_1, @function
+    .p2align 6
+g_b_33_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_1, .-g_b_33_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_1
+    .quad 33
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_2
+    .type g_b_33_2, @function
+    .p2align 6
+g_b_33_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_2, .-g_b_33_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_2
+    .quad 33
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_3
+    .type g_b_33_3, @function
+    .p2align 6
+g_b_33_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_3, .-g_b_33_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_3
+    .quad 33
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_4
+    .type g_b_33_4, @function
+    .p2align 6
+g_b_33_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_4, .-g_b_33_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_4
+    .quad 33
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_5
+    .type g_b_33_5, @function
+    .p2align 6
+g_b_33_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_5, .-g_b_33_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_5
+    .quad 33
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_6
+    .type g_b_33_6, @function
+    .p2align 6
+g_b_33_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_6, .-g_b_33_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_6
+    .quad 33
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_7
+    .type g_b_33_7, @function
+    .p2align 6
+g_b_33_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_7, .-g_b_33_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_7
+    .quad 33
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_33_8
+    .type g_b_33_8, @function
+    .p2align 6
+g_b_33_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_33_8, .-g_b_33_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_33_8
+    .quad 33
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_0
+    .type g_b_34_0, @function
+    .p2align 6
+g_b_34_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_0, .-g_b_34_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_0
+    .quad 34
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_1
+    .type g_b_34_1, @function
+    .p2align 6
+g_b_34_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_1, .-g_b_34_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_1
+    .quad 34
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_2
+    .type g_b_34_2, @function
+    .p2align 6
+g_b_34_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_2, .-g_b_34_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_2
+    .quad 34
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_3
+    .type g_b_34_3, @function
+    .p2align 6
+g_b_34_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_3, .-g_b_34_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_3
+    .quad 34
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_4
+    .type g_b_34_4, @function
+    .p2align 6
+g_b_34_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_4, .-g_b_34_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_4
+    .quad 34
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_5
+    .type g_b_34_5, @function
+    .p2align 6
+g_b_34_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_5, .-g_b_34_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_5
+    .quad 34
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_6
+    .type g_b_34_6, @function
+    .p2align 6
+g_b_34_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_6, .-g_b_34_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_6
+    .quad 34
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_7
+    .type g_b_34_7, @function
+    .p2align 6
+g_b_34_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_7, .-g_b_34_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_7
+    .quad 34
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_8
+    .type g_b_34_8, @function
+    .p2align 6
+g_b_34_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_8, .-g_b_34_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_8
+    .quad 34
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_34_9
+    .type g_b_34_9, @function
+    .p2align 6
+g_b_34_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_34_9, .-g_b_34_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_34_9
+    .quad 34
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
     .globl g_b_35_0
     .type g_b_35_0, @function
     .p2align 6
@@ -48584,6 +66950,1993 @@ g_b_37_12:
     .quad g_b_37_12
     .quad 37
     .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_0
+    .type g_b_38_0, @function
+    .p2align 6
+g_b_38_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_0, .-g_b_38_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_0
+    .quad 38
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_1
+    .type g_b_38_1, @function
+    .p2align 6
+g_b_38_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_1, .-g_b_38_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_1
+    .quad 38
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_2
+    .type g_b_38_2, @function
+    .p2align 6
+g_b_38_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_2, .-g_b_38_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_2
+    .quad 38
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_3
+    .type g_b_38_3, @function
+    .p2align 6
+g_b_38_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_3, .-g_b_38_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_3
+    .quad 38
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_4
+    .type g_b_38_4, @function
+    .p2align 6
+g_b_38_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_4, .-g_b_38_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_4
+    .quad 38
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_5
+    .type g_b_38_5, @function
+    .p2align 6
+g_b_38_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_5, .-g_b_38_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_5
+    .quad 38
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_6
+    .type g_b_38_6, @function
+    .p2align 6
+g_b_38_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_6, .-g_b_38_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_6
+    .quad 38
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_7
+    .type g_b_38_7, @function
+    .p2align 6
+g_b_38_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_7, .-g_b_38_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_7
+    .quad 38
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_8
+    .type g_b_38_8, @function
+    .p2align 6
+g_b_38_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_8, .-g_b_38_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_8
+    .quad 38
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_9
+    .type g_b_38_9, @function
+    .p2align 6
+g_b_38_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_9, .-g_b_38_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_9
+    .quad 38
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_10
+    .type g_b_38_10, @function
+    .p2align 6
+g_b_38_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_10, .-g_b_38_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_10
+    .quad 38
+    .quad 10
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_11
+    .type g_b_38_11, @function
+    .p2align 6
+g_b_38_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_11, .-g_b_38_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_11
+    .quad 38
+    .quad 11
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_12
+    .type g_b_38_12, @function
+    .p2align 6
+g_b_38_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_12, .-g_b_38_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_12
+    .quad 38
+    .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_38_13
+    .type g_b_38_13, @function
+    .p2align 6
+g_b_38_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_38_13, .-g_b_38_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_38_13
+    .quad 38
+    .quad 13
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_0
+    .type g_b_39_0, @function
+    .p2align 6
+g_b_39_0:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_0, .-g_b_39_0
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_0
+    .quad 39
+    .quad 0
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_1
+    .type g_b_39_1, @function
+    .p2align 6
+g_b_39_1:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_1, .-g_b_39_1
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_1
+    .quad 39
+    .quad 1
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_2
+    .type g_b_39_2, @function
+    .p2align 6
+g_b_39_2:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_2, .-g_b_39_2
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_2
+    .quad 39
+    .quad 2
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_3
+    .type g_b_39_3, @function
+    .p2align 6
+g_b_39_3:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_3, .-g_b_39_3
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_3
+    .quad 39
+    .quad 3
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_4
+    .type g_b_39_4, @function
+    .p2align 6
+g_b_39_4:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_4, .-g_b_39_4
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_4
+    .quad 39
+    .quad 4
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_5
+    .type g_b_39_5, @function
+    .p2align 6
+g_b_39_5:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_5, .-g_b_39_5
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_5
+    .quad 39
+    .quad 5
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_6
+    .type g_b_39_6, @function
+    .p2align 6
+g_b_39_6:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_6, .-g_b_39_6
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_6
+    .quad 39
+    .quad 6
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_7
+    .type g_b_39_7, @function
+    .p2align 6
+g_b_39_7:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_7, .-g_b_39_7
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_7
+    .quad 39
+    .quad 7
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_8
+    .type g_b_39_8, @function
+    .p2align 6
+g_b_39_8:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_8, .-g_b_39_8
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_8
+    .quad 39
+    .quad 8
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_9
+    .type g_b_39_9, @function
+    .p2align 6
+g_b_39_9:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_9, .-g_b_39_9
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_9
+    .quad 39
+    .quad 9
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_10
+    .type g_b_39_10, @function
+    .p2align 6
+g_b_39_10:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_10, .-g_b_39_10
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_10
+    .quad 39
+    .quad 10
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_11
+    .type g_b_39_11, @function
+    .p2align 6
+g_b_39_11:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_11, .-g_b_39_11
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_11
+    .quad 39
+    .quad 11
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_12
+    .type g_b_39_12, @function
+    .p2align 6
+g_b_39_12:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_12, .-g_b_39_12
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_12
+    .quad 39
+    .quad 12
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_13
+    .type g_b_39_13, @function
+    .p2align 6
+g_b_39_13:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    .byte 0x0f, 0x1f, 0x00
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_13, .-g_b_39_13
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_13
+    .quad 39
+    .quad 13
+    .quad 24
+    .popsection
+    .pushsection .rodata
+2:  .asciz "b"
+    .popsection
+    .globl g_b_39_14
+    .type g_b_39_14, @function
+    .p2align 6
+g_b_39_14:
+    push rbx
+    xor eax, eax
+    xor ebx, ebx
+    xor ecx, ecx
+    xor edx, edx
+    mov r8d, 1
+    jmp 1f
+    .p2align 6
+1:
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    .byte 0x0f, 0x1f, 0x00
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    add rax, r8
+    add rbx, r8
+    add rcx, r8
+    add rdx, r8
+    sub rdi, 1
+    jnz 1b
+    add rax, rbx
+    add rax, rcx
+    add rax, rdx
+    pop rbx
+    ret
+    .size g_b_39_14, .-g_b_39_14
+    .pushsection loops, "aw"
+    .quad 2f
+    .quad g_b_39_14
+    .quad 39
+    .quad 14
     .quad 24
     .popsection
     .pushsection .rodata
