@@ -3208,6 +3208,29 @@ Harness, benchmark and CI:
   What the entry above says about the weights in yyjson's compiled code was read from
   the IR for Linux on x86-64 only; what clang gives the three branches on the other
   platforms was not read.
+- `Core/MutableObject.swift` and `Core/MutableArray.swift`, `mutObjIterInit` and
+  `mutArrIterInit` (ce4c30a): the two set-up functions test their arguments under the
+  hints yyjson's have (`yyjson_likely(yyjson_mut_is_obj(obj) && iter)` and the same for
+  arrays); they had tested them with `if let obj, obj.isObj, let iter` and no hint. The
+  object one is written with `mutIsLikelyObj` and `_fastPath(isSome(iter))`, the form of
+  the other functions of the mutable API, and the array one with a hint on each of its
+  three tests, because `mutIsLikelyArr` leaves the nil check unhinted for the functions
+  it was written for. This is the cause of the `obj-iter` rows of c4a36a5 (section 5):
+  the benchmark's loop sets an iterator up on every pass, and without weights the
+  compiler estimated the path into the walk at about a sixth of the passes and left
+  unaligned a block that it aligns in the same loop written against yyjson, so the two
+  inner loops, the same instructions, lay differently in their lines. Read from the IR
+  of the benchmark for Linux on x86-64: yyjson's closure has weights on the nil check
+  and on the type check and TJSON's had none; since the change the two closures are
+  the same 89 instructions at the same offsets, stack protector included, and a loop
+  over an array written against each side has weights on the same two branches
+  (`obj-iter-loop-alone-c4a36a5-linux-x86_64.txt`, section 7). Twenty-six of 1,602
+  functions of the benchmark binary change instructions (`tools/fndiff.py`): the two
+  `obj-iter` closures, `mutEqualsImpl`, `mutPatch`, `mutObjPut`,
+  `unsafeMutPtrReplacex`, `unsafeMutPtrRemovex` and the `Sequence` conformances of the
+  four mutable array and object types. Measured on thirty-one machines of three kinds
+  under Linux before it went to `main` (the same file) and on every platform after
+  (section 5).
 - `Core/MutableValue.swift` and `Core/MutableDocument.swift`, `mutVal` and
   `valPoolGrow` (dcef592): `valPoolGrow` takes the pool's address and the allocator's,
   as `unsafe_yyjson_val_pool_grow` does, where it took the document; `mutVal` reads and
@@ -4531,6 +4554,22 @@ the others, a name without a commit is from the head code commit of its time:
   (`obj-iter-loop-alone-c4a36a5-linux-x86_64.txt`, section 6). An exchange of the
   directive without the matching placement, tried earlier on another processor, had
   shown nothing.
+- **A directive that differs has a cause, and it is in the weights.** The compiler
+  does not align blocks at random: it aligns a block inside a loop that the block
+  before it does not fall into, unless it thinks the block cold beside the loop's
+  header, and what it thinks comes from the weights on the branches in front. Having
+  found the directive, the next step is `swiftc -emit-ir` over the benchmark and the
+  `!prof` on the branches of the two closures. yyjson's closure had weights on the nil
+  check and the type check of the iterator's set-up and TJSON's had none: yyjson's
+  `yyjson_mut_obj_iter_init` tests under `yyjson_likely` and the port's
+  `mutObjIterInit` had no hint. With the hint the two closures compile to the same 89
+  instructions at the same offsets and the row reads 100.0% in the SwiftPM build in
+  forty-two rounds of forty-two on the EPYC 7763, where it had read 97.2% at c4a36a5
+  and had been explained as placement, which was true as far as it went (section 6,
+  ce4c30a). Two closures with the same instructions and different weights
+  are not the same code to the compiler; compare the weights before calling a row
+  placement, and count the branches that carry one on each side
+  (`grep -c '!prof'` in each closure's IR is enough to see a difference).
 - **A value kept in memory across a loop is a chain, and processors differ in what it
   costs.** Both libraries keep the value pool's cursor in the document, so every value
   created loads it, adds to it and stores it, and the next load waits for that store.

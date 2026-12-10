@@ -208,3 +208,48 @@ in a new order each round) and times a chain of multiplications for the length o
    - So what `obj-iter` is short of 100% by, on the three x86-64 kinds where it is, is one alignment
      directive that the compiler gives one closure of the benchmark and not the other. The iterator's
      instructions are the same and take the same time when they are laid out the same.
+
+7. Why the compiler gave one closure the directive, and the source change that follows (ce4c30a).
+   yyjson's `yyjson_mut_obj_iter_init` tests its arguments under `yyjson_likely`; TJSON's `mutObjIterInit`
+   tested them with no hint. In the benchmark's IR (`swiftc -emit-ir` over the benchmark with the hand
+   build's flags) the closure that calls yyjson has weights on the two branches at the top of a pass, the
+   test for a null object (1,073,205 to 2,146,410,443) and the test of its type (`expected`), and the
+   closure that calls TJSON had none on either. The block in question is the one a pass reaches when the
+   object has members; in both closures it follows an unconditional jump. With the hint in TJSON's source
+   (`mutIsLikelyObj(obj), _fastPath(isSome(iter))`, the form the other functions of the mutable API have)
+   the compiler emits the same `.p2align 4` before that block in TJSON's closure, and the closure also
+   gets the stack protector yyjson's has: in a hand build of ce4c30a the two closures are the same 89
+   instructions at the same offsets from their first byte to their last (`llvm-objdump -d` of both, jump
+   targets made relative), and both start on a line's first byte. (The reading of the compiler, not
+   measured: its block placement aligns a block inside a loop that the block before it does not fall
+   into, unless it estimates the block at under a fifth of the loop header's frequency; without weights
+   the three tests in front of this block come to about a sixth.)
+   `mutArrIterInit` had the same omission against `yyjson_mut_arr_iter_init` and has the hints too; a
+   loop over an array written against each side has the same weights on the same branches since.
+
+   Run 48506158972 at ce4c30a: forty ubuntu-24.04 jobs gated on the three processors (seven EPYC 7763,
+   three EPYC 9V74, twenty-one Xeon 6975P-C), the SwiftPM build and the three other builds of the head's
+   runs, six rounds a build. Row: least, median, greatest, rounds at 100.0% or more.
+
+                              default                    -align-all-functions=5     -align-all-functions=6     -align-all-nofallthru-blocks=5
+   EPYC 7763     8 keys        99.1 100.0 101.2  26/42    99.5 100.1 101.2  30/42    98.8 100.1 101.1  28/42    99.7 100.4 101.0  39/42
+                 64 keys      100.0 100.0 100.0  42/42    99.8 100.0 100.0  41/42    80.0 100.0 100.0  41/42    98.7  98.8  99.1   0/42
+                 1024 keys     98.9 100.0 106.3  21/42    98.5  99.9 106.5  18/42    98.3 100.0 106.3  23/42    98.8 100.0 106.0  24/42
+   EPYC 9V74     8 keys        99.9 100.0 100.3  16/18    99.9 100.0 101.4  17/18    99.6 100.0 100.3  16/18    99.9 100.0 100.4  17/18
+                 64 keys       99.7 100.0 102.7  11/18    97.1 100.0 103.6  12/18    96.6 100.0 101.4  14/18    99.2  99.8 100.7   6/18
+                 1024 keys     96.6  99.9 109.1   7/18    98.9 100.2 106.9  11/18    98.2 100.3 107.5  13/18    99.3 100.9 108.7  17/18
+   Xeon 6975P-C  8 keys        99.4 100.0 100.6 103/126   99.1 100.0 100.6 102/126   99.4 100.0 100.6 100/126   99.3 100.0 100.4  80/126
+                 64 keys       99.9 100.2 100.4 120/126   99.7 100.0 100.1  74/126   99.8 100.2 100.4 117/126   99.9 100.1 100.3 125/126
+                 1024 keys     99.1 100.1 100.8  76/126   99.4 100.1 101.2  84/126   99.2 100.1 101.0  91/126   99.3 100.1 100.8  82/126
+
+   - In the default build the row for 64 keys reads 100.0% in forty-two rounds of forty-two on the EPYC
+     7763, both loops at 2.10 ns a key, where it read 97.2% at c4a36a5 (2.10 and 2.16); on the EPYC 9V74
+     both loops take 1.82 ns (1.82 and 1.88 before) and on the Xeon 6975P-C the row for 8 keys has a
+     median of 100.0% with 103 rounds of 126 at 100.0% or more (none of 27 before).
+   - No row of the group is under 100% in every round of the default build on any of the thirty-one
+     machines (`tools/evidence.py`).
+   - `-align-all-nofallthru-blocks=5` reads 98.7-99.1% for 64 keys on the EPYC 7763 with yyjson's loop at
+     2.15 ns and TJSON's at 2.18 (100.0% in the three other builds); where that build puts the two
+     closures was not read.
+   So the cause of sections 1 to 6 was in the port: a hint yyjson's source has and TJSON's lacked, which
+   the compiler turned into a different layout of the same instructions.
