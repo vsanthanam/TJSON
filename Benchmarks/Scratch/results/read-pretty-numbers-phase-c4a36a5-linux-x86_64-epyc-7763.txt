@@ -189,6 +189,28 @@ yyjson.
      and 184.6 for TJSON's on this document, with 27.6 and 35.0 conditional jumps and 0.21 and 0.24
      mispredicted ones by callgrind's model of a predictor.
 
+8. The same with forty-eight bytes (run 48474451252 at 4e5b49a, same library; sixteen jobs gated on the
+   processor, five machines). The forty-eight bytes at block 948 are k no-ops of three to twelve bytes each,
+   k from 4 to 16, so no build has more no-ops to the byte than ordinary code has instructions. Three rounds
+   a build on each machine; median and range of the fifteen rounds.
+    k    median  range          k    median  range
+    4    94.2    93.5-94.7     10    94.2    93.8-95.1
+    5    95.6    94.9-96.3     11    95.4    94.1-95.8
+    6    95.6    95.1-97.5     12    95.5    94.8-96.2
+    7    97.0    96.2-97.9     13    95.5    95.2-96.4
+    8    96.3    95.3-97.0     14    95.6    94.9-96.3
+    9    95.5    94.5-96.3     15    95.0    93.8-95.6
+                               16    93.8    93.2-94.2
+   `plain`, with nothing inserted, reads 97.6% (96.9-98.6%).
+   - k against k+6 has a correlation of 0.89 over the seven pairs and a mean difference of 0.49 points;
+     periods of 2, 3, 4, 5, 7, 8 and 9 have -0.16, -0.57, -0.27, 0.13, 0.10, -0.51 and -0.84. Four, ten and
+     sixteen no-ops are the three lowest builds, 94.2%, 94.2% and 93.8%, each 0.7 points or more under its
+     neighbours by the medians of each of the five machines. One pair is off: seven reads 97.0% and thirteen
+     95.5%.
+   - Twelve more no-ops a number cost 0.4 points between four and sixteen.
+   - Two tests with other bytes, other counts and other machines both have six as the one period that
+     correlates. Six is the number of instructions the Zen 3 core dispatches a cycle.
+
 What this shows:
 - The row follows how far into a 64-byte line `readRootPretty` starts. At 0 bytes it reads 94.8-97.7%
   (`phase0` and the compiler's place, two builds that have the function 128 bytes apart and yyjson 16 bytes
@@ -208,8 +230,30 @@ What this shows:
   read from the container's build (0xced90). On the runners the compiler's place is 0xced80, and the two
   differ by 144 bytes: the offset within the line is what differs.
 - The time that moves is on two floating-point instructions that both readers have in the same order
-  (section 5). Which fetch or decode boundary delays them at 0 bytes and not at 16 was not found; no
-  counter is readable on these machines.
+  (section 5), and those are where the reader waits in any case: a number's digits are a chain of about
+  twenty-six additions that ends in the conversion and the division, and six or twelve more instructions
+  a number cost the row 0.2 to 0.4 points (sections 7 and 8). So the reader is not short of instructions
+  a cycle. That it is as fast as the chains of the numbers in flight let it be is this work's reading of
+  those two facts and was not measured.
+- With every address held, the row answers to the number of instructions that run before the digits, by
+  2.8 points over twelve counts and 3.2 over thirteen, alike on four and on five machines, and in both
+  tests the one period that fits is six, the core's dispatch width (sections 7 and 8). So what the row
+  answers to is how the instructions fall into the groups of six in which the core takes them, as the
+  float writer's row on the Xeon 8370C answers to that core's groups of five. The fit is looser than on the
+  Xeon (correlations of 0.73 and 0.89, one pair of seven off by 1.5 points).
+- The start within a line is the same thing at a larger scale. By AMD's description the core's cache of
+  decoded instructions holds them in entries that end where a 64-byte line ends, so the place of the code
+  within its lines sets where every group begins, for the whole chain and not for the instructions after
+  one point. That gives four levels in sixteen-byte steps (section 6), 1.42 to 1.58 GB/s. What a place in a
+  group does to an instruction was not read from the processor, which exposes no counters here. The core
+  has four scheduling queues of twenty-four entries, one for each of its arithmetic units (AMD's
+  presentations of Zen 3, and Zen 5 replaced them with one queue), so the unit an instruction will run on
+  is settled when it is dispatched; that the place in the group settles it, and that a queue filling with
+  the additions of the digits is what holds the reader back, are inferences.
+- On the Intel processors of the measurement runs the row does not move with the build: TJSON reads
+  2.06-2.11 GB/s in all four builds on the Xeon 6975P-C, 1.52-1.53 on the Xeon 8370C and 1.62-1.64 on the
+  Xeon 8573C, 5 to 9% ahead of yyjson in each. On the EPYC 7763 yyjson's reader moves too: 1.46 GB/s in the
+  default build and 1.51-1.54 in the three others.
 - yyjson's reader does the same against itself: its control copy reads 104.1-105.5% in the default build of
   c4a36a5 and 92.9-101.5% in the three others, and at 1a1680c 98.0-98.7% in the default build and
   102.0-105.6% with `-align-all-functions=5`.

@@ -70,16 +70,18 @@ What the numbers show:
 - The two machines agree in every build to within 0.3 points of the median, the rounds with a stray reading
   aside (106.2, 90.0, 105.7, 90.7 and 90.8 for TJSON, 92.5, 108.5 and 92.3 for the control: in each of them
   one side's rate is off by 8% for that round alone).
-- Five is the number of instructions the core allocates a cycle. So what the row answers to, beyond addresses,
+- Five is the number of instructions the core allocates a cycle (four in the cores before Sunny Cove, six in
+  the ones after). So what the row answers to, beyond addresses,
   is the place each later instruction takes within its group of five, which every instruction that runs
   before it shifts by one. That holds for C's writer as for TJSON's.
 - Addresses count too: k of 5 and of 10 are the unshifted grouping and read 96.1-96.2% for TJSON where the
   plain build, with the same grouping and block 11 ten bytes earlier, reads 98.9-99.3%. In the earlier file
   five no-ops in five bytes read 99.0-99.5%.
 - What a place within the group does to an instruction was not read from the processor, which exposes no
-  counters here. The published descriptions of Intel's cores have the port an instruction will execute on
-  chosen at allocation by a rule that depends on that place, which would make an instruction on the writer's
-  chain of multiplications wait for its port in some groupings and not in others; that part is not measured.
+  counters here. The published model of Intel's cores that this work knows (the simulator uiCA of Abel and
+  Reineke) has the port an instruction will execute on chosen at allocation by a rule that depends on that
+  place, which would make an instruction on the writer's chain of multiplications wait for its port in some
+  groupings and not in others; the paper was not read again for this, and that part is not measured.
 - For the row at the head: TJSON's writer as compiled reads 98.6-99.3% in the default and plain builds of the
   runs at the head, the same instructions read 101.1-101.4% with one no-op of four bytes at block 5 (the
   earlier file) and 96.0-98.5% with one to ten at block 11, and yyjson's reads 97.4-101.3% of itself under
