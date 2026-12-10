@@ -114,7 +114,9 @@ func mutObjGetnFollowing(_ first: MutValPtr, _ count: Int, _ key: UnsafePointer<
 @inlinable @inline(__always)
 @discardableResult
 func mutObjIterInit(_ obj: MutValPtr?, _ iter: UnsafeMutablePointer<RawMutObjIter>?) -> Bool {
-    if let obj, obj.isObj, let iter {
+    if mutIsLikelyObj(obj), _fastPath(isSome(iter)) {
+        let obj = obj.unsafelyUnwrapped
+        let iter = iter.unsafelyUnwrapped
         let max = obj.len
         iter.pointee.idx = 0
         iter.pointee.max = max

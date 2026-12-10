@@ -69,7 +69,9 @@ func mutArrGetLast(_ arr: MutValPtr?) -> MutValPtr? {
 @inlinable @inline(__always)
 @discardableResult
 func mutArrIterInit(_ arr: MutValPtr?, _ iter: UnsafeMutablePointer<RawMutArrIter>?) -> Bool {
-    if let arr, arr.isArr, let iter {
+    if _fastPath(isSome(arr)), _fastPath(arr.unsafelyUnwrapped.isArr), _fastPath(isSome(iter)) {
+        let arr = arr.unsafelyUnwrapped
+        let iter = iter.unsafelyUnwrapped
         let max = arr.len
         iter.pointee.idx = 0
         iter.pointee.max = max
