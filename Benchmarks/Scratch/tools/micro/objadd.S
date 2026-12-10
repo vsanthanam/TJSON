@@ -7,7 +7,9 @@
 # place of each compare and jump of the five checks that follow the second value (the jumps are
 # never taken), and THIN 2 does that to every jump of the pass that is never taken, so the bytes
 # stay where they were and the pass has fewer jumps. A function is named for its loop, INSERT,
-# THIN and OFFSET. objadd.c times every function listed in the section `loops`.
+# THIN and OFFSET. objadd.c times every function listed in the section `loops`. clock_chain is
+# four multiplications a pass, each waiting for the one before: twelve cycles of the processor's
+# clock, by which objadd.c turns its times into cycles.
     .intel_syntax noprefix
     .text
 .macro TJ name, offset, insert, thin
@@ -953,3 +955,17 @@ TJ tj_02_63, 63, 0, 2
 YY yy_00_63, 63, 0, 0
 YY yy_01_63, 63, 0, 1
 YY yy_02_63, 63, 0, 2
+    .globl clock_chain
+    .type clock_chain, @function
+    .p2align 6
+clock_chain:
+    mov eax, 3
+1:
+    imul rax, rax
+    imul rax, rax
+    imul rax, rax
+    imul rax, rax
+    dec rdi
+    jne 1b
+    ret
+    .size clock_chain, .-clock_chain

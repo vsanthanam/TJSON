@@ -123,7 +123,9 @@ print('''# Both loops of `build object add 200k strn/uint`, byte for byte as the
 # place of each compare and jump of the five checks that follow the second value (the jumps are
 # never taken), and THIN 2 does that to every jump of the pass that is never taken, so the bytes
 # stay where they were and the pass has fewer jumps. A function is named for its loop, INSERT,
-# THIN and OFFSET. objadd.c times every function listed in the section `loops`.
+# THIN and OFFSET. objadd.c times every function listed in the section `loops`. clock_chain is
+# four multiplications a pass, each waiting for the one before: twelve cycles of the processor's
+# clock, by which objadd.c turns its times into cycles.
     .intel_syntax noprefix
     .text
 .macro TJ name, offset, insert, thin''')
@@ -133,3 +135,17 @@ print(pre%('%x'%ya[1]),end=''); print(yy); print(post)
 for o in range(64):
     for i,t in ((0,0),(1,0),(2,0),(3,0),(0,1),(0,2)): print('TJ tj_%d%d_%02d, %d, %d, %d'%(i,t,o,o,i,t))
     for i,t in ((0,0),(0,1),(0,2)): print('YY yy_%d%d_%02d, %d, %d, %d'%(i,t,o,o,i,t))
+print('''    .globl clock_chain
+    .type clock_chain, @function
+    .p2align 6
+clock_chain:
+    mov eax, 3
+1:
+    imul rax, rax
+    imul rax, rax
+    imul rax, rax
+    imul rax, rax
+    dec rdi
+    jne 1b
+    ret
+    .size clock_chain, .-clock_chain''')

@@ -17,6 +17,7 @@ struct loop {
 };
 
 extern struct loop __start_loops[], __stop_loops[];
+extern long clock_chain(long);
 
 static double now(void) {
     struct timespec t;
@@ -27,6 +28,17 @@ static double now(void) {
 static int ascending(const void *a, const void *b) {
     double x = *(const double *)a, y = *(const double *)b;
     return (x > y) - (x < y);
+}
+
+static double cycle(void) {
+    double least = 0;
+    for (int run = 0; run < 101; run++) {
+        double start = now();
+        clock_chain(200000);
+        double took = (now() - start) / (200000.0 * 12.0);
+        if (run == 0 || took < least) least = took;
+    }
+    return least;
 }
 
 static void measure(long passes, int rounds) {
@@ -42,6 +54,7 @@ static void measure(long passes, int rounds) {
     doc->end = buffer + bytes;
     doc->keys = buffer;
     for (size_t index = 0; index < count; index++) order[index] = index;
+    double before = cycle();
     for (int round = 0; round < rounds; round++) {
         for (size_t left = count; left > 1; left--) {
             state ^= state << 13;
@@ -64,12 +77,41 @@ static void measure(long passes, int rounds) {
             }
         }
     }
-    printf("== %ld passes a run, %d runs in a new order each round; ns for a pass\n", passes, rounds);
-    printf("loop       least    10th  median    90th\n");
+    double after = cycle();
+    double clock = before < after ? before : after;
+    printf("== %ld passes a run, %d runs in a new order each round; a cycle is %.4f ns before and %.4f ns after\n", passes, rounds, before, after);
+    printf("loop       least    10th  median    90th   ns for a pass; then the same in cycles\n");
+    enum { forms = 16, bins = 64 };
+    char names[forms][8];
+    long counts[forms][bins];
+    int known = 0;
+    memset(counts, 0, sizeof(counts));
     for (size_t index = 0; index < count; index++) {
         double *t = times + index * (size_t)rounds;
+        const char *name = __start_loops[index].name;
+        int form = 0;
+        while (form < known && strncmp(names[form], name, 5) != 0) form++;
+        if (form == known && known < forms) {
+            memcpy(names[form], name, 5);
+            names[form][5] = 0;
+            known++;
+        }
+        if (form < forms) {
+            for (int round = 0; round < rounds; round++) {
+                long bin = (long)(t[round] / clock * 2.0 + 0.5);
+                counts[form][bin < bins ? bin : bins - 1]++;
+            }
+        }
         qsort(t, (size_t)rounds, sizeof(double), ascending);
-        printf("%-9s %6.3f  %6.3f  %6.3f  %6.3f\n", __start_loops[index].name, t[0], t[rounds / 10], t[rounds / 2], t[rounds * 9 / 10]);
+        printf("%-9s %6.3f  %6.3f  %6.3f  %6.3f   %5.2f  %5.2f  %5.2f  %5.2f\n", name, t[0], t[rounds / 10], t[rounds / 2], t[rounds * 9 / 10], t[0] / clock, t[rounds / 10] / clock, t[rounds / 2] / clock, t[rounds * 9 / 10] / clock);
+    }
+    printf("runs by cycles for a pass, to the nearest half, over every start\n");
+    for (int form = 0; form < known; form++) {
+        printf("%s ", names[form]);
+        for (int bin = 0; bin < bins; bin++) {
+            if (counts[form][bin] > 0) printf(" %g:%ld", bin / 2.0, counts[form][bin]);
+        }
+        printf("\n");
     }
     free(buffer);
     free(times);
