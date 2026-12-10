@@ -653,9 +653,20 @@ shown to move as far.
   against 98.9–99.3% with nothing. yyjson's writer does the same against its own
   unedited self, 97.4–101.1% with one to five no-ops added, so the 1.0–1.4 points the
   row is short lie inside what one C function spans against itself on this processor
-  (`write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`). What it is in the
-  processor that counts them was not found: the legacy decoder and the writer's one
-  store and reload were each tested and ruled out (section 10).
+  (`write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`). What counts them is the
+  core's allocation of five instructions a cycle. With ten bytes at one place on the
+  path made of one to ten no-ops, so that no address differs between the ten builds,
+  the row has a period of five in the number of no-ops on two machines: k and k+5 read
+  within 0.2 points of each other (97.4 and 97.5, 97.7 and 97.5, 98.1 and 98.1, 96.8
+  and 96.9, 96.1 and 96.2) while the five classes span 2.0, and no period of 3, 4 or 6
+  fits within 1.2. yyjson's writer against its own unedited self does the same, pairs
+  within 0.4 and classes from 99.9% to 101.0%
+  (`write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`). So each instruction
+  that runs shifts the place of every later one within its group of five, and the
+  row's 0.7 to 1.4 points are one grouping of five on a processor where the grouping is
+  worth 2.0 points to this code and 1.1 to C's. What a place in the group does to an
+  instruction (by the published descriptions of these cores, the port it is given) was
+  not read: there are no counters.
 - **`obj-iter mut_obj_iter 8 keys`** on one Xeon 6975P-C of seven under Linux (99.8% in
   the default build and 99.9% at best in the others; the six others reach 100.1–100.6%
   in a build) and on two Cobalt 100 of five under Windows (97.8–99.8% in every round of
@@ -3348,9 +3359,11 @@ Nothing is known to be broken. In order of value:
      yyjson's hottest within one (`incr-citm-catalog-loops-c4a36a5-linux-x86_64.txt`).
    - `write-float canada.json` on the Xeon 8370C. The row answers to the count of
      instructions that run between two points and not only to addresses, in yyjson's
-     writer as in TJSON's (`write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`);
-     the one store-and-reload of the writer was taken out without effect (section 10),
-     and what else it is was not found.
+     writer as in TJSON's (`write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`),
+     and the count works with a period of five, the number of instructions the core
+     allocates a cycle: with no address changed, k and k+5 no-ops read alike and k and
+     k+1 do not, in either writer
+     (`write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`).
    None of this was read from a processor's counters: the hosted runners expose none
    (item 9). Nothing in the source is tuned to a placement, because a nudge that suits
    one processor's default build is as likely to cost another's, and the next commit
@@ -3787,8 +3800,9 @@ the others, a name without a commit is from the head code commit of its time:
   `valPoolGrow` and both sets of hints in each job, on every platform.
   `float-writer-no-reload-0706e50.txt`, `write-float-placement-0d2ac2a-linux-x86_64-xeon-8370c.txt`,
   `write-float-value-register-f5bea5f-linux-x86_64-xeon-8370c.txt`,
-  `write-float-reload-ab61500-linux-x86_64-xeon-8370c.txt` and
-  `write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt`: `write-float canada.json` on
+  `write-float-reload-ab61500-linux-x86_64-xeon-8370c.txt`,
+  `write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt` and
+  `write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`: `write-float canada.json` on
   the Xeon 8370C under Linux with one mechanism at a time taken out of the float writer
   or put into it, in TJSON's writer and in yyjson's control copy (section 10).
 - `build-object-add-cursor-linux-x86_64-xeon-8370c.txt`: `build object add 200k strn/uint`
@@ -4388,6 +4402,19 @@ the others, a name without a commit is from the head code commit of its time:
   processor is not only where the bytes fall: the count of instructions that run
   between two points matters, which is also what the object-add loop shows. A compiler's
   alignment padding is one no-op, and it runs when it is on the path.
+- **To ask whether a row answers to a count, vary the count and hold the bytes.** Ten
+  bytes can be one no-op or ten, and every later instruction has the same address
+  either way. On the Xeon 8370C the float writer's row, read against k from one to ten,
+  repeats with a period of five, the width of that core's allocation, in TJSON's writer
+  and in yyjson's (`write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`). The
+  period names the stage: four would be another core's allocation, six a newer one's.
+  The earlier file had the two readings that give it away (five one-byte no-ops change
+  nothing, one five-byte no-op does) and they were read as noise for a day. The
+  encodings come from a small table (one to ten bytes: 90, 6690, 0f1f00, 0f1f4000,
+  0f1f440000, 660f1f440000, 0f1f8000000000, 0f1f840000000000, 660f1f840000000000,
+  662e0f1f840000000000), and `insertF-B-HEX` takes them. The development container's
+  processor (a newer core) shows nothing on the same row, twelve builds within half a
+  point of each other, so the test has to run on the processor in question.
 - **A row can change by nine points between two commits that compile the same
   instructions for it.** `readRootPretty` is the same instructions at 1a1680c and at
   c4a36a5 (`tools/fndiff.py` on hand builds of the two: 1,571 of 1,604 functions are,

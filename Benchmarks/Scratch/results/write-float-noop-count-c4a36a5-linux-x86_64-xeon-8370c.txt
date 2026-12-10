@@ -1,0 +1,87 @@
+`write-float canada.json` on the Xeon Platinum 8370C under Linux: how the row answers to the number of
+instructions that run before a point, with every address held where it is. Run 48466535225 (dispatched at
+90bccfd, whose library is c4a36a5's; a hundred ubuntu-24.04 jobs gated on the processor, two machines).
+Hand builds (Benchmarks/Scratch/tools/hand-build.sh), groups `write-float` and `control-write-float`, three
+rounds in each build. Each number is the `best` column of one round; left of the bar TJSON against yyjson,
+right of it yyjson's control copy against yyjson.
+
+The question. write-float-noops-c4a36a5-linux-x86_64-xeon-8370c.txt showed that the same bytes of padding
+move the row differently as one no-op or as several. Two of its lines stood out: at block 11, five no-ops of
+one byte left either writer where it was (99.0-99.5% for 98.9-99.3% in TJSON's, 99.6-99.9% for 99.6-99.9% in
+yyjson's) while one no-op of the same five bytes moved TJSON's by -2.3 points and yyjson's by +1.2. The
+Sunny Cove core of this processor takes instructions into its out-of-order engine five to a cycle. If the row
+answers to where an instruction falls within those groups of five, then k no-ops and k+5 no-ops in the same
+number of bytes read alike, and k and k+1 do not.
+
+The builds. `insert0-11-HEX` puts the bytes HEX at the top of block 11 of TJSON's writeF32Raw, on the path of
+every number, and `cinsert-11-HEX` does the same to write_f32_raw of yyjson's control copy. HEX is always ten
+bytes, so every later instruction has the same address in all ten builds, made of k no-ops:
+ 1: one of ten bytes            6: four of two bytes and two of one
+ 2: two of five                 7: three of two and four of one
+ 3: one of four, two of three   8: two of two and six of one
+ 4: two of three, two of two    9: one of two and eight of one
+ 5: five of two                10: ten of one
+`plain` is the build with nothing inserted, ten bytes earlier from block 11 on.
+
+machine 1 (job 148879993694)
+ k   TJSON against yyjson   | control against yyjson
+ 0   99.2  99.1  99.2       |  99.9  99.8  99.7       (plain)
+ 1   97.4  97.5  97.4       | 100.9 100.8 101.0
+ 2   97.9  98.0  97.7       | 100.3 100.0 100.1
+ 3   98.1  98.5  98.3       |  99.9  99.9 100.2
+ 4   96.7  96.8  96.8       | 101.1 100.6 101.0
+ 5   96.1  96.0  96.3       | 100.1 100.3 100.2
+ 6   97.5  97.7  97.6       | 100.9 101.1 101.0
+ 7   97.3  97.5  97.7       | 100.4 100.5 100.3
+ 8   98.0 106.2  98.1       | 100.2 100.1  92.5
+ 9   96.8  96.9  96.9       | 101.3 108.5 101.0
+10   96.0  96.3  96.2       | 100.5 100.6 100.5
+
+machine 2 (job 148879997808)
+ k   TJSON against yyjson   | control against yyjson
+ 0   98.9  99.3  99.0       |  99.6  99.8  99.7       (plain)
+ 1   90.0  97.6  97.4       | 101.0 101.0 100.9
+ 2   97.5  97.7  97.6       | 100.0 100.0 100.3
+ 3   97.9  98.1  98.1       |  99.9 100.1  99.5
+ 4   96.8  96.6  97.1       | 100.8 101.1 101.1
+ 5   96.1  95.9  96.3       | 100.0 100.2 100.3
+ 6   97.5 105.7  97.5       | 100.7 101.1 101.0
+ 7   97.5  97.3  97.6       | 100.1 100.3 100.0
+ 8   98.2  97.9  90.7       |  92.3 100.3 100.1
+ 9   97.0  90.8  96.8       | 101.0 100.9 101.0
+10   96.5  96.2  96.4       | 100.4 101.2 100.6
+
+Medians of the six rounds of the two machines, k beside k+5:
+ k and k+5   TJSON               control
+ 1 and 6     97.40 and 97.55     100.95 and 101.00
+ 2 and 7     97.70 and 97.50     100.05 and 100.30
+ 3 and 8     98.10 and 98.05      99.90 and 100.10
+ 4 and 9     96.80 and 96.85     101.05 and 101.00
+ 5 and 10    96.10 and 96.25     100.20 and 100.55
+
+What the numbers show:
+- The row has a period of five in the number of no-ops. For TJSON's writer each k and k+5 are within 0.2
+  points of each other and the five classes run from 96.1% to 98.1%; for yyjson's writer against its own
+  unedited self each pair is within 0.4 and the classes run from 99.9% to 101.0%. No other period fits: for
+  TJSON's writer k and k+4 differ by up to 1.3 points (1 and 5), k and k+6 by up to 1.3 (3 and 9) and k and
+  k+3 by up to 2.0 (5 and 8), and for yyjson's by up to 1.0, 1.1 and 1.1.
+  The members of a pair are different encodings (one no-op of ten bytes against six short ones, and so on),
+  so the agreement is in the count and not in the bytes.
+- The two machines agree in every build to within 0.3 points of the median, the rounds with a stray reading
+  aside (106.2, 90.0, 105.7, 90.7 and 90.8 for TJSON, 92.5, 108.5 and 92.3 for the control: in each of them
+  one side's rate is off by 8% for that round alone).
+- Five is the number of instructions the core allocates a cycle. So what the row answers to, beyond addresses,
+  is the place each later instruction takes within its group of five, which every instruction that runs
+  before it shifts by one. That holds for C's writer as for TJSON's.
+- Addresses count too: k of 5 and of 10 are the unshifted grouping and read 96.1-96.2% for TJSON where the
+  plain build, with the same grouping and block 11 ten bytes earlier, reads 98.9-99.3%. In the earlier file
+  five no-ops in five bytes read 99.0-99.5%.
+- What a place within the group does to an instruction was not read from the processor, which exposes no
+  counters here. The published descriptions of Intel's cores have the port an instruction will execute on
+  chosen at allocation by a rule that depends on that place, which would make an instruction on the writer's
+  chain of multiplications wait for its port in some groupings and not in others; that part is not measured.
+- For the row at the head: TJSON's writer as compiled reads 98.6-99.3% in the default and plain builds of the
+  runs at the head, the same instructions read 101.1-101.4% with one no-op of four bytes at block 5 (the
+  earlier file) and 96.0-98.5% with one to ten at block 11, and yyjson's reads 97.4-101.3% of itself under
+  the same edits. The 0.7 to 1.4 points are one
+  grouping out of five, on a processor where the grouping is worth 2.0 points to this code and 1.1 to C's.
