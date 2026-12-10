@@ -335,8 +335,11 @@ private func f32BinToDec(_ t: Tables, _ sigRaw: UInt32, _ expRaw: UInt32, _ sigB
         let r = u128Mul(UInt64(cb), p10Hi)
         let sHi = UInt32(truncatingIfNeeded: r.hi)
         let sLo = UInt32(truncatingIfNeeded: r.lo >> 32)
-        let mod = sHi % 10
-        let dec = sHi &- mod
+        // yyjson has `mod = s_hi % 10; dec = s_hi - mod`, and its compiler takes `dec` from the
+        // quotient it already holds. Written that way here it does not, and `dec` costs a copy
+        // and a subtraction more on the way to every number's digits.
+        let dec = (sHi / 10) &* 10
+        let mod = sHi &- dec
 
         let c = (mod &<< (32 - 4)) | (sLo >> 4)
         let halfUlp = UInt32(truncatingIfNeeded: p10Hi &>> UInt64(truncatingIfNeeded: 32 &+ 4 &- h))
@@ -404,8 +407,8 @@ private func f64BinToDec(_ t: Tables, _ sigRaw: UInt64, _ expRaw: UInt32, _ sigB
         let r = u128MulAdd(cb, p10Hi, r0.hi)
         let sHi = r.hi
         let sLo = r.lo
-        let mod = sHi % 10
-        let dec = sHi &- mod
+        let dec = (sHi / 10) &* 10
+        let mod = sHi &- dec
 
         let c = (mod &<< (64 - 4)) | (sLo >> 4)
         let halfUlp = p10Hi &>> UInt64(truncatingIfNeeded: 4 &- h)
@@ -657,9 +660,12 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
     var buf = buf
     let sign = (raw >> UInt64(f64Bits - 1)) != 0
     let sigRaw = raw & f64SigMask
-    let expRaw = UInt32(truncatingIfNeeded: (raw & f64ExpMask) >> UInt64(f64SigBits))
+    // The exponent is tested and computed with as one 64-bit field. With the tests on a
+    // `UInt32` and the arithmetic on `Int(expRaw)` the field was masked twice.
+    let expField = (raw & f64ExpMask) >> UInt64(f64SigBits)
+    let expRaw = UInt32(truncatingIfNeeded: expField)
 
-    if _slowPath(expRaw == (1 << UInt32(f64ExpBits)) - 1) {
+    if _slowPath(expField == (1 << UInt64(f64ExpBits)) - 1) {
         return writeInfOrNan(buf, flg, sigRaw, sign)
     }
 
@@ -671,9 +677,9 @@ func writeF64RawInline(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32
         return buf + 3
     }
 
-    if _fastPath(expRaw != 0) {
+    if _fastPath(expField != 0) {
         let sigBin = sigRaw | (1 << UInt64(f64SigBits))
-        let expBin = Int(expRaw) &- f64ExpBias &- f64SigBits
+        let expBin = Int(truncatingIfNeeded: expField) &- f64ExpBias &- f64SigBits
 
         if (0 &- f64SigBits <= expBin && expBin <= 0) && (sigBin.trailingZeroBitCount >= 0 &- expBin) {
             let sigDec = sigBin &>> UInt64(truncatingIfNeeded: 0 &- expBin)
@@ -735,9 +741,10 @@ func writeF64RawFixed(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32,
 
     let sign = (raw >> UInt64(f64Bits - 1)) != 0
     let sigRaw = raw & f64SigMask
-    let expRaw = UInt32(truncatingIfNeeded: (raw & f64ExpMask) >> UInt64(f64SigBits))
+    let expField = (raw & f64ExpMask) >> UInt64(f64SigBits)
+    let expRaw = UInt32(truncatingIfNeeded: expField)
 
-    if _slowPath(expRaw == (1 << UInt32(f64ExpBits)) - 1) {
+    if _slowPath(expField == (1 << UInt64(f64ExpBits)) - 1) {
         return writeInfOrNan(buf, flg, sigRaw, sign)
     }
 
@@ -749,9 +756,9 @@ func writeF64RawFixed(_ t: Tables, _ buf: BytePtr, _ raw: UInt64, _ flg: UInt32,
         return buf + 3
     }
 
-    if _fastPath(expRaw != 0) {
+    if _fastPath(expField != 0) {
         let sigBin = sigRaw | (1 << UInt64(f64SigBits))
-        let expBin = Int(expRaw) &- f64ExpBias &- f64SigBits
+        let expBin = Int(truncatingIfNeeded: expField) &- f64ExpBias &- f64SigBits
 
         if (0 &- f64SigBits <= expBin && expBin <= 0) && (sigBin.trailingZeroBitCount >= 0 &- expBin) {
             let sigDec = sigBin &>> UInt64(truncatingIfNeeded: 0 &- expBin)
