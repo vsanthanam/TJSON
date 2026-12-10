@@ -25,6 +25,12 @@
 # that many bytes after a 64-byte boundary, and the code after each of them resumes on a 64-byte
 # boundary, so every other function keeps its place relative to the cache lines whatever the
 # number is. Used to test whether a row depends on where one function sits: compare the four.
+# Compare them with each other and not with the plain build. These options, benchphase and place
+# raise the alignment of the whole text to 64 or 4096 bytes, and where the plain build's text does
+# not start on such a boundary (on the hosted runners it starts 16 bytes short of one, and every
+# function with it) every function of yyjson, TJSON and the benchmark moves by the difference.
+# Read addresses with the `addr` job of ci-prof.sh on the machine that measures, never from a
+# build made elsewhere.
 # With benchphase0 to benchphase48 the same is done to the functions of the benchmark whose mangled
 # name starts with one of the prefixes in BENCH_PHASE_FUNCTIONS, and the benchmark goes through
 # assembly like TJSON. The closures of the build and obj-iter groups hold the loops those rows

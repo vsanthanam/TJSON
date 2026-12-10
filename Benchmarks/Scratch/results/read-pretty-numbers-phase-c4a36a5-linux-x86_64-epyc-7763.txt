@@ -69,12 +69,18 @@ yyjson.
    `valMutCopy`, `mergePatch`, `mutPtrPut` and the like), with `valPoolGrow` under a new signature. No reader
    is among them: `readRootPretty`, `readRootMinify`, `readRootSingle` and the two for long strings are
    unchanged, and yyjson's source is the same file. What changed for this row is where the reader is:
-   `readRootPretty` starts at 0xcec60 in the hand build of 1a1680c and at 0xced90 in that of c4a36a5.
+   on the development container `readRootPretty` starts at 0xcec60 in the hand build of 1a1680c and at
+   0xced90 in that of c4a36a5. The runners' builds have every function 16 bytes lower than the container's:
+   at c4a36a5 `readRootPretty` is at 0xced80 there in the default build and in the plain hand build alike
+   (job `addr`, runs 48461858177 and 48461870037), which is the first byte of a 64-byte line. The runners'
+   address at 1a1680c was not read; 16 bytes under the container's it is 0xcec50, 16 bytes into a line.
 
 4. `readRootPretty` moved by itself (run 48450455649 at 3a500d3, whose library is c4a36a5's; twenty-four jobs
    gated on the processor, five machines; hand builds, three rounds each). `phaseN` starts that one function N
    bytes after a 64-byte boundary and resumes the code after it on a 64-byte boundary, with
-   `PHASE_FUNCTIONS=$s5TJSON14readRootPretty`; nothing of yyjson moves.
+   `PHASE_FUNCTIONS=$s5TJSON14readRootPretty`. On the runners a `phase` build also starts the whole text 16
+   bytes later than `plain` does, so yyjson's reader and the benchmark are 16 bytes on in all four of them
+   (section 5); among the four only `readRootPretty` moves.
 
    ubuntu-24.04-148825143508
       plain   96.8/96.6/97.0 | 105.2/104.6/104.7
@@ -110,18 +116,38 @@ yyjson.
    TJSON's side reads 1.41-1.44 GB/s in `plain` and `phase0`, 1.44-1.49 in `phase48`, 1.48-1.52 in `phase32`
    and 1.56-1.59 in `phase16`; yyjson's 1.43-1.50 throughout.
 
+5. Where the time goes (run 48459743122 at 1000c6a, same library: hand builds `plain` and `phase16` on three
+   machines, then job `numbers.json 6 read-pretty` of ci-prof.sh on each build, a sample every 100
+   microseconds). Under the sampler the row reads 97.1%, 97.1% and 97.5% in `plain` and 104.0%, 104.0% and
+   104.2% in `phase16`. The sampled addresses give the places: `test r10, r10` of `readRootPretty` is at
+   0xd3a63 in `plain` and at 0xd3af3 in `phase16`, 144 bytes on, and the `divsd` of `yyjson_read_opts` at
+   0x3df7f and 0x3df8f, 16 bytes on.
+   For every 1000 samples in yyjson's reader, TJSON's takes 1024.9-1027.7 in `plain` and 953.1-958.0 in
+   `phase16`. Of that difference of 69.7-73.9, 28.0-31.4 are on the instruction after `cvtsi2sd xmm0, rsi`
+   (1553-1597 samples for 707-797) and 21.4-25.2 on the one after `divsd xmm0, [table]` (10144-10203 for
+   9783-9937); no other instruction differs by more than 9.3. A sample lands on the instruction after the
+   one the processor is waiting for. Both instructions and the code between them are in yyjson's reader in
+   the same order (`cvtsi2sd xmm0, rsi`, `test`, `js`, `divsd xmm0, [table]`), compiled from the same line
+   of the number reader.
+
 What this shows:
-- With the function 16 bytes after a 64-byte boundary the row reads 104.2-110.7% in fifteen rounds of fifteen
-  on five machines, and with it 32 after, 99.1-102.2% (thirteen of fifteen at 100% or more). The compiler's
-  place reads 96.6-97.7% on the same machines in the same job.
-- The compiler's place is itself 16 bytes after a 64-byte boundary: 0xced90 in `plain`, where `phase16` has
-  the function at 0xcee10, the same bytes at the same offset within a line, 128 bytes on. So it is not the
-  function's alignment that the processor answers to but bits of its address above the offset in a line,
-  as for the `build` loop on this processor (build-places-1a1680c-linux-x86_64.txt).
+- The row follows how far into a 64-byte line `readRootPretty` starts. At 0 bytes it reads 94.8-97.7%
+  (`phase0` and the compiler's place, two builds that have the function 128 bytes apart and yyjson 16 bytes
+  apart), at 16 bytes 104.2-110.7% in fifteen rounds of fifteen on five machines, at 32 bytes 99.1-102.2%
+  (thirteen of fifteen at 100% or more), at 48 bytes 96.4-99.5%.
+- The four standard builds agree with that. `-align-all-functions=6` starts every function of TJSON at 0
+  bytes and reads 92.9-94.6% at both commits; the default build of 1a1680c, 102.9-105.9%, has the function
+  16 bytes into a line if the runners' build is 16 bytes under the container's there as it is at c4a36a5.
+- An earlier version of this file said that the compiler's place and `phase16` were the same offset within a
+  line, 128 bytes apart, and concluded that the processor answers to higher bits of the address. That was
+  read from the container's build (0xced90). On the runners the compiler's place is 0xced80, and the two
+  differ by 144 bytes: the offset within the line is what differs.
+- The time that moves is on two floating-point instructions that both readers have in the same order
+  (section 5). Which fetch or decode boundary delays them at 0 bytes and not at 16 was not found; no
+  counter is readable on these machines.
 - yyjson's reader does the same against itself: its control copy reads 104.1-105.5% in the default build of
   c4a36a5 and 92.9-101.5% in the three others, and at 1a1680c 98.0-98.7% in the default build and
   102.0-105.6% with `-align-all-functions=5`.
-- So the row is under 100% at c4a36a5 for where `readRootPretty` was put by a commit that did not touch it,
-  the same instructions read 102.9-105.9% in the default build one measured commit earlier and 104.2-110.7%
-  128 bytes away, and the C reader moves by as much against its own copy.
-- What in the processor reads those address bits is not measured; no counter is readable on these machines.
+- So the row is under 100% at c4a36a5 for where `readRootPretty` was put by a commit that did not touch it:
+  the same instructions read 104.2-110.7% started 16 bytes into a line, and the C reader moves by as much
+  against its own copy.

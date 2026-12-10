@@ -8,7 +8,10 @@ are the same, and the closures were compiled again around them.
 The two closures at c4a36a5 (plain hand build, `...Build...U9_` and `U10_` of tjson-bench) are the same
 instructions with the same registers from entry to return, but for a stack protector outside the loop on
 yyjson's side and two no-ops of different lengths that pad the inner loop's top, each run once for a walk.
-yyjson's inner loop of seven instructions starts at 0 within a 64-byte line and TJSON's at 32.
+yyjson's inner loop of seven instructions starts at 0 within a 64-byte line and TJSON's at 32 in the build of
+the development container. The runners' build has every function 16 bytes lower (job `addr`, runs 48461858177
+and 48461870037: the two closures at 0x2b480 and 0x2b5c0 for the container's 0x2b490 and 0x2b5d0), in the
+default build and in the plain hand build alike, so there the two loops start 16 bytes earlier in their lines.
 
 `Benchmarks/Scratch/tools/micro/objiter.S` holds both loops byte for byte, each at every one of the 64 starts
 within a line, and `objiter.c` walks an object of 8, 64 and 1024 keys with each (262,144 keys a run, 61 runs
@@ -43,9 +46,15 @@ in a new order each round) and times a chain of multiplications for the length o
    - In the benchmark on this processor a key takes 2.10 ns with yyjson's loop and 2.15-2.16 ns with TJSON's
      on all six machines, which is 436 and 446-448 cycles of this clock for a walk: the lowest level of the
      map and one of its middle ones. The row's 2.8% is the distance between two levels that either loop
-     takes. The benchmark's own starts (32 for yyjson's loop, 16 for TJSON's) read 460 and 456 here, so the
-     start within the line is not all that puts a loop on a level: these copies stand at other addresses and
-     walk an object at another address.
+     takes.
+   - The map gives the row. In the runners' build the benchmark's loops are at start 16 (yyjson's) and start
+     0 (TJSON's) of this program. Those two read 439-443 and 457 cycles for 64 keys on the four machines'
+     eight rounds, 96.1-96.9% for TJSON against yyjson, where the row reads 97.2-97.3% in the default build;
+     for 8 keys they give 97.4-97.7% (the row: 97.6-98.0%) and for 1024 keys 97.7-97.8%. Sixteen bytes on,
+     at starts 32 and 16, which is where the container's build and the hand builds of section 3 have them,
+     they read 459-460 and 456-457 cycles: 100.4-100.8% for 64 keys, 99.6-100.4% for 8 and 99.9-100.0% for
+     1024. An earlier version of this file took the container's starts for the benchmark's and found no
+     agreement.
 
 2. The other processors: lowest and highest median over the 64 starts, in cycles for a walk, over all
    machines and rounds, and the spread between the best and worst start on one machine-round.
@@ -70,10 +79,12 @@ in a new order each round) and times a chain of multiplications for the length o
 3. The two closures moved in the benchmark itself (run 48453269739 at 3a500d3, whose library and benchmark
    closures are c4a36a5's; twenty-four ubuntu-24.04 jobs gated on the two processors, two EPYC 7763 and five
    EPYC 9V74; hand builds, groups `obj-iter` and `control-obj-iter`, three rounds a build). `plain` leaves the
-   closures where the compiler put them: yyjson's 1168 bytes after a 4096-byte boundary and TJSON's 1488 after
-   the same one. `placeSUFFIX@BYTES` starts a closure that many bytes after a 4096-byte boundary of its own;
-   the four other builds have the two closures at their own offsets, at each other's, both at 1168 and both
-   at 1488. `best` column of each round, and the time of a key in that round.
+   closures where the compiler put them: on the runners yyjson's 1152 bytes after a 4096-byte boundary and
+   TJSON's 1472 after the same one. `placeSUFFIX@BYTES` starts a closure that many bytes after a 4096-byte
+   boundary of its own; the four other builds have the two closures at 1168 and 1488, which are their offsets
+   in the container's build, at each other's, both at 1168 and both at 1488. So each of the four has both
+   closures 16 bytes further into their 64-byte lines than `plain` has them, and none has a closure at its
+   own place of the runners' build. `best` column of each round, and the time of a key in that round.
 
    EPYC 7763 (two machines, six rounds a build)
    64 keys   plain                    97.0-97.2%, 0 of 6 at 100% or more   yyjson 2.09-2.10 ns   TJSON 2.16 ns
@@ -95,8 +106,11 @@ in a new order each round) and times a chain of multiplications for the length o
    - On the EPYC 7763 TJSON's loop takes the same time for a key in all five builds (2.16 ns for 64 keys). What
      the default build has that the others have not is yyjson's loop at a place where it takes 2.09-2.10 ns
      where it takes 2.18 at each of the four others; the row for 64 keys reads 100.6-100.9% in twenty-four
-     rounds of twenty-four once the closures stand elsewhere, their own two offsets within a page included.
-     So the 2.8% of the default build is a property of one address of yyjson's loop, above the offset within
-     a page, and not of either loop's instructions or of its place within a line or a page.
+     rounds of twenty-four once the closures stand 16 bytes further into their lines, whichever page and
+     whichever of the two offsets each has. That is what the loops do by themselves (section 1): 96.1-96.9%
+     at the starts of the runners' build and 100.4-100.8% sixteen bytes on, for the 97.0-97.2% and
+     100.6-100.9% measured here; for 8 keys 97.4-97.7% and 99.6-100.4% for the 97.0-98.1% and 99.5-100.3%
+     measured. So the 2.8% of the default build is where the two loops start within their 64-byte lines,
+     and the same loop takes the same time at the same start whichever library's it is.
    - On the EPYC 9V74 the row is level once the closures are moved (medians 99.8-100.1% for 64 keys), where
      `plain` reads a median of 98.1%.

@@ -1,0 +1,167 @@
+`incr-64k citm_catalog.json` under Linux on x86-64 at c4a36a5: why the default build reads under 100% of C
+where three other builds of the same sources read 102-114%, and why yyjson's own incremental reader, whose
+bytes no build changes, reads the document at several speeds. Each number of sections 1 and 3 is from the
+`best` column or the two GB/s columns of the benchmark.
+
+1. The row in the four builds of the measurement runs at c4a36a5 (two rounds a build; lowest and highest over
+   the machines and rounds; one round of 85.7% on one EPYC 7763 is in the first line).
+
+   AMD EPYC 7763, 6 machines
+      default                  yyjson 1.82-1.89 GB/s   TJSON 1.60-1.81 GB/s    85.7- 96.5%
+      all-functions=5          yyjson 1.73-1.80 GB/s   TJSON 1.88-1.96 GB/s   107.5-111.1%
+      all-functions=6          yyjson 1.76-1.80 GB/s   TJSON 1.92-1.97 GB/s   108.5-110.6%
+      all-nofallthru-blocks=5  yyjson 1.87-1.93 GB/s   TJSON 1.88-1.99 GB/s    98.3-103.8%
+   AMD EPYC 9V74, 10 machines
+      default                  yyjson 1.83-2.37 GB/s   TJSON 1.76-2.29 GB/s    95.6- 97.0%
+      all-functions=5          yyjson 1.72-2.25 GB/s   TJSON 1.88-2.44 GB/s   107.8-109.8%
+      all-functions=6          yyjson 1.72-2.25 GB/s   TJSON 1.87-2.44 GB/s   107.9-109.8%
+      all-nofallthru-blocks=5  yyjson 1.81-2.36 GB/s   TJSON 1.89-2.45 GB/s   103.5-104.5%
+   Intel Xeon 8573C, 3 machines
+      default                  yyjson 1.84-2.14 GB/s   TJSON 1.75-2.06 GB/s    95.4- 96.7%
+      all-functions=5          yyjson 1.71-2.02 GB/s   TJSON 1.86-2.17 GB/s   107.4-108.5%
+      all-functions=6          yyjson 1.71-2.02 GB/s   TJSON 1.86-2.18 GB/s   107.4-108.6%
+      all-nofallthru-blocks=5  yyjson 1.83-2.13 GB/s   TJSON 1.87-2.18 GB/s   102.1-102.8%
+   Intel Xeon 6975P-C, 7 machines
+      default                  yyjson 2.27-2.29 GB/s   TJSON 2.21-2.26 GB/s    96.7- 98.4%
+      all-functions=5          yyjson 2.04-2.12 GB/s   TJSON 2.31-2.34 GB/s   109.9-113.9%
+      all-functions=6          yyjson 2.04-2.12 GB/s   TJSON 2.31-2.33 GB/s   109.9-113.6%
+      all-nofallthru-blocks=5  yyjson 2.24-2.27 GB/s   TJSON 2.33-2.36 GB/s   102.9-104.7%
+   AMD EPYC 9V45, 9 machines: 105.8-112.8% in every build. Intel Xeon 8370C, 2 machines: 105.4-113.4%.
+
+   In the default build yyjson's reader is at its fastest of the four and TJSON's at its slowest.
+
+2. Where the time goes in the default build. Run 48458357368, job `citm_catalog.json 4 incr-64k` of
+   ci-prof.sh (a sample every 100 microseconds), one machine each of the Xeon 8573C (97.0% under the sampler),
+   the EPYC 9V74 (95.9%) and the Xeon 6975P-C (94.1%). The hottest places on both sides are the loops that
+   skip white space, four instructions each:
+
+      yyjson.c:7136                   50263  mov   qword ptr [rbp - 0x38], r12
+                                      50267  movzx eax, byte ptr [r12]
+                                      5026c  inc   r12
+                                      5026f  test  byte ptr [rax + rbx], 0x4
+                                      50273  jne   0x50263                     bytes 50263-50274
+      IncrementalReader.swift:737-739 acfe0  movzx eax, byte ptr [r15 + 0x1]
+                                      acfe5  inc   r15
+                                      acfe8  test  byte ptr [rax + r13], 0x4
+                                      acfed  jne   0xacfe0                     bytes acfe0-acfee
+      IncrementalReader.swift:941     af334  movzx eax, byte ptr [r15 + 0x1]
+                                      af339  inc   r15
+                                      af33c  test  byte ptr [r13 + rax], 0x4
+                                      af342  jne   0xaf334                     bytes af334-af343
+
+   A 64-byte line of code starts at every address that ends in 00, 40, 80 or c0. yyjson's loop lies in one
+   line (50240-5027f) and so does TJSON's first (acfc0-acfff). TJSON's loop of line 941, which skips the white
+   space between an object's last value and its closing brace, lies in two: the `test` starts at af33c and
+   ends at af341, across af340.
+
+3. The same instructions with only the start of `incrRead` moved. Run 48459546493: hand builds `phase0`,
+   `phase16`, `phase32` and `phase48` with PHASE_FUNCTIONS=$s5TJSON8incrReadySpy, which start that one
+   function 0, 16, 32 or 48 bytes into a line; three rounds of each on fourteen machines. In the default
+   build `incrRead` starts at acc70, 48 bytes into its line (job `addr`, run 48461858177).
+
+   AMD EPYC 7763, 3 machines
+      phase0   yyjson 1.46-1.49 GB/s   TJSON 1.92-1.96 GB/s   130.1-132.3%
+      phase16  yyjson 1.45-1.48 GB/s   TJSON 1.90-1.93 GB/s   129.8-131.5%
+      phase32  yyjson 1.45-1.47 GB/s   TJSON 1.81-1.83 GB/s   122.8-125.3%
+      phase48  yyjson 1.46-1.47 GB/s   TJSON 1.76-1.79 GB/s   120.6-121.9%
+   AMD EPYC 9V74, 2 machines (one at 1.84 GB/s for yyjson and one at 1.42)
+      phase0   yyjson 1.42-1.85 GB/s   TJSON 1.88-2.43 GB/s   131.1-132.6%
+      phase16  yyjson 1.43-1.85 GB/s   TJSON 1.87-2.41 GB/s   130.2-131.4%
+      phase32  yyjson 1.42-1.85 GB/s   TJSON 1.88-2.42 GB/s   130.9-132.5%
+      phase48  yyjson 1.42-1.84 GB/s   TJSON 1.75-2.28 GB/s   122.2-124.6%
+   Intel Xeon 6975P-C, 8 machines
+      phase0   yyjson 1.52-1.71 GB/s   TJSON 2.30-2.34 GB/s   134.7-151.0%
+      phase16  yyjson 1.52-1.58 GB/s   TJSON 2.20-2.27 GB/s   140.0-148.9%
+      phase32  yyjson 1.53-1.59 GB/s   TJSON 2.30-2.33 GB/s   146.1-151.0%
+      phase48  yyjson 1.54-1.62 GB/s   TJSON 2.17-2.26 GB/s   137.3-144.0%
+   AMD EPYC 9V45, 1 machine
+      phase0   yyjson 3.12-3.26 GB/s   TJSON 3.53-3.70 GB/s   112.3-113.4%
+      phase16  yyjson 3.11-3.22 GB/s   TJSON 3.49-3.63 GB/s   112.1-112.9%
+      phase32  yyjson 3.10-3.13 GB/s   TJSON 3.50-3.52 GB/s   111.8-112.7%
+      phase48  yyjson 3.10-3.26 GB/s   TJSON 3.45-3.63 GB/s   111.3-111.9%
+
+   TJSON's reader at 48 bytes into its line reads the document at the speed the default build has it at
+   (1.76-1.79 GB/s on the EPYC 7763 for 1.74-1.81 there in eleven rounds of twelve, 2.17-2.26 on the Xeon 6975P-C for 2.21-2.26), and
+   at 0 bytes at the speed the builds with aligned functions have it at (1.92-1.96 for 1.88-1.97, 2.30-2.34
+   for 2.31-2.34). At 48 the loop of line 941 is the one white-space loop of the function that lies in two
+   lines. Other offsets cost other processors: 32 on the EPYC 7763 and 16 on the Xeon 6975P-C, where no
+   white-space loop lies in two lines; which instructions those are was not looked for.
+
+   On the development container (an Emerald Rapids Xeon) the same four builds read 1.70, 1.67-1.69, 1.68-1.70
+   and 1.61-1.62 GB/s in three rounds each, and under the sampler the loop of line 941 takes 63.3 samples
+   for every 1000 of yyjson's reader at phase0 and 88.9 at phase48, 25.6 of the 50.3 the whole function
+   gains.
+
+   These hand builds do not have yyjson where the default build has it: a build with a function placed
+   on a 64-byte boundary starts its whole text on one, 16 bytes later than the default build's, and yyjson's
+   reader moves with it (section 5).
+
+4. The loop by itself. `Benchmarks/Scratch/tools/micro/wsloop.S` and `wsloop.c` at 6a34247, job `micro
+   wsloop`, run 48459531622 on sixteen machines. t_NN is TJSON's loop of line 941 and y_NN yyjson's, byte
+   for byte as above, started NN bytes into a line (0, 16, 32, 46, 48, 50, 52, 56, 60, 62); the text is 16 KB
+   of runs of 1, 8, 32 or 256 spaces with one other byte after each run; 51 rounds in a new order each time.
+   Cycles for a byte of text, the median of the rounds, lowest and highest over the offsets and machines,
+   for the loops that lie in one line and for those that lie in two:
+
+   Intel Xeon 6975P-C, 12 machines
+      TJSON  one    1: 1.01-1.02     8: 1.01-1.03    32: 1.08-1.12   256: 1.14-1.16
+      TJSON  two    1: 1.02-1.07     8: 1.70-1.91    32: 2.51-2.72   256: 1.21-1.22
+      yyjson one    1: 1.35-1.42     8: 1.12-1.14    32: 1.08-1.11   256: 1.22-1.24
+      yyjson two    1: 1.37-1.40     8: 1.70-1.76    32: 2.51-2.56   256: 1.32-1.34
+   AMD EPYC 7763, 2 machines
+      TJSON  one    1: 1.03-1.55     8: 1.31-1.40    32: 1.15-1.32   256: 1.42-1.43
+      TJSON  two    1: 2.02-2.04     8: 2.02-2.02    32: 2.11-2.11   256: 2.12-2.12
+      yyjson one    1: 1.10-1.52     8: 1.10-1.12    32: 1.10-1.13   256: 1.13-1.14
+      yyjson two    1: 2.02-2.04     8: 2.02-2.02    32: 2.11-2.11   256: 2.11-2.12
+   AMD EPYC 9V74, 2 machines
+      TJSON  one    1: 1.14-1.55     8: 1.38-1.39    32: 1.24-1.24   256: 1.17-1.18
+      TJSON  two    1: 2.02-2.03     8: 2.02-2.02    32: 2.11-2.11   256: 2.03-2.03
+      yyjson one    1: 1.03-1.51     8: 1.11-1.12    32: 1.10-1.13   256: 1.03-1.03
+      yyjson two    1: 2.02-2.02     8: 2.02-2.02    32: 2.11-2.11   256: 2.03-2.03
+   Development container (Emerald Rapids Xeon, one run): one line 1.17-1.57 at runs of 1 (t_16 2.24, y_46
+   2.56), 1.35-1.42 at 8, 1.13-1.17 at 32, 1.26-1.30 at 256; two lines 3.14-3.21, 2.13-2.32, 1.20-1.63,
+   1.39-1.69.
+
+   On the two AMD designs the loop takes two cycles a byte when it lies in two lines and 1.0 to 1.4 when it
+   lies in one, at every length of run. On the Xeon 6975P-C it takes 1.7 cycles for 1.0-1.1 at runs of 8
+   and 2.5 for 1.1 at runs of 32, and a little more at 256; runs of one byte, where the loop's jump is
+   never taken, cost the same. The loops that end on a line's last byte (t_48, y_46) are counted as one
+   line: they read 1.51-1.55 at runs of 1 on the AMD designs, where the others in one line read 1.03-1.22.
+
+5. yyjson's side. `yyjson_incr_read` is the same bytes in every build, and only its address changes with
+   what is linked before it.
+   - In the default build of c4a36a5 it starts at 4a470 and its loop of line 7136 is at 50263-50274, in one
+     line: 1.82-1.89 GB/s on the EPYC 7763 (section 1).
+   - In every `phase` hand build the text starts 16 bytes later (the `divsd` of
+     `yyjson_read_opts` is at 3df7f in the plain hand build and at 3df8f in `phase16`, run 48459743122), so
+     the loop is at 50273-50284, across 50280: 1.45-1.49 GB/s on the EPYC 7763 (section 3).
+   - On the development container the hand build of c4a36a5 has it at 50273-50284 and the hand build of
+     1a1680c at 501c3-501d4, in one line: 1.33-1.34 GB/s for 1.51-1.56, with 3,976 samples of 31,193 in
+     the loop for 2,926 of 32,678.
+   The row's three levels for yyjson in section 1 were not each traced to a loop: its reader has two more
+   such loops (lines 7054 and 7217), and where they lie in the builds with aligned functions was not read.
+
+6. Reading. The default build's 95.4-98.4% on this row is the place of two functions: `incrRead` starts 48
+   bytes into a line, where one of its white-space loops lies across two lines and the function reads
+   8-9% more slowly on the EPYC 7763 than at 0 bytes, 6% on the EPYC 9V74 and 4% on the Xeon 6975P-C; and
+   `yyjson_incr_read` is where its hottest loop lies in one. A loop of four instructions that lies across
+   two lines costs every processor measured about twice the cycles of one that does not, for either
+   library's loop. Neither library chooses where the linker puts its functions.
+
+7. Found on the way and not removed. TJSON's loop of line 941 (and of line 683, the same after an array's
+   last value) tests the table as [r13 + rax]: the table's register is the base, r13 as a base needs a
+   displacement byte, and an AMD processor does not fuse a test that has a displacement and an immediate
+   with its jump (RESUME.md section 10). `CharacterBaseTables.type1` exists to make the character the base,
+   and does in 278 of the 286 byte tests of the file; these loops are among the 8 it does not reach. By
+   itself in one line the loop takes 1.15-1.43 cycles a byte at runs of 8 to 256 on the two AMD designs
+   where yyjson's, which also stores its cursor on every pass, takes 1.03-1.14 (section 4).
+   What was tried at c4a36a5 and counted in the assembly of IncrementalReader.swift:
+   - the loop written as `repeat { cur += 1; c = cur.pointee } while charIsSpace(t, c)`: 8 of 286, no change;
+   - the table's address as a second global that holds an integer: the table becomes the base in all 286
+     and the compiler happens to keep it in r12 and r14, which need no displacement;
+   - the table's address as an integer argument of `incrRead`: the table is the base, in r13, in 219.
+   None is in the tree. The first changes nothing and the other two leave the form to which register the
+   compiler picks. The order follows from LLVM: the addition is `zext(character) + ptrtoint(table)` at all
+   113 places in the function's IR, so the eight get their order after it. LLVM's code generator rebuilds
+   an address whose parts lie in other blocks than the load with the pointer first, which would give this;
+   that it is what happens here was not confirmed.
