@@ -307,13 +307,16 @@ private func incrResumeStr(
 
 @inline(__always)
 private func incrSkipIndentation(_ t: CharacterBaseTables, _ cur: inout BytePtr) {
-    // yyjson's incremental reader takes white space one byte at a time. This takes indentation
-    // in pairs, as the indented reader of whole documents does. A pair cannot pass the end of
-    // the input: the byte there is zero, and the one after it is inside the buffer's padding.
+    // yyjson's incremental reader takes white space one byte at a time. This does the same up
+    // to the second byte of a run and takes the rest in pairs of spaces, as the indented
+    // reader of whole documents does. A pair cannot pass the end of the input: the byte there
+    // is zero, and the one after it is inside the buffer's padding.
     cur += 1
-    let pair = pat16(0x20, 0x20)
-    while load16(cur) == pair { cur += 2 }
-    while charIsSpace(t, cur.pointee) { cur += 1 }
+    if charIsSpace(t, cur.pointee) {
+        let pair = pat16(0x20, 0x20)
+        while load16(cur) == pair { cur += 2 }
+        while charIsSpace(t, cur.pointee) { cur += 1 }
+    }
 }
 
 @inline(never)
