@@ -135,9 +135,15 @@ What this shows:
   (`phase0` and the compiler's place, two builds that have the function 128 bytes apart and yyjson 16 bytes
   apart), at 16 bytes 104.2-110.7% in fifteen rounds of fifteen on five machines, at 32 bytes 99.1-102.2%
   (thirteen of fifteen at 100% or more), at 48 bytes 96.4-99.5%.
-- The four standard builds agree with that. `-align-all-functions=6` starts every function of TJSON at 0
-  bytes and reads 92.9-94.6% at both commits; the default build of 1a1680c, 102.9-105.9%, has the function
-  16 bytes into a line if the runners' build is 16 bytes under the container's there as it is at c4a36a5.
+- The four standard builds agree with that. Job `addr` on the runners at c4a36a5 (runs 48461858177,
+  48463635099 and 48463649868) has `readRootPretty` at 0xced80 in the default build (0 bytes into a line:
+  96.6-97.9% in section 1), at 0xd0ae0 with `-align-all-functions=5` (32 bytes: 98.9-100.4%) and at 0xd4b00
+  with `-align-all-functions=6` (0 bytes: 93.4-94.6%; 92.9-94.6% at 1a1680c). yyjson's reader is at 0x32a10,
+  0x33cf0 and 0x36830 in the three, 16, 48 and 48 bytes into a line, so the two builds that start TJSON's
+  function on a line differ in yyjson's place and by three points. The build with aligned blocks is other
+  instructions inside the function and is not comparable. The default build of 1a1680c, 102.9-105.9%, has
+  the function 16 bytes into a line if the runners' build is 16 bytes under the container's there as it is
+  at c4a36a5; that address was not read on a runner.
 - An earlier version of this file said that the compiler's place and `phase16` were the same offset within a
   line, 128 bytes apart, and concluded that the processor answers to higher bits of the address. That was
   read from the container's build (0xced90). On the runners the compiler's place is 0xced80, and the two

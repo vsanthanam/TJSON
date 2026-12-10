@@ -4429,9 +4429,11 @@ the others, a name without a commit is from the head code commit of its time:
   `incrRead`, and LLVM keeps that order for two casts; four tests of `incrRead` and four
   of its copy come out with r13 as base all the same, the white-space loops of
   `arrValEnd` and `objValEnd` among them, which are the two states that loop back to
-  themselves. LLVM's code generator rebuilds an address whose parts are in other
-  blocks than the load with the pointer first, which would do this; it was not
-  confirmed. Tried and counted in the assembly, none kept: writing the loop as the loop
+  themselves. In the IR those two differ from the rest in one thing: the state is a
+  loop of its own, and the `ptrtoint` of the table stands alone in that loop's
+  preheader with the state's two tests as its only users, where 35 other tests share
+  one. LLVM's code generator rebuilds an address whose parts are in other blocks than
+  the load with the pointer first, which would do this; it was not confirmed. Tried and counted in the assembly, none kept: writing the loop as the loop
   of `objKeyOther` is written (no change); the table's address as an integer in a
   global of its own (the load outranks the cast, the table becomes the base in all 286
   tests, and the form then depends on the register the compiler picks: r12 and r14 this
