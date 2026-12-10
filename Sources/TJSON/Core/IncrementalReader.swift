@@ -305,6 +305,17 @@ private func incrResumeStr(
     return IncrStrResult(cur: cur, msg: msg, ok: ok)
 }
 
+@inline(__always)
+private func incrSkipIndentation(_ t: CharacterBaseTables, _ cur: inout BytePtr) {
+    // yyjson's incremental reader takes white space one byte at a time. This takes indentation
+    // in pairs, as the indented reader of whole documents does. A pair cannot pass the end of
+    // the input: the byte there is zero, and the one after it is inside the buffer's padding.
+    cur += 1
+    let pair = pat16(0x20, 0x20)
+    while load16(cur) == pair { cur += 2 }
+    while charIsSpace(t, cur.pointee) { cur += 1 }
+}
+
 @inline(never)
 private func incrReadRootValue(
     _ t: Tables,
@@ -640,7 +651,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .arrValContinue
                 continue
             }
@@ -680,7 +691,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .arrValEnd
                 continue
             }
@@ -733,10 +744,8 @@ func incrRead(
         case .objKeyOther:
             var c = cur.pointee
             if charIsSpace(t, c) {
-                repeat {
-                    cur += 1
-                    c = cur.pointee
-                } while charIsSpace(t, c)
+                incrSkipIndentation(t, &cur)
+                c = cur.pointee
                 if _fastPath(c == 0x22) {
                     st = .objKeyString
                     continue
@@ -938,7 +947,7 @@ func incrRead(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .objValEnd
                 continue
             }
@@ -1284,7 +1293,7 @@ private func incrReadLongStrings(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .arrValContinue
                 continue
             }
@@ -1324,7 +1333,7 @@ private func incrReadLongStrings(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .arrValEnd
                 continue
             }
@@ -1377,10 +1386,8 @@ private func incrReadLongStrings(
         case .objKeyOther:
             var c = cur.pointee
             if charIsSpace(t, c) {
-                repeat {
-                    cur += 1
-                    c = cur.pointee
-                } while charIsSpace(t, c)
+                incrSkipIndentation(t, &cur)
+                c = cur.pointee
                 if _fastPath(c == 0x22) {
                     st = .objKeyString
                     continue
@@ -1582,7 +1589,7 @@ private func incrReadLongStrings(
                 continue
             }
             if charIsSpace(t, c) {
-                repeat { cur += 1 } while charIsSpace(t, cur.pointee)
+                incrSkipIndentation(t, &cur)
                 st = .objValEnd
                 continue
             }
