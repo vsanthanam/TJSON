@@ -25,11 +25,13 @@
 # no symbols there.
 # A job "micro <name>" (Linux on x86-64) compiles tools/micro/<name>.c with <name>.S and runs it:
 # a loop that stands by itself, for asking a processor a question without either library.
+# With PROF_BIN set to a directory, the jobs read the tjson-bench in it and not the package's
+# build: bench.yml sets it to each hand build when both a hand build and a profile are asked for.
 set -eu
 cd "$(dirname "$0")/../../.."
 top="${PROF_TOP:-25}"
 tmp="$(mktemp -d)"
-bin="$(swift build -c release --package-path Benchmarks --show-bin-path)"
+bin="${PROF_BIN:-$(swift build -c release --package-path Benchmarks --show-bin-path)}"
 syntax=""
 case "$(uname -m)" in x86_64|amd64|AMD64) syntax="--x86-asm-syntax=intel" ;; esac
 python=python3

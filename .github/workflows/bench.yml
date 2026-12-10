@@ -181,6 +181,7 @@ jobs:
                 env $BENCH_ENVIRONMENT "$out/tjson-bench" Benchmarks/Data "$BENCH_SECONDS" $filter
               done
             done
+            if [ -n "$PROF_JOBS" ]; then PROF_BIN="$out" sh Benchmarks/Scratch/tools/ci-prof.sh; fi
           done 2>&1 | tee results/hand-build.txt
       - name: Profile
         if: needs.plan.outputs.profile != '' && needs.plan.outputs.hand_build == '' && env.BENCH_SKIP != '1'
