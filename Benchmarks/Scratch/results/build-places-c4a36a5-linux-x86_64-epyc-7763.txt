@@ -1,0 +1,47 @@
+`build array append 1M uint` on the EPYC 7763: yyjson's loop at seven places, with the runners' addresses.
+`build-places-1a1680c-linux-x86_64.txt` found that yyjson's closure of this row runs at one of two speeds
+about 5% apart on this processor and concluded that "an offset within a page does not decide the speed",
+because the plain build and a build that placed the closure "at the same offset" differed. The addresses
+in that file were read from the development container, whose build has every function 16 bytes above the
+runners' (RESUME, section 5), so the two builds it compared did not have the closure at the same offset.
+This run asks the question again at the head with addresses read on the machine that measures.
+
+Run 48491072275 at 028b9ee (library and benchmark closures of c4a36a5), twenty-four ubuntu-24.04 jobs gated
+on the processor, five EPYC 7763. Hand builds, groups `build` and `control-build`, three rounds a build,
+then job `addr` in each build. `placeSUFFIX@BYTES` starts yyjson's closure (`...budgetySd_tFyyXEfU_SiTf3pSi1000000_n`)
+that many bytes after a 4096-byte boundary; TJSON's closure (`...U0_SiTf3pSi1000000_n`) is placed 3776 bytes
+after one in the six placed builds. "row" is the `best` column, "yyjson" and "TJSON" the time of one append:
+least, median and greatest over the fifteen rounds of the five machines.
+
+   build     yyjson's closure at   in its line   yyjson (ns)          TJSON (ns)           row (%)              rounds at 100%
+   plain     0x29d40               0             2.11  2.15  2.19     2.10  2.16  2.19     99.1   99.8  100.6    6 of 15
+   @3392     0x2cd40               0             2.08  2.13  2.19     2.08  2.13  2.19     99.6   99.9  100.4    7 of 15
+   @1344     0x2c540               0             2.10  2.13  2.17     2.10  2.13  2.18     98.7   99.8  100.5    5 of 15
+   @3408     0x2cd50               16            2.02  2.03  2.62     2.05  2.12  2.64     94.7   95.9   99.2    0 of 15
+   @3424     0x2cd60               32            2.01  2.03  2.07     2.09  2.13  2.21     93.1   95.1   96.2    0 of 15
+   @1376     0x2c560               32            2.02  2.04  2.07     2.08  2.15  2.19     94.2   95.0   97.5    0 of 15
+   @3440     0x2cd70               48            2.10  2.13  2.97     2.08  2.13  2.98     99.0  100.1  101.1    9 of 15
+
+   TJSON's closure is at 0x29ec0 in the plain build and at 0x2dec0 in the six others, the first byte of a
+   line in all seven, and takes 2.12 to 2.16 ns (medians) in all seven.
+
+   `control-build array append 1M uint`, both of whose sides are one merged function holding yyjson's loop,
+   reads medians of 99.8 to 100.1% in every build.
+
+Reading
+
+- yyjson's loop takes 2.13 to 2.15 ns an append started 0 or 48 bytes into a 64-byte line and 2.03 to 2.04
+  started 16 or 32 bytes in. Three addresses with the closure on a line's first byte, in three different
+  pages and at two different offsets within a page (0x29d40, 0x2cd40, 0x2c540), give the slower speed; two
+  addresses 32 bytes into a line, at two offsets within a page (0x2cd60, 0x2c560), give the faster. So the
+  speed follows the offset within the line. Nothing here needs address bits above it.
+- The data of `build-places-1a1680c-linux-x86_64.txt` say the same once its plain build is put 16 bytes
+  lower than that file assumed. Its placed builds had the closure at 3440 bytes into a page (48 into a
+  line: slow), then 8, 16 and 24 bytes later (56, 0 and 8 into a line: slow) and 32 to 56 bytes later (16
+  to 40 into a line: fast). Its plain build, read as 3440 from the container, was at 3424 on the runners,
+  32 bytes into a line, and was fast. Every one of those agrees with the table above: fast from 16 to 40
+  bytes into a line, slow from 48 to 8. The inference drawn there, that structures indexed by higher
+  address bits decide the speed, rested on the wrong address and is withdrawn.
+- The row reads 99.8 to 100.1% (medians) when yyjson's closure starts 0 or 48 bytes into a line and 95.0
+  to 95.9% when it starts 16 or 32 bytes in. The head's default build has it on a line's first byte.
+  TJSON's closure was not moved in this run.

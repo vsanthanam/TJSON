@@ -1,0 +1,94 @@
+Three rows that the head's runs held on one or two machines of a kind, measured again with eight rounds a build
+(runs at b320b5d, whose library and benchmark sources are c4a36a5's; the SwiftPM build and four others of the
+same sources, the three of the head's runs and `-align-loops=64`; under Windows on arm64 the compiler fails on
+`-align-all-nofallthru-blocks=5`, as it did at the head, and the job stops there, so that run has three builds
+and ends in failure for that reason). At the head each machine had two rounds a build, and a row was held on a
+machine when all of them were under 100%.
+
+Each cell: the least, median and greatest of the rounds' `best` column, and the rounds at 100.0% or more.
+
+1. `write-minify canada.json`, Linux, EPYC 9V45 (run 48499884300: forty ubuntu-24.04 jobs gated on the
+   processor, five machines). At the head: one machine of nine at 99.9 99.9 99.6 99.6 in the four builds.
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64
+   1          99.7  99.8 100.4  3 of 8        97.1 100.1 100.1  6 of 8        99.7  99.8 100.0  1 of 8        99.4  99.8 100.5  2 of 8        99.4  99.9 100.2  3 of 8
+   2          99.7 100.0 103.8  6 of 8        99.5 100.0 104.8  5 of 8        99.3  99.6 100.1  2 of 8        99.1  99.8 100.3  3 of 8        99.5  99.8 100.2  3 of 8
+   3          99.7  99.9 100.3  1 of 8        99.8 100.2 100.7  6 of 8        99.1  99.7  99.9  0 of 8        99.7  99.8 100.1  3 of 8        99.7  99.9 100.2  2 of 8
+   4         100.0 100.1 100.1  8 of 8        99.5 100.0 100.1  4 of 8        99.5  99.7 103.5  1 of 8        96.7  99.8 100.0  2 of 8        99.9 100.0 103.9  6 of 8
+   5          99.6  99.8 100.2  2 of 8        99.4 100.0 100.4  4 of 8        99.2  99.5  99.8  0 of 8        99.6  99.8 100.0  1 of 8        99.8 100.0 100.1  6 of 8
+   all        99.6 100.0 103.8  20 of 40      97.1 100.0 104.8  25 of 40      99.1  99.7 103.5  4 of 40       96.7  99.8 100.5  11 of 40      99.4 100.0 103.9  20 of 40
+
+   The control, yyjson's second copy against yyjson, in the same jobs:
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64
+   1          99.9 100.1 100.3  7 of 8        91.7 100.3 100.6  7 of 8        99.9 100.2 100.6  7 of 8        98.9 100.0 100.3  5 of 8        99.9 100.2 100.5  7 of 8
+   2          99.7 100.0 100.4  5 of 8        99.9 100.3 100.6  7 of 8        99.6  99.8 100.3  2 of 8        99.9 100.2 100.5  7 of 8       100.0 100.0 100.3  8 of 8
+   3          99.6 100.0 100.2  5 of 8       100.0 100.3 101.0  8 of 8        96.7 100.0 100.1  5 of 8       100.1 100.2 100.3  8 of 8        99.2 100.2 103.8  7 of 8
+   4         100.0 100.1 110.9  8 of 8       100.2 100.2 100.4  8 of 8        96.3  99.9 100.1  2 of 8       100.1 100.2 100.4  8 of 8       100.0 100.1 100.2  8 of 8
+   5          99.8 100.1 100.3  6 of 8       100.0 100.2 100.6  8 of 8        99.6  99.9 100.2  3 of 8        99.8 100.2 100.4  7 of 8        99.8 100.0 100.4  6 of 8
+   all        99.6 100.1 110.9  31 of 40      91.7 100.3 101.0  38 of 40      96.3  99.9 100.6  19 of 40      98.9 100.2 100.5  35 of 40      99.2 100.1 103.8  36 of 40
+
+   Every machine has rounds at 100.0% or more in the default build, and the forty rounds have a median of
+   100.0% (both writers at 1.08 to 1.14 GB/s by the machine). `-align-all-functions=6` reads a median of
+   99.7% and the control 99.9% in it.
+
+2. `build array append 1M uint`, Windows, EPYC 9V45 (run 48499887828: thirty windows-2025 jobs gated on the
+   processor, two machines). At the head: one machine of five at 99.8 99.7 99.8 98.2.
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64
+   1          98.8  99.8 100.8  3 of 8        97.6  99.8 102.0  4 of 8        96.0  99.2 101.9  2 of 8        98.0 100.2 102.1  6 of 8        98.1 100.2 101.8  6 of 8
+   2          99.3 100.0 100.5  4 of 8        99.0  99.6 100.7  2 of 8        99.3 100.0 102.0  4 of 8        99.8 100.4 101.0  5 of 8        99.1  99.7 100.7  3 of 8
+   all        98.8  99.9 100.8  7 of 16       97.6  99.6 102.0  6 of 16       96.0  99.7 102.0  6 of 16       98.0 100.3 102.1  11 of 16      98.1 100.1 101.8  9 of 16
+
+   The control:
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6          -align-all-nofallthru-blocks=5  -align-loops=64
+   1          99.3 100.3 100.6  5 of 8        98.5 100.4 101.1  5 of 8        93.6  99.8 105.2  4 of 8        99.1 100.0 102.3  4 of 8        99.8 100.7 101.5  7 of 8
+   2          98.7 100.0 100.3  5 of 8        98.8 100.0 100.7  4 of 8        99.5 100.0 101.2  4 of 8        99.7 100.0 100.4  5 of 8        99.4 100.1 101.2  5 of 8
+   all        98.7 100.2 100.6  10 of 16      98.5 100.2 101.1  9 of 16       93.6 100.0 105.2  8 of 16       99.1 100.0 102.3  9 of 16       99.4 100.3 101.5  12 of 16
+
+   Both machines have rounds at 100.0% or more in every build. The medians of the five builds lie on both
+   sides of 100% (99.6 to 100.3%); the rounds of one build on one machine span 1.2 to 5.9 points in the
+   row and 0.7 to 11.6 in the control.
+
+3. `obj-iter mut_obj_iter 8 keys`, Windows, Cobalt 100 (run 48499890843: twelve windows-11-arm jobs, eleven
+   Cobalt 100 and one Cobalt 200). At the head: two machines of five at 99.0 99.8 99.7 and 99.8 99.6 99.6.
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6
+   1          99.4 100.1 101.2  6 of 8        97.8  99.7 100.2  3 of 8        97.7  99.3 100.0  1 of 8
+   2          98.2 100.2 102.1  6 of 8        97.8  99.6  99.8  0 of 8        98.7  99.5 100.3  1 of 8
+   3          98.5  99.8 100.8  3 of 8        97.8  99.6 101.5  2 of 8        97.8  99.6  99.9  0 of 8
+   4          99.9 100.2 101.9  7 of 8        98.5  99.6 100.6  1 of 8        97.8  99.5 100.6  1 of 8
+   5          98.7 100.2 101.7  5 of 8        97.5  99.4 100.1  2 of 8        97.7  99.5  99.7  0 of 8
+   6          99.3 100.3 102.1  6 of 8        97.4  99.5  99.9  0 of 8        99.1  99.5 100.3  1 of 8
+   7          99.1 100.0 101.7  5 of 8        97.4  99.1  99.7  0 of 8        97.7  98.8 100.6  2 of 8
+   8          98.0 100.2 102.4  5 of 8        98.4  99.7 100.2  2 of 8        98.7  99.8 100.5  2 of 8
+   9          97.6  99.8 101.2  3 of 8        97.4  99.6 100.3  1 of 8        98.1  99.5 100.3  2 of 8
+   10         99.0  99.6 101.5  3 of 8        98.1  99.7 100.0  1 of 8        98.4  99.7 100.2  1 of 8
+   11         98.5 100.3 102.3  6 of 8        97.9  99.7 100.5  3 of 8        97.7  99.5 100.6  1 of 8
+   all        97.6 100.0 102.4  55 of 88      97.4  99.6 101.5  15 of 88      97.7  99.5 100.6  12 of 88
+
+   The control:
+
+   machine   default                         -align-all-functions=5          -align-all-functions=6
+   1         100.0 100.0 100.2  8 of 8        97.8 100.0 101.4  4 of 8        98.2  99.4 100.0  1 of 8
+   2          99.8 100.0 100.2  5 of 8        97.9  99.9 100.0  2 of 8        98.4  99.7 102.0  4 of 8
+   3          99.8 100.0 100.2  7 of 8        98.2 100.0 100.8  4 of 8        99.0  99.9 102.1  4 of 8
+   4         100.0 100.0 100.2  8 of 8        99.7 100.0 100.5  6 of 8        99.8 100.1 101.4  6 of 8
+   5          99.9 100.1 100.1  7 of 8        99.0 100.0 101.4  6 of 8        98.5  99.2 102.3  2 of 8
+   6          99.9 100.0 100.3  6 of 8        98.0  99.8 100.7  2 of 8        99.8 100.1 100.7  7 of 8
+   7          99.8 100.0 100.1  6 of 8        98.1 100.1 100.9  5 of 8        99.7 100.2 101.2  7 of 8
+   8          99.6 100.0 100.1  4 of 8        97.9 100.0 101.7  4 of 8        98.4 100.0 100.3  6 of 8
+   9          99.8 100.0 100.4  4 of 8        99.7 100.0 100.2  6 of 8        99.3 100.0 101.0  5 of 8
+   10         99.7 100.0 100.0  6 of 8        99.4 100.4 101.6  6 of 8        98.4 100.5 101.4  6 of 8
+   11         99.8 100.0 100.2  6 of 8        99.8 100.2 102.1  6 of 8        98.0 100.1 101.9  5 of 8
+   all        99.6 100.0 100.4  67 of 88      97.8 100.0 102.1  51 of 88      98.0 100.0 102.3  53 of 88
+
+   Every machine has three to seven rounds of eight at 100.0% or more in the default build, and the
+   eighty-eight rounds have a median of 100.0% (both loops at 1.00 ns a key). In the two builds that align
+   every function TJSON's loop takes 1.01 ns a key for yyjson's 1.00 and the medians are 99.6% and 99.5%: the
+   loops are the same twenty-eight instructions (`obj-iter-loops-c4a36a5-windows-arm64.txt`), so that is
+   where those builds put the two closures. The one Cobalt 200 reads 100.0% in 22 rounds of 24.
+
+So with eight rounds a build no machine of the three kinds holds its row: on each of the eighteen machines the
+row reaches 100.0% in the default build, in 1 to 8 rounds of 8.

@@ -1,0 +1,54 @@
+The test of section 5 applied to yyjson against itself, machine by machine, at c4a36a5 (`tools/ctlrate.py -m` over
+the job logs of the seventy-eight machines; the runs are listed in RESUME.md section 5, "The runs").
+
+A row is held against parity on a machine when it is under 100% in every round of every build there. Each
+benchmark row that has a control is measured twice on each machine: TJSON against yyjson, and yyjson's second
+copy of the same loop against yyjson. Below is every machine on which a row of TJSON's is held, with that row's
+best round in each build, and the number of the 179 control rows that the same test holds on the same machine.
+
+Windows arm64 Cobalt 100   windows-11-arm-148744179433.log      control:  5 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 8 keys            99.0 99.8 99.7
+Windows arm64 Cobalt 100   windows-11-arm-148744179434.log      control:  8 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 8 keys            99.8 99.6 99.6
+Linux x86_64 6975P-C       ubuntu-24.04-148744204030.log        control: 16 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 8 keys            99.8 99.6 99.9 99.8
+Linux x86_64 EPYC 7763     ubuntu-24.04-148744204110.log        control: 10 of 179 rows under 100 in every build
+      T  read-pretty          numbers                        97.9 99.6 94.2 97.8
+      T  obj-iter             mut_obj_iter 64 keys           97.3 97.2 97.2 99.1
+Linux x86_64 EPYC 7763     ubuntu-24.04-148744204210.log        control: 14 of 179 rows under 100 in every build
+      T  read-pretty          numbers                        97.3 99.6 94.6 98.2
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.2 97.2 98.8
+Linux x86_64 8370C         ubuntu-24.04-148744242504.log        control: 11 of 179 rows under 100 in every build
+      T  write-float          canada                         99.0 98.8 98.9 98.5
+Linux x86_64 EPYC 7763     ubuntu-24.04-148776580677.log        control: 15 of 179 rows under 100 in every build
+      T  read-pretty          numbers                        97.4 99.8 94.0 98.4
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.2 97.2 99.0
+Linux x86_64 EPYC 9V74     ubuntu-24.04-148776580680.log        control: 13 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.7 97.3 99.8
+Linux x86_64 EPYC 9V74     ubuntu-24.04-148776580715.log        control: 13 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           96.7 97.1 96.8 99.9
+Linux x86_64 EPYC 9V74     ubuntu-24.04-148776580811.log        control: 18 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           96.9 98.4 97.7 99.9
+Linux x86_64 EPYC 7763     ubuntu-24.04-148776580888.log        control: 15 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.2 97.2 99.0
+Linux x86_64 EPYC 7763     ubuntu-24.04-148776580915.log        control: 12 of 179 rows under 100 in every build
+      T  read-pretty          numbers                        97.8 99.1 94.1 97.7
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.2 97.2 98.8
+Linux x86_64 EPYC 9V74     ubuntu-24.04-148776580924.log        control: 19 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           98.1 96.9 97.9 99.9
+Linux x86_64 EPYC 9V74     ubuntu-24.04-148776580955.log        control: 17 of 179 rows under 100 in every build
+      T  obj-iter             mut_obj_iter 64 keys           97.1 96.8 99.4 99.9
+Linux x86_64 EPYC 7763     ubuntu-24.04-148776581021.log        control: 17 of 179 rows under 100 in every build
+      T  read-pretty          numbers                        96.8 99.7 94.1 98.0
+      T  obj-iter             mut_obj_iter 64 keys           97.2 97.2 97.2 99.1
+Linux x86_64 8370C         ubuntu-24.04-148816465689.log        control: 11 of 179 rows under 100 in every build
+      T  write-float          canada                         98.8 99.1 98.8 98.4
+Linux x86_64 EPYC 9V45     ubuntu-24.04-148816444342.log        control:  3 of 179 rows under 100 in every build
+      T  write-minify         canada                         99.9 99.9 99.6 99.6
+Windows x86_64 EPYC 9V45   windows-2025-148848746375.log        control:  4 of 179 rows under 100 in every build
+      T  build                array append 1M uint           99.8 99.7 99.8 98.2
+
+Eighteen machines. On every one of them the test holds more rows of yyjson against itself (3 to 19) than of
+TJSON against yyjson (1 or 2). The machine with the fewest, an EPYC 9V45 under Linux with three, is the one
+that holds `write-minify canada.json` at 99.6-99.9%; the EPYC 9V45 under Windows that holds `build array
+append 1M uint` at 98.2-99.8% holds four rows of yyjson against itself.

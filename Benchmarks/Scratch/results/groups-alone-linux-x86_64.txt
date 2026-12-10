@@ -1,0 +1,158 @@
+What an instruction's place in its group does to it: chains of additions by themselves.
+
+Two rows at c4a36a5 were traced to the groups in which a core takes instructions into its out-of-order engine:
+`write-float canada.json` on the Xeon 8370C repeats with a period of five no-ops
+(`write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`), and `read-pretty numbers.json` on the EPYC
+7763 follows a period of six (`read-pretty-numbers-phase-c4a36a5-linux-x86_64-epyc-7763.txt`). Neither file
+could say what a place in a group does to an instruction; the hosted runners expose no counters. This file
+asks the processors that with a loop in which nothing else can vary.
+
+The loops (`Benchmarks/Scratch/tools/micro/groups-gen.py` writes `groups.S`; `groups.c` times them). A pass is
+one, two, three or four chains of register additions, `add rax, r8` and the like, the chains interleaved:
+
+   c   one chain of eight additions           e   two chains of eight      E   two chains of ten
+   a   three chains of eight                  A   three chains of ten      b   four chains of six
+
+Every addition can run on any arithmetic unit, waits only for the addition before it in its own chain, and
+takes one cycle, so a pass can take as few cycles as a chain has additions. Three-byte no-ops bring the pass
+to a chosen number of instructions, 30 to 48, counting the subtraction and jump that close it as one (they
+fuse). Of the no-ops, 0 to 15 stand before the additions and the rest after them: one more before moves
+every addition one place on in the stream. If the core takes instructions in groups of n, a pass whose
+length is a multiple of n keeps every addition at one place within a group from pass to pass, and the
+number of no-ops in front chooses the place; at another length the places rotate. There is no memory
+access, no jump that is mispredicted, and every length here is below what the core can take in the cycles
+the chains need, except where noted. Each loop runs 100,000 passes after 2,000 to warm, 51 times in a new
+order each round, against a chain of multiplications run before and after it for the length of a cycle;
+the numbers are median cycles for a pass.
+
+Runs: 48492131923 at fd85a49 (a hundred ubuntu-24.04 jobs gated on the processor: one Xeon 8370C; ten
+lengths), 48492135162 at fd85a49 (fourteen jobs: three EPYC 7763, six EPYC 9V74, two EPYC 9V45, three Xeon
+6975P-C; ten lengths), 48493920256 at b320b5d (a hundred jobs gated: three more Xeon 8370C; fourteen
+lengths). Every job runs the program twice.
+
+
+1. Xeon 8370C (four machines, eight runs; lengths 33, 34, 38 and 39 on three machines)
+
+   Least and greatest median over the positions of the no-ops and over all eight runs, and the greatest
+   spread between positions within one run.
+
+                  30    31    32    33    34    35    36    37    38    39    40    42    45    48
+   c least      8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.40  9.00  9.60
+   c spread     0.04  0.05  0.03  0.01  0.05  0.05  0.05  0.05  0.05  0.04  0.05  0.05  0.07  0.12
+   a least      9.06  9.34  9.33  9.39  9.39  9.23  9.47  9.44  9.47  9.45  9.23  9.50  9.18  9.60
+   a most       9.52  9.41  9.38  9.45  9.46  9.55  9.54  9.51  9.55  9.52  9.49  9.58 10.07  9.68
+   a spread     0.36  0.06  0.04  0.06  0.06  0.32  0.07  0.07  0.08  0.07  0.25  0.08  0.88  0.08
+   b least      7.16  7.40  7.42  7.42  7.40  7.24  7.53  7.53  7.60  7.80  8.00  8.40  9.00  9.60
+   b most       7.47  7.42  7.44  7.47  7.46  7.56  7.59  7.58  7.67  7.87  8.05  8.50  9.05  9.70
+   b spread     0.28  0.02  0.02  0.05  0.05  0.32  0.06  0.05  0.07  0.07  0.05  0.10  0.05  0.10
+   A least                  11.46 11.48 11.55 11.67 11.66 11.74 11.78 11.84 11.88 11.89 11.82 11.98
+   A spread                  0.06  0.07  0.13  0.21  0.05  0.14  0.10  0.19  0.19  0.17  0.39  0.19
+   e least      8.42  8.53  8.62  8.71  8.74  8.52  8.51  8.52  8.47  8.52  8.00  8.40  9.00  9.60
+   e spread     0.27  0.14  0.19  0.30  0.18  0.54  0.10  0.15  0.07  0.06  0.65  0.15  0.11  0.11
+   E least     10.43 10.50 10.49 10.52 10.56 10.55 10.80 11.06 11.86 13.65 13.90 15.61 11.37 10.74
+   E spread     0.11  0.11  0.06  0.06  0.15  0.36  0.19  0.42  1.09  0.89  1.75  0.46  4.96  0.48
+
+   One machine's first run, by the number of no-ops before the additions (0 first):
+
+   c 40   8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00
+   c 42   8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40  8.40
+   c 45   9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00  9.00
+   c 48   9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60  9.60
+   a 30   9.38  9.42  9.36  9.26  9.16  9.18
+   a 31   9.35  9.35  9.35  9.35  9.35  9.35  9.35
+   a 34   9.41  9.41  9.41  9.40  9.41  9.42  9.41  9.41  9.40  9.39
+   a 35   9.27  9.23  9.26  9.43  9.50  9.48  9.32  9.25  9.23  9.54  9.44
+   a 36   9.49  9.47  9.49  9.48  9.48  9.48  9.50  9.47  9.49  9.47  9.48  9.47
+   a 39   9.47  9.47  9.46  9.47  9.47  9.47  9.48  9.48  9.47  9.46  9.47  9.46  9.46  9.45  9.45
+   a 40   9.29  9.26  9.28  9.38  9.39  9.30  9.28  9.26  9.23  9.44  9.42  9.29  9.26  9.44  9.43  9.43
+   a 45   9.18  9.54  9.47  9.38  9.35  9.67  9.60  9.77  9.41  9.36  9.21  9.58 10.02  9.40  9.36  9.24
+   b 30   7.23  7.31  7.38  7.46  7.33  7.31
+   b 31   7.41  7.41  7.41  7.40  7.41  7.41  7.41
+   b 34   7.42  7.41  7.41  7.41  7.40  7.41  7.42  7.43  7.43  7.43
+   b 35   7.46  7.31  7.24  7.37  7.40  7.55  7.34  7.38  7.31  7.41  7.43
+   b 36   7.55  7.54  7.53  7.53  7.53  7.54  7.54  7.55  7.55  7.56  7.56  7.56
+   b 39   7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80  7.80
+   e 35   8.88  8.82  8.55  8.63  8.59  8.98  8.95  8.71  8.61  8.59  8.68  8.71  8.90  8.61  8.58  8.57
+   e 36   8.53  8.58  8.54  8.58  8.56  8.54  8.53  8.56  8.55  8.56  8.53  8.53  8.55  8.55  8.56  8.54
+
+   - The core takes five instructions a cycle. One chain takes 8.00 cycles up to 40 instructions a pass and
+     then 8.40, 9.00 and 9.60 for 42, 45 and 48: a fifth of a cycle an instruction, to the hundredth. Four
+     chains of six do the same from 38 instructions on (7.60, 7.80, 8.00, 8.40, 9.00, 9.60).
+   - An addition does not take whichever arithmetic unit is free when it is ready. One chain runs at one
+     addition a cycle (8.00). Two, three and four chains, on a core with four arithmetic units, take 8.4 to
+     9.1 cycles where 8 would do, 9.1 to 9.6 where 8 would do and 7.2 to 7.6 where 6 would do, at the
+     lengths below 38 instructions, where the core takes instructions faster than that. Additions that are
+     ready wait while a unit is idle, so the unit an addition runs on is settled before the addition is
+     ready.
+   - How long they wait follows the additions' places within the groups of five. With three chains of
+     eight, the passes of 30, 35, 40 and 45 instructions move by 0.25 to 0.88 of a cycle with the number of
+     no-ops in front, and the ten other lengths by 0.04 to 0.08; with four chains of six, 30 and 35 move by
+     0.28 and 0.32 and the six other lengths below 38 by 0.02 to 0.06. The single chain, whose additions
+     have no rival, moves by 0.01 to 0.07 at every length below 48, which is what the measurement itself
+     moves by. So the same additions in the same order, with the same no-ops beside them, take more or
+     fewer cycles by the place each has within its group of five, and take one fixed time when the places
+     rotate.
+   - With three chains of ten the same lengths stand out less (0.21, 0.19 and 0.39 at 35, 40 and 45 against
+     0.05 to 0.19 elsewhere), and two chains are not as tidy: with eight additions a chain the multiples of
+     five move most (0.27, 0.54, 0.65 at 30, 35, 40) but 32 to 34 move by 0.18 to 0.30, and with ten a pass
+     of 38 to 45 instructions takes 11.4 to 16.3 cycles, at lengths that are multiples of five and at
+     lengths that are not.
+   - Within a multiple of five the time is not a clean function of the place modulo five: moving a no-op
+     from behind the additions to before them also moves the closing jump, which needs a unit of its own,
+     one place nearer the additions.
+
+2. EPYC 7763 (three machines, six runs)
+
+   Chains mostly run at one addition a cycle: one chain 8.00 at every length (8.20 once); two chains of ten 10.00 to
+   10.21; three chains of eight 8.00 to 8.25 up to 40 instructions. Where they do not, the extra is a
+   fraction with a small denominator (8.12, 8.17, 8.25, 8.33, 8.50: a cycle lost every eighth, sixth,
+   fourth, third or second pass), the same to the hundredth on the three machines. At 45 instructions a
+   pass the time has a period of exactly six in the number of no-ops in front, in all six runs:
+
+   e 45   9.00  8.50  8.50  9.00  9.00  9.00  9.00  8.50  8.50  9.00  9.00  9.00  9.00  8.50  8.50  9.00
+   a 45   9.00  9.00  9.00  9.33  9.33  9.00  9.00  9.00  9.00  9.33  9.33  9.00  9.00  9.00  9.00  9.33
+   a 36   8.00  8.12  8.10  8.10  8.00  8.00  8.00  8.00  8.12  8.12  8.11  8.00
+   e 36   8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.00  8.17  8.00  8.33  8.02  8.00  8.00  8.16  8.00
+
+   (Six cells of the 192 that `a 45` and `e 45` have over the six runs differ from these, by 0.02 to 0.13.)
+   The core takes six instructions a cycle by AMD's description, and one
+   chain takes 8.00 cycles for 48 instructions. So on this processor too additions that need only an
+   arithmetic unit are a third or a half of a cycle a pass slower or faster by where they stand, and the
+   step that brings the same time back is six instructions.
+
+3. Xeon 6975P-C (three machines, six runs)
+
+   The time has a period of six in the number of no-ops in front in the rows below, and the six runs agree
+   to a few hundredths at most positions (the first position of each six of `b 42` reads 7.00 to 7.29 over
+   the runs, and the fast position of each three of `a 48` 8.00 to 8.33):
+
+   b 36   7.52  7.42  7.84  7.65  7.29  7.14  7.51  7.37  7.79  7.81  7.32  7.18
+   b 42   7.00  7.38  7.83  7.50  7.29  7.00  7.06  7.36  7.83  7.48  7.27  7.00  7.01  7.36  7.83  7.48
+   b 35   7.36  7.33  7.55  7.56  7.50  7.37  7.33  7.31  7.49  7.54  7.58
+   a 42   8.73  8.72  8.74 11.37  9.10  8.95  8.58  8.73  8.70 11.75  9.22  9.11  8.11  8.75  8.75 12.93
+   a 45  10.98  8.48  8.42  9.76  8.51  8.48  9.74  8.48  8.43  9.91  8.52  8.70  9.82  8.54  8.46 10.84
+   a 48   8.45  8.63  8.68  8.00  8.67  8.62  8.00  8.67  8.69  8.00  8.68  8.64  8.00  8.67  8.72  8.07
+
+   (`a 45` and `a 48` repeat every three.) Three chains of eight take from 8.0 to 12.9 cycles by the place.
+   This core takes six instructions a cycle.
+
+4. EPYC 9V74 (six machines) and EPYC 9V45 (two)
+
+   - EPYC 9V74: one chain runs at one addition a cycle everywhere (8.00; 8.20 once), two chains at all but a few
+     positions (up to 8.33 at 42 instructions). Three chains of eight read 8.00 to 8.25 by the position; at
+     35 instructions with a period of six on all six machines
+     (8.00 8.17 8.17 8.00 8.00 8.00 8.00 8.16 8.16 8.00 8.00).
+   - EPYC 9V45: every loop of one, two or three chains takes exactly its chain's length at every position
+     and every length (spread 0.00 to 0.05, once 0.14). This core does not show the effect at all.
+
+Reading
+
+- On the Xeon 8370C and on the EPYC 7763, the two processors of the two rows, the time of an addition that
+  needs nothing but an arithmetic unit depends on its place within the group it enters the engine with:
+  five instructions on the first, where the dependence exists only at lengths that hold the places fixed,
+  and six on the second, where it repeats exactly every six no-ops. That is the step the two earlier files
+  could not show: a place in the group decides when an instruction gets a unit to run on.
+- It is the processors' own behaviour and not either library's: the loop is twenty-four additions.
+- What this does not show is which instructions of the float writer or of the number reader wait in this
+  way. It shows that the mechanism exists on these two processors with the periods those rows have, in
+  code where nothing else can differ.
