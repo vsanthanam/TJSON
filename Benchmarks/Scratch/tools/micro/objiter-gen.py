@@ -61,9 +61,10 @@ post='''.L\\name\\()_exit:
 '''
 print('''# Both loops of `obj-iter mut_obj_iter`, byte for byte as the plain hand build of c4a36a5 has
 # them (objiter-gen.py made the two macros from its tjson-bench), each started OFFSET bytes after
-# a 64-byte boundary, where that build starts yyjson's at 32 and TJSON's at 16. A function takes the object and how many times to walk it and returns the
-# sum of its values; it is named for its loop and OFFSET. objiter.c times every function listed
-# in the section `loops`; clock_chain is twelve cycles of the processor's clock a pass.
+# a 64-byte boundary, where that build starts yyjson's at 32 and TJSON's at 16. A function takes
+# the object and how many times to walk it and returns the sum of its values; it is named for its
+# loop and OFFSET. objiter.c times every function listed in the section `loops`; clock_chain is
+# twelve cycles of the processor's clock a pass.
     .intel_syntax noprefix
     .text
 .macro YY name, offset''')

@@ -1,0 +1,127 @@
+`read-pretty numbers.json` on the EPYC 7763 under Linux at c4a36a5. Each number is the `best` column of one
+round; left of the bar TJSON against yyjson, right of it `control-read-pretty`, yyjson's second copy against
+yyjson.
+
+1. The row in the four builds of the measurement runs (48427259394 and the runs beside it; two rounds a build,
+   one line of four builds for each machine).
+
+   ubuntu-24.04-148744204110
+      default                        97.9/97.6 | 104.1/104.6
+      -align-all-functions=5         99.0/99.6 | 98.2/97.9
+      -align-all-functions=6         94.2/93.6 | 100.0/98.5
+      -align-all-nofallthru-blocks=5 97.7/97.8 | 99.0/98.6
+   ubuntu-24.04-148744204210
+      default                        97.3/97.2 | 104.7/104.4
+      -align-all-functions=5         99.4/99.6 | 98.1/98.0
+      -align-all-functions=6         94.6/94.1 | 97.7/94.0
+      -align-all-nofallthru-blocks=5 97.3/98.2 | 98.9/98.7
+   ubuntu-24.04-148776580677
+      default                        97.4/97.3 | 104.6/105.0
+      -align-all-functions=5         98.9/99.8 | 98.5/92.9
+      -align-all-functions=6         94.0/93.9 | 98.8/98.4
+      -align-all-nofallthru-blocks=5 98.4/97.4 | 98.5/101.5
+   ubuntu-24.04-148776580888
+      default                        96.9/97.4 | 104.9/104.6
+      -align-all-functions=5         100.1/100.4 | 98.1/97.8
+      -align-all-functions=6         93.8/93.7 | 98.4/98.7
+      -align-all-nofallthru-blocks=5 100.5/98.3 | 101.5/98.7
+   ubuntu-24.04-148776580915
+      default                        96.7/97.8 | 104.6/104.8
+      -align-all-functions=5         99.1/99.1 | 98.1/97.9
+      -align-all-functions=6         93.4/94.1 | 98.1/98.2
+      -align-all-nofallthru-blocks=5 97.0/97.7 | 98.9/99.4
+   ubuntu-24.04-148776581021
+      default                        96.8/96.6 | 104.9/105.5
+      -align-all-functions=5         99.5/99.7 | 99.5/98.1
+      -align-all-functions=6         94.1/93.6 | 98.7/98.5
+      -align-all-nofallthru-blocks=5 97.3/98.0 | 98.9/98.9
+
+   Both sides read the document at 1.46-1.47 GB/s (yyjson) and 1.41-1.43 GB/s (TJSON) in the default build.
+
+2. The same row at 1a1680c (run 48297048141, four machines).
+
+   ubuntu-24.04-148279283013
+      default                        104.8/105.3 | 98.1/98.4
+      -align-all-functions=5         103.8/102.8 | 105.0/102.2
+      -align-all-functions=6         94.2/94.6 | 98.4/94.7
+      -align-all-nofallthru-blocks=5 100.0/100.2 | 98.5/97.5
+   ubuntu-24.04-148279283074
+      default                        105.7/105.9 | 98.7/98.0
+      -align-all-functions=5         103.1/103.2 | 104.7/102.0
+      -align-all-functions=6         94.0/93.7 | 98.6/98.0
+      -align-all-nofallthru-blocks=5 103.0/101.2 | 97.7/98.3
+   ubuntu-24.04-148279283102
+      default                        104.8/105.3 | 98.1/98.3
+      -align-all-functions=5         103.1/102.3 | 104.9/105.5
+      -align-all-functions=6         93.6/93.4 | 98.2/98.3
+      -align-all-nofallthru-blocks=5 100.4/100.3 | 98.0/98.1
+   ubuntu-24.04-148279283198
+      default                        105.5/102.9 | 98.6/98.5
+      -align-all-functions=5         103.2/102.1 | 105.0/105.6
+      -align-all-functions=6         93.3/92.9 | 98.3/97.9
+      -align-all-nofallthru-blocks=5 99.8/100.3 | 97.9/98.2
+
+   yyjson 1.48-1.50 GB/s, TJSON 1.54-1.57 GB/s in the default build.
+
+3. The readers are the same instructions at the two commits. `tools/fndiff.py` on plain hand builds of 1a1680c
+   and c4a36a5: of 1,604 functions 1,571 have the same instructions once addresses are taken out, and the 32
+   that differ are the benchmark's `build` closures and the mutable API (`mutUInt`, `mutArrWithSInt`,
+   `valMutCopy`, `mergePatch`, `mutPtrPut` and the like), with `valPoolGrow` under a new signature. No reader
+   is among them: `readRootPretty`, `readRootMinify`, `readRootSingle` and the two for long strings are
+   unchanged, and yyjson's source is the same file. What changed for this row is where the reader is:
+   `readRootPretty` starts at 0xcec60 in the hand build of 1a1680c and at 0xced90 in that of c4a36a5.
+
+4. `readRootPretty` moved by itself (run 48450455649 at 3a500d3, whose library is c4a36a5's; twenty-four jobs
+   gated on the processor, five machines; hand builds, three rounds each). `phaseN` starts that one function N
+   bytes after a 64-byte boundary and resumes the code after it on a 64-byte boundary, with
+   `PHASE_FUNCTIONS=$s5TJSON14readRootPretty`; nothing of yyjson moves.
+
+   ubuntu-24.04-148825143508
+      plain   96.8/96.6/97.0 | 105.2/104.6/104.7
+      phase0  95.0/95.1/96.7 | 98.1/98.5/97.8
+      phase16 106.0/110.0/105.8 | 101.7/98.2/101.9
+      phase32 101.9/99.9/101.4 | 98.7/97.6/98.5
+      phase48 97.5/97.0/96.4 | 98.3/98.4/98.3
+   ubuntu-24.04-148825143516
+      plain   97.7/96.6/97.1 | 104.7/104.6/105.4
+      phase0  95.4/95.4/95.0 | 98.4/98.2/98.6
+      phase16 106.1/105.2/104.2 | 98.2/101.7/98.6
+      phase32 101.5/100.1/100.5 | 98.1/104.9/98.2
+      phase48 97.3/98.0/97.1 | 98.1/98.2/98.7
+   ubuntu-24.04-148825143556
+      plain   97.3/97.6/97.5 | 105.1/104.7/104.1
+      phase0  95.4/94.8/95.6 | 98.2/97.5/98.3
+      phase16 105.8/105.9/105.8 | 99.8/98.3/98.1
+      phase32 101.5/99.1/101.4 | 98.3/98.4/98.0
+      phase48 98.8/97.7/98.8 | 98.4/98.2/97.6
+   ubuntu-24.04-148825143570
+      plain   97.5/97.0/97.2 | 104.4/104.8/104.8
+      phase0  94.8/96.5/96.2 | 97.7/98.3/98.2
+      phase16 110.7/105.8/106.0 | 98.0/97.9/97.9
+      phase32 102.2/101.1/100.4 | 98.6/98.5/98.8
+      phase48 98.0/99.3/97.4 | 98.6/98.2/98.5
+   ubuntu-24.04-148825143808
+      plain   97.1/97.1/96.8 | 104.5/105.0/105.0
+      phase0  94.9/96.0/95.2 | 98.1/98.6/97.8
+      phase16 106.4/105.7/104.5 | 98.0/98.7/98.3
+      phase32 101.4/100.5/101.6 | 98.1/98.1/98.2
+      phase48 97.5/96.9/99.5 | 98.1/97.9/98.1
+
+   TJSON's side reads 1.41-1.44 GB/s in `plain` and `phase0`, 1.44-1.49 in `phase48`, 1.48-1.52 in `phase32`
+   and 1.56-1.59 in `phase16`; yyjson's 1.43-1.50 throughout.
+
+What this shows:
+- With the function 16 bytes after a 64-byte boundary the row reads 104.2-110.7% in fifteen rounds of fifteen
+  on five machines, and with it 32 after, 99.1-102.2% (thirteen of fifteen at 100% or more). The compiler's
+  place reads 96.6-97.7% on the same machines in the same job.
+- The compiler's place is itself 16 bytes after a 64-byte boundary: 0xced90 in `plain`, where `phase16` has
+  the function at 0xcee10, the same bytes at the same offset within a line, 128 bytes on. So it is not the
+  function's alignment that the processor answers to but bits of its address above the offset in a line,
+  as for the `build` loop on this processor (build-places-1a1680c-linux-x86_64.txt).
+- yyjson's reader does the same against itself: its control copy reads 104.1-105.5% in the default build of
+  c4a36a5 and 92.9-101.5% in the three others, and at 1a1680c 98.0-98.7% in the default build and
+  102.0-105.6% with `-align-all-functions=5`.
+- So the row is under 100% at c4a36a5 for where `readRootPretty` was put by a commit that did not touch it,
+  the same instructions read 102.9-105.9% in the default build one measured commit earlier and 104.2-110.7%
+  128 bytes away, and the C reader moves by as much against its own copy.
+- What in the processor reads those address bits is not measured; no counter is readable on these machines.

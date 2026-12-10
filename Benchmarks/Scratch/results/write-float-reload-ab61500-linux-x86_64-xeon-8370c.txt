@@ -1,0 +1,43 @@
+`write-float canada.json` on the Xeon Platinum 8370C under Linux: whether the row answers to padding through
+the float writer's reload of the digits it has just stored. Run 48425993057 (dispatched at ab61500, whose
+library is c4a36a5's but for the hints of mutObjAdd; sixty ubuntu-24.04 jobs gated on the processor, two
+machines). Hand builds (Benchmarks/Scratch/tools/hand-build.sh), groups `write-float` and
+`control-write-float`, six rounds in each build. Each number is the `best` column of one round; left of the
+bar TJSON against yyjson on each machine, right of it yyjson's control copy against yyjson.
+
+The question. Both writers make room for the decimal point by loading the eight bytes of digits they have just
+written with narrower stores and storing them one byte further on. That load cannot be forwarded, and it is
+the one load of the function that depends on stores still in flight, so it was the candidate for what a
+processor's predictor of such dependences is trained by. If padding moved the row by changing which loads share
+that predictor's entry with it, the three placements would read alike once the load is gone.
+
+The builds:
+- plain, blocks0-5-5, blocks0-11-11: nothing changed, and block 5 or block 11 of TJSON's writeF32Raw started
+  on a 16-byte boundary (four and five bytes of padding), the best and the worst placements of
+  write-float-placement-c5bf57c-linux-x86_64-xeon-8370c.txt.
+- teditswift-f32-reload-lea: TJSON's load `movq (%rdx,%rdi), %rdx` turned into `leaq` of the same length, so
+  every instruction keeps its place and the load is gone (the digits after the point come out wrong, which
+  the benchmark does not read).
+- ceditc-f32-reload-lea: the same in yyjson; the control copy is left as built, so the control row then sets
+  the unedited copy against the edited yyjson.
+
+What the numbers show:
+- The answer is no. Without the load TJSON's row reads 97.8-98.5% as placed by the compiler, 99.9-100.6% with
+  block 5 moved and 95.2-96.3% with block 11 moved: the same five points from best to worst as with the load
+  (98.3-99.4%, 101.1-101.6%, 96.2-97.2%), on both machines, in every round but one (107.5%).
+- With the load gone from both writers the three placements read 98.3-99.0%, 100.6-101.3% and 95.3-96.8%.
+- Taking the load away made neither writer faster. TJSON's row is 0.9 to 1.3 points lower without it at each
+  placement, and yyjson without it is about half a point slower against its unedited copy (the control row
+  goes from 99.1-100.3% in sixty-five rounds of seventy-two, the others 91.8-93.1% and 107.0-108.0%, to
+  100.0-100.8% in thirty-six of thirty-six). The load is not on the path that decides the time of a number.
+
+build                                                         canada.json, row on each machine                                    | yyjson's copy against yyjson
+plain                                                         99.3/98.8/99.3/99.0/99.1/107.5   98.4/98.3/99.2/99.4/98.9/98.8 | 99.6/99.6/99.6/99.7/99.7/99.5   99.7/99.9/99.9/99.8/99.8/99.8
+blocks0-5-5                                                   101.2/101.3/101.3/101.3/101.3/101.2   101.3/101.5/101.5/101.1/101.6/101.3 | 99.7/99.6/93.1/99.8/99.8/99.8   99.3/99.5/99.7/100.0/99.7/99.8
+blocks0-11-11                                                 96.8/97.2/97.0/96.4/96.9/97.1   97.0/96.6/97.0/96.2/97.0/97.0 | 99.6/99.6/99.1/99.9/99.8/99.9   108.0/99.7/91.8/99.6/107.8/99.6
+teditswift-f32-reload-lea                                     98.2/97.9/98.3/98.3/98.4/98.2   97.8/98.0/98.5/98.2/98.0/98.2 | 99.8/99.7/99.7/99.7/91.8/99.6   107.0/99.8/99.8/99.6/99.5/100.1
+teditswift-f32-reload-lea+blocks0-5-5                         100.4/100.4/100.6/99.9/100.3/100.4   100.0/100.6/100.3/100.4/100.1/100.0 | 99.8/99.7/99.6/99.7/99.6/99.7   99.9/99.5/99.4/99.5/100.1/99.6
+teditswift-f32-reload-lea+blocks0-11-11                       95.4/95.3/95.4/95.9/96.0/95.8   96.3/95.5/95.3/96.2/95.5/95.2 | 99.7/99.8/100.3/99.7/99.5/99.8   99.6/99.6/99.6/107.1/99.6/99.8
+teditswift-f32-reload-lea+ceditc-f32-reload-lea               98.7/98.9/98.3/99.0/98.9/98.6   98.5/98.6/98.8/98.7/98.9/98.6 | 100.2/100.2/100.1/100.3/100.2/100.4   100.4/100.2/100.4/100.5/100.6/100.2
+teditswift-f32-reload-lea+ceditc-f32-reload-lea+blocks0-5-5   101.1/101.1/100.7/101.0/101.1/101.1   100.8/101.0/100.6/101.0/100.8/101.3 | 100.1/100.1/100.2/100.2/100.2/100.2   100.3/100.8/100.4/100.4/100.6/100.0
+teditswift-f32-reload-lea+ceditc-f32-reload-lea+blocks0-11-11 95.6/95.3/96.8/96.2/96.0/96.0   96.7/96.6/96.5/96.0/96.2/96.1 | 100.2/100.2/100.2/100.1/100.3/100.3   100.2/100.3/100.4/100.2/100.6/100.5

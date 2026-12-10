@@ -1,0 +1,47 @@
+`write-float canada.json` on three Xeon 8370C under Linux at f5bea5f: is the row waiting on the next number's value
+pointer coming back through the float writer's push and pop? (run 48391203719, hand builds, nine rounds a build)
+
+The minifying root writer keeps the pointer to the value it is writing in a callee-saved register across its call of
+the 32-bit float writer, and the float writer pushes and pops that register, so the next number's address comes back
+through a store and a load. `teditswift-f32-val-xmm` copies the register to xmm7 before TJSON's call and takes it back
+from there after it, so the next address no longer waits on the pop; `teditswift-f32-val-nop` puts two no-ops of the
+same lengths in the same places; `ceditc-f32-val-xmm` and `ceditc-f32-val-nop` do the same to yyjson's three calls
+(the control copy of yyjson is left as built). `blocks0-5-5` and `blocks0-11-11` start the sixth and the twelfth basic
+block of `writeF32Raw` on a 16-byte boundary, the best and the worst placements found at 0d2ac2a
+(write-float-placement-0d2ac2a-linux-x86_64-xeon-8370c.txt). Each cell is the best column of one round; the three
+groups are the three machines.
+
+## write-float canada.json
+   plain                                                          97.9/98.0/98.3   98.3/98.1/97.8   106.2/98.4/98.3 
+   blocks0-5-5                                                    100.2/100.3/100.0   100.7/100.0/100.7   100.5/92.5/100.5 
+   blocks0-11-11                                                  96.0/95.1/96.0   95.6/94.9/95.9   95.4/95.4/94.9 
+   teditswift-f32-val-nop                                         98.2/97.9/97.8   98.1/98.5/98.3   98.8/107.1/97.9 
+   teditswift-f32-val-xmm                                         97.5/97.5/97.9   98.2/97.8/97.7   98.0/97.6/97.6 
+   teditswift-f32-val-xmm+blocks0-5-5                             101.1/101.2/101.3   101.4/101.5/101.4   101.1/101.7/101.2 
+   teditswift-f32-val-xmm+blocks0-11-11                           99.0/98.7/99.1   99.4/99.2/99.4   99.1/99.3/99.1 
+   ceditc-f32-val-nop                                             100.1/100.1/100.3   100.1/100.1/100.0   100.1/100.2/100.0 
+   ceditc-f32-val-xmm                                             100.8/100.6/100.8   100.7/100.6/100.6   100.4/100.5/100.7 
+   teditswift-f32-val-xmm+ceditc-f32-val-xmm                      100.8/100.8/100.7   100.7/100.7/107.5   100.8/100.7/100.7 
+## control-write-float canada.json
+   plain                                                          99.5/99.4/99.6   99.8/99.9/99.8   100.2/99.6/99.7 
+   blocks0-5-5                                                    99.7/99.6/99.6   99.9/99.6/99.9   99.9/99.3/99.7 
+   blocks0-11-11                                                  99.7/99.6/99.5   99.6/108.5/99.9   99.6/100.0/99.3 
+   teditswift-f32-val-nop                                         99.7/99.4/99.5   99.8/99.7/99.7   99.9/99.5/99.9 
+   teditswift-f32-val-xmm                                         98.9/99.7/99.5   99.8/100.1/99.8   99.9/100.5/99.8 
+   teditswift-f32-val-xmm+blocks0-5-5                             99.5/99.5/99.3   99.9/99.4/100.0   99.8/99.4/100.1 
+   teditswift-f32-val-xmm+blocks0-11-11                           91.8/99.5/99.4   99.6/99.6/99.9   99.6/100.1/100.0 
+   ceditc-f32-val-nop                                             100.5/100.6/100.7   100.6/100.5/100.6   100.5/100.5/100.5 
+   ceditc-f32-val-xmm                                             101.2/101.4/101.2   101.0/101.1/101.1   101.2/101.3/101.2 
+   teditswift-f32-val-xmm+ceditc-f32-val-xmm                      101.2/101.3/101.1   101.1/101.2/101.2   101.1/101.2/101.1 
+
+In `write-float` the row is TJSON against yyjson; in `control-write-float` it is yyjson's control copy against yyjson,
+so with a `ceditc-` option it is yyjson as built against yyjson with the edit.
+
+- The hypothesis is refuted at the placement the compiler chose: with the pointer carried in xmm7 TJSON as built
+  reads 97.5-98.2%, and 97.8-98.4% without (one round of nine at 106.2%).
+- The pop is not nothing either. At the worst placement the same edit takes the row from 94.9-96.0% to 98.7-99.4%, and
+  at the best from 100.0-100.7% (one round at 92.5%) to 101.1-101.7%. So what the row loses at the worst placement it
+  loses in part through that store and load, and what it loses at the compiler's placement it does not.
+- yyjson answers to two no-ops beside its call: with them it is 0.5-0.7% slower than its control copy, which is
+  yyjson as built (the control row reads 100.5-100.7% in nine rounds of nine). With the pointer in xmm7 it is
+  1.0-1.4% slower. One C function against itself moves by a percent through ten bytes beside a call.

@@ -1,0 +1,138 @@
+`build object add 200k strn/uint` on the Xeon Platinum 8370C under Linux: how the loop addresses the pool
+cursor. Each row of a table is one build on one machine: the `best` column of each round, the `mean` column,
+and the two sides' times in ns for a key and a value.
+
+On this processor the row was under 100% in every build of f5bea5f on three machines of three while the
+control row, yyjson's loop against its copy, read 99.8-100.6%. The two loops were the same instructions but
+for how they reach the cursor of the value pool, which each pass loads and stores twice (once for the key and
+once for the value): yyjson's loads were `0x50(%rax)` with the document in the register, and its stores went
+through a register holding the cursor's address; TJSON's loads and stores all four were `0x50(%rdi)`.
+
+1. The form tried by hand (run 48415158931 at 852b18a, sixty jobs gated on the processor, two machines, three
+   rounds a build). `editswift-objadd-cursor-register` leaves TJSON's loads as they are and gives its stores a
+   register that holds the cursor's address, computed in each pass; `editc-objadd-cursor-direct` gives
+   yyjson's stores the direct form; `benchfalign5` and `benchfalign6` place the closures where the builds with
+   `-align-all-functions=5` and `=6` have them.
+
+`object add 200k`
+  plain                                                                    best 91.4/99.4/93.0  mean 83.0/93.2/92.1  yyjson 2.98/2.90/2.98  TJSON 3.26/2.91/3.20
+                                                                           best 100.2/100.9/94.6  mean 92.8/89.7/91.6  yyjson 2.89/2.90/2.90  TJSON 2.89/2.87/3.06
+  benchfalign5                                                             best 80.1/75.2/75.8  mean 77.2/73.2/72.2  yyjson 2.99/2.90/2.93  TJSON 3.73/3.85/3.86
+                                                                           best 82.7/88.4/76.0  mean 69.9/70.0/66.3  yyjson 2.90/2.90/2.94  TJSON 3.50/3.27/3.87
+  benchfalign5+editswift-objadd-cursor-register                            best 100.1/100.4/100.3  mean 99.3/98.7/95.8  yyjson 2.96/2.93/2.95  TJSON 2.95/2.92/2.95
+                                                                           best 99.9/99.9/99.8  mean 97.2/98.6/99.4  yyjson 2.93/2.89/2.88  TJSON 2.94/2.89/2.89
+  benchfalign5+editc-objadd-cursor-direct                                  best 73.4/83.6/77.2  mean 69.9/72.0/69.0  yyjson 2.94/2.90/2.94  TJSON 4.00/3.47/3.81
+                                                                           best 71.5/75.4/77.1  mean 65.6/71.2/67.9  yyjson 2.94/2.92/2.89  TJSON 4.11/3.87/3.75
+  benchfalign5+editswift-objadd-cursor-register+editc-objadd-cursor-direct best 100.0/99.8/99.6  mean 98.7/97.7/97.7  yyjson 2.89/2.94/2.89  TJSON 2.89/2.95/2.90
+                                                                           best 99.9/99.9/100.0  mean 97.4/97.8/98.4  yyjson 2.89/2.92/2.89  TJSON 2.89/2.92/2.89
+  editswift-objadd-cursor-register                                         best 98.3/100.0/99.7  mean 101.5/101.5/101.3  yyjson 2.97/2.90/2.89  TJSON 3.02/2.90/2.90
+                                                                           best 97.9/99.6/99.9  mean 105.1/100.2/103.1  yyjson 2.93/2.94/2.97  TJSON 3.00/2.95/2.98
+  editc-objadd-cursor-direct                                               best 99.4/94.8/97.9  mean 93.8/90.8/94.6  yyjson 2.91/2.90/2.90  TJSON 2.92/3.06/2.96
+                                                                           best 101.6/101.2/97.5  mean 89.3/89.8/90.0  yyjson 2.89/2.89/2.89  TJSON 2.84/2.85/2.96
+  benchfalign6                                                             best 94.4/101.5/98.6  mean 83.7/88.1/87.1  yyjson 2.96/2.90/2.90  TJSON 3.14/2.86/2.94
+                                                                           best 99.0/98.7/83.2  mean 72.1/74.1/78.8  yyjson 2.94/2.89/2.93  TJSON 2.97/2.93/3.52
+  benchfalign6+editswift-objadd-cursor-register                            best 99.8/99.4/99.4  mean 101.4/99.5/101.6  yyjson 2.90/2.90/2.96  TJSON 2.91/2.91/2.98
+                                                                           best 99.8/99.8/100.0  mean 98.4/97.9/99.7  yyjson 2.89/2.89/2.94  TJSON 2.89/2.89/2.95
+
+   yyjson's loop takes 2.88-2.99 ns in every round of every build, with either form of its stores. TJSON's
+   loop as compiled takes 2.86 to 4.11 ns, and where it is slow depends on the placement (2.87-3.26 ns as
+   placed by the compiler, 3.27-4.11 ns with `benchfalign5`). With the edit it takes 2.89-3.02 ns at all three
+   placements on both machines, and the row's best column reads 97.9-100.4%.
+
+2. The source changed to reach that form (dcef592: valPoolGrow takes the pool and the allocator, as
+   unsafe_yyjson_val_pool_grow does; run 48421710886 at dcef592, thirty jobs, one machine, six rounds a
+   build). `-DTJSON_POOL_VIA_DOC` compiled the form before the change.
+
+`object add 200k`
+  default                                     best 97.7/99.6/97.4/98.2/96.5/99.2  mean 83.8/81.2/83.9/91.2/85.1/86.6  yyjson 2.89/2.89/2.89/2.95/2.89/2.96  TJSON 2.96/2.90/2.97/3.00/3.00/2.98
+  -DTJSON_POOL_VIA_DOC                        best 95.0/94.6/95.0/101.1/95.3/98.4  mean 93.8/93.0/92.2/92.9/92.6/94.5  yyjson 2.89/2.90/2.92/2.89/2.90/2.94  TJSON 3.04/3.06/3.07/2.86/3.04/2.99
+  -align-all-functions=5                      best 96.6/97.9/96.3/98.0/97.8/97.6  mean 79.9/78.6/79.6/79.7/74.8/79.8  yyjson 2.90/2.91/2.91/2.90/2.91/2.90  TJSON 3.00/2.97/3.02/2.96/2.98/2.98
+  -align-all-functions=5 -DTJSON_POOL_VIA_DOC best 73.0/94.3/81.2/85.9/96.9/73.2  mean 67.7/70.2/70.6/70.9/71.9/69.4  yyjson 2.95/2.90/2.90/2.89/2.90/2.90  TJSON 4.04/3.08/3.57/3.37/2.99/3.96
+`array append 1M uint`
+  default                                     best 96.2/99.8/99.6/96.7/99.9/100.5  mean 98.0/97.3/97.7/97.3/96.6/97.6  yyjson 1.93/1.96/1.97/1.95/1.89/1.95  TJSON 2.01/1.96/1.97/2.01/1.89/1.94
+  -DTJSON_POOL_VIA_DOC                        best 94.5/95.4/97.7/94.1/95.1/95.0  mean 98.9/99.5/99.2/99.4/100.1/99.2  yyjson 2.09/2.15/2.18/2.08/2.13/2.10  TJSON 2.22/2.26/2.23/2.21/2.24/2.21
+  -align-all-functions=5                      best 99.9/98.9/98.3/100.4/101.4/100.5  mean 98.5/99.6/100.0/99.4/99.9/99.5  yyjson 1.94/2.00/1.98/1.94/1.99/1.92  TJSON 1.95/2.02/2.01/1.94/1.97/1.91
+  -align-all-functions=5 -DTJSON_POOL_VIA_DOC best 100.9/97.4/100.2/100.5/99.8/101.2  mean 100.7/99.3/99.4/99.8/100.3/99.5  yyjson 2.29/2.26/2.23/2.23/2.29/2.24  TJSON 2.27/2.32/2.23/2.22/2.29/2.22
+
+   The change is not the edit. The compiler gives the new source stores through a register holding the cursor's
+   address, a first load `0x50(%rax)` and a second load through that register, where yyjson's second load is
+   `0x50(%rax)` and the edit had both loads in that form. With it `array append 1M uint` is yyjson's loop
+   instruction for instruction and reads 96.2-100.5% as placed by the compiler and 98.3-101.4% with
+   `-align-all-functions=5` (94.1-97.7% and 97.4-101.2% before). `object add` reads 96.5-99.6% in the best
+   column and 81-91% in the mean, so TJSON's loop still runs at two speeds there; before the change it read
+   94.6-101.1% and 92-95%. With `-align-all-functions=5` the new form reads 96.3-98.0% and the old 73.0-96.9%.
+
+3. Why the second load differs (read from the IR of both closures, not measured). The compiler's instruction
+   selection folds `document + 0x50` into a load or a store only when the document's register is used elsewhere
+   in the same basic block. yyjson's second load sits in a block that also loads the pool's end through the
+   document. TJSON's was moved by partial redundancy elimination to the end of the block that stores the key,
+   where nothing else uses the document, so it goes through the register that holds the cursor's address. That
+   pass moves a load when exactly one predecessor lacks its value. On TJSON's side one does, the block that
+   stores the key. On yyjson's side three do: that block, the path on which growing the pool failed, and the
+   path on which the key pointer is null, a test the C function makes in the loop (`test dil, dil`, the one
+   instruction yyjson's pass has more than TJSON's) and TJSON's does not, its caller's pointer not being
+   optional.
+
+   Two forms of `mutVal` were built by hand to reach yyjson's load from the source: one that reloads the cursor
+   only where growing succeeded, which leaves the IR as it is, and one whose grow function returns the new
+   cursor and stays out of line. The second does keep the load in the block with the load of the pool's end in
+   the IR, and the compiled loop still loads through the register, which the rule above does not account for:
+   that rule is what the selection pass's source says and fits the first three cases, and it is not the whole
+   of what decides this one. Neither form was kept.
+
+4. What the four forms measured so far have in common (an observation, not a mechanism). The loop is bound by
+   the chain through the cursor: each pass loads it, adds, stores it, and does so twice, and 2.9 ns at this
+   processor's clock is two store-to-load forwards and two additions. The forms in which a load reads the cursor
+   through the same address expression as the store it takes its value from run at two speeds (f5bea5f: every
+   load and store `0x50(%rdi)`; dcef592: the second load and the first store both through the register). The
+   forms in which every load uses the document's register and a displacement and every store a register
+   holding the address run at yyjson's one speed (yyjson's loop; the edit of run 48415158931).
+
+
+5. The test of that observation (run 48430394571 at c4a36a5's sources, sixty jobs gated on the processor, one
+   machine at yyjson's usual time, four rounds a build). `editswift-objadd-load-direct` gives TJSON's second
+   load yyjson's form, after which every load and store of the cursor is addressed as yyjson's is;
+   `editswift-objadd-stack-load` adds to each pass the load of a flag from the stack that yyjson's pass has;
+   `editswift-objadd-nop4` puts a four-byte no-op in that load's place.
+
+`object add 200k`
+  plain                                     best 98.4/97.4/98.6/98.3  mean 80.2/87.1/82.0/85.2  yyjson 2.95/2.90/2.94/2.90  TJSON 3.00/2.98/2.98/2.95
+  editswift-objadd-load-direct              best 97.6/98.2/97.5/97.9  mean 84.5/84.2/82.5/85.7  yyjson 2.95/2.90/2.90/2.90  TJSON 3.03/2.95/2.97/2.96
+  editswift-objadd-stack-load               best 100.4/100.1/99.9/100.4  mean 89.6/92.1/90.4/97.3  yyjson 2.90/2.89/2.89/2.90  TJSON 2.89/2.89/2.89/2.89
+  editswift-objadd-nop4                     best 100.0/100.1/100.1/100.1  mean 100.1/99.9/100.5/96.8  yyjson 2.89/2.90/2.89/2.89  TJSON 2.89/2.90/2.89/2.89
+  benchfalign5                              best 98.4/92.9/97.4/99.8  mean 70.9/76.6/72.6/76.6  yyjson 2.92/2.95/2.90/2.90  TJSON 2.97/3.17/2.97/2.91
+  benchfalign5+editswift-objadd-load-direct best 91.8/99.0/98.1/98.6  mean 74.2/71.9/76.0/70.1  yyjson 2.96/2.95/2.90/2.89  TJSON 3.23/2.98/2.95/2.94
+  benchfalign5+editswift-objadd-stack-load  best 100.0/100.4/100.4/101.6  mean 70.7/71.2/74.2/71.8  yyjson 2.90/2.91/2.95/2.97  TJSON 2.90/2.90/2.94/2.92
+  benchfalign5+editswift-objadd-nop4        best 98.0/99.7/99.1/98.2  mean 91.9/92.0/91.5/94.2  yyjson 2.91/2.90/2.90/2.96  TJSON 2.97/2.91/2.93/3.02
+  benchfalign6                              best 97.6/95.7/98.2/97.7  mean 67.9/69.8/68.1/70.1  yyjson 2.89/2.90/2.88/2.89  TJSON 2.96/3.03/2.94/2.95
+  benchfalign6+editswift-objadd-load-direct best 97.9/98.5/96.7/98.0  mean 71.3/70.3/68.4/69.4  yyjson 2.89/2.89/2.90/2.90  TJSON 2.95/2.94/3.00/2.96
+  benchfalign6+editswift-objadd-stack-load  best 100.1/100.1/100.2/99.6  mean 68.7/72.6/70.5/71.3  yyjson 2.93/2.98/2.89/2.95  TJSON 2.93/2.98/2.89/2.96
+  benchfalign6+editswift-objadd-nop4        best 98.8/98.8/97.6/99.8  mean 93.8/92.6/90.8/92.1  yyjson 2.89/2.89/2.89/2.95  TJSON 2.92/2.93/2.96/2.95
+
+   The observation of 4 is not the cause. With yyjson's form of the second load TJSON's loop reads as it did
+   without it (97.5-98.2% in the best column and 82.5-85.7% in the mean, against 97.4-98.6% and 80.2-87.1%). A
+   four-byte no-op in the pass, which changes no load and no store, makes it yyjson's speed where the compiler
+   places the closure (100.0-100.1% and 96.8-100.5%), and the load from the stack does about the same to the
+   best column (99.9-100.4%) and less to the mean (89.6-97.3%). Placed as `-align-all-functions=5` and `=6`
+   place the closures, the no-op leaves the best column at 97.6-99.8% and lifts the mean from 68-77% to
+   91-94%, and the stack load reads 99.6-101.6% and 69-74%. The earlier run of the same edits (48425900056)
+   landed on a machine whose time for yyjson's own pass ran from 3.2 to 7.5 ns and is not used.
+
+6. The chain by itself (`tools/micro/cursor.S`, job `micro cursor`; runs 48435422127 ungated and 48440632128
+   gated, at 95af242). The loop loads the cursor, compares it with the pool's end, adds, stores, writes two
+   words where it pointed, and does that twice a pass, in the five forms of addressing the two loads and two
+   stores have had. Median ns for a pass over runs of 5,000 passes, lowest and highest over the machines'
+   rounds, without the filler instructions:
+
+   form                                     Xeon 8370C (2 machines)  Xeon 6975P-C (7)  EPYC 9V74 (4)  EPYC 7763 (1)
+   yyjson's (loads doc+0x50, stores [reg])  4.114-4.153              1.307-1.335       1.254-1.254    1.733-1.924
+   f5bea5f's (all four doc+0x50)            4.097-4.138              1.309-1.330       1.632-1.632    1.839-1.926
+   dcef592's (first load doc+0x50)          4.098-4.145              1.309-1.332       1.632-1.632    1.948-1.962
+   the edit's (stores [reg set each pass])  4.078-4.098              1.307-1.334       1.628-1.632    1.976-1.978
+   all four through the register            4.096-4.140              1.309-1.329       1.632-1.632    1.950-1.970
+
+   On the Xeon 8370C the form makes no difference to the chain alone, which agrees with 5. The chain alone
+   takes 4.1 ns there, more than a whole pass of either library's loop (2.9 ns), so this loop is not a model
+   of the benchmark's on that processor and says nothing about its two speeds. On the EPYC 9V74 the chain runs
+   at two speeds, 1.25 and 1.63 ns, and the form decides how often: yyjson's form is at the faster one in
+   74-89% of its runs and the form with everything through one register in 0-1%.

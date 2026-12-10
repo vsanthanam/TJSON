@@ -1,0 +1,55 @@
+`write-float` on the Xeon Platinum 8370C under Linux at 0d2ac2a, run 48361877540 (ninety-nine ubuntu-24.04 jobs gated on the
+processor, two machines). Hand builds (Benchmarks/Scratch/tools/hand-build.sh): every build has the same instructions and
+differs only in padding. blocks0-LO-HI starts the basic blocks numbered LO to HI of writeF32Raw on 16-byte boundaries.
+Groups write-float and control-write-float (yyjson's second copy against yyjson), three rounds in each build on each
+machine. Columns: rounds, lowest, median and highest ratio of the best column, and how many rounds are at 100% or more.
+
+## Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+   write-float canada.json
+      plain                                   2 machines   6 rounds   98.2  98.3  98.6  >=100:   0 rounds, all on 0, some on 0
+      blocks0-5-5                             2 machines   6 rounds  100.2 101.0 109.1  >=100:   6 rounds, all on 2, some on 2
+      blocks0-4-4                             2 machines   6 rounds  100.4 100.8 100.8  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-15                            2 machines   6 rounds  100.3 100.5 100.7  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-31                            2 machines   6 rounds  100.3 100.5 100.6  >=100:   6 rounds, all on 2, some on 2
+   write-float marine_ik.json
+      plain                                   2 machines   6 rounds   98.9 102.3 103.0  >=100:   5 rounds, all on 1, some on 2
+      blocks0-5-5                             2 machines   6 rounds  102.9 102.9 107.8  >=100:   6 rounds, all on 2, some on 2
+      blocks0-4-4                             2 machines   6 rounds  102.1 102.8 103.2  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-15                            2 machines   6 rounds  101.5 102.0 102.3  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-31                            2 machines   6 rounds  104.4 104.7 104.9  >=100:   6 rounds, all on 2, some on 2
+   write-float mesh.json
+      plain                                   2 machines   6 rounds   93.4 101.2 104.5  >=100:   4 rounds, all on 0, some on 2
+      blocks0-5-5                             2 machines   6 rounds   98.8 102.9 111.5  >=100:   5 rounds, all on 1, some on 2
+      blocks0-4-4                             2 machines   6 rounds   96.6 100.7 103.3  >=100:   4 rounds, all on 0, some on 2
+      blocks0-0-15                            2 machines   6 rounds   98.2  98.9 104.0  >=100:   2 rounds, all on 0, some on 2
+      blocks0-0-31                            2 machines   6 rounds  104.5 105.2 105.2  >=100:   6 rounds, all on 2, some on 2
+   write-float numbers.json
+      plain                                   2 machines   6 rounds   92.6 101.5 102.9  >=100:   4 rounds, all on 1, some on 2
+      blocks0-5-5                             2 machines   6 rounds   99.5 101.8 108.5  >=100:   5 rounds, all on 1, some on 2
+      blocks0-4-4                             2 machines   6 rounds   99.0 102.3 104.1  >=100:   4 rounds, all on 1, some on 2
+      blocks0-0-15                            2 machines   6 rounds   99.6 100.2 101.1  >=100:   4 rounds, all on 1, some on 2
+      blocks0-0-31                            2 machines   6 rounds  102.8 103.5 103.8  >=100:   6 rounds, all on 2, some on 2
+   control-write-float canada.json
+      plain                                   2 machines   6 rounds  100.0 100.1 100.2  >=100:   6 rounds, all on 2, some on 2
+      blocks0-5-5                             2 machines   6 rounds  100.0 100.0 100.1  >=100:   6 rounds, all on 2, some on 2
+      blocks0-4-4                             2 machines   6 rounds  100.0 100.1 100.3  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-15                            2 machines   6 rounds   99.9 100.0 100.2  >=100:   5 rounds, all on 1, some on 2
+      blocks0-0-31                            2 machines   6 rounds   92.4 100.0 109.0  >=100:   5 rounds, all on 1, some on 2
+   control-write-float marine_ik.json
+      plain                                   2 machines   6 rounds  100.2 100.2 101.1  >=100:   6 rounds, all on 2, some on 2
+      blocks0-5-5                             2 machines   6 rounds   99.5 100.2 100.4  >=100:   5 rounds, all on 1, some on 2
+      blocks0-4-4                             2 machines   6 rounds  100.0 100.7 101.0  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-15                            2 machines   6 rounds  100.1 100.3 100.9  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-31                            2 machines   6 rounds   99.6 100.6 101.0  >=100:   5 rounds, all on 1, some on 2
+   control-write-float mesh.json
+      plain                                   2 machines   6 rounds   99.8 100.2 100.4  >=100:   5 rounds, all on 1, some on 2
+      blocks0-5-5                             2 machines   6 rounds   99.7 100.3 100.7  >=100:   4 rounds, all on 0, some on 2
+      blocks0-4-4                             2 machines   6 rounds  100.4 100.5 101.7  >=100:   6 rounds, all on 2, some on 2
+      blocks0-0-15                            2 machines   6 rounds   99.7 100.2 100.4  >=100:   5 rounds, all on 1, some on 2
+      blocks0-0-31                            2 machines   6 rounds   99.2 100.8 102.3  >=100:   5 rounds, all on 1, some on 2
+   control-write-float numbers.json
+      plain                                   2 machines   6 rounds   99.4  99.6 100.7  >=100:   2 rounds, all on 0, some on 2
+      blocks0-5-5                             2 machines   6 rounds   98.2  99.3 100.6  >=100:   1 rounds, all on 0, some on 1
+      blocks0-4-4                             2 machines   6 rounds   98.6  99.6 100.5  >=100:   1 rounds, all on 0, some on 1
+      blocks0-0-15                            2 machines   6 rounds   99.3  99.5  99.8  >=100:   0 rounds, all on 0, some on 0
+      blocks0-0-31                            2 machines   6 rounds   98.4  99.3 100.1  >=100:   1 rounds, all on 0, some on 1

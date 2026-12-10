@@ -1,0 +1,125 @@
+## Linux arm64 | Neoverse-N2 | machines 6 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 3 | of those under 100 in every build on some machine: 0
+    build              array append 1M uint         101.5/102.2 c101.4  100.3/100.8 c 99.6  100.1/102.0 c100.7   99.8/100.5 c100.5  100.5/101.4 c100.2  100.4/100.9 c100.2
+    obj-iter           mut_obj_iter 8 keys           98.8/101.7 c100.9  102.9/101.1 c100.0  102.4/101.8 c100.6  104.5/104.1 c100.7  103.4/101.0 c103.3  103.1/102.1 c100.3
+    obj-iter           mut_obj_iter 1024 keys       102.3/100.0 c100.3   96.9/101.0 c 99.9   99.3/103.1 c100.9  100.0/102.5 c 99.1  101.0/103.3 c 98.1   98.7/101.4 c 99.2
+## Linux arm64 | Neoverse-V3 | machines 2 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 0 | of those under 100 in every build on some machine: 0
+## Linux x86_64 | AMD EPYC 7763 64-Core Processor | machines 2 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 13 | of those under 100 in every build on some machine: 1
+    read-pretty        numbers                       99.5/100.6 c 98.3   99.1/100.4 c 97.4
+    write-pretty       numbers                       99.3/105.0 c 99.4   99.4/104.4 c 98.6
+    incr-64k           random                        98.4/102.0   98.6/102.0
+    incr-64k           update-center                 99.9/102.9  101.4/103.1
+    incr-whole         random                        98.7/102.3   98.8/102.3
+  ! build              array append 1M uint          99.7/100.5 c100.4   99.9/ 99.9 c100.2
+    build              object add 200k strn/uint     98.6/101.8 c100.2  104.2/105.1 c100.2
+    build              prepend+remove_first 200k     99.1/100.0 c100.0   99.1/100.0 c100.0
+    obj-iter           mut_obj_iter 8 keys           97.5/102.3 c100.0   97.9/102.0 c100.5
+    obj-iter           mut_obj_iter 64 keys          97.2/103.5 c100.0   97.2/103.2 c100.1
+    obj-iter           mut_obj_iter 1024 keys        97.3/103.2 c100.9   97.0/103.9 c 99.8
+    ptr-get            apache_builds                 96.7/107.0 c 97.5   98.4/108.1 c 99.1
+    ptr-get            numbers                       96.9/103.2 c 89.5   96.7/103.2 c 89.0
+## Linux x86_64 | AMD EPYC 9V45 96-Core Processor | machines 6 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 13 | of those under 100 in every build on some machine: 4
+    read-minified      twitter                      106.0/106.7 c 92.2  101.7/108.0 c 96.1  102.8/107.6 c 92.7  100.4/104.2 c 94.4  103.9/111.6 c 92.9   99.4/104.4 c 95.2
+    read-pretty        update-center                103.7/104.7 c 99.3  105.2/105.8 c104.9   99.1/108.0 c105.8  102.8/105.1 c103.7  106.0/110.0 c 99.8  100.0/104.6 c101.6
+  ! write-minify       canada                        99.5/ 99.9 c100.1   99.7/100.1 c 99.9   99.5/100.5 c100.4   99.7/ 99.8 c100.0   99.6/ 99.8 c 99.9   99.6/100.0 c100.0
+    write-escape       update-center                101.7/107.2 c 99.9  100.2/108.5 c 99.0  101.9/108.8 c100.6   98.5/106.3 c 99.0  105.7/106.8 c 98.2   94.3/104.2 c 98.0
+  ! mut-write-minify   canada                        99.9/ 99.9 c100.1   99.9/ 99.9 c100.1  100.7/100.4 c 99.9   99.1/100.1 c 99.5  100.0/100.0 c100.6   99.8/100.0 c100.1
+    incr-whole         update-center                 98.2/103.5  101.4/102.7  100.1/103.2   99.9/103.9  101.1/103.9  102.4/104.1
+  ! build              object add 200k strn/uint     91.9/101.0 c100.1   95.2/100.7 c100.3  100.3/100.0 c100.0   97.2/102.4 c100.1   93.6/100.5 c100.0   95.3/ 99.7 c100.1
+    build              prepend+remove_first 200k    100.0/101.0 c100.0  100.9/101.6 c100.0  100.1/101.1 c100.4   99.7/101.0 c100.0   99.9/102.1 c100.3   99.9/101.2 c100.1
+    obj-iter           mut_obj_iter 8 keys          100.0/100.2 c100.0  100.3/100.5 c100.0  100.0/100.2 c 99.9  100.3/100.0 c100.0   99.9/100.2 c100.0  100.0/100.4 c100.0
+  ! obj-iter           mut_obj_iter 1024 keys        99.5/114.8 c 99.5  100.2/100.7 c100.1   99.9/113.9 c100.4  100.9/100.6 c100.4   99.3/ 99.9 c100.3  100.5/137.1 c100.1
+    ptr-get            apache_builds                 99.2/105.3 c 99.0   99.3/116.4 c 99.8   99.2/106.0 c 99.6  100.1/106.0 c 98.4  100.7/105.5 c 99.4  100.3/105.8 c 99.5
+    ptr-get            instruments                   98.4/106.6 c100.1  102.3/106.2 c100.7  101.3/105.8 c 98.8   98.5/107.2 c100.8  102.4/105.6 c101.3   98.0/105.6 c100.3
+    ptr-get            random                        99.8/100.8 c 99.9  100.5/100.7 c100.3  100.6/100.9 c 99.8   99.8/100.9 c100.0   99.6/100.7 c100.1  100.1/100.8 c100.5
+## Linux x86_64 | AMD EPYC 9V74 80-Core Processor | machines 3 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 10 | of those under 100 in every build on some machine: 0
+    read               random                       102.6/102.8 c101.2  101.0/103.9 c 99.2   99.6/103.7 c 98.5
+    read-minified      twitter                       98.1/105.8 c 99.0   99.2/104.9 c 97.7   97.8/106.8 c 97.9
+    read-pretty        numbers                       99.9/104.5 c100.4  101.8/102.7 c 99.3  100.5/104.8 c101.2
+    read-in-place      random                       102.6/103.1  100.2/104.4   99.5/103.0
+    mut-write-minify   numbers                       99.4/100.0 c100.0   99.6/100.3 c100.0   99.2/100.2 c100.0
+    build              object add 200k strn/uint     99.9/102.2 c 99.8  102.3/100.7 c100.2  100.9/102.2 c100.1
+    obj-iter           mut_obj_iter 64 keys          97.4/100.0 c100.9   97.9/101.2 c100.5   97.9/100.6 c100.7
+    ptr-get            apache_builds                 99.1/106.2 c 99.3  100.7/106.8 c 99.8  101.1/108.6 c 99.1
+    ptr-get            marine_ik                     98.6/135.1 c101.1  103.4/135.4 c101.1  107.7/143.1 c102.3
+    ptr-get            nested depth 48               98.8/123.8  100.3/129.0  107.8/134.0
+## Linux x86_64 | INTEL(R) XEON(R) PLATINUM 8573C | machines 4 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 9 | of those under 100 in every build on some machine: 1
+    read               random                       100.2/102.3 c101.8   99.4/102.6 c102.5   99.1/102.9 c101.8   99.0/102.1 c102.0
+    read-in-place      random                        99.8/102.1   99.2/102.6   98.7/103.2   99.8/102.8
+    build              object add 200k strn/uint    100.9/142.5 c 80.2   89.5/140.4 c100.2   98.6/138.6 c 99.8   97.6/120.0 c100.7
+  ! build              prepend+remove_first 200k     98.9/100.5 c101.0   98.7/ 99.2 c100.4  100.1/100.4 c 99.8  100.9/102.7 c101.8
+    obj-iter           mut_obj_iter 64 keys          99.9/100.1 c100.1  100.0/100.1 c100.0   99.9/100.1 c100.0  100.0/100.2 c100.0
+    ptr-get            marine_ik                     98.4/124.8 c 98.4   98.2/125.7 c 98.3   98.5/126.9 c 97.9   98.1/125.5 c 98.3
+    ptr-get            mesh                         100.1/100.7 c100.5  100.1/101.0 c100.1   99.8/101.3 c100.6  100.1/101.1 c100.0
+    ptr-get            numbers                      102.0/112.3 c 89.1  100.0/108.2 c 88.0  101.3/109.0 c 88.9   97.8/109.2 c 88.6
+    ptr-get            random                       103.3/100.5 c100.1  101.6/103.3 c100.7   99.8/101.0 c 99.9  100.1/102.1 c100.0
+## Linux x86_64 | Intel(R) Xeon(R) 6975P-C | machines 11 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 12 | of those under 100 in every build on some machine: 1
+    read               random                        98.7/101.7 c102.2   98.6/101.3 c102.5  100.9/101.4 c102.5  101.1/ 99.3 c102.1   99.3/101.6 c102.5   97.8/101.6 c102.2  100.3/100.5 c102.4   99.4/102.4 c102.5  100.0/100.9 c102.6  100.2/102.7 c101.9   98.8/102.1 c102.5
+    read-in-place      random                       100.0/ 99.9   98.4/101.7   99.2/101.0  100.0/ 99.4   98.8/102.5   98.4/102.1   99.0/100.6   99.9/102.4   99.5/101.6   99.5/102.2   99.1/102.0
+    write-escape       apache_builds                103.4/106.0 c 98.0  101.3/106.6 c 97.6  103.5/107.1 c 99.0  101.4/106.1 c 99.0  102.0/106.6 c 98.6  104.1/107.1 c 99.3  100.7/106.3 c 98.7  102.2/107.6 c100.3  100.5/107.3 c 98.2  100.6/107.4 c100.1   99.8/107.4 c 99.5
+    incr-whole         update-center                100.4/102.2  100.7/102.4  100.5/102.5  100.7/102.3  100.7/102.3   99.7/102.2  100.2/102.8   99.8/102.0  100.7/102.2  100.6/102.1  100.5/102.4
+  ! build              array append 1M uint          99.1/100.2 c100.0   99.7/100.5 c100.2  100.0/100.1 c100.0   97.8/100.5 c100.0   99.9/100.3 c100.0   98.7/100.0 c100.2   99.0/100.0 c100.0   98.5/100.2 c101.3   99.5/ 99.9 c100.1   98.0/101.9 c100.3   98.4/100.6 c100.1
+    build              prepend+remove_first 200k    100.0/100.6 c100.1  100.0/100.1 c100.0  100.0/100.1 c100.0   99.9/100.0 c100.1  100.0/100.1 c100.1  100.2/100.8 c100.0   99.9/100.6 c100.0  100.2/100.5 c100.0   99.9/100.6 c100.1  100.0/ 99.9 c100.0  100.2/100.1 c100.0
+    obj-iter           mut_obj_iter 8 keys           99.8/100.5 c100.4   99.6/100.6 c100.5   99.6/100.7 c100.5   99.8/100.6 c100.0   99.8/100.5 c100.0   99.8/100.6 c100.0   99.9/100.6 c100.0  100.0/101.3 c100.0  100.0/100.7 c100.3  100.1/100.8 c 99.9   99.6/100.2 c100.5
+    obj-iter           mut_obj_iter 1024 keys       100.2/100.8 c 99.7  100.2/100.9 c100.0  100.5/100.8 c 99.8  100.6/100.4 c100.3  100.5/100.4 c100.4  100.0/100.4 c 99.7  100.2/100.2 c100.2  100.2/100.5 c100.4  100.5/100.9 c100.8   99.8/100.2 c100.4  100.1/100.5 c100.2
+    ptr-get            apache_builds                 98.9/106.9 c 96.2   98.4/107.2 c 95.6   98.0/106.9 c 95.7   98.5/107.4 c 96.3   98.8/107.0 c 95.9   98.5/106.7 c 96.1   97.7/106.8 c 95.9   98.5/106.8 c 96.0   98.4/107.1 c 96.1   98.8/106.8 c 96.1   98.3/106.4 c 95.3
+    ptr-get            marine_ik                     91.7/118.5 c 96.6   91.7/119.2 c 97.0   90.7/117.6 c 97.8   91.0/117.4 c 97.7   93.4/117.6 c 97.0   92.7/121.3 c 96.5   92.4/119.1 c 97.3   92.1/118.1 c 97.5   92.2/119.6 c 97.1   91.6/119.5 c 96.4   93.8/118.3 c 97.6
+    ptr-get            mesh                          99.7/100.2 c 99.9   99.7/100.3 c 99.9   99.6/100.2 c 99.9   99.7/100.3 c100.1   99.7/100.3 c 99.9   99.6/100.3 c 99.8   99.5/100.3 c100.0   99.6/100.3 c100.0   99.7/100.3 c100.0   99.7/100.2 c102.0   99.7/100.3 c 99.9
+    ptr-get            numbers                       99.8/109.5 c 84.7   99.8/109.6 c 85.4  104.1/109.6 c 84.9  101.3/109.9 c 84.9  101.6/109.8 c 85.5   99.8/109.9 c 85.4  102.4/108.6 c 84.9  102.1/109.5 c 84.8  103.9/109.7 c 85.3  101.3/109.1 c 85.1  102.1/110.0 c 85.0
+## Linux x86_64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | machines 4 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 10 | of those under 100 in every build on some machine: 2
+  ! write-float        canada                        98.6/ 98.9 c100.1   98.3/ 99.0 c100.4   98.7/ 98.3 c100.3   98.5/ 98.8 c100.2
+    write-float        mesh                          98.0/104.1 c101.2  103.7/104.3 c100.7  104.3/106.0 c100.6  100.7/104.3 c101.0
+    write-float        numbers                      102.8/103.9 c100.3   99.3/103.8 c100.6  102.0/104.0 c100.3  102.9/102.5 c 99.4
+    build              array append 1M uint         100.8/101.9 c102.0  100.1/105.9 c 99.0  100.6/102.2 c 99.5   99.1/102.8 c100.6
+  ! build              prepend+remove_first 200k     99.6/ 99.4 c100.5   99.0/ 99.7 c100.5   99.6/ 99.4 c100.7  100.7/101.0 c100.1
+    obj-iter           mut_obj_iter 8 keys           99.5/100.9 c100.0   99.2/101.6 c100.0   99.4/100.9 c100.0   99.8/100.8 c100.0
+    obj-iter           mut_obj_iter 64 keys          99.8/100.2 c100.0   99.8/100.2 c100.0   99.8/100.2 c100.0   99.8/100.2 c100.0
+    obj-iter           mut_obj_iter 1024 keys       100.5/100.3 c100.5   99.9/100.2 c 99.7  100.3/100.5 c100.2  100.3/100.4 c100.4
+    ptr-get            marine_ik                    100.3/128.4 c 99.9  100.4/125.8 c100.6   99.0/125.9 c100.5  100.7/126.2 c100.5
+    ptr-get            nested depth 48               95.1/123.4   94.7/130.8   94.2/127.1   94.4/123.6
+## Windows arm64 | Cobalt 100 | machines 8 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 4 | of those under 100 in every build on some machine: 1
+    build              array append 1M uint         100.4/100.2 c100.0  100.1/100.5 c100.2  101.1/100.6 c100.3   99.7/100.9 c100.4  100.1/100.4 c 99.7  100.0/101.0 c 99.9   99.6/101.4 c100.4  100.3/100.6 c100.1
+    build              object add 200k strn/uint    101.5/100.0 c100.0   99.9/100.5 c100.3   99.4/102.8 c100.3  101.0/101.5 c100.6  100.7/100.4 c100.4  100.5/100.2 c100.7  100.4/100.8 c100.9  100.9/100.2 c100.1
+  ! obj-iter           mut_obj_iter 8 keys          100.0/100.6 c100.0  103.6/100.4 c100.0  100.0/100.4 c100.0  100.1/100.5 c100.0  100.0/100.1 c100.0  100.1/100.0 c100.0  100.1/100.2 c100.0   99.8/ 99.7 c100.1
+    obj-iter           mut_obj_iter 1024 keys       105.2/105.1 c100.0  103.7/102.6 c101.6  100.5/103.1 c107.8   96.5/102.5 c101.0  101.5/102.6 c100.5  103.1/103.6 c100.0   98.0/101.0 c100.0  103.0/103.1 c102.6
+## Windows x86_64 | AMD EPYC 7763 64-Core Processor | machines 1 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 2 | of those under 100 in every build on some machine: 1
+    write-escape       github_events                 98.0/124.5 c 94.5
+  ! obj-iter           mut_obj_iter 64 keys          99.4/ 99.8 c100.2
+## Windows x86_64 | AMD EPYC 9V45 96-Core Processor | machines 3 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 2 | of those under 100 in every build on some machine: 0
+    read               apache_builds                 98.8/103.9 c101.7  101.2/103.9 c 98.8   97.6/105.5 c 97.4
+    read-in-place      apache_builds                 99.2/109.3  100.9/104.4  101.2/104.5
+## Windows x86_64 | AMD EPYC 9V74 80-Core Processor | machines 2 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 2 | of those under 100 in every build on some machine: 0
+    read               apache_builds                100.0/106.9 c100.3   99.8/106.9 c100.2
+    build              array append 1M uint          99.9/100.4 c100.7  100.5/100.3 c100.5
+## Windows x86_64 | INTEL(R) XEON(R) PLATINUM 8573C | machines 1 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 4 | of those under 100 in every build on some machine: 0
+    read               marine_ik                     98.1/106.6 c100.2
+    read-in-place      marine_ik                     98.2/106.6
+    incr-whole         random                        99.8/102.1
+    obj-iter           mut_obj_iter 1024 keys        99.6/100.7 c100.4
+## Windows x86_64 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | machines 1 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 1 | of those under 100 in every build on some machine: 0
+    build              array append 1M uint          99.7/100.3 c100.5
+## macOS arm64 | Apple M1 (Virtual) | machines 4 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 4 | of those under 100 in every build on some machine: 0
+    build              array append 1M uint         100.0/100.1 c101.5  100.3/100.2 c100.4   99.8/101.6 c100.4  100.2/100.4 c100.0
+    build              prepend+remove_first 200k     99.8/100.8 c100.3  100.1/100.2 c 99.9  100.2/101.9 c100.1  100.2/105.5 c100.1
+    obj-iter           mut_obj_iter 1024 keys       110.2/115.4 c110.5   99.8/110.6 c122.3   99.1/110.0 c110.8   99.8/111.2 c111.2
+    ptr-get            mesh                         100.0/100.8 c112.8   99.9/100.2 c113.1  100.1/102.2 c112.4  100.4/104.2 c113.2
+## macOS x86_64 | Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz | machines 5 | builds default ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=5 ; -Xswiftc -Xllvm -Xswiftc -align-all-functions=6 ; -Xswiftc -Xllvm -Xswiftc -align-all-nofallthru-blocks=5
+   rows 238 | under 100 in the first build on some machine: 4 | of those under 100 in every build on some machine: 0
+    read-pretty        mesh                          99.7/106.3 c 96.1   99.3/107.9 c 96.5   99.4/106.7 c 96.2  100.8/107.1 c 96.8   99.2/106.8 c 96.7
+    write-escape       canada                       100.3/101.1 c100.6  100.0/101.5 c100.6   99.9/100.7 c100.0  101.6/101.0 c100.2  100.4/102.5 c100.2
+    write-escape       twitter                       97.5/120.0 c 96.7   97.8/120.0 c 96.9   97.9/119.0 c 96.6   97.9/119.9 c 97.0   97.8/120.1 c 97.3
+    obj-iter           mut_obj_iter 1024 keys        99.9/100.7 c101.1  100.4/100.9 c100.0   99.5/100.8 c100.8  101.4/100.7 c100.2  101.0/100.9 c100.6

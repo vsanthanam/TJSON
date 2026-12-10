@@ -1,0 +1,82 @@
+`obj-iter mut_obj_iter`: the two timed loops under Windows on arm64 at c4a36a5 (run 48453740163 at 3a500d3, a
+`windows-11-arm` job, `object PhaseBench` of ci-prof.sh: the whole-module build puts the benchmark's closures
+in that object, and a COFF object has no names for private functions, so the two are found by their shape).
+Addresses are offsets within each closure's section.
+
+The first closure:
+
+         38:      	mov	x10, xzr
+         3c:      	b	0x4c <.text+0x4c>
+         40:      	add	x10, x10, #0x1
+         44:      	cmp	x10, x9
+         48:      	b.eq	0xb0 <.text+0xb0>
+         4c:      	cbz	x1, 0x40 <.text+0x40>
+         50:      	ldr	x11, [x1]
+         54:      	mvn	w12, w11
+         58:      	tst	x12, #0x7
+         5c:      	b.ne	0x40 <.text+0x40>
+         60:      	cmp	x11, #0x100
+         64:      	b.hs	0x78 <.text+0x78>
+         68:      	mov	x12, xzr
+         6c:      	cmp	x11, #0x100
+         70:      	b.lo	0x40 <.text+0x40>
+         74:      	b	0x84 <.text+0x84>
+         78:      	ldr	x12, [x1, #0x8]
+         7c:      	cmp	x11, #0x100
+         80:      	b.lo	0x40 <.text+0x40>
+         84:      	lsr	x11, x11, #8
+         88:      	ldr	x12, [x12, #0x10]
+         8c:      	ldr	x12, [x12, #0x10]
+         90:      	cbz	x12, 0x40 <.text+0x40>
+         94:      	ldr	x12, [x12, #0x10]
+         98:      	cbz	x12, 0x144 <.text+0x144>
+         9c:      	ldr	x13, [x12, #0x8]
+         a0:      	subs	x11, x11, #0x1
+         a4:      	add	x8, x13, x8
+         a8:      	b.ne	0x8c <.text+0x8c>
+         ac:      	b	0x40 <.text+0x40>
+         b0:      	subs	x10, x2, #0x1
+
+The second closure:
+
+         24:      	mov	x10, xzr
+         28:      	b	0x38 <.text+0x38>
+         2c:      	add	x10, x10, #0x1
+         30:      	cmp	x10, x9
+         34:      	b.eq	0x9c <.text+0x9c>
+         38:      	cbz	x1, 0x2c <.text+0x2c>
+         3c:      	ldr	x11, [x1]
+         40:      	mvn	w12, w11
+         44:      	tst	x12, #0x7
+         48:      	b.ne	0x2c <.text+0x2c>
+         4c:      	cmp	x11, #0x100
+         50:      	b.hs	0x64 <.text+0x64>
+         54:      	mov	x12, xzr
+         58:      	cmp	x11, #0x100
+         5c:      	b.lo	0x2c <.text+0x2c>
+         60:      	b	0x70 <.text+0x70>
+         64:      	ldr	x12, [x1, #0x8]
+         68:      	cmp	x11, #0x100
+         6c:      	b.lo	0x2c <.text+0x2c>
+         70:      	lsr	x11, x11, #8
+         74:      	ldr	x12, [x12, #0x10]
+         78:      	ldr	x12, [x12, #0x10]
+         7c:      	cbz	x12, 0x2c <.text+0x2c>
+         80:      	ldr	x12, [x12, #0x10]
+         84:      	cbz	x12, 0x114 <.text+0x114>
+         88:      	ldr	x13, [x12, #0x8]
+         8c:      	subs	x11, x11, #0x1
+         90:      	add	x8, x13, x8
+         94:      	b.ne	0x78 <.text+0x78>
+         98:      	b	0x2c <.text+0x2c>
+
+From the outer loop's increment to the jump that closes it the two are the same twenty-eight instructions with
+the same registers and the same jumps; the one difference is how far away the exit for a null value is (`cbz
+x12` at 0x98 and 0x84), which is never taken. The Linux build's two loops are twenty-eight instructions each as well
+(obj-iter-places-28cc8b4-linux-aarch64-neoverse-n2.txt). The first closure's loop starts 0x14 bytes later in
+its function than the second's. Which of the two walks yyjson's object was not determined: nothing in
+either names a library.
+
+The row this was read for: `obj-iter mut_obj_iter 8 keys` on the Cobalt 100 at c4a36a5, 97.8-99.8% in every
+round of the three builds on two machines of five, 100.0-101.0% in the default build on two others, and
+98.0% and 101.5% on the fifth; the control 99.9-100.1% in the default build on all five.

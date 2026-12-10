@@ -1,0 +1,48 @@
+`write-float canada.json` on the Xeon Platinum 8370C under Linux: whether the row answers to where the float
+writer's bytes fall or to the instructions that run. Run 48440635815 (dispatched at 95af242, whose library is
+c4a36a5's; sixty ubuntu-24.04 jobs gated on the processor, one machine; run 48431087131 before it drew none).
+Hand builds (Benchmarks/Scratch/tools/hand-build.sh), groups `write-float` and `control-write-float`, six
+rounds in each build. Each number is the `best` column of one round; left of the bar TJSON against yyjson,
+right of it yyjson's control copy against yyjson.
+
+The question. Padding that the path jumps over had left the row where it was while padding that runs moved it
+by up to 3.4 points either way (write-float-placement-0d2ac2a-linux-x86_64-xeon-8370c.txt), and a compiler's
+padding is one no-op of the needed length. If the row answers to addresses, the same number of bytes moves it
+alike however many instructions they are; if it answers to the instructions, it does not.
+
+The builds. `insert0-B-HEX` puts the bytes HEX at the top of block B of TJSON's writeF32Raw as instructions
+that run when the block does, and `cinsert-B-HEX` does the same to write_f32_raw of yyjson's control copy.
+Block 2 of each is the cold block for a zero, which the path of this document jumps over; block 5 of TJSON's
+and 6 of yyjson's is the block with `tzcnt`; block 11 of each is on the path.
+- 0f1f4000: one no-op of four bytes. 66906690: two of two bytes. 90909090: four of one byte.
+- 0f1f440000: one of five bytes. 9090909090: five of one byte.
+- 0f1f8400000000000f1f840000000000: two of eight bytes, which leaves every later instruction at the same
+  offset from a 16-byte boundary.
+
+plain  99.1/99.2/99.2/99.3/98.9/99.1 | 93.1/99.6/99.6/99.9/99.8/99.8
+insert0-2-0f1f4000+cinsert-2-0f1f4000  99.9/100.0/100.1/99.9/99.9/100.0 | 99.6/99.7/99.5/107.0/99.6/99.6
+insert0-5-0f1f4000+cinsert-6-0f1f4000  101.4/101.1/101.4/101.2/101.3/101.2 | 99.9/99.9/99.7/99.9/99.8/100.0
+insert0-5-66906690+cinsert-6-66906690  100.4/100.8/100.6/100.6/100.9/100.6 | 97.7/98.1/97.9/97.4/97.6/98.2
+insert0-5-90909090+cinsert-6-90909090  99.7/99.5/99.7/99.5/99.6/99.6 | 98.6/99.2/98.7/99.2/106.7/99.1
+insert0-5-(2x8)+cinsert-6-(2x8)  101.0/100.9/101.0/100.8/100.8/101.0 | 98.5/98.6/98.6/98.6/98.4/98.5
+insert0-11-0f1f440000+cinsert-11-0f1f440000  96.8/96.7/97.2/96.8/97.0/96.4 | 101.0/101.1/100.9/101.0/100.9/101.0
+insert0-11-9090909090+cinsert-11-9090909090  99.4/99.4/99.3/107.9/99.0/99.5 | 99.8/99.7/99.8/99.6/99.7/99.9
+insert0-11-(2x8)+cinsert-11-(2x8)  98.6/98.6/98.6/98.7/98.7/98.7 | 100.2/100.0/100.2/100.1/100.0/100.0
+
+What the numbers show:
+- The same four bytes at the same place read differently by how many instructions they are. In TJSON's
+  writer at block 5: one no-op 101.1-101.4%, two 100.4-100.9%, four 99.5-99.7%, against 98.9-99.3% with
+  nothing. In yyjson's at block 6: one 99.7-100.0%, two 97.4-98.2%, four 98.6-99.2%, against 99.6-99.9%
+  (one round of 93.1% and one of 106.7% left out).
+- At block 11 one no-op of five bytes takes TJSON's writer to 96.4-97.2% and five of one byte leave it at
+  99.0-99.5% (one round of 107.9% left out); yyjson's reads 100.9-101.1% and 99.6-99.9%.
+- Sixteen bytes in two no-ops, after which no later instruction has moved within its 16 bytes, still move
+  the row: 100.8-101.0% and 98.6-98.7% in TJSON's writer, 98.4-98.6% and 100.0-100.2% in yyjson's.
+- Four bytes in the block that is jumped over read 99.9-100.1% for TJSON's writer, 0.8 above nothing, where
+  the earlier file had jumped-over padding of nine and ten bytes change nothing; for yyjson's they read
+  99.5-99.7%.
+- So the row answers to the sequence of instructions that runs and not only to their addresses, and
+  yyjson's writer answers as TJSON's does: against its own unedited self it runs from 97.4% to 101.1% with
+  one to five no-ops added, and TJSON's from 96.4% to 101.4%. The compiler's placement of TJSON's writer is
+  one point of that range (98.9-99.3% on this machine, 98.1-98.3% on the two of the earlier file).
+- What in the processor counts the instructions is not measured: no counter is readable on these machines.

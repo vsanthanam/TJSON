@@ -1,0 +1,245 @@
+The `build` group at dcef592 on every platform: the pool's grow function with yyjson's parameters against the form it
+had, and the two forms of `mutObjAdd`'s hints (run 48421723987).
+
+dcef592 is f5bea5f with one change and two flags. The change: `valPoolGrow` takes the pool's address and the
+allocator's, as `unsafe_yyjson_val_pool_grow` does, and `mutVal` reads and writes the cursor through that address.
+With the document as the parameter the compiler stored the cursor through the document's register and a displacement
+in the loops of the group; with the pool as the parameter it holds the cursor's address in a register, as yyjson's
+loops do, and `array append 1M uint` is yyjson's loop instruction for instruction under Linux on x86-64. The flags:
+`TJSON_POOL_VIA_DOC` restores the old form ("oldpool" below), and `TJSON_OBJ_ADD_ALL_HINTS` puts a hint on every check
+of `mutObjAdd`, the form before f5bea5f ("allhints"). Each job built the four combinations and ran the group six
+times in each. A line is one kind of machine and one build: the median of the best column over all rounds of all
+machines, the least and greatest, the rounds at 100% or more, and the median time of a pass on each side in
+nanoseconds (y yyjson, t TJSON).
+
+What was kept (c4a36a5): the new pool form on every platform, the hints of f5bea5f ("default" below) under Linux and
+Windows on x86-64, and a hint on every check ("allhints") everywhere else.
+- The pool form. `array append 1M uint` reads 100.0% for 91.4% on three Intel Macs and 100.1% for 98.8% on the EPYC
+  9V45; on two EPYC 7763 under Linux it reads 99.8% for 106.0%, the old form having had TJSON's loop at the faster of
+  that processor's two speeds. `prepend` reads 100.0% for 94.4% on those two EPYC 7763, 100.2% for 99.0% on three Cobalt
+  100 and 100.0% for 103.5% on the Intel Macs. `object add` reads 100.2% for 96.8% on the Intel Macs with the hints of
+  f5bea5f, and 100.8% for 119.9% on two EPYC 9V74 under Linux, a processor that runs TJSON's loop at one of two
+  speeds a fifth apart according to where it is placed (object-add-weights-f5bea5f-linux-x86_64.txt has three
+  placements of it). The other kinds are level in all three rows.
+- The hints, with the new pool form. `object add` reads 106.5% with a hint on every check and 100.2% with the hints of
+  f5bea5f on the Intel Macs, 120.2% and 113.5% on the Apple M1, 101.4% (six rounds of six at 100% or more) and 99.5%
+  (two of six) on a Neoverse-V3 under Linux; on an EPYC 9V45 under Linux it reads 99.0% (two of six) and 100.8% (six
+  of six). The Neoverse-N2, the Cobalt 100 and every x86-64 kind under Windows are level, as are the other x86-64
+  kinds under Linux but the Xeon 8573C, where the row spans 74-139% in every build.
+
+## build object add
+   macos-15-intel | i7-8700B | machines 3   default           100.2 [ 98.8..102.4] 11/18 y 8.570 t 8.600
+   macos-15-intel | i7-8700B | machines 3   oldpool           96.8 [ 95.6.. 98.4] 0/18 y 8.630 t 8.920
+   macos-15-intel | i7-8700B | machines 3   allhints          106.5 [105.1..108.3] 18/18 y 9.030 t 8.480
+   macos-15-intel | i7-8700B | machines 3   oldpool+allhints  106.2 [103.3..107.8] 18/18 y 9.630 t 9.120
+   macos-26 | Apple M1 | machines 3         default           113.5 [111.7..114.5] 18/18 y 4.760 t 4.190
+   macos-26 | Apple M1 | machines 3         oldpool           113.7 [112.5..115.0] 18/18 y 4.740 t 4.170
+   macos-26 | Apple M1 | machines 3         allhints          120.2 [119.3..120.9] 18/18 y 4.710 t 3.920
+   macos-26 | Apple M1 | machines 3         oldpool+allhints  120.0 [118.7..121.8] 18/18 y 4.710 t 3.910
+   ubuntu-24.04 | 6975P-C | machines 4      default           101.0 [ 99.5..104.6] 19/24 y 2.540 t 2.515
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool           100.7 [ 96.3..104.4] 16/24 y 2.540 t 2.510
+   ubuntu-24.04 | 6975P-C | machines 4      allhints          100.8 [ 96.3..104.5] 19/24 y 2.540 t 2.520
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool+allhints  100.4 [ 96.5..103.1] 16/24 y 2.535 t 2.520
+   ubuntu-24.04 | 8573C | machines 1        default           99.2 [ 74.1..117.0] 2/ 6 y 4.260 t 4.365
+   ubuntu-24.04 | 8573C | machines 1        oldpool           98.5 [ 79.4..136.5] 2/ 6 y 4.305 t 4.385
+   ubuntu-24.04 | 8573C | machines 1        allhints          109.2 [ 99.7..139.3] 5/ 6 y 4.390 t 4.195
+   ubuntu-24.04 | 8573C | machines 1        oldpool+allhints  99.5 [ 98.9..100.2] 2/ 6 y 4.375 t 4.395
+   ubuntu-24.04 | EPYC 7763 | machines 2    default           101.5 [ 97.4..102.4] 10/12 y 3.215 t 3.245
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool           99.2 [ 92.1..104.1] 3/12 y 3.135 t 3.160
+   ubuntu-24.04 | EPYC 7763 | machines 2    allhints          101.5 [ 96.4..102.8] 8/12 y 3.165 t 3.120
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool+allhints  103.0 [ 98.6..109.6] 9/12 y 3.190 t 3.110
+   ubuntu-24.04 | EPYC 9V45 | machines 1    default           100.8 [100.4..101.0] 6/ 6 y 1.740 t 1.725
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool           100.4 [ 99.9..110.5] 5/ 6 y 1.705 t 1.700
+   ubuntu-24.04 | EPYC 9V45 | machines 1    allhints          99.0 [ 98.0..100.6] 2/ 6 y 1.600 t 1.625
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool+allhints  98.5 [ 90.8..100.0] 1/ 6 y 1.600 t 1.630
+   ubuntu-24.04 | EPYC 9V74 | machines 2    default           100.8 [100.4..121.2] 12/12 y 2.560 t 2.540
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool           119.9 [100.4..122.1] 12/12 y 2.865 t 2.400
+   ubuntu-24.04 | EPYC 9V74 | machines 2    allhints          100.8 [ 99.4..103.0] 10/12 y 2.885 t 2.840
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool+allhints  100.5 [ 99.1..102.3] 9/12 y 2.880 t 2.845
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 default           101.2 [100.5..102.9] 18/18 y 3.920 t 3.870
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool           101.5 [100.6..102.5] 18/18 y 3.935 t 3.885
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 allhints          101.2 [ 99.2..102.2] 17/18 y 3.980 t 3.930
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool+allhints  100.9 [100.0..101.3] 18/18 y 3.940 t 3.925
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 default           99.5 [ 96.7..100.3] 2/ 6 y 3.720 t 3.760
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool           99.0 [ 98.6..100.7] 2/ 6 y 3.860 t 3.870
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 allhints          101.4 [100.3..111.1] 6/ 6 y 4.000 t 3.945
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool+allhints  99.2 [ 98.6..100.1] 2/ 6 y 3.970 t 4.005
+   windows-11-arm | Cobalt 100 | machines 3 default           100.6 [100.0..101.2] 18/18 y 6.655 t 6.605
+   windows-11-arm | Cobalt 100 | machines 3 oldpool           100.4 [ 99.6..101.0] 16/18 y 6.605 t 6.570
+   windows-11-arm | Cobalt 100 | machines 3 allhints          100.3 [ 99.4..100.9] 14/18 y 6.690 t 6.640
+   windows-11-arm | Cobalt 100 | machines 3 oldpool+allhints  100.5 [ 99.8..101.2] 17/18 y 6.620 t 6.595
+   windows-2025 | 8573C | machines 1        default           99.8 [ 98.9..101.2] 1/ 6 y 16.775 t 16.780
+   windows-2025 | 8573C | machines 1        oldpool           101.0 [100.0..102.2] 6/ 6 y 16.870 t 16.690
+   windows-2025 | 8573C | machines 1        allhints          100.2 [ 98.9..100.9] 5/ 6 y 16.865 t 16.810
+   windows-2025 | 8573C | machines 1        oldpool+allhints  101.2 [100.8..101.9] 6/ 6 y 16.955 t 16.725
+   windows-2025 | EPYC 7763 | machines 2    default           101.8 [100.6..104.3] 12/12 y 10.215 t 10.045
+   windows-2025 | EPYC 7763 | machines 2    oldpool           97.3 [ 93.1..102.6] 4/12 y 10.340 t 10.700
+   windows-2025 | EPYC 7763 | machines 2    allhints          101.0 [ 96.0..102.7] 10/12 y 10.065 t 10.125
+   windows-2025 | EPYC 7763 | machines 2    oldpool+allhints  101.3 [ 99.7..103.3] 10/12 y 10.060 t 9.895
+   windows-2025 | EPYC 9V74 | machines 1    default           102.1 [101.4..103.7] 6/ 6 y 10.340 t 10.165
+   windows-2025 | EPYC 9V74 | machines 1    oldpool           102.8 [101.5..103.4] 6/ 6 y 10.490 t 10.225
+   windows-2025 | EPYC 9V74 | machines 1    allhints          101.6 [100.2..102.0] 6/ 6 y 10.570 t 10.460
+   windows-2025 | EPYC 9V74 | machines 1    oldpool+allhints  101.8 [100.4..102.3] 6/ 6 y 10.685 t 10.505
+
+## build array append 1M uint
+   macos-15-intel | i7-8700B | machines 3   default           100.0 [ 98.9..101.5] 9/18 y 4.505 t 4.525
+   macos-15-intel | i7-8700B | machines 3   oldpool           91.4 [ 83.3.. 93.8] 0/18 y 4.515 t 4.955
+   macos-15-intel | i7-8700B | machines 3   allhints          100.4 [ 96.3..103.1] 10/18 y 4.740 t 4.685
+   macos-15-intel | i7-8700B | machines 3   oldpool+allhints  108.5 [104.8..114.8] 18/18 y 5.365 t 4.970
+   macos-26 | Apple M1 | machines 3         default           99.9 [ 96.4..101.2] 9/18 y 2.400 t 2.405
+   macos-26 | Apple M1 | machines 3         oldpool           100.0 [ 97.5..102.1] 9/18 y 2.390 t 2.390
+   macos-26 | Apple M1 | machines 3         allhints          100.0 [ 98.9..101.2] 9/18 y 2.360 t 2.355
+   macos-26 | Apple M1 | machines 3         oldpool+allhints  100.0 [ 96.9..101.7] 11/18 y 2.350 t 2.345
+   ubuntu-24.04 | 6975P-C | machines 4      default           100.0 [ 99.2..101.1] 13/24 y 1.730 t 1.730
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool           100.2 [ 99.4..101.2] 19/24 y 1.730 t 1.720
+   ubuntu-24.04 | 6975P-C | machines 4      allhints          100.0 [ 98.1..100.8] 14/24 y 1.720 t 1.725
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool+allhints  99.4 [ 97.6..100.0] 1/24 y 1.725 t 1.740
+   ubuntu-24.04 | 8573C | machines 1        default           100.5 [ 99.1..101.8] 4/ 6 y 2.765 t 2.745
+   ubuntu-24.04 | 8573C | machines 1        oldpool           99.5 [ 98.7.. 99.8] 0/ 6 y 2.755 t 2.765
+   ubuntu-24.04 | 8573C | machines 1        allhints          99.5 [ 98.5..101.2] 3/ 6 y 2.765 t 2.770
+   ubuntu-24.04 | 8573C | machines 1        oldpool+allhints  101.7 [ 99.7..103.1] 5/ 6 y 2.755 t 2.715
+   ubuntu-24.04 | EPYC 7763 | machines 2    default           99.8 [ 99.4..100.3] 5/12 y 2.225 t 2.225
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool           106.0 [102.0..108.0] 12/12 y 2.205 t 2.070
+   ubuntu-24.04 | EPYC 7763 | machines 2    allhints          100.0 [ 99.5..100.5] 6/12 y 2.160 t 2.155
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool+allhints  100.0 [ 99.5..100.4] 6/12 y 2.050 t 2.055
+   ubuntu-24.04 | EPYC 9V45 | machines 1    default           100.1 [ 99.4..100.5] 3/ 6 y 0.990 t 0.985
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool           98.8 [ 98.5.. 99.1] 0/ 6 y 0.970 t 0.985
+   ubuntu-24.04 | EPYC 9V45 | machines 1    allhints          100.0 [ 99.6..100.5] 3/ 6 y 0.925 t 0.920
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool+allhints  102.3 [101.9..103.4] 6/ 6 y 0.930 t 0.905
+   ubuntu-24.04 | EPYC 9V74 | machines 2    default           100.0 [ 99.8..100.3] 8/12 y 1.670 t 1.670
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool           100.0 [ 99.9..100.2] 10/12 y 1.675 t 1.675
+   ubuntu-24.04 | EPYC 9V74 | machines 2    allhints          100.0 [ 99.9..100.1] 8/12 y 1.675 t 1.675
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool+allhints  100.0 [ 99.9..100.2] 10/12 y 1.675 t 1.670
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 default           99.7 [ 97.4..102.7] 8/18 y 2.435 t 2.415
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool           100.3 [ 99.0..101.7] 15/18 y 2.510 t 2.510
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 allhints          100.2 [ 99.0..102.6] 11/18 y 2.505 t 2.490
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool+allhints  99.9 [ 99.0..101.9] 8/18 y 2.455 t 2.455
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 default           99.5 [ 98.1..100.6] 2/ 6 y 2.320 t 2.325
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool           99.6 [ 97.8..100.8] 2/ 6 y 2.325 t 2.355
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 allhints          99.8 [ 96.7.. 99.9] 0/ 6 y 2.430 t 2.445
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool+allhints  99.8 [ 99.4..101.4] 3/ 6 y 2.420 t 2.415
+   windows-11-arm | Cobalt 100 | machines 3 default           99.4 [ 98.4..100.9] 7/18 y 5.460 t 5.475
+   windows-11-arm | Cobalt 100 | machines 3 oldpool           100.2 [ 98.3..101.2] 11/18 y 5.490 t 5.495
+   windows-11-arm | Cobalt 100 | machines 3 allhints          99.1 [ 98.0..100.8] 2/18 y 5.575 t 5.615
+   windows-11-arm | Cobalt 100 | machines 3 oldpool+allhints  100.4 [ 99.4..101.2] 12/18 y 5.465 t 5.450
+   windows-2025 | 8573C | machines 1        default           100.2 [ 99.6..100.3] 4/ 6 y 9.505 t 9.515
+   windows-2025 | 8573C | machines 1        oldpool           99.2 [ 99.1..100.0] 1/ 6 y 9.535 t 9.590
+   windows-2025 | 8573C | machines 1        allhints          100.0 [ 99.6..100.6] 3/ 6 y 9.550 t 9.575
+   windows-2025 | 8573C | machines 1        oldpool+allhints  100.6 [100.1..101.5] 6/ 6 y 9.675 t 9.615
+   windows-2025 | EPYC 7763 | machines 2    default           99.7 [ 98.4..101.0] 3/12 y 6.090 t 6.115
+   windows-2025 | EPYC 7763 | machines 2    oldpool           100.2 [ 99.3..101.8] 8/12 y 6.280 t 6.270
+   windows-2025 | EPYC 7763 | machines 2    allhints          100.0 [ 99.3..101.1] 7/12 y 6.185 t 6.210
+   windows-2025 | EPYC 7763 | machines 2    oldpool+allhints  99.9 [ 99.0..100.6] 5/12 y 6.135 t 6.130
+   windows-2025 | EPYC 9V74 | machines 1    default           100.2 [ 99.3..102.0] 4/ 6 y 6.500 t 6.430
+   windows-2025 | EPYC 9V74 | machines 1    oldpool           99.8 [ 99.6..100.6] 2/ 6 y 6.485 t 6.500
+   windows-2025 | EPYC 9V74 | machines 1    allhints          99.7 [ 99.3.. 99.9] 0/ 6 y 6.545 t 6.575
+   windows-2025 | EPYC 9V74 | machines 1    oldpool+allhints  99.8 [ 98.0..101.0] 2/ 6 y 6.615 t 6.630
+
+## build array append 1M strncpy
+   macos-15-intel | i7-8700B | machines 3   default           209.7 [179.8..217.3] 18/18 y 21.310 t 10.140
+   macos-15-intel | i7-8700B | machines 3   oldpool           204.5 [189.5..211.8] 18/18 y 21.765 t 10.575
+   macos-15-intel | i7-8700B | machines 3   allhints          210.9 [195.9..227.7] 18/18 y 21.840 t 10.410
+   macos-15-intel | i7-8700B | machines 3   oldpool+allhints  208.1 [196.2..234.2] 18/18 y 22.240 t 10.710
+   macos-26 | Apple M1 | machines 3         default           140.7 [134.9..144.0] 18/18 y 3.875 t 2.745
+   macos-26 | Apple M1 | machines 3         oldpool           140.8 [137.6..146.1] 18/18 y 3.830 t 2.730
+   macos-26 | Apple M1 | machines 3         allhints          140.9 [139.3..144.2] 18/18 y 3.790 t 2.685
+   macos-26 | Apple M1 | machines 3         oldpool+allhints  141.3 [137.9..142.9] 18/18 y 3.780 t 2.675
+   ubuntu-24.04 | 6975P-C | machines 4      default           107.4 [105.1..111.3] 24/24 y 7.380 t 6.820
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool           107.2 [105.5..110.5] 24/24 y 7.370 t 6.840
+   ubuntu-24.04 | 6975P-C | machines 4      allhints          106.9 [105.9..110.1] 24/24 y 7.235 t 6.750
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool+allhints  107.5 [106.0..109.9] 24/24 y 7.395 t 6.835
+   ubuntu-24.04 | 8573C | machines 1        default           111.3 [109.9..114.2] 6/ 6 y 10.705 t 9.590
+   ubuntu-24.04 | 8573C | machines 1        oldpool           109.8 [107.2..111.3] 6/ 6 y 10.645 t 9.765
+   ubuntu-24.04 | 8573C | machines 1        allhints          109.5 [108.1..111.0] 6/ 6 y 10.655 t 9.780
+   ubuntu-24.04 | 8573C | machines 1        oldpool+allhints  109.3 [108.9..114.1] 6/ 6 y 10.800 t 9.845
+   ubuntu-24.04 | EPYC 7763 | machines 2    default           111.8 [111.3..113.4] 12/12 y 12.750 t 11.405
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool           114.2 [112.5..115.1] 12/12 y 13.060 t 11.395
+   ubuntu-24.04 | EPYC 7763 | machines 2    allhints          112.0 [110.2..113.8] 12/12 y 12.670 t 11.350
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool+allhints  112.0 [111.4..113.3] 12/12 y 12.835 t 11.450
+   ubuntu-24.04 | EPYC 9V45 | machines 1    default           107.9 [107.3..112.3] 6/ 6 y 8.890 t 8.170
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool           115.2 [114.4..115.9] 6/ 6 y 9.305 t 8.065
+   ubuntu-24.04 | EPYC 9V45 | machines 1    allhints          107.3 [106.5..109.8] 6/ 6 y 8.265 t 7.665
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool+allhints  107.4 [107.2..108.2] 6/ 6 y 8.060 t 7.510
+   ubuntu-24.04 | EPYC 9V74 | machines 2    default           120.8 [117.8..125.9] 12/12 y 11.230 t 9.335
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool           120.9 [119.1..124.6] 12/12 y 11.370 t 9.450
+   ubuntu-24.04 | EPYC 9V74 | machines 2    allhints          120.6 [116.8..126.4] 12/12 y 11.265 t 9.300
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool+allhints  119.8 [118.0..124.8] 12/12 y 11.175 t 9.315
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 default           101.0 [100.6..102.3] 18/18 y 9.340 t 9.220
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool           101.5 [100.3..102.2] 18/18 y 9.285 t 9.155
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 allhints          101.0 [ 99.3..101.8] 16/18 y 9.170 t 9.110
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool+allhints  100.9 [ 99.0..102.2] 14/18 y 9.170 t 9.135
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 default           101.8 [ 99.4..102.1] 5/ 6 y 7.445 t 7.295
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool           101.6 [ 99.7..102.4] 4/ 6 y 7.440 t 7.340
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 allhints          100.2 [ 99.8..101.7] 4/ 6 y 7.275 t 7.285
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool+allhints  100.2 [ 99.8..101.6] 5/ 6 y 7.250 t 7.245
+   windows-11-arm | Cobalt 100 | machines 3 default           100.5 [100.0..102.6] 18/18 y 8.675 t 8.600
+   windows-11-arm | Cobalt 100 | machines 3 oldpool           100.5 [ 99.8..101.5] 17/18 y 8.620 t 8.545
+   windows-11-arm | Cobalt 100 | machines 3 allhints          100.5 [ 99.3..100.7] 16/18 y 8.605 t 8.580
+   windows-11-arm | Cobalt 100 | machines 3 oldpool+allhints  100.3 [ 99.4..100.6] 16/18 y 8.595 t 8.570
+   windows-2025 | 8573C | machines 1        default           106.2 [106.0..106.8] 6/ 6 y 14.290 t 13.450
+   windows-2025 | 8573C | machines 1        oldpool           109.1 [108.5..111.2] 6/ 6 y 14.725 t 13.495
+   windows-2025 | 8573C | machines 1        allhints          106.4 [105.6..108.7] 6/ 6 y 14.405 t 13.515
+   windows-2025 | 8573C | machines 1        oldpool+allhints  103.5 [102.6..104.5] 6/ 6 y 14.115 t 13.710
+   windows-2025 | EPYC 7763 | machines 2    default           120.1 [119.1..121.8] 12/12 y 11.540 t 9.620
+   windows-2025 | EPYC 7763 | machines 2    oldpool           120.1 [116.9..122.6] 12/12 y 11.820 t 9.775
+   windows-2025 | EPYC 7763 | machines 2    allhints          119.5 [117.8..120.4] 12/12 y 11.750 t 9.810
+   windows-2025 | EPYC 7763 | machines 2    oldpool+allhints  121.0 [118.8..123.2] 12/12 y 11.780 t 9.755
+   windows-2025 | EPYC 9V74 | machines 1    default           116.3 [112.2..122.8] 6/ 6 y 11.275 t 9.615
+   windows-2025 | EPYC 9V74 | machines 1    oldpool           111.3 [110.6..111.6] 6/ 6 y 10.755 t 9.685
+   windows-2025 | EPYC 9V74 | machines 1    allhints          114.7 [111.0..119.8] 6/ 6 y 11.205 t 9.745
+   windows-2025 | EPYC 9V74 | machines 1    oldpool+allhints  115.2 [112.0..123.0] 6/ 6 y 11.415 t 9.840
+
+## build prepend
+   macos-15-intel | i7-8700B | machines 3   default           100.0 [ 97.8..101.5] 9/18 y 4.085 t 4.060
+   macos-15-intel | i7-8700B | machines 3   oldpool           103.5 [101.7..105.2] 18/18 y 4.140 t 3.995
+   macos-15-intel | i7-8700B | machines 3   allhints          99.8 [ 98.0..101.7] 8/18 y 4.220 t 4.235
+   macos-15-intel | i7-8700B | machines 3   oldpool+allhints  99.8 [ 99.1..102.6] 8/18 y 4.490 t 4.510
+   macos-26 | Apple M1 | machines 3         default           100.1 [ 99.0..101.2] 12/18 y 2.660 t 2.660
+   macos-26 | Apple M1 | machines 3         oldpool           100.0 [ 99.4..101.5] 9/18 y 2.645 t 2.640
+   macos-26 | Apple M1 | machines 3         allhints          100.0 [ 98.7..100.8] 13/18 y 2.630 t 2.630
+   macos-26 | Apple M1 | machines 3         oldpool+allhints  99.8 [ 96.6..102.0] 5/18 y 2.610 t 2.630
+   ubuntu-24.04 | 6975P-C | machines 4      default           100.0 [ 99.8..100.1] 17/24 y 1.460 t 1.460
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool           99.9 [ 99.1..100.1] 7/24 y 1.460 t 1.460
+   ubuntu-24.04 | 6975P-C | machines 4      allhints          100.0 [ 99.9..100.2] 21/24 y 1.460 t 1.460
+   ubuntu-24.04 | 6975P-C | machines 4      oldpool+allhints  100.0 [ 99.8..100.2] 16/24 y 1.455 t 1.460
+   ubuntu-24.04 | 8573C | machines 1        default           100.1 [ 99.8..101.2] 5/ 6 y 2.150 t 2.150
+   ubuntu-24.04 | 8573C | machines 1        oldpool           100.0 [ 99.6..100.4] 3/ 6 y 2.150 t 2.150
+   ubuntu-24.04 | 8573C | machines 1        allhints          99.8 [ 98.6.. 99.9] 0/ 6 y 2.150 t 2.155
+   ubuntu-24.04 | 8573C | machines 1        oldpool+allhints  99.3 [ 97.1..100.2] 1/ 6 y 2.025 t 2.050
+   ubuntu-24.04 | EPYC 7763 | machines 2    default           100.0 [ 99.8..100.1] 10/12 y 1.600 t 1.600
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool           94.4 [ 94.0.. 94.8] 0/12 y 1.510 t 1.600
+   ubuntu-24.04 | EPYC 7763 | machines 2    allhints          100.0 [ 99.9..101.2] 11/12 y 1.600 t 1.595
+   ubuntu-24.04 | EPYC 7763 | machines 2    oldpool+allhints  99.2 [ 98.9..100.5] 2/12 y 1.580 t 1.600
+   ubuntu-24.04 | EPYC 9V45 | machines 1    default           100.2 [100.1..100.5] 6/ 6 y 0.970 t 0.970
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool           100.7 [100.6..100.9] 6/ 6 y 0.955 t 0.950
+   ubuntu-24.04 | EPYC 9V45 | machines 1    allhints          99.7 [ 99.5..100.7] 1/ 6 y 0.890 t 0.890
+   ubuntu-24.04 | EPYC 9V45 | machines 1    oldpool+allhints  99.9 [ 99.9..100.1] 1/ 6 y 0.890 t 0.890
+   ubuntu-24.04 | EPYC 9V74 | machines 2    default           100.0 [100.0..100.0] 12/12 y 1.290 t 1.290
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool           100.0 [ 99.9..100.0] 11/12 y 1.285 t 1.290
+   ubuntu-24.04 | EPYC 9V74 | machines 2    allhints          100.0 [ 99.9..100.1] 11/12 y 1.290 t 1.290
+   ubuntu-24.04 | EPYC 9V74 | machines 2    oldpool+allhints  100.0 [100.0..100.1] 12/12 y 1.290 t 1.290
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 default           101.8 [101.3..102.3] 18/18 y 2.690 t 2.640
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool           101.7 [101.5..102.4] 18/18 y 2.680 t 2.640
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 allhints          101.8 [100.8..102.2] 18/18 y 2.690 t 2.640
+   ubuntu-24.04-arm | Neoverse-N2 | machines 3 oldpool+allhints  103.0 [101.5..103.4] 18/18 y 2.720 t 2.640
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 default           99.6 [ 99.4.. 99.9] 0/ 6 y 2.570 t 2.575
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool           99.3 [ 98.9.. 99.7] 0/ 6 y 2.560 t 2.570
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 allhints          99.7 [ 99.5.. 99.7] 0/ 6 y 2.560 t 2.575
+   ubuntu-24.04-arm | Neoverse-V3 | machines 1 oldpool+allhints  101.2 [100.5..101.6] 6/ 6 y 2.605 t 2.570
+   windows-11-arm | Cobalt 100 | machines 3 default           100.2 [ 99.9..101.1] 16/18 y 2.615 t 2.610
+   windows-11-arm | Cobalt 100 | machines 3 oldpool           99.0 [ 98.6..101.0] 1/18 y 2.620 t 2.650
+   windows-11-arm | Cobalt 100 | machines 3 allhints          100.3 [ 99.8..101.7] 16/18 y 2.620 t 2.610
+   windows-11-arm | Cobalt 100 | machines 3 oldpool+allhints  100.2 [ 99.4..101.7] 15/18 y 2.610 t 2.610
+   windows-2025 | 8573C | machines 1        default           103.0 [101.1..103.7] 6/ 6 y 5.005 t 4.880
+   windows-2025 | 8573C | machines 1        oldpool           102.2 [100.6..103.4] 6/ 6 y 5.045 t 4.970
+   windows-2025 | 8573C | machines 1        allhints          102.0 [102.0..103.2] 6/ 6 y 5.070 t 4.935
+   windows-2025 | 8573C | machines 1        oldpool+allhints  102.5 [101.3..103.9] 6/ 6 y 5.090 t 4.980
+   windows-2025 | EPYC 7763 | machines 2    default           126.6 [124.0..128.6] 12/12 y 3.655 t 2.890
+   windows-2025 | EPYC 7763 | machines 2    oldpool           129.7 [124.3..130.9] 12/12 y 3.710 t 2.860
+   windows-2025 | EPYC 7763 | machines 2    allhints          127.5 [125.1..129.4] 12/12 y 3.630 t 2.850
+   windows-2025 | EPYC 7763 | machines 2    oldpool+allhints  126.2 [125.4..127.5] 12/12 y 3.600 t 2.850
+   windows-2025 | EPYC 9V74 | machines 1    default           123.0 [122.4..123.8] 6/ 6 y 3.320 t 2.685
+   windows-2025 | EPYC 9V74 | machines 1    oldpool           123.7 [122.3..124.6] 6/ 6 y 3.340 t 2.700
+   windows-2025 | EPYC 9V74 | machines 1    allhints          122.8 [121.6..123.8] 6/ 6 y 3.365 t 2.740
+   windows-2025 | EPYC 9V74 | machines 1    oldpool+allhints  123.1 [122.4..124.3] 6/ 6 y 3.345 t 2.725
+

@@ -1,0 +1,102 @@
+`obj-iter mut_obj_iter`: the two loops by themselves. At c4a36a5 the row for 64 keys reads 97.2-97.3% in the
+default build and 98.8-99.1% at best in the three others on six EPYC 7763 of six under Linux, with its control
+at 100.0-100.2%, and 96.7-98.7% in the default build on nine EPYC 9V74 of ten (99.8-101.2% in the best of the
+others); at f5bea5f it was under 100% in the default build on no EPYC 7763 and read 99.7-100.9% on the EPYC
+9V74. No source that the row runs changed between the two heads: the iterator and the layout of the values
+are the same, and the closures were compiled again around them.
+
+The two closures at c4a36a5 (plain hand build, `...Build...U9_` and `U10_` of tjson-bench) are the same
+instructions with the same registers from entry to return, but for a stack protector outside the loop on
+yyjson's side and two no-ops of different lengths that pad the inner loop's top, each run once for a walk.
+yyjson's inner loop of seven instructions starts at 0 within a 64-byte line and TJSON's at 32.
+
+`Benchmarks/Scratch/tools/micro/objiter.S` holds both loops byte for byte, each at every one of the 64 starts
+within a line, and `objiter.c` walks an object of 8, 64 and 1024 keys with each (262,144 keys a run, 61 runs
+in a new order each round) and times a chain of multiplications for the length of a cycle. Run 48448280700 at
+4990d25, twenty-four ubuntu-24.04 jobs, job `micro objiter` twice in each.
+
+1. EPYC 7763 (four machines; a cycle is 0.3083 ns on each). Median cycles for one walk of the 64 keys, by start
+   (0 to 63, sixteen to a row), first machine, first round:
+
+   yyjson's loop
+       457   457   456   456   454   454   439   441   438   438   442   443   443   439   443   441
+       443   443   443   454   449   449   450   462   460   460   460   460   466   440   442   441
+       460   459   460   460   460   459   460   458   460   460   456   457   452   457   457   457
+       457   457   457   457   454   454   454   454   454   453   453   453   453   460   460   459
+   TJSON's loop
+       457   454   454   454   454   454   454   454   454   454   459   458   459   457   456   456
+       456   453   457   457   454   454   440   441   440   438   443   440   446   446   446   445
+       446   443   443   460   453   453   453   469   465   465   465   465   466   443   443   441
+       457   457   457   457   456   457   456   457   457   448   453   453   453   453   454   453
+
+   - A walk takes from 438 to 469 cycles by where the loop starts, 5.2-6.9% between the best start and the
+     worst, for either loop, and the same start reads the same to a cycle or two on a machine's two rounds and
+     on the four machines (one machine-round against another, same loop: 0.97-0.98). For 8 keys the range is
+     26 to 28 cycles (5.0-8.9%) and for 1024 keys 8,875 to 9,313 (4.4-4.9%).
+   - The two loops have the same map once it is read by where the inner loop falls. TJSON's inner loop lies
+     16 bytes nearer the first block of its loop than yyjson's does, and yyjson's row of 64 medians against
+     TJSON's moved by 16 starts agrees at 1.00 for 1024 keys, 0.85-0.89 for 64 and 0.73-0.96 for 8; 16 is the
+     best of the 64 shifts in every machine-round. So on this processor the time of a walk is a function of
+     the inner loop's place within the line, and it is the same function for yyjson's code and TJSON's.
+   - The loop is fastest with the inner loop's start 38 to 50 bytes into the line, where the line's end falls
+     between its three jumps, and at 61 to 63.
+   - In the benchmark on this processor a key takes 2.10 ns with yyjson's loop and 2.15-2.16 ns with TJSON's
+     on all six machines, which is 436 and 446-448 cycles of this clock for a walk: the lowest level of the
+     map and one of its middle ones. The row's 2.8% is the distance between two levels that either loop
+     takes. The benchmark's own starts (32 for yyjson's loop, 16 for TJSON's) read 460 and 456 here, so the
+     start within the line is not all that puts a loop on a level: these copies stand at other addresses and
+     walk an object at another address.
+
+2. The other processors: lowest and highest median over the 64 starts, in cycles for a walk, over all
+   machines and rounds, and the spread between the best and worst start on one machine-round.
+
+   processor (machines)  keys   yyjson's lowest, highest, spread          TJSON's lowest, highest, spread
+   EPYC 9V74 (6)         64     449-452, 454-457, 0.6-1.5%                449-452, 454-457, 0.5-1.8%
+   EPYC 9V74 (6)         8      25, 25-26, 0.4-2.8%                       25, 25, 0.4-1.6%
+   EPYC 9V45 (1)         64     400-405, 406-409, 1.1-1.6%                400-405, 408-409, 1.1-1.8%
+   Xeon 6975P-C (11)     8      23, 25-26, 8.2-14.5%                      23, 24-26, 4.8-14.5%
+   Xeon 6975P-C (11)     64     476-482, 488-495, 2.1-3.1%                477-481, 491-495, 2.4-3.2%
+   Xeon 8573C (2)        8      23-24, 24, 2.5-4.3%                       23-24, 24-25, 3.9-5.6%
+   Xeon 8573C (2)        64     469-471, 471-483, 0.4-2.5%                469-471, 471-483, 0.4-2.6%
+
+   - On the EPYC 9V74 the start within the line moves either loop by at most 1.8%, less than the 1.3-3.3% the
+     row is under 100% there in the default build, and the benchmark's walk takes 430-435 cycles for yyjson's
+     loop and 442-444 for TJSON's on eight machines of ten (1.82-1.84 and 1.87-1.88 ns a key; the other two run
+     a slower clock), both less than the least here (449). So these copies do not model the benchmark
+     on that processor; there the row reads 99.8-101.2% in another build on every machine.
+   - On the Xeon 6975P-C a walk of 8 keys moves by up to 14.5% with the start, for either loop; the row for
+     8 keys reads 99.6-99.8% in the default build on three machines of seven there.
+
+3. The two closures moved in the benchmark itself (run 48453269739 at 3a500d3, whose library and benchmark
+   closures are c4a36a5's; twenty-four ubuntu-24.04 jobs gated on the two processors, two EPYC 7763 and five
+   EPYC 9V74; hand builds, groups `obj-iter` and `control-obj-iter`, three rounds a build). `plain` leaves the
+   closures where the compiler put them: yyjson's 1168 bytes after a 4096-byte boundary and TJSON's 1488 after
+   the same one. `placeSUFFIX@BYTES` starts a closure that many bytes after a 4096-byte boundary of its own;
+   the four other builds have the two closures at their own offsets, at each other's, both at 1168 and both
+   at 1488. `best` column of each round, and the time of a key in that round.
+
+   EPYC 7763 (two machines, six rounds a build)
+   64 keys   plain                    97.0-97.2%, 0 of 6 at 100% or more   yyjson 2.09-2.10 ns   TJSON 2.16 ns
+             yyjson 1168, TJSON 1488  100.6-100.9%, 6 of 6                 yyjson 2.18 ns        TJSON 2.16 ns
+             yyjson 1488, TJSON 1168  100.7-100.9%, 6 of 6                 yyjson 2.18 ns        TJSON 2.16-2.17 ns
+             both 1168                100.8-100.9%, 6 of 6                 yyjson 2.18 ns        TJSON 2.16 ns
+             both 1488                100.6-100.9%, 6 of 6                 yyjson 2.18 ns        TJSON 2.16 ns
+   8 keys    plain                    97.0-98.1%, 0 of 6                   yyjson 0.98-0.99 ns   TJSON 1.01-1.02 ns
+             the four others          99.5-100.3%, 18 of 24, medians 100.0-100.1%   yyjson 1.01-1.02 ns   TJSON 1.01-1.02 ns
+   1024 keys plain                    96.6-100.6%, 1 of 6                  yyjson 2.63-2.73 ns   TJSON 2.71-2.73 ns
+             the four others          99.2-103.5%, 9 of 24, medians 99.5-100.5%     yyjson 2.71-2.82 ns   TJSON 2.71-2.74 ns
+
+   EPYC 9V74 (five machines, fifteen rounds a build; two of the machines run a slower clock)
+   64 keys   plain                    97.0-100.3%, median 98.1%, 2 of 15
+             the four others          99.0-101.9%, medians 99.8%, 99.8%, 99.9% and 100.1%, 24 of 60
+   8 keys    every build              99.3-100.7%, medians 100.0%
+   1024 keys every build              97.6-105.9%, medians 99.6-99.9%
+
+   - On the EPYC 7763 TJSON's loop takes the same time for a key in all five builds (2.16 ns for 64 keys). What
+     the default build has that the others have not is yyjson's loop at a place where it takes 2.09-2.10 ns
+     where it takes 2.18 at each of the four others; the row for 64 keys reads 100.6-100.9% in twenty-four
+     rounds of twenty-four once the closures stand elsewhere, their own two offsets within a page included.
+     So the 2.8% of the default build is a property of one address of yyjson's loop, above the offset within
+     a page, and not of either loop's instructions or of its place within a line or a page.
+   - On the EPYC 9V74 the row is level once the closures are moved (medians 99.8-100.1% for 64 keys), where
+     `plain` reads a median of 98.1%.

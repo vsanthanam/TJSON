@@ -1,0 +1,110 @@
+The float writers without the reload of the digits they have just stored (0706e50, a probe that was not kept; run
+48415658999, hand builds `plain` and `defineProbeNoReload` in each job, three rounds each).
+
+Both libraries make room for the decimal point by loading the eight (or sixteen) bytes of digits just written and
+storing them one byte further on. The digits were written by narrower stores, so the load cannot be forwarded and
+waits for them to reach the cache. The probe stored a register instead of the reloaded bytes, which puts wrong digits
+after the point (the benchmark does not read them) and removes that wait from TJSON only. A line is one kind of
+machine and one row: TJSON's time in the plain build over its time in the probe (median over machines, least and
+greatest), the same for yyjson, which is the same code in both builds and shows what the machines' own drift was, and
+the row in each build.
+
+## macos-15-intel | i7-8700B | machines 1
+   write-float       canada.json      TJSON probe/plain 110.4% [110.4..110.4]  yyjson 108.7%   row plain 104.9 -> probe 107.0
+   write-float       marine_ik.json   TJSON probe/plain 119.6% [119.6..119.6]  yyjson 111.8%   row plain 101.2 -> probe 106.6
+   write-float       mesh.json        TJSON probe/plain 113.9% [113.9..113.9]  yyjson 104.3%   row plain 103.3 -> probe 111.9
+   write-float       numbers.json     TJSON probe/plain 103.4% [103.4..103.4]  yyjson 101.8%   row plain 102.6 -> probe 105.5
+   write-minify      canada.json      TJSON probe/plain 107.5% [107.5..107.5]  yyjson 106.2%   row plain 100.2 -> probe 101.3
+   write-minify      marine_ik.json   TJSON probe/plain 104.9% [104.9..104.9]  yyjson 108.8%   row plain 107.6 -> probe 105.0
+   write-minify      mesh.json        TJSON probe/plain 107.6% [107.6..107.6]  yyjson 112.0%   row plain 111.1 -> probe 106.5
+   write-minify      numbers.json     TJSON probe/plain 114.8% [114.8..114.8]  yyjson 113.5%   row plain 109.3 -> probe 110.3
+   mut-write-minify  canada.json      TJSON probe/plain 117.4% [117.4..117.4]  yyjson 119.4%   row plain 101.8 -> probe 102.4
+   mut-write-minify  marine_ik.json   TJSON probe/plain 112.2% [112.2..112.2]  yyjson 115.2%   row plain 106.5 -> probe 104.7
+   mut-write-minify  mesh.json        TJSON probe/plain 106.9% [106.9..106.9]  yyjson 114.5%   row plain 114.6 -> probe 107.0
+   mut-write-minify  numbers.json     TJSON probe/plain 113.8% [113.8..113.8]  yyjson 118.8%   row plain 114.7 -> probe 110.3
+## macos-26 | Apple M1 | machines 2
+   write-float       canada.json      TJSON probe/plain  99.5% [ 96.3..102.6]  yyjson  99.4%   row plain 107.6 -> probe 107.8
+   write-float       marine_ik.json   TJSON probe/plain 103.3% [102.2..104.4]  yyjson 101.8%   row plain 107.0 -> probe 108.2
+   write-float       mesh.json        TJSON probe/plain 100.4% [100.0..100.9]  yyjson 100.0%   row plain 106.1 -> probe 106.8
+   write-float       numbers.json     TJSON probe/plain 102.3% [102.3..102.3]  yyjson 100.0%   row plain 106.3 -> probe 109.5
+   write-minify      canada.json      TJSON probe/plain 104.8% [104.4..105.2]  yyjson 102.8%   row plain 106.4 -> probe 109.0
+   write-minify      marine_ik.json   TJSON probe/plain 103.7% [101.1..106.4]  yyjson 102.9%   row plain 109.0 -> probe 109.8
+   write-minify      mesh.json        TJSON probe/plain 102.1% [100.7..103.5]  yyjson 100.4%   row plain 109.3 -> probe 110.1
+   write-minify      numbers.json     TJSON probe/plain 103.2% [101.7..104.8]  yyjson 101.8%   row plain 109.1 -> probe 110.2
+   mut-write-minify  canada.json      TJSON probe/plain 105.4% [103.6..107.2]  yyjson 103.7%   row plain 104.7 -> probe 105.2
+   mut-write-minify  marine_ik.json   TJSON probe/plain  99.0% [ 96.9..101.1]  yyjson  99.0%   row plain 107.2 -> probe 107.8
+   mut-write-minify  mesh.json        TJSON probe/plain 102.4% [100.7..104.1]  yyjson 102.3%   row plain 110.5 -> probe 110.5
+   mut-write-minify  numbers.json     TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 109.8 -> probe 109.5
+## ubuntu-24.04 | 6975P-C | machines 8
+   write-float       canada.json      TJSON probe/plain 100.0% [100.0..101.4]  yyjson 100.0%   row plain 105.5 -> probe 105.5
+   write-float       marine_ik.json   TJSON probe/plain 102.9% [102.3..103.5]  yyjson 100.0%   row plain 106.7 -> probe 109.5
+   write-float       mesh.json        TJSON probe/plain  99.1% [ 98.2..100.0]  yyjson 100.0%   row plain 107.3 -> probe 106.5
+   write-float       numbers.json     TJSON probe/plain  98.8% [ 98.8..100.0]  yyjson 100.0%   row plain 107.2 -> probe 106.2
+   write-minify      canada.json      TJSON probe/plain 100.0% [100.0..100.9]  yyjson 100.0%   row plain 104.6 -> probe 104.9
+   write-minify      marine_ik.json   TJSON probe/plain 103.6% [103.5..104.8]  yyjson 100.0%   row plain 105.9 -> probe 109.2
+   write-minify      mesh.json        TJSON probe/plain 102.2% [101.5..102.2]  yyjson  99.6%   row plain 107.7 -> probe 110.2
+   write-minify      numbers.json     TJSON probe/plain 102.7% [100.9..103.6]  yyjson 100.0%   row plain 107.3 -> probe 110.1
+   mut-write-minify  canada.json      TJSON probe/plain 100.0% [ 99.0..101.0]  yyjson 100.0%   row plain 103.4 -> probe 103.2
+   mut-write-minify  marine_ik.json   TJSON probe/plain 101.2% [100.0..102.5]  yyjson 100.0%   row plain 108.5 -> probe 109.4
+   mut-write-minify  mesh.json        TJSON probe/plain 103.9% [103.1..103.9]  yyjson 100.0%   row plain 106.2 -> probe 109.8
+   mut-write-minify  numbers.json     TJSON probe/plain 105.6% [104.6..105.6]  yyjson 100.0%   row plain 106.8 -> probe 112.0
+## ubuntu-24.04 | 8573C | machines 2
+   write-float       canada.json      TJSON probe/plain 101.7% [101.7..101.7]  yyjson 100.0%   row plain 104.5 -> probe 106.3
+   write-float       marine_ik.json   TJSON probe/plain 101.5% [101.4..101.5]  yyjson 100.8%   row plain 104.8 -> probe 106.5
+   write-float       mesh.json        TJSON probe/plain  99.4% [ 98.9..100.0]  yyjson 100.0%   row plain 107.1 -> probe 106.9
+   write-float       numbers.json     TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 106.3 -> probe 106.6
+   write-minify      canada.json      TJSON probe/plain 101.2% [101.2..101.2]  yyjson 100.0%   row plain 102.9 -> probe 104.2
+   write-minify      marine_ik.json   TJSON probe/plain 104.5% [103.0..106.0]  yyjson 100.8%   row plain 105.8 -> probe 110.8
+   write-minify      mesh.json        TJSON probe/plain 103.8% [103.8..103.8]  yyjson 100.0%   row plain 109.0 -> probe 113.3
+   write-minify      numbers.json     TJSON probe/plain 106.9% [106.9..106.9]  yyjson 100.0%   row plain 109.5 -> probe 116.3
+   mut-write-minify  canada.json      TJSON probe/plain 102.5% [102.5..102.5]  yyjson 100.0%   row plain 102.3 -> probe 104.3
+   mut-write-minify  marine_ik.json   TJSON probe/plain 105.6% [104.9..106.3]  yyjson 100.8%   row plain 106.7 -> probe 111.0
+   mut-write-minify  mesh.json        TJSON probe/plain 104.5% [104.0..105.0]  yyjson 100.5%   row plain 105.8 -> probe 110.5
+   mut-write-minify  numbers.json     TJSON probe/plain 106.5% [105.9..107.1]  yyjson 100.0%   row plain 106.8 -> probe 112.9
+## ubuntu-24.04 | EPYC 7763 | machines 3
+   write-float       canada.json      TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 104.0 -> probe 104.5
+   write-float       marine_ik.json   TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 106.4 -> probe 106.2
+   write-float       mesh.json        TJSON probe/plain 100.0% [100.0..101.4]  yyjson 100.0%   row plain 105.0 -> probe 105.5
+   write-float       numbers.json     TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 103.4 -> probe 103.9
+   write-minify      canada.json      TJSON probe/plain  94.4% [ 94.4.. 94.4]  yyjson 100.0%   row plain 102.4 -> probe  96.8
+   write-minify      marine_ik.json   TJSON probe/plain 103.4% [103.4..103.4]  yyjson 100.0%   row plain 106.4 -> probe 110.0
+   write-minify      mesh.json        TJSON probe/plain  98.8% [ 98.8.. 98.8]  yyjson 100.0%   row plain 103.2 -> probe 102.3
+   write-minify      numbers.json     TJSON probe/plain 100.0% [ 98.5..100.0]  yyjson 100.0%   row plain 101.3 -> probe 100.6
+   mut-write-minify  canada.json      TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 100.0 -> probe 100.4
+   mut-write-minify  marine_ik.json   TJSON probe/plain  98.2% [ 98.2..100.0]  yyjson 100.0%   row plain 104.6 -> probe 104.2
+   mut-write-minify  mesh.json        TJSON probe/plain  96.2% [ 95.0.. 97.5]  yyjson 100.0%   row plain 101.5 -> probe  98.2
+   mut-write-minify  numbers.json     TJSON probe/plain  95.6% [ 94.2.. 95.6]  yyjson 100.0%   row plain  99.8 -> probe  96.2
+## ubuntu-24.04 | EPYC 9V74 | machines 3
+   write-float       canada.json      TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 101.1 -> probe 100.5
+   write-float       marine_ik.json   TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 103.8 -> probe 104.6
+   write-float       mesh.json        TJSON probe/plain 100.0% [100.0..100.0]  yyjson  98.8%   row plain 102.6 -> probe 103.7
+   write-float       numbers.json     TJSON probe/plain 101.7% [101.7..103.4]  yyjson  98.3%   row plain 101.1 -> probe 103.3
+   write-minify      canada.json      TJSON probe/plain 101.2% [101.2..101.2]  yyjson 100.0%   row plain 101.6 -> probe 101.8
+   write-minify      marine_ik.json   TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 104.0 -> probe 104.0
+   write-minify      mesh.json        TJSON probe/plain 103.2% [103.2..104.3]  yyjson 100.0%   row plain 100.6 -> probe 104.0
+   write-minify      numbers.json     TJSON probe/plain 108.0% [108.0..108.0]  yyjson 100.0%   row plain  97.7 -> probe 105.9
+   mut-write-minify  canada.json      TJSON probe/plain 101.2% [100.0..101.2]  yyjson 100.0%   row plain 103.5 -> probe 103.9
+   mut-write-minify  marine_ik.json   TJSON probe/plain 101.5% [100.0..101.5]  yyjson 100.0%   row plain 102.5 -> probe 103.0
+   mut-write-minify  mesh.json        TJSON probe/plain 101.1% [101.1..101.1]  yyjson 100.0%   row plain 101.3 -> probe 102.2
+   mut-write-minify  numbers.json     TJSON probe/plain 102.6% [102.6..102.6]  yyjson 100.0%   row plain 100.2 -> probe 102.3
+## ubuntu-24.04-arm | Neoverse-N2 | machines 4
+   write-float       canada.json      TJSON probe/plain 105.1% [105.1..106.9]  yyjson 100.0%   row plain 107.1 -> probe 113.2
+   write-float       marine_ik.json   TJSON probe/plain 100.7% [100.0..101.3]  yyjson 100.0%   row plain 105.7 -> probe 106.3
+   write-float       mesh.json        TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 104.2 -> probe 103.7
+   write-float       numbers.json     TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 104.4 -> probe 103.8
+   write-minify      canada.json      TJSON probe/plain 101.0% [101.0..102.1]  yyjson 100.0%   row plain 106.2 -> probe 108.1
+   write-minify      marine_ik.json   TJSON probe/plain 101.3% [101.3..102.6]  yyjson 100.0%   row plain 105.0 -> probe 106.9
+   write-minify      mesh.json        TJSON probe/plain 100.0% [100.0..100.0]  yyjson 100.0%   row plain 107.9 -> probe 108.5
+   write-minify      numbers.json     TJSON probe/plain 100.5% [100.0..101.1]  yyjson 100.0%   row plain 107.5 -> probe 108.2
+   mut-write-minify  canada.json      TJSON probe/plain 102.2% [102.2..103.3]  yyjson 100.0%   row plain 105.3 -> probe 107.9
+   mut-write-minify  marine_ik.json   TJSON probe/plain 101.4% [101.4..102.7]  yyjson 100.0%   row plain 102.9 -> probe 104.6
+   mut-write-minify  mesh.json        TJSON probe/plain 100.9% [100.9..101.8]  yyjson 100.0%   row plain 108.0 -> probe 109.3
+   mut-write-minify  numbers.json     TJSON probe/plain 101.0% [101.0..101.0]  yyjson 100.0%   row plain 107.8 -> probe 108.8
+
+The wait is not a lever that holds everywhere. On `canada.json` TJSON gains nothing on the Xeon 6975P-C and the EPYC
+7763 (where `write-minify` loses 5.6%), one to two and a half percent on the Xeon 8573C and the EPYC 9V74, one to five
+on the Neoverse-N2, and on the one Intel Mac yyjson itself, which is the same code in both builds, differs by 6-19%
+between them, so that machine says nothing. The probe also moved every function after the edit, so a percent or two
+here is within what placement alone does on these machines (sections 5 and 10 of RESUME.md). No Xeon 8370C was drawn.
+The probe's blocks were removed in dcef592; the hand-build edit `swift-f32-reload-lea` takes the same load out without
+moving anything.

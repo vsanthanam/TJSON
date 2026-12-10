@@ -1,0 +1,152 @@
+What the place of the code alone does to a row under Linux on x86-64, measured two ways that change no instruction.
+
+1. Two commits whose builds differ in six functions
+
+1a1680c and 0d2ac2a differ in one hint in `mutIsLikelyArr` (RESUME.md, section 6). `tools/fndiff.py` on the two
+benchmark binaries built by SwiftPM for Linux x86-64 (Swift 6.4.3), addresses and padding taken out:
+
+functions in A 1604, in B 1604, in both 1604, same instructions 1598, different 6, only in A 0, only in B 0
+  differs: $s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU0_SiTf3pSi1000000_n (103 and 102 instructions)
+  differs: $s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU2_ (234 and 235 instructions)
+  differs: $s11tjson_bench0B5Build33_327F7F0E6D18A37151F4FE32BBC1E0EBLL6budgetySd_tFyyXEfU6_SiTf3pSi200000_n (136 and 135 instructions)
+  differs: $s11tjson_bench13phasesOfSwift33_56C70CEE6A19FB7B9ED565526C68A92DLLyySi_SpyAA11MeasurementVG5TJSON13JSONAllocatorVSgtF (255 and 256 instructions)
+  differs: $s5TJSON22UnsafeMutableJSONArrayV11appendArray2inACSgAA0bC12JSONDocumentV_tFTm (57 and 57 instructions)
+  differs: $s5TJSON10mutPtrPutxySbSpyAA15RawMutableValueVG_SPys5UInt8VGSiAESpyAA0eF8DocumentVGS2bSpyAA0eC3CtxVGSgSpyAA0eC3ErrVGSgtF (1237 and 1247 instructions)
+
+The six are the TJSON side of three rows of the `build` group (array append, strncpy, prepend), the function of the
+`phases` diagnostic, `appendArray`, which no row calls, and `mutPtrPutx`, which the `patch` group reaches. Every other
+row runs the same instructions at both commits, on both sides; what changed for it is the address of its code.
+
+`tools/twoheads.py` over the logs of the two sets of runs (1a1680c: 48297048141, 48297068347, 48308765992; 0d2ac2a:
+48344521851, 48344554479, 48344587404): the default build's ratio, best round, lowest to highest over the machines of a
+kind and the median, for every row whose median is under 100 at either commit. A is 1a1680c, B is 0d2ac2a.
+
+## 6975P-C | machines 4 and 11
+  read               random                         A 100.0..100.9 median 100.5 | B  97.8..101.1 median  99.4 | same instructions at both
+  read-in-place      random                         A  99.9..100.5 median 100.3 | B  98.4..100.0 median  99.2 | same instructions at both
+  build              array append 1M uint           A 100.0..101.3 median 100.8 | B  97.8..100.0 median  99.0 | TJSON side changed
+  obj-iter           mut_obj_iter 8 keys            A 100.1..100.4 median 100.3 | B  99.6..100.1 median  99.8 | same instructions at both
+  obj-iter           mut_obj_iter 1024 keys         A  99.6..100.7 median  99.9 | B  99.8..100.6 median 100.2 | same instructions at both
+  ptr-get            apache_builds                  A 105.4..106.0 median 105.7 | B  97.7.. 98.9 median  98.5 | same instructions at both
+  ptr-get            marine_ik                      A 111.5..112.4 median 112.1 | B  90.7.. 93.8 median  92.1 | same instructions at both
+  ptr-get            mesh                           A 100.0..100.2 median 100.0 | B  99.5.. 99.7 median  99.7 | same instructions at both
+## 8370C | machines 2 and 4
+  write-float        canada                         A  98.6.. 98.7 median  98.7 | B  98.3.. 98.7 median  98.5 | same instructions at both
+  build              object add 200k strn/uint      A  89.2.. 97.0 median  93.1 | B 100.4..102.8 median 102.7 | same instructions at both
+  build              prepend+remove_first 200k      A 105.6..105.6 median 105.6 | B  99.0..100.7 median  99.6 | TJSON side changed
+  obj-iter           mut_obj_iter 8 keys            A 100.1..100.7 median 100.4 | B  99.2.. 99.8 median  99.5 | same instructions at both
+  obj-iter           mut_obj_iter 64 keys           A 100.0..100.0 median 100.0 | B  99.8.. 99.8 median  99.8 | same instructions at both
+  ptr-get            nested depth 48                A 121.2..121.4 median 121.3 | B  94.2.. 95.1 median  94.6 | same instructions at both
+## 8573C | machines 11 and 4
+  read               random                         A  99.4..101.2 median  99.8 | B  99.0..100.2 median  99.2 | same instructions at both
+  read-in-place      random                         A  98.5..102.4 median  99.8 | B  98.7.. 99.8 median  99.5 | same instructions at both
+  build              object add 200k strn/uint      A  79.5..137.9 median 101.5 | B  89.5..100.9 median  98.1 | same instructions at both
+  build              prepend+remove_first 200k      A  98.4..100.7 median 100.1 | B  98.7..100.9 median  99.5 | TJSON side changed
+  obj-iter           mut_obj_iter 64 keys           A 100.0..100.2 median 100.0 | B  99.9..100.0 median 100.0 | same instructions at both
+  ptr-get            marine_ik                      A 119.8..122.7 median 120.8 | B  98.1.. 98.5 median  98.3 | same instructions at both
+## EPYC 7763 | machines 4 and 2
+  read-pretty        numbers                        A 105.3..105.9 median 105.4 | B  99.1.. 99.5 median  99.3 | same instructions at both
+  write-pretty       numbers                        A 104.4..106.2 median 105.5 | B  99.3.. 99.4 median  99.3 | same instructions at both
+  write-escape       canada                         A  99.1..100.0 median  99.5 | B 105.5..105.5 median 105.5 | same instructions at both
+  incr-64k           random                         A 101.1..102.5 median 102.0 | B  98.4.. 98.6 median  98.5 | same instructions at both
+  incr-whole         random                         A 101.3..102.2 median 101.7 | B  98.7.. 98.8 median  98.8 | same instructions at both
+  build              array append 1M uint           A  94.3.. 95.4 median  95.0 | B  99.7.. 99.9 median  99.8 | TJSON side changed
+  build              prepend+remove_first 200k      A  99.5..100.4 median 100.0 | B  99.1.. 99.1 median  99.1 | TJSON side changed
+  obj-iter           mut_obj_iter 8 keys            A  99.9..100.1 median 100.0 | B  97.5.. 97.9 median  97.7 | same instructions at both
+  obj-iter           mut_obj_iter 64 keys           A 100.3..100.4 median 100.3 | B  97.2.. 97.2 median  97.2 | same instructions at both
+  obj-iter           mut_obj_iter 1024 keys         A  99.8..101.8 median 100.6 | B  97.0.. 97.3 median  97.2 | same instructions at both
+  ptr-get            apache_builds                  A 101.5..106.1 median 104.3 | B  96.7.. 98.4 median  97.6 | same instructions at both
+  ptr-get            numbers                        A 100.0..101.0 median 100.4 | B  96.7.. 96.9 median  96.8 | same instructions at both
+## EPYC 9V45 | machines 6 and 6
+  read               apache_builds                  A  95.3.. 98.7 median  96.7 | B 104.9..107.3 median 105.8 | same instructions at both
+  read               github_events                  A  94.1.. 98.2 median  96.8 | B 104.1..113.2 median 108.3 | same instructions at both
+  read-in-place      apache_builds                  A  94.4.. 99.4 median  97.7 | B 101.2..110.0 median 105.0 | same instructions at both
+  read-in-place      github_events                  A  91.5..101.2 median  97.6 | B 105.7..112.2 median 107.2 | same instructions at both
+  write-minify       canada                         A  99.6..100.5 median  99.8 | B  99.5.. 99.7 median  99.6 | same instructions at both
+  mut-write-minify   canada                         A  99.1..100.3 median  99.8 | B  99.1..100.7 median  99.9 | same instructions at both
+  build              object add 200k strn/uint      A  99.6..101.2 median 100.4 | B  91.9..100.3 median  95.2 | same instructions at both
+  build              prepend+remove_first 200k      A  99.8..101.1 median 100.3 | B  99.7..100.9 median 100.0 | TJSON side changed
+  ptr-get            apache_builds                  A 104.5..105.4 median 105.0 | B  99.2..100.7 median  99.7 | same instructions at both
+  ptr-get            instruments                    A 104.1..106.1 median 105.0 | B  98.0..102.4 median  99.9 | same instructions at both
+  ptr-get            random                         A 100.1..101.1 median 100.4 | B  99.6..100.6 median  99.9 | same instructions at both
+
+By the median over machines, every row marked "same instructions at both" is at 100% or more at one of the two commits
+on that kind of processor, but for five: `write-float canada` on the Xeon 8370C and the two minifying writers of
+`canada` on the EPYC 9V45 (RESUME.md, section 5, has what is measured about those), and `read` and `read-in-place` of
+`random` on the Xeon 8573C, 99.8% at one commit and 99.2% and 99.5% at the other, which the fourth build of 0d2ac2a
+reads at 100.9-103.0% in sixteen rounds of sixteen on four machines. The same instructions read 111.5-112.4% and 90.7-93.8% (`ptr-get
+marine_ik`, Xeon 6975P-C), 121.2-121.4% and 94.2-95.1% (`ptr-get nested depth 48`, Xeon 8370C), 89.2-97.0% and
+100.4-102.8% (`build object add`, Xeon 8370C), 95.3-98.7% and 104.9-107.3% (`read apache_builds`, EPYC 9V45).
+
+2. yyjson against its own second copy
+
+The control groups time yyjson's second copy (the same C sources compiled again under other names) against yyjson, in
+the same process and with the same timing function as the rows. `tools/ctldist.py`: how the default build's ratios are
+spread over every row that has a control on every machine, best round, for TJSON against yyjson and for the copy
+against yyjson. n is rows times machines; p1, p5 and p25 are the ratios 1%, 5% and 25% of them are under.
+
+At 0d2ac2a:
+
+Linux x86_64 6975P-C
+   TJSON / yyjson         n  1969  <100   3.3%  <99   1.6%  <98   0.7%  <95  0.6%  p1  98.4 p5 100.3 p25 106.6 median 116.8
+   yyjson copy / yyjson   n  1969  <100  40.8%  <99  20.9%  <98  13.6%  <95  3.9%  p1  90.4 p5  95.4 p25  99.2 median 100.1
+Linux x86_64 8370C
+   TJSON / yyjson         n   716  <100   2.8%  <99   0.7%  <98   0.0%  <95  0.0%  p1  99.1 p5 100.3 p25 108.5 median 120.6
+   yyjson copy / yyjson   n   716  <100  41.9%  <99  16.1%  <98   8.8%  <95  2.8%  p1  93.0 p5  96.7 p25  99.5 median 100.1
+Linux x86_64 8573C
+   TJSON / yyjson         n   716  <100   2.4%  <99   1.4%  <98   0.4%  <95  0.1%  p1  98.6 p5 101.0 p25 106.5 median 117.4
+   yyjson copy / yyjson   n   716  <100  37.3%  <99  19.7%  <98  13.3%  <95  3.8%  p1  90.2 p5  95.7 p25  99.5 median 100.3
+Linux x86_64 EPYC 7763
+   TJSON / yyjson         n   358  <100   5.3%  <99   3.1%  <98   2.5%  <95  0.0%  p1  97.0 p5  99.7 p25 107.9 median 123.1
+   yyjson copy / yyjson   n   358  <100  41.6%  <99  27.1%  <98  16.2%  <95  4.2%  p1  89.5 p5  95.4 p25  98.8 median 100.2
+Linux x86_64 EPYC 9V45
+   TJSON / yyjson         n  1074  <100   3.3%  <99   0.9%  <98   0.6%  <95  0.3%  p1  99.1 p5 100.3 p25 107.1 median 121.9
+   yyjson copy / yyjson   n  1074  <100  31.6%  <99  11.9%  <98   4.9%  <95  1.2%  p1  92.9 p5  98.0 p25  99.8 median 100.3
+
+At 1a1680c:
+
+Linux x86_64 6975P-C
+   TJSON / yyjson         n   716  <100   0.3%  <99   0.0%  <98   0.0%  <95  0.0%  p1 100.0 p5 102.4 p25 107.0 median 119.9
+   yyjson copy / yyjson   n   716  <100  41.1%  <99  23.9%  <98  15.9%  <95  5.3%  p1  90.4 p5  94.9 p25  99.1 median 100.1
+Linux x86_64 8370C
+   TJSON / yyjson         n   358  <100   1.7%  <99   1.4%  <98   0.8%  <95  0.3%  p1  98.6 p5 100.7 p25 109.4 median 121.9
+   yyjson copy / yyjson   n   358  <100  36.9%  <99  17.9%  <98   8.4%  <95  3.6%  p1  90.2 p5  96.5 p25  99.6 median 100.2
+Linux x86_64 8573C
+   TJSON / yyjson         n  1969  <100   0.8%  <99   0.2%  <98   0.1%  <95  0.1%  p1 100.0 p5 101.8 p25 107.6 median 119.3
+   yyjson copy / yyjson   n  1969  <100  41.4%  <99  21.7%  <98  14.2%  <95  5.1%  p1  88.7 p5  94.8 p25  99.2 median 100.1
+Linux x86_64 EPYC 7763
+   TJSON / yyjson         n   716  <100   1.4%  <99   0.6%  <98   0.6%  <95  0.3%  p1  99.6 p5 101.8 p25 107.8 median 126.7
+   yyjson copy / yyjson   n   716  <100  35.1%  <99  25.1%  <98  17.3%  <95  3.9%  p1  91.5 p5  95.3 p25  98.9 median 100.6
+Linux x86_64 EPYC 9V45
+   TJSON / yyjson         n  1074  <100   2.7%  <99   1.1%  <98   0.7%  <95  0.2%  p1  98.5 p5 100.4 p25 107.1 median 122.1
+   yyjson copy / yyjson   n  1074  <100  30.9%  <99  14.6%  <98  10.0%  <95  3.0%  p1  90.2 p5  96.2 p25  99.8 median 100.5
+Linux x86_64 EPYC 9V74
+   TJSON / yyjson         n  1253  <100   1.6%  <99   1.1%  <98   1.0%  <95  0.0%  p1  98.7 p5 100.6 p25 106.8 median 124.6
+   yyjson copy / yyjson   n  1253  <100  34.6%  <99  18.7%  <98  12.2%  <95  2.6%  p1  90.0 p5  96.4 p25  99.6 median 100.3
+
+One C library against itself is under 100% on 31-42% of its rows, under 98% on 5-17% and under 95% on 1-5%, with a
+median of 100.1-100.6%. TJSON against yyjson is under 100% on 0.3-5.3% of the same rows, under 98% on 0-2.5% and under
+95% on 0-0.6%. At every quantile shown, on every kind and at both commits, TJSON stands further above yyjson than
+yyjson's copy does.
+
+`tools/ctlrate.py -q`: the test section 5 holds a row to (under 100% in every build of a job on some machine), applied
+to both. At 0d2ac2a:
+
+Linux x86_64 6975P-C       TJSON against yyjson: 1969 rows,  1 under 100 in every build | yyjson's copy against yyjson: 1969 rows, 271 under 100 in every build
+Linux x86_64 8370C         TJSON against yyjson:  716 rows,  7 under 100 in every build | yyjson's copy against yyjson:  716 rows,  65 under 100 in every build
+Linux x86_64 8573C         TJSON against yyjson:  716 rows,  1 under 100 in every build | yyjson's copy against yyjson:  716 rows,  78 under 100 in every build
+Linux x86_64 EPYC 7763     TJSON against yyjson:  358 rows,  1 under 100 in every build | yyjson's copy against yyjson:  358 rows,  55 under 100 in every build
+Linux x86_64 EPYC 9V45     TJSON against yyjson: 1074 rows,  7 under 100 in every build | yyjson's copy against yyjson: 1074 rows,  35 under 100 in every build
+
+At 1a1680c:
+
+Linux x86_64 6975P-C       TJSON against yyjson:  716 rows,  0 under 100 in every build | yyjson's copy against yyjson:  716 rows,  69 under 100 in every build
+Linux x86_64 8370C         TJSON against yyjson:  358 rows,  2 under 100 in every build | yyjson's copy against yyjson:  358 rows,  19 under 100 in every build
+Linux x86_64 8573C         TJSON against yyjson: 1969 rows,  1 under 100 in every build | yyjson's copy against yyjson: 1969 rows, 140 under 100 in every build
+Linux x86_64 EPYC 7763     TJSON against yyjson:  716 rows,  2 under 100 in every build | yyjson's copy against yyjson:  716 rows,  58 under 100 in every build
+Linux x86_64 EPYC 9V45     TJSON against yyjson: 1074 rows,  1 under 100 in every build | yyjson's copy against yyjson: 1074 rows,  12 under 100 in every build
+Linux x86_64 EPYC 9V74     TJSON against yyjson: 1253 rows,  0 under 100 in every build | yyjson's copy against yyjson: 1253 rows,  94 under 100 in every build
+
+The three other builds of a job change the alignment of Swift functions and blocks, so the copy's own code keeps its
+layout through the four and moves only as a whole; the count for the copy is nearer to one placement read four times
+than to four placements. The first table is the comparison that does not depend on that.

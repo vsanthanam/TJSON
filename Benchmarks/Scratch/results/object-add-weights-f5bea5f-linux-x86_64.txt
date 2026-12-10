@@ -1,0 +1,306 @@
+`build object add 200k strn/uint` under Linux on x86-64: what the EPYC 9V45 answered to, and the change of f5bea5f.
+
+At 0d2ac2a the row read 91.9-100.3% in the default build on six EPYC 9V45 (median 95.2%), where the same instructions
+had read a median of 100.4% at 1a1680c (placement-1a1680c-0d2ac2a-linux-x86_64.txt). Three things were measured.
+
+1. Places exchanged, and the store exchanged (0d2ac2a, hand builds, runs 48374865478 and 48378985824)
+
+The two closures were put at each other's offsets within a page (`placeSUFFIX@BYTES` of hand-build.sh), and the one
+instruction the loops differ in was exchanged in the assembly (`editc-objadd-cursor-direct` makes yyjson's loop store
+the pool cursor through the document pointer and a displacement, as TJSON's does; `editswift-objadd-cursor-register`
+makes TJSON's store it through a register that holds its address, as yyjson's does). Three rounds a build. "row" is
+TJSON against yyjson, least, median and greatest over all rounds of all machines; the times are each side's as a
+percentage of yyjson's median time in the first placed build on the same machine.
+
+## 8573C | build object add 200k strn/uint | machines 5
+   plain                                      rounds 15  row  70.7  77.6 134.7  >=100  3/15 | time yyjson  72.0  86.4 113.8 | TJSON  72.5 102.5 122.4
+   prepend as built, object add as built      rounds 15  row  91.0  99.6 127.4  >=100  6/15 | time yyjson  75.4 100.0 121.9 | TJSON  74.7 100.7 122.0
+   prepend exchanged, object add as built     rounds 15  row  75.4 100.4 143.1  >=100  9/15 | time yyjson  76.2 102.5 121.6 | TJSON  70.3 101.1 113.8
+   prepend as built, object add exchanged     rounds 15  row  72.7  99.2 138.0  >=100  2/15 | time yyjson  79.7 101.7 122.0 | TJSON  73.7 109.6 122.2
+## 8573C | build prepend+remove_first 200k | machines 5
+   plain                                      rounds 15  row  96.4  98.9 100.6  >=100  1/15 | time yyjson  88.7  99.7 101.0 | TJSON  92.1 100.4 101.5
+   prepend as built, object add as built      rounds 15  row  97.3  99.1 100.4  >=100  3/15 | time yyjson  89.9 100.0 100.6 | TJSON  91.0 100.3 101.9
+   prepend exchanged, object add as built     rounds 15  row  99.1 101.3 102.9  >=100 13/15 | time yyjson  89.2 100.6 102.7 | TJSON  89.7  99.8 101.2
+   prepend as built, object add exchanged     rounds 15  row  95.5  99.9 103.0  >=100  6/15 | time yyjson  88.8  99.9 101.0 | TJSON  91.2  99.5 101.9
+--
+## EPYC 9V45 | build object add 200k strn/uint | machines 9
+   plain                                      rounds 27  row  89.1  95.7 100.2  >=100  1/27 | time yyjson  93.1  99.9 112.5 | TJSON  95.3 105.3 119.4
+   prepend as built, object add as built      rounds 27  row  91.3  99.3 100.9  >=100  3/27 | time yyjson  96.6 100.0 106.7 | TJSON  96.7 101.3 108.4
+   prepend exchanged, object add as built     rounds 27  row  95.4  99.0 100.5  >=100  2/27 | time yyjson  92.8 100.5 114.9 | TJSON  93.7 101.7 116.8
+   prepend as built, object add exchanged     rounds 27  row  91.4  97.4 100.5  >=100  2/27 | time yyjson  92.6  98.6 110.7 | TJSON  94.3 101.6 110.6
+## EPYC 9V45 | build prepend+remove_first 200k | machines 9
+   plain                                      rounds 27  row  99.4 100.0 101.3  >=100 10/27 | time yyjson  94.3  98.8 113.2 | TJSON  94.3  98.8 112.7
+   prepend as built, object add as built      rounds 27  row 100.8 101.4 105.1  >=100 27/27 | time yyjson  98.0 100.0 106.4 | TJSON  96.9  98.7 101.9
+   prepend exchanged, object add as built     rounds 27  row 100.5 101.2 102.1  >=100 27/27 | time yyjson  94.3 100.2 118.2 | TJSON  93.3  99.2 116.9
+   prepend as built, object add exchanged     rounds 27  row 100.5 101.3 102.3  >=100 27/27 | time yyjson  94.3  99.9 115.0 | TJSON  93.4  98.4 113.6
+
+## EPYC 9V45 | build object add 200k strn/uint | machines 13
+   prepend as built, object add as built      rounds 39  row  94.6  98.8 100.0  >=100  1/39 | time yyjson  98.3 100.0 104.0 | TJSON  99.7 101.6 108.2
+   as built, yyjson's store direct            rounds 39  row  95.7  98.8 100.8  >=100  4/39 | time yyjson  94.3  99.8 104.1 | TJSON  95.0 100.2 106.1
+   as built, TJSON's store through a register rounds 39  row  95.6  97.0  97.5  >=100  0/39 | time yyjson  94.1  99.8 111.4 | TJSON  96.8 102.8 114.6
+   as built, yyjson's store direct and TJSON's store through a register rounds 39  row  96.5  97.0  98.2  >=100  0/39 | time yyjson  94.1  98.9 112.6 | TJSON  97.1 101.5 116.3
+   prepend exchanged, object add as built     rounds 39  row  96.0  99.2 100.9  >=100  6/39 | time yyjson  94.4 100.0 112.1 | TJSON  94.8 100.8 113.5
+
+On the EPYC 9V45 TJSON's loop takes 101.3-101.7% of yyjson's time at either place and 105.3% in the plain build, and
+the store is not what it answers to: yyjson's loop with TJSON's store keeps its time (99.8%), and TJSON's with yyjson's
+is no faster (the edit adds an instruction to the pass). So the row did not follow the place and did not follow the
+store. On the Xeon 8573C `prepend+remove_first 200k`, which read 98.7-99.2% in every build on one machine of four at
+0d2ac2a, does follow the place: a median of 99.1% as built (three rounds of fifteen at 100% or more) and 101.3% with
+the two closures exchanged (thirteen of fifteen).
+
+2. The order of the blocks, and where it came from
+
+`linuxprof/looporder.py` on a callgrind profile of the SwiftPM build of 0d2ac2a: yyjson's pass is 60 instructions and
+ends in an unconditional jump back to a block that finishes the insertion and falls into the loop's test; TJSON's is 58
+instructions laid out in a line with one conditional jump back. `tools/irbr.py` on the benchmark's LLVM IR, the three
+branches of the insertion's checks (object not nil; key nil or object's tag wrong; value nil or key's tag wrong):
+
+   yyjson                 [1073205, 2146410443]   [even]            [2147483648, 0]
+   TJSON at 0d2ac2a       [1, 2000]               [4001, 4000000]   [4001, 4000000]
+   TJSON at f5bea5f       [1, 2000]               [none]            [4001, 4000000]
+
+TJSON's middle branch had a hint that yyjson's does not have. With the hints of `mutObjAdd` on the first, fourth and
+fifth checks only, TJSON's pass is 59 instructions in yyjson's order with yyjson's taken jumps (callgrind: 70,801,464
+instructions and 1,200,192 taken jumps in six calls, yyjson's 72,001,860 and 1,200,192).
+
+3. Both forms on the same machines (fd2d297, which has the two forms under `TJSON_OBJ_ADD_WEIGHTS`; runs 48382098816,
+gated on the EPYC 9V45, and 48382113421, ungated)
+
+SwiftPM builds, three rounds of `build` and `control-build` in each; the builds with -DTJSON_OBJ_ADD_WEIGHTS have the
+form f5bea5f keeps. Columns: machines, rounds, least, median and greatest ratio, rounds at 100% or more, and on how
+many machines all rounds and some round were.
+
+## AMD EPYC 9V45 96-Core Processor
+   build array append 1M uint
+      default                                13 machines  39 rounds  101.1 103.2 104.2  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   97.8  98.8 100.4  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=5                 13 machines  39 rounds  102.0 103.5 105.7  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds  100.1 103.3 104.6  >=100:  39 rounds, all on 13, some on 13
+      -align-all-functions=6                 13 machines  39 rounds  100.8 102.0 102.8  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds  100.5 102.0 103.8  >=100:  39 rounds, all on 13, some on 13
+   build array append 1M strncpy
+      default                                13 machines  39 rounds  106.4 107.6 113.1  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds  111.8 115.1 116.6  >=100:  39 rounds, all on 13, some on 13
+      -align-all-functions=5                 13 machines  39 rounds  106.7 107.6 109.6  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds  105.9 107.4 110.0  >=100:  39 rounds, all on 13, some on 13
+      -align-all-functions=6                 13 machines  39 rounds  103.1 104.3 109.5  >=100:  39 rounds, all on 13, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds  102.8 104.3 110.3  >=100:  39 rounds, all on 13, some on 13
+   build object add 200k strn/uint
+      default                                13 machines  39 rounds   80.1  94.3  99.9  >=100:   0 rounds, all on 0, some on 0
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   97.6 100.3 101.1  >=100:  26 rounds, all on 3, some on 13
+      -align-all-functions=5                 13 machines  39 rounds   96.7  99.9 101.2  >=100:  19 rounds, all on 2, some on 11
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.0 100.9 101.5  >=100:  36 rounds, all on 10, some on 13
+      -align-all-functions=6                 13 machines  39 rounds   93.7  98.5 100.6  >=100:   2 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   97.5 100.4 102.6  >=100:  28 rounds, all on 6, some on 13
+   build prepend+remove_first 200k
+      default                                13 machines  39 rounds   99.2 100.0 101.6  >=100:  26 rounds, all on 3, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   99.6 100.5 101.3  >=100:  37 rounds, all on 11, some on 13
+      -align-all-functions=5                 13 machines  39 rounds   99.2  99.9 101.6  >=100:  13 rounds, all on 0, some on 8
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.3  99.9 102.6  >=100:  19 rounds, all on 1, some on 13
+      -align-all-functions=6                 13 machines  39 rounds   99.2  99.9 101.2  >=100:  15 rounds, all on 1, some on 11
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.2 100.0 100.8  >=100:  21 rounds, all on 3, some on 12
+   control-build array append 1M uint
+      default                                13 machines  39 rounds   99.0  99.9 101.0  >=100:  19 rounds, all on 1, some on 10
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   99.4  99.9 100.4  >=100:  16 rounds, all on 1, some on 12
+      -align-all-functions=5                 13 machines  39 rounds   99.0  99.8 101.6  >=100:  18 rounds, all on 0, some on 12
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   98.6 100.1 101.2  >=100:  25 rounds, all on 2, some on 12
+      -align-all-functions=6                 13 machines  39 rounds   99.0 100.0 100.8  >=100:  23 rounds, all on 1, some on 12
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.0 100.1 101.2  >=100:  26 rounds, all on 5, some on 13
+   control-build array append 1M strncpy
+      default                                13 machines  39 rounds   98.7 100.1 101.0  >=100:  24 rounds, all on 3, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   99.2  99.9 101.4  >=100:  19 rounds, all on 2, some on 11
+      -align-all-functions=5                 13 machines  39 rounds   98.8 100.0 100.6  >=100:  22 rounds, all on 2, some on 12
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   98.6  99.9 100.8  >=100:  19 rounds, all on 1, some on 12
+      -align-all-functions=6                 13 machines  39 rounds   97.9  99.9 100.8  >=100:  19 rounds, all on 1, some on 12
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   98.9  99.9 100.5  >=100:  15 rounds, all on 1, some on 9
+   control-build object add 200k strn/uint
+      default                                13 machines  39 rounds   99.7 100.0 100.5  >=100:  26 rounds, all on 4, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   99.0 100.0 100.6  >=100:  25 rounds, all on 4, some on 13
+      -align-all-functions=5                 13 machines  39 rounds   99.2 100.0 100.7  >=100:  24 rounds, all on 2, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.6 100.0 100.9  >=100:  27 rounds, all on 3, some on 12
+      -align-all-functions=6                 13 machines  39 rounds   99.5 100.0 100.6  >=100:  31 rounds, all on 5, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.6 100.0 100.6  >=100:  23 rounds, all on 2, some on 12
+   control-build prepend+remove_first 200k
+      default                                13 machines  39 rounds   99.2 100.0 100.7  >=100:  22 rounds, all on 2, some on 13
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS       13 machines  39 rounds   99.5 100.1 100.8  >=100:  27 rounds, all on 5, some on 12
+      -align-all-functions=5                 13 machines  39 rounds   98.9 100.0 100.8  >=100:  25 rounds, all on 3, some on 12
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.0 100.0 104.2  >=100:  28 rounds, all on 5, some on 13
+      -align-all-functions=6                 13 machines  39 rounds   98.5 100.0 100.8  >=100:  22 rounds, all on 4, some on 10
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig 13 machines  39 rounds   99.0 100.0 100.9  >=100:  25 rounds, all on 3, some on 12
+## Intel(R) Xeon(R) 6975P-C
+   build array append 1M uint
+      default                                 6 machines  18 rounds   96.2  99.3  99.9  >=100:   0 rounds, all on 0, some on 0
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   99.3 100.0 100.8  >=100:  13 rounds, all on 2, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   97.8  99.3 100.0  >=100:   2 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   97.3  99.4 100.7  >=100:   1 rounds, all on 0, some on 1
+      -align-all-functions=6                  6 machines  18 rounds   98.6  99.8 100.5  >=100:   6 rounds, all on 0, some on 5
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.1  99.9 101.1  >=100:   8 rounds, all on 1, some on 5
+   build array append 1M strncpy
+      default                                 6 machines  18 rounds  105.8 107.4 110.8  >=100:  18 rounds, all on 6, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds  106.4 107.8 109.7  >=100:  18 rounds, all on 6, some on 6
+      -align-all-functions=5                  6 machines  18 rounds  105.6 107.2 109.4  >=100:  18 rounds, all on 6, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds  105.8 106.8 108.9  >=100:  18 rounds, all on 6, some on 6
+      -align-all-functions=6                  6 machines  18 rounds  106.3 107.2 108.8  >=100:  18 rounds, all on 6, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds  106.2 107.3 110.3  >=100:  18 rounds, all on 6, some on 6
+   build object add 200k strn/uint
+      default                                 6 machines  18 rounds   96.9 100.6 105.2  >=100:  16 rounds, all on 4, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   96.5 100.5 105.1  >=100:  12 rounds, all on 2, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   99.1 101.8 104.5  >=100:  17 rounds, all on 5, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   98.8 100.0 103.8  >=100:  12 rounds, all on 2, some on 6
+      -align-all-functions=6                  6 machines  18 rounds  100.0 101.0 104.5  >=100:  18 rounds, all on 6, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   96.1 100.7 103.1  >=100:  14 rounds, all on 3, some on 6
+   build prepend+remove_first 200k
+      default                                 6 machines  18 rounds   99.8 100.0 100.1  >=100:   9 rounds, all on 0, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   99.1  99.9 100.0  >=100:   8 rounds, all on 0, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   99.8  99.9 100.0  >=100:   6 rounds, all on 0, some on 5
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.8 100.0 100.2  >=100:  12 rounds, all on 2, some on 6
+      -align-all-functions=6                  6 machines  18 rounds   99.7  99.9 100.2  >=100:   6 rounds, all on 1, some on 4
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.8 100.0 100.2  >=100:   9 rounds, all on 0, some on 6
+   control-build array append 1M uint
+      default                                 6 machines  18 rounds   98.6 100.0 101.3  >=100:  13 rounds, all on 2, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   99.4 100.0 101.8  >=100:  11 rounds, all on 1, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   99.8 100.0 101.5  >=100:  16 rounds, all on 4, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.6 100.0 100.6  >=100:  13 rounds, all on 3, some on 6
+      -align-all-functions=6                  6 machines  18 rounds   98.9 100.0 101.1  >=100:  10 rounds, all on 0, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds  100.0 100.0 101.3  >=100:  18 rounds, all on 6, some on 6
+   control-build array append 1M strncpy
+      default                                 6 machines  18 rounds   99.5 100.0 100.6  >=100:  10 rounds, all on 1, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   98.8 100.0 100.5  >=100:  10 rounds, all on 0, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   99.4  99.9 100.8  >=100:   8 rounds, all on 0, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.2 100.2 100.9  >=100:  12 rounds, all on 2, some on 6
+      -align-all-functions=6                  6 machines  18 rounds   98.8  99.9 101.0  >=100:   8 rounds, all on 0, some on 4
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.5 100.0 101.1  >=100:   9 rounds, all on 0, some on 5
+   control-build object add 200k strn/uint
+      default                                 6 machines  18 rounds   99.5 100.0 100.5  >=100:  10 rounds, all on 1, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   94.9 100.0 104.6  >=100:  14 rounds, all on 2, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   96.5 100.0 100.2  >=100:  13 rounds, all on 3, some on 5
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   95.0 100.0 104.8  >=100:   9 rounds, all on 1, some on 4
+      -align-all-functions=6                  6 machines  18 rounds   96.9  99.9 104.9  >=100:   7 rounds, all on 1, some on 4
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.5  99.9 101.8  >=100:   8 rounds, all on 1, some on 5
+   control-build prepend+remove_first 200k
+      default                                 6 machines  18 rounds   99.8 100.0 100.1  >=100:  14 rounds, all on 2, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        6 machines  18 rounds   99.9 100.0 100.1  >=100:  15 rounds, all on 3, some on 6
+      -align-all-functions=5                  6 machines  18 rounds   99.8 100.0 100.3  >=100:  15 rounds, all on 3, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.9 100.0 100.1  >=100:  12 rounds, all on 3, some on 5
+      -align-all-functions=6                  6 machines  18 rounds   99.9 100.0 100.1  >=100:  15 rounds, all on 3, some on 6
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  6 machines  18 rounds   99.9 100.0 100.1  >=100:  12 rounds, all on 2, some on 5
+## AMD EPYC 9V74 80-Core Processor
+   build array append 1M uint
+      default                                 3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds   99.8 100.0 100.2  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  100.0 100.0 100.2  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.8 100.0 100.1  >=100:   7 rounds, all on 2, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.9  99.9 100.2  >=100:   4 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.0 100.0 100.1  >=100:   9 rounds, all on 3, some on 3
+   build array append 1M strncpy
+      default                                 3 machines   9 rounds  119.3 122.7 128.3  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds  120.3 122.4 125.6  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  117.5 122.3 127.0  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  118.8 119.8 125.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=6                  3 machines   9 rounds  119.4 121.9 124.8  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  118.7 119.7 125.2  >=100:   9 rounds, all on 3, some on 3
+   build object add 200k strn/uint
+      default                                 3 machines   9 rounds   99.5  99.8 101.8  >=100:   4 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds  100.4 119.6 121.4  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   99.4 100.0 102.1  >=100:   5 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.4 100.9 121.2  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.2  99.6 102.2  >=100:   4 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.4 120.4 121.4  >=100:   9 rounds, all on 3, some on 3
+   build prepend+remove_first 200k
+      default                                 3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.0 100.0 100.1  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=6                  3 machines   9 rounds  100.0 100.0 100.1  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+   control-build array append 1M uint
+      default                                 3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds   99.9 100.0 100.1  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=5                  3 machines   9 rounds   99.9 100.0 100.1  >=100:   6 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.8 100.0 100.1  >=100:   7 rounds, all on 1, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.8 100.0 100.1  >=100:   5 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.9 100.0 100.1  >=100:   5 rounds, all on 0, some on 3
+   control-build array append 1M strncpy
+      default                                 3 machines   9 rounds   98.9  99.7 100.4  >=100:   4 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds   99.6  99.9 100.1  >=100:   4 rounds, all on 0, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   99.0  99.9 101.1  >=100:   2 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.0 100.0 100.9  >=100:   5 rounds, all on 0, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.3 100.1 100.3  >=100:   5 rounds, all on 0, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   98.6  99.7 102.5  >=100:   3 rounds, all on 0, some on 2
+   control-build object add 200k strn/uint
+      default                                 3 machines   9 rounds   99.7 100.0 100.3  >=100:   5 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds   99.8 100.0 100.2  >=100:   6 rounds, all on 1, some on 3
+      -align-all-functions=5                  3 machines   9 rounds   99.6 100.0 100.2  >=100:   8 rounds, all on 2, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.7 100.1 100.3  >=100:   7 rounds, all on 1, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.7 100.0 100.3  >=100:   6 rounds, all on 1, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds   99.8 100.0 100.4  >=100:   6 rounds, all on 1, some on 3
+   control-build prepend+remove_first 200k
+      default                                 3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=5                  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+      -align-all-functions=6                  3 machines   9 rounds   99.9 100.0 100.1  >=100:   8 rounds, all on 2, some on 3
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  3 machines   9 rounds  100.0 100.0 100.0  >=100:   9 rounds, all on 3, some on 3
+## AMD EPYC 9V45 96-Core Processor
+   build array append 1M uint
+      default                                 2 machines   6 rounds  101.7 103.8 105.1  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds   98.5  98.8  99.3  >=100:   0 rounds, all on 0, some on 0
+      -align-all-functions=5                  2 machines   6 rounds  103.3 103.7 104.8  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  102.6 103.5 104.1  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=6                  2 machines   6 rounds  101.4 102.0 102.2  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  101.9 102.1 102.2  >=100:   6 rounds, all on 2, some on 2
+   build array append 1M strncpy
+      default                                 2 machines   6 rounds  106.7 107.5 108.1  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds  114.9 115.6 116.2  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5                  2 machines   6 rounds  108.0 108.5 110.8  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  106.7 107.8 109.7  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=6                  2 machines   6 rounds  103.7 105.7 107.8  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  103.1 106.0 106.3  >=100:   6 rounds, all on 2, some on 2
+   build object add 200k strn/uint
+      default                                 2 machines   6 rounds   92.4  99.2  99.7  >=100:   0 rounds, all on 0, some on 0
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds  100.1 100.5 100.9  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5                  2 machines   6 rounds  100.0 100.3 100.8  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  100.2 100.8 101.2  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=6                  2 machines   6 rounds   98.3  99.2 100.3  >=100:   2 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  100.3 100.4 101.1  >=100:   6 rounds, all on 2, some on 2
+   build prepend+remove_first 200k
+      default                                 2 machines   6 rounds   99.8 100.0 100.3  >=100:   4 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds  100.1 100.5 100.9  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.9 100.2 100.7  >=100:   5 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.6 100.0 100.5  >=100:   3 rounds, all on 0, some on 2
+      -align-all-functions=6                  2 machines   6 rounds   99.2 100.1 100.1  >=100:   4 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.7 100.0 100.1  >=100:   4 rounds, all on 0, some on 2
+   control-build array append 1M uint
+      default                                 2 machines   6 rounds   99.3 100.0 100.2  >=100:   4 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds   99.3 100.0 100.5  >=100:   3 rounds, all on 0, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.5 100.0 100.9  >=100:   5 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.7 100.1 100.6  >=100:   4 rounds, all on 1, some on 2
+      -align-all-functions=6                  2 machines   6 rounds  100.0 100.2 102.0  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.4 100.0 100.1  >=100:   5 rounds, all on 1, some on 2
+   control-build array append 1M strncpy
+      default                                 2 machines   6 rounds   99.5 100.0 100.7  >=100:   4 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds   99.9 100.2 100.2  >=100:   4 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   98.7  99.8 100.2  >=100:   3 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.7 100.2 100.5  >=100:   5 rounds, all on 1, some on 2
+      -align-all-functions=6                  2 machines   6 rounds   99.7 100.0 100.2  >=100:   3 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.8 100.2 100.5  >=100:   5 rounds, all on 1, some on 2
+   control-build object add 200k strn/uint
+      default                                 2 machines   6 rounds   99.9 100.0 100.2  >=100:   4 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds   99.9 100.0 100.1  >=100:   4 rounds, all on 0, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.9  99.9 100.1  >=100:   2 rounds, all on 0, some on 1
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds  100.0 100.0 100.2  >=100:   6 rounds, all on 2, some on 2
+      -align-all-functions=6                  2 machines   6 rounds  100.0 100.0 100.1  >=100:   6 rounds, all on 2, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.6 100.0 100.5  >=100:   4 rounds, all on 0, some on 2
+   control-build prepend+remove_first 200k
+      default                                 2 machines   6 rounds   99.6 100.0 100.5  >=100:   4 rounds, all on 0, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS        2 machines   6 rounds   99.6 100.0 100.5  >=100:   4 rounds, all on 1, some on 2
+      -align-all-functions=5                  2 machines   6 rounds   99.9 100.0 100.7  >=100:   5 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.7  99.8 100.2  >=100:   2 rounds, all on 0, some on 1
+      -align-all-functions=6                  2 machines   6 rounds   99.8 100.0 100.7  >=100:   4 rounds, all on 1, some on 2
+      -Xswiftc -DTJSON_OBJ_ADD_WEIGHTS -alig  2 machines   6 rounds   99.7  99.8 100.2  >=100:   2 rounds, all on 0, some on 2
+
+On thirteen EPYC 9V45 the row reads a median of 100.3%, 100.9% and 100.4% in the three placements with the form kept
+and 94.3%, 99.9% and 98.5% with the other; on three EPYC 9V74 119.6%, 100.9% and 120.4% against 99.8%, 100.0% and
+99.6%; on six Xeon 6975P-C 100.5%, 100.0% and 100.7% against 100.6%, 101.8% and 101.0%. `array append 1M uint`, whose
+closure neither form changes, reads 98.8% in the default build with the form kept on the EPYC 9V45 and 103.2% with the
+other, and 103.3% and 103.5% with functions on 32-byte boundaries: that row moved with its place.
