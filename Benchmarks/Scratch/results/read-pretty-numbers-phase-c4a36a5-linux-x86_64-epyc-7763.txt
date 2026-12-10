@@ -130,6 +130,65 @@ yyjson.
    the same order (`cvtsi2sd xmm0, rsi`, `test`, `js`, `divsd xmm0, [table]`), compiled from the same line
    of the number reader.
 
+6. Sixteen starts (run 48465421436 at 7879ede, same library; eight jobs gated on the processor, one machine).
+   Hand builds `phase0` to `phase60` in steps of four bytes, three rounds each; TJSON's GB/s on the row, and
+   the row (yyjson reads 1.49-1.50 GB/s in every build).
+   start   TJSON GB/s        row
+    0      1.42 1.42 1.43     95.7  98.9  95.7
+    4      1.42 1.43 1.42     95.6  95.6  95.5
+    8      1.42 1.42 1.43     95.3  95.4  96.1
+   12      1.41 1.42 1.43     94.8  95.5  96.2
+   16      1.58 1.58 1.58    105.8 105.6 109.1
+   20      1.57 1.58 1.56    105.4 105.6 104.5
+   24      1.56 1.58 1.58    105.0 106.1 106.1
+   28      1.58 1.58 1.58    105.4 106.0 106.0
+   32      1.50 1.50 1.51    100.7 100.6 101.2
+   36      1.52 1.50 1.52    102.1 101.1 102.1
+   40      1.50 1.51 1.51    101.0 101.0 102.3
+   44      1.50 1.52 1.51    101.0 101.3 100.8
+   48      1.46 1.46 1.47     97.5  97.4 101.9
+   52      1.45 1.44 1.44     97.9  98.7  96.9
+   56      1.45 1.46 1.45     96.9  97.8  96.6
+   60      1.47 1.45 1.44     99.3  97.2  97.4
+   Four levels, each flat over its sixteen bytes. The function has a block aligned to sixteen bytes near
+   its top (`.p2align 4`), so a start moved by 4, 8 or 12 bytes moves only the code before that block and
+   the number reader stays where it was; it moves when the start crosses a multiple of sixteen. The map is
+   therefore of the number reader at four places within a line, and says nothing finer.
+
+7. The number of instructions with every address held (run 48470428058 at 88c8274, same library; sixteen
+   jobs gated on the processor, four machines). `insert0-948-HEX` with `ALIGN_FUNCTIONS=$s5TJSON14readRootPretty`
+   puts twelve bytes at the top of block 948 of the function, before the first addition of the unrolled
+   digits of the copy of the number reader that this document runs, once a number. The twelve bytes are k
+   no-ops, k from 1 to 12, so the twelve builds have every instruction at the same address; `plain` has
+   nothing there. Three rounds a build; the row on each of the four machines, median of the twelve rounds,
+   and the range.
+    k   machine 1          machine 2          machine 3          machine 4          median  range
+    0   97.4 97.7 97.1     97.2 97.3 96.7     97.0 96.6 96.9     96.5 97.2 97.5     97.2    96.5-97.7  (plain)
+    1   98.5 97.5 97.6     97.3 97.1 97.9     97.1 97.7 97.5     97.5 97.2 97.3     97.5    97.1-98.5
+    2   97.4 96.2 97.0     96.5 96.6 96.7     96.5 97.0 96.5     97.3 97.0 97.1     96.8    96.2-97.4
+    3   98.7 98.2 98.5     98.1 98.8 98.3     98.6 98.7 98.0     98.4 98.5 99.0     98.5    98.0-99.0
+    4   98.2 97.6 97.6     98.3 98.1 98.0     98.0 98.0 97.9     98.0 98.7 98.5     98.0    97.6-98.7
+    5   98.9 98.3 98.6     98.1 97.2 97.5     98.4 98.1 97.7     97.5 98.3 97.8     98.1    97.2-98.9
+    6   97.5 97.4 97.5     97.6 97.4 97.8     98.5 97.5 97.7     97.0 97.4 97.6     97.5    97.0-98.5
+    7   96.6 96.6 96.1     96.6 97.7 97.1     96.3 96.8 96.2     96.0 97.1 96.5     96.6    96.0-97.7
+    8   95.9 96.6 96.6     96.8 96.2 96.0     95.9 96.7 96.5     96.1 96.6 96.5     96.5    95.9-96.8
+    9   97.6 98.7 98.3     98.5 97.7 97.6     98.6 97.4 98.0     98.3 98.0 98.0     98.0    97.4-98.7
+   10   97.5 98.4 98.0     96.8 96.3 97.5     97.6 98.0 98.2     97.0 97.4 97.9     97.5    96.3-98.4
+   11   98.7 99.7 97.8     99.4 99.5 98.0     98.9 99.5 98.6     99.5 99.5 99.2     99.3    97.8-99.7
+   12   97.2 97.3 97.1     97.0 97.1 96.6     97.0 97.0 97.3     96.0 97.3 96.4     97.0    96.0-97.3
+   - With no address changed the row runs from 96.5% (eight no-ops) to 99.3% (eleven), and the four machines
+     agree on the order: eight is the lowest or within 0.3 of it on each, eleven the highest on each.
+   - The no-ops cost nothing as work: the six builds with seven to twelve read a mean of 97.5% and the six
+     with one to six 97.7%, and the fastest build of the twelve has eleven. A reader held back by how many
+     instructions a cycle it can take in would lose about 3% to six more in the 185 a number (below).
+   - The nearest period is six: k against k+6 has a correlation of 0.73 over the six pairs and a mean
+     difference of 0.65 points, where periods of 2, 3, 4, 5, 7, 8 and 9 have correlations of 0.03, -0.70,
+     -0.46, 0.08, 0.01, 0.55 and -0.91. It is not the exact period the Xeon 8370C shows for its width
+     (write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt): the pairs differ by up to 1.2 points.
+   - Instructions a number, under callgrind in the development container's build: 184.7 for yyjson's reader
+     and 184.6 for TJSON's on this document, with 27.6 and 35.0 conditional jumps and 0.21 and 0.24
+     mispredicted ones by callgrind's model of a predictor.
+
 What this shows:
 - The row follows how far into a 64-byte line `readRootPretty` starts. At 0 bytes it reads 94.8-97.7%
   (`phase0` and the compiler's place, two builds that have the function 128 bytes apart and yyjson 16 bytes

@@ -4409,12 +4409,13 @@ the others, a name without a commit is from the head code commit of its time:
   and in yyjson's (`write-float-noop-count-c4a36a5-linux-x86_64-xeon-8370c.txt`). The
   period names the stage: four would be another core's allocation, six a newer one's.
   The earlier file had the two readings that give it away (five one-byte no-ops change
-  nothing, one five-byte no-op does) and they were read as noise for a day. The
+  nothing, one five-byte no-op does) and they were not read that way at the time. The
   encodings come from a small table (one to ten bytes: 90, 6690, 0f1f00, 0f1f4000,
   0f1f440000, 660f1f440000, 0f1f8000000000, 0f1f840000000000, 660f1f840000000000,
   662e0f1f840000000000), and `insertF-B-HEX` takes them. The development container's
-  processor (a newer core) shows nothing on the same row, twelve builds within half a
-  point of each other, so the test has to run on the processor in question.
+  processor (a newer core) shows nothing on the same row (medians of eight rounds from
+  103.3% to 104.5% over thirteen builds, with no order in k), so the test has to run on
+  the processor in question.
 - **A row can change by nine points between two commits that compile the same
   instructions for it.** `readRootPretty` is the same instructions at 1a1680c and at
   c4a36a5 (`tools/fndiff.py` on hand builds of the two: 1,571 of 1,604 functions are,
